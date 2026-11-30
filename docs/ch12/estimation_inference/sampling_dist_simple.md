@@ -329,7 +329,7 @@ $$
 
 ### 절편은 x₀ = 0 에서의 평균반응이다
 
-절편 $\beta_0$ 은 $x = 0$ 에서의 평균반응 $\beta_0 + \beta_1 \cdot 0$ 이다. 그러므로 절편 추정량의 표집분포는 따로 유도할 것이 없고, 정리 2 에 $x_0 = 0$ 을 넣으면 나온다.
+절편 $\beta_0$ 은 $x = 0$ 에서의 평균반응 $\beta_0 + \beta_1 \cdot 0$ 이다. 그러므로 절편 추정량의 표집분포는 정리 2 에 $x_0 = 0$ 을 넣으면 나온다. 아래 증명은 그 대입에 기대지 않고 절편만 놓고 직접 유도하는 길을 적는다.
 
 <div class="thmbox" markdown>
 
@@ -347,11 +347,50 @@ $$
 
 ??? proof "증명"
 
-    정리 2 에서 $x_0 = 0$ 으로 두면 $\hat\beta_0 + \hat\beta_1 x_0 = \hat\beta_0$, $\beta_0 + \beta_1 x_0 = \beta_0$ 이고 $(x_0 - \bar x)^2 = \bar x^2$ 이다. $\sigma$ 를 아는 경우의 꼴도 같은 대입으로 나온다.
+    정리 2 에 $x_0 = 0$ 을 넣으면 끝나지만, 절편만 놓고 처음부터 따라가도 네 걸음이다.
+
+    **1단계: 절편을 두 조각으로 적는다.** 정규방정식이 주는 관계(앞 절 [최소제곱 추정](least_squares.md))
 
     $$
-    \hat\beta_0 \sim N\!\left(\beta_0,\ \sigma^2\!\left(\frac{1}{n} + \frac{\bar x^2}{S_{xx}}\right)\right) \qquad \square
+    \hat\beta_0 = \bar y - \bar x\,\hat\beta_1
     $$
+
+    에서 $\bar y$ 와 $\hat\beta_1$ 은 둘 다 $y_1, \ldots, y_n$ 의 일차결합이다. 그러므로 $\hat\beta_0$ 도 독립인 정규 확률변수들의 일차결합이고 **정규분포**를 따른다. 남은 일은 평균과 분산을 구하는 것이다.
+
+    **2단계: 평균.** $E[\bar y] = \beta_0 + \beta_1\bar x$ 이고 정리 1 에서 $E[\hat\beta_1] = \beta_1$ 이므로
+
+    $$
+    E[\hat\beta_0] = (\beta_0 + \beta_1\bar x) - \bar x\,\beta_1 = \beta_0
+    $$
+
+    이다. 절편 추정량은 비편향이다.
+
+    **3단계: 분산.** 정리 2 의 증명 3단계에서 보았듯 $\operatorname{Cov}(\bar y,\ \hat\beta_1) = 0$ 이다. 두 조각이 상관이 없으니 분산이 그대로 더해진다.
+
+    $$
+    \operatorname{Var}(\hat\beta_0)
+    = \operatorname{Var}(\bar y) + \bar x^2\operatorname{Var}(\hat\beta_1)
+    = \frac{\sigma^2}{n} + \bar x^2\,\frac{\sigma^2}{S_{xx}}
+    = \sigma^2\!\left(\frac{1}{n} + \frac{\bar x^2}{S_{xx}}\right)
+    $$
+
+    앞 항은 **중심 높이** $\bar y$ 를 모르는 몫이고, 뒤 항은 **기울기**를 모르는 몫에 중심에서 $x = 0$ 까지의 거리 $\bar x$ 의 제곱이 곱해진 것이다. 그러므로
+
+    $$
+    \hat\beta_0 \sim N\!\left(\beta_0,\ \sigma^2\!\left(\frac{1}{n} + \frac{\bar x^2}{S_{xx}}\right)\right),
+    \qquad
+    \frac{\hat\beta_0 - \beta_0}{\sigma\sqrt{\dfrac{1}{n} + \dfrac{\bar x^2}{S_{xx}}}} \sim N(0, 1)
+    $$
+
+    이다.
+
+    **4단계: $\sigma$ 대신 $s$.** $\hat\beta_0$ 은 두 추정량의 일차결합 $a\hat\beta_0 + b\hat\beta_1$ 에서 $a = 1$, $b = 0$ 인 경우이므로 보조정리 1 이 그대로 적용된다. $c = \sqrt{1/n + \bar x^2/S_{xx}}$ 로 두면
+
+    $$
+    \frac{\hat{\beta}_0 - \beta_0}{s\sqrt{\dfrac{1}{n} + \dfrac{\bar{x}^2}{S_{xx}}}} \sim t_{n-2} \qquad \square
+    $$
+
+    **정리 2 와 맞대면** 같은 식이다. 정리 2 의 분산 $\sigma^2\bigl(1/n + (x_0 - \bar x)^2/S_{xx}\bigr)$ 에 $x_0 = 0$ 을 넣으면 $(x_0 - \bar x)^2 = \bar x^2$ 이 되어 위 3단계의 값이 나온다.
 
 모형을 $y = \alpha + \beta x + \varepsilon$ 로 적는 책과 강의에서는 같은 결과를 $\hat\alpha$ 와 $\hat\beta$ 로 적는다([단순선형회귀](../linear_regression/simple.md)가 두 표기를 나란히 둔다). 이 책의 $\hat\beta_0$ 이 $\hat\alpha$ 이고 $\hat\beta_1$ 이 $\hat\beta$ 다.
 
