@@ -25,7 +25,7 @@ _확인한 곳 — 이 쪽 [「실험 전 기간을 열 하나로 넣으면」](
 
 </div>
 
-이 절은 단순선형회귀의 추론 결과를 행렬 표기를 써서 **다중선형회귀** 상황으로 확장한다. [OLS](../../glossary.md#ols) 계수벡터 $\hat{\beta}$, 잔차분산 추정량 $s^2$, 개별 계수를 검정하는 $t$ 통계량의 표집분포(sampling distribution)를 유도한다.
+이 절은 단순선형회귀의 추론 결과를 행렬 표기를 써서 **다중선형회귀** 상황으로 확장한다. [OLS](../../glossary.md#ols) 계수벡터 $\hat{\beta}$, 잔차분산 추정량 $s^2$, 개별 계수를 검정하는 $t$ 통계량의 표집분포(sampling distribution)를 유도한다. 이어서 계수의 일차결합(주어진 점에서의 평균반응)과 새 관측값의 예측오차로 넓히고, 단순선형회귀의 결과가 그 특수한 경우임을 확인한다.
 
 ---
 
@@ -299,6 +299,242 @@ $$
 $$
 
 여기서 얻은 $\mathrm{SE}(\hat\beta_j) = s\sqrt{v_j}$ 로 구간을 세우는 일은 12.3절 [계수의 신뢰구간](ci_coeff.md) $1$ 절이 이어받는다 — 일반 꼴과, 개별 구간을 나란히 늘어놓을 때 놓치는 것까지 거기서 본다.
+
+### 계수의 일차결합 — 주어진 점에서의 평균반응
+
+정리 3 은 계수 **하나**를 묻는다. 그런데 회귀에서 정작 알고 싶은 것은 계수 여럿이 섞인 양일 때가 많다. 설명변수의 값이 $x_{01}, \ldots, x_{0p}$ 인 자리에서의 **평균반응**
+
+$$
+\beta_0 + \beta_1 x_{01} + \cdots + \beta_p x_{0p} = \mathbf{x}_0^\top\beta,
+\qquad \mathbf{x}_0 = (1,\ x_{01},\ \ldots,\ x_{0p})^\top
+$$
+
+이 그렇고, 두 계수의 차 $\beta_j - \beta_k$ 나 합 $\beta_j + \beta_k$ 도 그렇다. 모두 고정된 벡터 $\mathbf a$ 로 적은 **일차결합 $\mathbf a^\top\beta$** 이고, 하나의 정리가 전부를 다룬다.
+
+<div class="thmbox" markdown>
+
+### 정리 4. 계수의 일차결합의 t 분포 { .thm }
+
+같은 가정 아래에서, 자료와 무관하게 정한 벡터 $\mathbf a \in \mathbb R^{p+1}$ ($\mathbf a \neq \mathbf 0$)에 대해
+
+$$
+\frac{\mathbf a^\top\hat\beta - \mathbf a^\top\beta}{s\sqrt{\mathbf a^\top(\mathbf X^\top\mathbf X)^{-1}\mathbf a}} \sim t_{n-p-1}
+$$
+
+이다. 특히 $\mathbf a = \mathbf x_0$ 로 두면 **$\mathbf x_0$ 에서의 평균반응**에 대해
+
+$$
+\frac{\mathbf x_0^\top\hat\beta - \mathbf x_0^\top\beta}{s\sqrt{\mathbf x_0^\top(\mathbf X^\top\mathbf X)^{-1}\mathbf x_0}} \sim t_{n-p-1}
+$$
+
+이다.
+
+</div>
+
+??? proof "증명"
+
+    **1단계: 분자는 정규다.** 정리 1 에서 $\hat\beta \sim N(\beta,\ \sigma^2(\mathbf X^\top\mathbf X)^{-1})$ 이다. 정규벡터의 일차결합은 정규이고, 평균과 분산은
+
+    $$
+    E[\mathbf a^\top\hat\beta] = \mathbf a^\top\beta,
+    \qquad
+    \operatorname{Var}(\mathbf a^\top\hat\beta) = \mathbf a^\top\operatorname{Var}(\hat\beta)\,\mathbf a = \sigma^2\,\mathbf a^\top(\mathbf X^\top\mathbf X)^{-1}\mathbf a
+    $$
+
+    이다. $(\mathbf X^\top\mathbf X)^{-1}$ 이 양의 정부호이므로 $\mathbf a \neq \mathbf 0$ 이면 이 분산은 양수다. 따라서
+
+    $$
+    \frac{\mathbf a^\top\hat\beta - \mathbf a^\top\beta}{\sigma\sqrt{\mathbf a^\top(\mathbf X^\top\mathbf X)^{-1}\mathbf a}} \sim N(0, 1)
+    $$
+
+    **2단계: 분모와 독립이다.** $\mathbf a^\top\hat\beta$ 는 $\hat\beta$ 의 함수이고, 정리 3 의 증명 2단계에서 보았듯 $\hat\beta$ 와 $s^2$ 은 독립이며 $(n-p-1)s^2/\sigma^2 \sim \chi^2_{n-p-1}$ 이다.
+
+    **3단계: $t$ 비.** 표준정규를 그와 독립인 $\sqrt{\chi^2_{n-p-1}/(n-p-1)} = s/\sigma$ 로 나누면 $\sigma$ 가 약분되어 정리의 식이 된다. $\square$
+
+벡터 $\mathbf a$ 를 바꾸면 익숙한 결과들이 차례로 나온다.
+
+| 묻는 것 | $\mathbf a$ | $\mathbf a^\top(\mathbf X^\top\mathbf X)^{-1}\mathbf a$ |
+|:---|:---|:---|
+| 계수 하나 $\beta_j$ | $j$ 째만 $1$ 인 단위벡터 $\mathbf e_j$ | $v_j$ (정리 3) |
+| 절편 $\beta_0$ | $(1, 0, \ldots, 0)^\top$ | $v_0$ |
+| $\mathbf x_0$ 에서의 평균반응 | $\mathbf x_0 = (1, x_{01}, \ldots, x_{0p})^\top$ | $\mathbf x_0^\top(\mathbf X^\top\mathbf X)^{-1}\mathbf x_0$ |
+| 두 계수의 차 $\beta_j - \beta_k$ | $\mathbf e_j - \mathbf e_k$ | $v_j + v_k - 2v_{jk}$ |
+
+마지막 줄의 $v_{jk}$ 는 $(\mathbf X^\top\mathbf X)^{-1}$ 의 비대각원소다. 두 추정량이 얽혀 있으면 그 항이 살아남는다 — 들머리에서 두 계수의 **합**은 정밀한데 **차**는 그렇지 않았던 까닭이 이 한 줄이다. 정리 3 은 귀무가설 $\beta_j = 0$ 아래의 꼴로 적었지만, 이 정리에 $\mathbf a = \mathbf e_j$ 를 넣으면 가설과 무관하게 $(\hat\beta_j - \beta_j)/(s\sqrt{v_j}) \sim t_{n-p-1}$ 이고 신뢰구간은 이 꼴에서 나온다.
+
+### 새 관측값의 예측
+
+평균반응이 아니라 $\mathbf x_0$ 에서 **새로 관측할 값 하나**를 묻는다면 오차가 하나 더 들어온다.
+
+<div class="thmbox" markdown>
+
+### 정리 5. 새 관측값 예측오차의 t 분포 { .thm }
+
+같은 모형에서 $\mathbf x_0$ 에서 새로 관측할 값을 $y_0 = \mathbf x_0^\top\beta + \varepsilon_0$ 이라 하자. 여기서 $\varepsilon_0 \sim N(0, \sigma^2)$ 은 자료를 만든 오차 $\varepsilon$ 과 독립이다. 그러면
+
+$$
+\frac{\mathbf x_0^\top\hat\beta - y_0}{s\sqrt{1 + \mathbf x_0^\top(\mathbf X^\top\mathbf X)^{-1}\mathbf x_0}} \sim t_{n-p-1}
+$$
+
+이다.
+
+</div>
+
+??? proof "증명"
+
+    **1단계: 예측오차를 두 토막으로 가른다.**
+
+    $$
+    \mathbf x_0^\top\hat\beta - y_0 = \underbrace{\mathbf x_0^\top(\hat\beta - \beta)}_{\text{평면을 추정한 오차}} - \underbrace{\varepsilon_0}_{\text{새 관측의 잡음}}
+    $$
+
+    앞 토막은 자료의 오차 $\varepsilon$ 만의 함수이고 뒤 토막은 그와 독립인 $\varepsilon_0$ 이다. 둘 다 정규이고 서로 독립이므로 차도 정규다.
+
+    **2단계: 평균과 분산.** 두 토막의 평균이 모두 $0$ 이므로 예측오차의 평균은 $0$ 이다. 독립이므로 분산은 더해진다. 앞 토막의 분산은 정리 4 에서 $\sigma^2\mathbf x_0^\top(\mathbf X^\top\mathbf X)^{-1}\mathbf x_0$ 이고 뒤 토막의 분산은 $\sigma^2$ 이므로
+
+    $$
+    \operatorname{Var}(\mathbf x_0^\top\hat\beta - y_0) = \sigma^2\bigl(1 + \mathbf x_0^\top(\mathbf X^\top\mathbf X)^{-1}\mathbf x_0\bigr)
+    $$
+
+    이다.
+
+    **3단계: $s$ 와 독립이다.** $s^2$ 은 자료의 잔차만의 함수다. 잔차는 $\hat\beta$ 와 독립이고(정리 3 의 증명), $\varepsilon_0$ 은 자료 전체와 독립이다. 그러므로 예측오차와 $s^2$ 은 독립이고, 정리 4 의 3단계와 같은 걸음으로 $t_{n-p-1}$ 이 나온다. $\square$
+
+근호 안의 두 항은 서로 다른 것을 잰다. $\mathbf x_0^\top(\mathbf X^\top\mathbf X)^{-1}\mathbf x_0$ 은 **회귀평면을 추정한 데서 오는 불확실성**이고 표본이 커지면 $0$ 으로 간다. 앞의 $1$ 은 **새 관측 자체의 잡음**이고 표본을 아무리 모아도 줄지 않는다. 그래서 예측구간은 신뢰구간보다 늘 넓고, $n$ 이 커져도 폭이 $0$ 으로 가지 않는다. 두 정리에서 나오는 구간은
+
+$$
+\mathbf x_0^\top\hat\beta \pm t_{0.975,\,n-p-1}\; s\sqrt{\mathbf x_0^\top(\mathbf X^\top\mathbf X)^{-1}\mathbf x_0}
+\qquad\text{와}\qquad
+\mathbf x_0^\top\hat\beta \pm t_{0.975,\,n-p-1}\; s\sqrt{1 + \mathbf x_0^\top(\mathbf X^\top\mathbf X)^{-1}\mathbf x_0}
+$$
+
+이다. 앞이 평균반응의 $95\%$ 신뢰구간, 뒤가 새 관측값의 $95\%$ 예측구간이다. 설명변수가 하나일 때 이 둘을 $x_0$ 에 따라 그린 것이 12.3절 [신뢰대와 예측대](prediction_bands.md)다.
+
+수로 확인한다. 설명변수 둘인 자료를 만들어 식대로 계산한 값을 `statsmodels` 의 `get_prediction` 과 맞댄다.
+
+```python
+import numpy as np
+import statsmodels.api as sm
+from scipy import stats
+
+rng = np.random.default_rng(12)
+n, p = 40, 2
+x1 = rng.uniform(0, 10, n)
+x2 = rng.uniform(0, 5, n)
+y = 3.0 + 1.5 * x1 - 2.0 * x2 + rng.normal(0, 2.0, n)
+
+X = np.column_stack([np.ones(n), x1, x2])          # n x (p+1)
+XtX_inv = np.linalg.inv(X.T @ X)
+beta_hat = XtX_inv @ X.T @ y
+s = np.sqrt(np.sum((y - X @ beta_hat) ** 2) / (n - p - 1))
+
+x0 = np.array([1.0, 4.0, 2.0])                     # 절편 자리의 1 을 잊지 않는다
+h0 = x0 @ XtX_inv @ x0                             # x0' (X'X)^{-1} x0
+fit = x0 @ beta_hat
+se_mean = s * np.sqrt(h0)
+se_pred = s * np.sqrt(1 + h0)
+tq = stats.t.ppf(0.975, n - p - 1)
+
+print(f"h0 = {h0:.6f},  s = {s:.6f},  자유도 = {n - p - 1}")
+print(f"적합값              = {fit:.6f}")
+print(f"평균반응의 표준오차 = {se_mean:.6f}   95% 신뢰구간 ({fit - tq * se_mean:.4f}, {fit + tq * se_mean:.4f})")
+print(f"새 관측의 표준오차  = {se_pred:.6f}   95% 예측구간 ({fit - tq * se_pred:.4f}, {fit + tq * se_pred:.4f})")
+
+# statsmodels 가 같은 수를 주는지 맞대어 본다
+frame = sm.OLS(y, X).fit().get_prediction(x0.reshape(1, -1)).summary_frame(alpha=0.05)
+print(frame[["mean", "mean_se", "mean_ci_lower", "mean_ci_upper", "obs_ci_lower", "obs_ci_upper"]].round(4).to_string(index=False))
+```
+
+출력:
+
+```
+h0 = 0.037443,  s = 1.904917,  자유도 = 37
+적합값              = 4.848350
+평균반응의 표준오차 = 0.368605   95% 신뢰구간 (4.1015, 5.5952)
+새 관측의 표준오차  = 1.940252   95% 예측구간 (0.9170, 8.7797)
+  mean  mean_se  mean_ci_lower  mean_ci_upper  obs_ci_lower  obs_ci_upper
+4.8483   0.3686         4.1015         5.5952         0.917        8.7797
+```
+
+식대로 구한 표준오차 $0.3686$ 과 두 구간이 `statsmodels` 의 `mean_se`, `mean_ci`, `obs_ci` 와 같다. 예측구간의 반폭이 신뢰구간의 다섯 배쯤인 것은 근호 안의 $1$ 이 $\mathbf x_0^\top(\mathbf X^\top\mathbf X)^{-1}\mathbf x_0 = 0.037$ 을 압도하기 때문이다.
+
+### 단순선형회귀의 결과가 여기서 다시 나온다
+
+앞 쪽 [단순 OLS 추정량의 표집분포](sampling_dist_simple.md)의 네 결과는 이 절의 정리에 $p = 1$ 을 넣은 것이다. 설계행렬이 $\mathbf X = [\,\mathbf 1\ \ \mathbf x\,]$ 이므로
+
+$$
+\mathbf X^\top\mathbf X = \begin{pmatrix} n & n\bar x \\ n\bar x & \sum_i x_i^2 \end{pmatrix},
+\qquad
+\det(\mathbf X^\top\mathbf X) = n\sum_i x_i^2 - n^2\bar x^2 = n S_{xx}
+$$
+
+이고($S_{xx} = \sum_i (x_i - \bar x)^2 = \sum_i x_i^2 - n\bar x^2$), $2 \times 2$ 역행렬 공식으로
+
+$$
+(\mathbf X^\top\mathbf X)^{-1} = \frac{1}{n S_{xx}}\begin{pmatrix} \sum_i x_i^2 & -n\bar x \\ -n\bar x & n \end{pmatrix}
+= \begin{pmatrix} \dfrac1n + \dfrac{\bar x^2}{S_{xx}} & -\dfrac{\bar x}{S_{xx}} \\[2mm] -\dfrac{\bar x}{S_{xx}} & \dfrac{1}{S_{xx}} \end{pmatrix}
+$$
+
+이다. 왼쪽 위 칸은 $\sum_i x_i^2 = S_{xx} + n\bar x^2$ 을 넣어 정리한 것이다. 이 행렬 하나에서 네 결과가 읽힌다.
+
+| 단순회귀의 결과 | 이 절에서 | 근호 안의 값 |
+|:---|:---|:---|
+| 기울기 (그 쪽 정리 1) | 정리 4, $\mathbf a = (0, 1)^\top$ | $v_1 = \dfrac{1}{S_{xx}}$ |
+| 절편 (그 쪽 따름정리 1) | 정리 4, $\mathbf a = (1, 0)^\top$ | $v_0 = \dfrac1n + \dfrac{\bar x^2}{S_{xx}}$ |
+| $x_0$ 에서의 평균반응 (그 쪽 정리 2) | 정리 4, $\mathbf a = (1, x_0)^\top$ | $\dfrac1n + \dfrac{(x_0 - \bar x)^2}{S_{xx}}$ |
+| $x_0$ 에서의 새 관측값 (그 쪽 정리 3) | 정리 5, $\mathbf x_0 = (1, x_0)^\top$ | $1 + \dfrac1n + \dfrac{(x_0 - \bar x)^2}{S_{xx}}$ |
+
+네 줄을 차례로 계산한다. 역행렬의 네 칸을 $v_{00}, v_{01}, v_{10}, v_{11}$ 이라 부르면 벡터 $\mathbf a = (a_0, a_1)^\top$ 에 대해
+
+$$
+\mathbf a^\top(\mathbf X^\top\mathbf X)^{-1}\mathbf a = a_0^2\,v_{00} + 2a_0a_1\,v_{01} + a_1^2\,v_{11}
+$$
+
+이므로, 줄마다 $(a_0, a_1)$ 만 갈아 끼우면 된다.
+
+**기울기.** $\mathbf a = (0, 1)^\top$ 이면 오른쪽 아래 칸만 남는다.
+
+$$
+(0,\ 1)\,(\mathbf X^\top\mathbf X)^{-1}\begin{pmatrix}0 \\ 1\end{pmatrix} = v_{11} = \frac{1}{S_{xx}}
+$$
+
+그러므로 정리 4 가 $\dfrac{\hat\beta_1 - \beta_1}{s\sqrt{1/S_{xx}}} \sim t_{n-2}$ 을 준다.
+
+**절편.** $\mathbf a = (1, 0)^\top$ 이면 왼쪽 위 칸만 남는다.
+
+$$
+(1,\ 0)\,(\mathbf X^\top\mathbf X)^{-1}\begin{pmatrix}1 \\ 0\end{pmatrix} = v_{00}
+= \frac{\sum_i x_i^2}{n S_{xx}}
+= \frac{S_{xx} + n\bar x^2}{n S_{xx}}
+= \frac1n + \frac{\bar x^2}{S_{xx}}
+$$
+
+그러므로 $\dfrac{\hat\beta_0 - \beta_0}{s\sqrt{1/n + \bar x^2/S_{xx}}} \sim t_{n-2}$ 이다.
+
+**$x_0$ 에서의 평균반응.** $\mathbf a = (1, x_0)^\top$ 이면 세 항이 모두 남는다.
+
+$$
+\begin{aligned}
+(1,\ x_0)\,(\mathbf X^\top\mathbf X)^{-1}\begin{pmatrix}1 \\ x_0\end{pmatrix}
+&= v_{00} + 2x_0\,v_{01} + x_0^2\,v_{11} \\
+&= \left(\frac1n + \frac{\bar x^2}{S_{xx}}\right) - \frac{2x_0\bar x}{S_{xx}} + \frac{x_0^2}{S_{xx}} \\
+&= \frac1n + \frac{\bar x^2 - 2x_0\bar x + x_0^2}{S_{xx}}
+= \frac1n + \frac{(x_0 - \bar x)^2}{S_{xx}}
+\end{aligned}
+$$
+
+그러므로 $\dfrac{(\hat\beta_0 + \hat\beta_1 x_0) - (\beta_0 + \beta_1 x_0)}{s\sqrt{1/n + (x_0 - \bar x)^2/S_{xx}}} \sim t_{n-2}$ 이다. 가운데 항 $-2x_0\bar x/S_{xx}$ 는 비대각 칸에서 온 것, 곧 **절편과 기울기 추정량의 공분산**이 한 일이다. 그 항이 있어서 제곱이 완성되고, 분산이 $x_0 = \bar x$ 에서 가장 작아진다. $x_0 = 0$ 을 넣으면 절편의 값으로 돌아간다.
+
+**$x_0$ 에서의 새 관측값.** 정리 5 는 같은 이차형식에 $1$ 을 더한다. 바로 위에서 구한 값을 넣으면
+
+$$
+1 + (1,\ x_0)\,(\mathbf X^\top\mathbf X)^{-1}\begin{pmatrix}1 \\ x_0\end{pmatrix}
+= 1 + \frac1n + \frac{(x_0 - \bar x)^2}{S_{xx}}
+$$
+
+이고, $\dfrac{(\hat\beta_0 + \hat\beta_1 x_0) - y_0}{s\sqrt{1 + 1/n + (x_0 - \bar x)^2/S_{xx}}} \sim t_{n-2}$ 이다.
+
+자유도도 $n - p - 1 = n - 2$ 로 맞는다. 비대각 칸 $-\bar x/S_{xx}$ 는 그 쪽 상자가 다룬 절편과 기울기의 공분산 $-\bar x\sigma^2/S_{xx}$ 이다. 단순회귀에서는 식을 하나씩 유도했지만, 일반 꼴에서는 **$(\mathbf X^\top\mathbf X)^{-1}$ 을 한 번 구하고 벡터 $\mathbf a$ 만 바꾸면 된다.**
 
 ---
 
@@ -807,6 +1043,7 @@ $$
 - **$(\mathbf X^\top\mathbf X)^{-1}$ 의 대각원소가 각 계수의 분산을 준다.** 비대각 원소는 계수들 사이의 공분산이며, **$0$ 이 아니면 추정값들이 얽혀 있다.**
 - **$s^2=\text{SSE}/(n-p-1)$ 이 $\sigma^2$ 의 불편추정량이다.** 자유도가 추정한 모수 수만큼 줄어든다.
 - **개별 $t$ 검정은 "다른 변수를 모두 넣은 상태에서" 그 변수가 필요한가를 묻는다.** 그래서 변수들이 공선이면 **둘 다 개별적으로는 유의하지 않은데 함께 넣으면 $F$ 가 유의한** 일이 생긴다.
+- **계수의 일차결합도 같은 꼴이다.** $\mathbf a^\top\hat\beta$ 의 표준오차는 $s\sqrt{\mathbf a^\top(\mathbf X^\top\mathbf X)^{-1}\mathbf a}$ 이고, $\mathbf a = \mathbf x_0$ 이면 평균반응의 신뢰구간이, 근호 안에 $1$ 을 더하면 새 관측값의 예측구간이 된다(정리 4·5). 단순선형회귀의 네 결과는 $p = 1$ 인 경우다.
 - **$F$ 검정과 $t$ 검정은 다른 물음이다.** $F$ 는 전체 모형, $t$ 는 개별 계수다.
 - **다중검정 문제가 여기에도 있다.** 계수 $p$ 개를 각각 검정하면 9장의 논의가 그대로 적용된다.
 
