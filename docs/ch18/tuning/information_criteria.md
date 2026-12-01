@@ -35,7 +35,13 @@ AIC는 예측오차 최소화를 겨냥하며 점근적으로 [LOOCV](../../glos
 
 ## 2. 유효자유도
 
-정칙화 모형에서는 정수 모수 개수 $d$를 **유효자유도** $\text{df}(\lambda)$로 대체한다.
+정칙화 모형에서는 정수 모수 개수 $d$를 **유효자유도**(effective degrees of freedom) $\text{df}(\lambda)$로 대체한다. $\mathbf{y} \sim N(\boldsymbol\mu, \sigma^2\mathbf{I})$에서 적합 절차 $\hat{\mathbf{y}}$의 자유도는
+
+$$
+\text{df} = \frac{1}{\sigma^2}\sum_{i=1}^n \operatorname{Cov}(\hat y_i,\, y_i)
+$$
+
+로 정의한다(에프론의 꼴이다. 아래 상자 1이 다시 쓴다). 적합값이 $\hat{\mathbf{y}} = \mathbf{H}\mathbf{y}$이고 $\mathbf{H}$가 $\mathbf{y}$에 의존하지 않으면 $\operatorname{Cov}(\hat{\mathbf{y}}, \mathbf{y}) = \sigma^2\mathbf{H}$이므로 $\text{df} = \operatorname{tr}(\mathbf{H})$이고, 열이 $d$개인 OLS에서는 $\operatorname{tr}(\mathbf{H}) = d$가 되어 모수 개수와 맞는다.
 
 ### 능형회귀
 
@@ -43,7 +49,7 @@ $$
 \text{df}_{\text{ridge}}(\lambda) = \text{tr}\bigl[\mathbf{X}(\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I})^{-1}\mathbf{X}^\top\bigr] = \sum_{j=1}^p \frac{d_j^2}{d_j^2 + \lambda}
 $$
 
-각 항이 $j$번째 성분의 축소인자다. $\lambda \to 0$에서 $p$로($\mathbf{X}$의 계수가 $p$일 때. 일반적으로는 $\text{rank}(\mathbf{X})$로), $\lambda \to \infty$에서 $0$으로 간다. 이는 모자행렬의 대각합이며, 선형 평활자(linear smoother) — 적합값이 $\hat{\mathbf{y}} = \mathbf{H}\mathbf{y}$ 꼴로 $\mathbf{y}$ 의 선형변환인 방법 — 의 자유도에 대한 표준 정의다.
+여기서 $d_1, \dots, d_p$는 $\mathbf{X}$의 특잇값이고, 각 항이 $j$번째 성분의 축소인자다. $\lambda \to 0$에서 $p$로($\mathbf{X}$의 계수가 $p$일 때. 일반적으로는 $\text{rank}(\mathbf{X})$로), $\lambda \to \infty$에서 $0$으로 간다. 이는 모자행렬의 대각합이며, 선형 평활자(linear smoother) — 적합값이 $\hat{\mathbf{y}} = \mathbf{H}\mathbf{y}$ 꼴로 $\mathbf{y}$ 의 선형변환인 방법 — 의 자유도에 대한 표준 정의다.
 
 ### 라쏘
 
@@ -54,17 +60,19 @@ $$
 조우·헤이스티·팁시라니(Zou, Hastie, Tibshirani, 2007)가 스타인의 불편위험추정(Stein's unbiased risk estimate, SURE)으로 증명한 이 놀라운 결과는, 선택된 변수의 개수 $|\hat{S}(\lambda)|$가 라쏘의 유효자유도의 **불편추정량**(unbiased estimator)임을, 곧 $E|\hat{S}(\lambda)| = \text{df}(\lambda)$임을 말한다. 실무에서는 이 추정값을 그대로 $\text{df}$로 쓴다. $\mathbf{X}$에 대한 온건한 조건과 가우스 오차 아래에서 성립한다.
 
 !!! note "라쏘의 자유도는 불연속이다"
-    $\text{df}(\lambda)$가 연속적으로 변하는 능형과 달리, 라쏘의 자유도는 계수가 활성집합에 들어오거나 나갈 때마다 1씩 뛴다. 이 불연속성이 변수선택의 이산적 성격을 반영한다.
+    $\text{df}(\lambda)$가 연속적으로 변하는 능형과 달리, 라쏘에서 자유도로 쓰는 $\lvert \hat S(\lambda) \rvert$는 계수가 활성집합에 들어오거나 나갈 때마다 1씩 뛴다. 이 불연속성이 변수선택의 이산적 성격을 반영한다. 뛰는 것은 추정값이고, 그 기댓값 $\text{df}(\lambda) = E\lvert \hat S(\lambda) \rvert$ 자체는 계단이 아니다.
 
 ### 엘라스틱넷
 
-엘라스틱넷의 유효자유도에는 이만큼 단순한 공식이 없다. 선택된 변수에 대해 L2 벌점을 반영한 근사를 쓴다.
+엘라스틱넷에서는 선택된 계수에 L2 벌점의 축소가 한 번 더 걸리므로 개수를 세는 것으로 끝나지 않는다. 활성집합 $\hat S$ 위에서 능형의 대각합을 계산한 값이 그 자리를 대신한다.
 
 $$
-\text{df}_{\text{EN}}(\lambda, \alpha) \approx \text{tr}\bigl[\mathbf{X}_{\hat{S}}(\mathbf{X}_{\hat{S}}^\top\mathbf{X}_{\hat{S}} + \lambda(1-\alpha)\mathbf{I})^{-1}\mathbf{X}_{\hat{S}}^\top\bigr]
+\text{df}_{\text{EN}}(\lambda, \alpha) = \text{tr}\bigl[\mathbf{X}_{\hat{S}}(\mathbf{X}_{\hat{S}}^\top\mathbf{X}_{\hat{S}} + \lambda(1-\alpha)\mathbf{I})^{-1}\mathbf{X}_{\hat{S}}^\top\bigr]
 $$
 
 여기서 $\lambda(1-\alpha)$는 목적함수를 $\|\mathbf{y}-\mathbf{X}\boldsymbol\beta\|^2 + \lambda\alpha\|\boldsymbol\beta\|_1 + \lambda(1-\alpha)\|\boldsymbol\beta\|_2^2$로 쓸 때의 L2 몫이다. glmnet 처럼 앞에 $\frac{1}{2n}$을 두고 L2 벌점에 $\frac{1-\alpha}{2}$를 붙이는 규약에서는 그 자리에 $n\lambda(1-\alpha)$가 들어간다.
+
+라쏘의 $\lvert \hat S \rvert$처럼 이 값도 $\hat S$를 통해 자료에 의존하는 **추정값**이다. 티브시라니·테일러(Tibshirani, Taylor, 2012)는 가우스 오차 아래에서 그 기댓값이 엘라스틱넷 적합의 자유도와 정확히 같다고 적었다(증명은 생략한다). 뼈대는 라쏘와 같다. 거의 모든 $\mathbf{y}$ 근처에서 $\hat S$와 부호 $\mathbf{s}$가 고정되므로 [KKT](../../glossary.md#kkt) 조건이 $(\mathbf{X}_{\hat S}^\top\mathbf{X}_{\hat S} + \lambda(1-\alpha)\mathbf{I})\hat{\boldsymbol\beta}_{\hat S} = \mathbf{X}_{\hat S}^\top\mathbf{y} - \tfrac{\lambda\alpha}{2}\mathbf{s}$를 주고, $\hat{\mathbf{y}}$는 국소적으로 $\mathbf{y}$의 아핀함수다. 스타인 보조정리(Stein's lemma)로 자유도는 그 기울기 행렬의 대각합, 곧 위 식의 기댓값이 된다. $\alpha = 1$이면 대각합이 $\lvert \hat S \rvert$로 줄어 라쏘의 결과로 돌아간다.
 
 <div class="storybox" markdown>
 
@@ -161,7 +169,7 @@ $\hat{\sigma}^2$은 오차분산의 추정값이다($p < n$이면 전체 [OLS](.
 
 $n = 100$, $p = 20$, 참 변수 5개인 자료에서 라쏘 경로 위의 모든 $\lambda$에 대해 두 기준을 계산한 것이다($\hat\sigma^2 = 0.981$). 왼쪽 회색 점선이 적합항 $\text{SSE}/\hat\sigma^2$만 그린 것인데, 예상대로 $\lambda$가 작아질수록 단조감소한다. **적합항만 보면 언제나 $\lambda = 0$이 이긴다.** 두 기준이 내부에 최소점을 갖는 것은 오직 복잡도 벌점 $2\,\text{df}$와 $\text{df}\log n$ 덕분이다.
 
-두 곡선이 계단 모양이라는 점을 놓치지 말라. 라쏘의 유효자유도는 0이 아닌 계수의 **개수**이므로 정수 값만 갖고, 변수가 하나 들어올 때마다 곡선이 한 단씩 점프한다. 능형의 $\text{df}(\lambda)$가 연속적으로 변하는 것과 대조적이며, 변수선택의 이산적 성격이 그대로 드러난 것이다.
+두 곡선이 계단 모양이라는 점을 놓치지 말라. 라쏘에서 유효자유도로 쓰는 값은 0이 아닌 계수의 **개수**이므로 정수 값만 갖고, 변수가 하나 들어올 때마다 곡선이 한 단씩 점프한다. 능형의 $\text{df}(\lambda)$가 연속적으로 변하는 것과 대조적이며, 변수선택의 이산적 성격이 그대로 드러난 것이다.
 
 두 기준이 **같은 $\lambda = 0.0852$를 골랐고 둘 다 $\text{df} = 10$**이다. $\log n = 4.61$로 BIC의 벌점이 AIC의 두 배가 넘는데도 결과가 같다. 오른쪽 그림이 그 이유를 보여준다. $\text{df}$가 5에서 10으로 가는 동안 기준값이 AIC 기준 $177.7$에서 $110.7$로 **$67$이나 떨어진다.** 벌점 차이 $(4.61 - 2) \times 5 = 13$으로는 그 낙차를 메울 수 없다. 벌점의 무게보다 적합의 개선이 훨씬 컸던 것이다.
 
@@ -191,7 +199,7 @@ $n = 100$, $p = 20$, 참 변수 5개인 자료에서 라쏘 경로 위의 모든
 2. 예측이 목표이고 가우스 가정이 합리적이면 **AIC**를 쓴다.
 3. 참 희소 모형의 식별이 목표면 **BIC**를 쓴다.
 4. **능형회귀**에는 [GCV](../../glossary.md#gcv)가 CV의 효율적 해석적 대안이다.
-5. **라쏘**에서는 $\text{df} = |\hat{S}|$ 공식 덕분에 정칙화 경로를 따라 AIC와 BIC를 쉽게 계산할 수 있다. 엘라스틱넷은 §2의 근사에 기대야 하고 그 근사는 자유도를 작게 잡으므로(연습문제 9), 엘라스틱넷의 $\lambda$와 $\alpha$는 교차검증으로 고르는 편이 낫다.
+5. **라쏘**에서는 $\text{df} = |\hat{S}|$ 공식 덕분에 정칙화 경로를 따라 AIC와 BIC를 쉽게 계산할 수 있다. 엘라스틱넷도 §2의 대각합으로 같은 계산을 할 수 있지만, 같은 자료로 초모수를 고르는 비용은 어느 공식에도 들어 있지 않고(연습문제 8(다)) 엘라스틱넷은 $\lambda$와 $\alpha$ 둘을 고르므로 그 비용이 더 크다(연습문제 9(라)). 엘라스틱넷의 $\lambda$와 $\alpha$는 교차검증으로 고르는 편이 낫다.
 
 ---
 
@@ -630,7 +638,7 @@ $\mathbf{X}^\top\mathbf{X} = \mathbf{I}_{20}$인 직교설계에서 $\sigma = 1$
     = \sum_{j=1}^{p}\bigl[\Phi(\beta_j - \lambda) + \Phi(-\beta_j - \lambda)\bigr]
     $$
 
-    다. $\lambda = 2$에서 $\beta_j = 3$인 셋은 각각 $\Phi(1) + \Phi(-5) = 0.84134$, $\beta_j = 0$인 열일곱은 각각 $2\Phi(-2) = 0.04550$이므로 합이 $3(0.84134) + 17(0.04550) = 2.5240 + 0.7735 = 3.2975$다.
+    다. $\lambda = 2$에서 $\beta_j = 3$인 셋은 각각 $\Phi(1) + \Phi(-5) = 0.84135$, $\beta_j = 0$인 열일곱은 각각 $2\Phi(-2) = 0.04550$이므로 합이 $3(0.84135) + 17(0.04550) = 2.5240 + 0.7735 = 3.2975$다.
 
     **(나)** 연습문제 6(나)에 따라 후보는 매듭뿐이다. $\lvert z \rvert$를 내림차순으로 $a_1 \ge \dots \ge a_p$라 하고 $a_{p+1} = 0$으로 두면, $\text{df} = k$를 주는 매듭은 $\lambda = a_{k+1}$이고
 
@@ -684,7 +692,7 @@ $\mathbf{X}^\top\mathbf{X} = \mathbf{I}_{20}$인 직교설계에서 $\sigma = 1$
     (b) BIC: 고른 df 의 평균 = 0.1140,  df = 0 을 고를 확률 = 0.9148,  최댓값 = 9
     ```
 
-    (가)는 $3.2975$ 대 $3.2901$로 맞는다. 한 번의 반복에서 $\lvert \hat S \rvert$의 분산이 $\sum_j p_j(1-p_j) = 3(0.84134)(0.15866) + 17(0.04550)(0.95450) \approx 1.14$이므로 반복 $50{,}000$회의 몬테카를로(Monte Carlo) 표준오차는 $\sqrt{1.14/50000} \approx 0.005$이고, 차이 $0.0074$는 그 $1.5$배쯤으로 잡음 범위다.
+    (가)는 $3.2975$ 대 $3.2901$로 맞는다. 한 번의 반복에서 $\lvert \hat S \rvert$의 분산이 $\sum_j p_j(1-p_j) = 3(0.84135)(0.15865) + 17(0.04550)(0.95450) \approx 1.14$이므로 반복 $50{,}000$회의 몬테카를로(Monte Carlo) 표준오차는 $\sqrt{1.14/50000} \approx 0.005$이고, 차이 $0.0074$는 그 $1.5$배쯤으로 잡음 범위다.
 
     **(나)에서 AIC는 순수한 잡음에서 평균 $1.88$개를 집어넣는다.** 참 모형은 공집합인데도 빈 모형을 고르는 일이 $47.4\%$뿐이고, 어떤 자료에서는 스무 개 중 열아홉 개를 골랐다. BIC는 평균 $0.11$개, 빈 모형을 고를 확률 $91.5\%$로 훨씬 보수적이다. **AIC는 예측을 겨냥하므로 잡음변수 한둘을 끼우는 것을 큰 손실로 보지 않고, BIC는 모형선택 일치성을 겨냥하므로 이를 벌한다**(§1, §5). 이 한 쌍의 수가 두 기준의 성격 차이를 그대로 보여준다.
 
@@ -697,15 +705,15 @@ $\mathbf{X}^\top\mathbf{X} = \mathbf{I}_{20}$인 직교설계에서 $\sigma = 1$
 <div class="drillbox" markdown>
 
 **연습문제 9.** <span class="diff hard" title="어려움"></span>
-§2의 엘라스틱넷 유효자유도 근사를 쓴다. 선택된 변수가 둘이고 $\mathbf{X}_{\hat S}^\top\mathbf{X}_{\hat S} = \text{diag}(4, 1)$이며 $\lambda = 2$다.
+§2의 엘라스틱넷 유효자유도 공식을 쓴다. 선택된 변수가 둘이고 $\mathbf{X}_{\hat S}^\top\mathbf{X}_{\hat S} = \text{diag}(4, 1)$이며 $\lambda = 2$다.
 
 (가) $\alpha = 1,\ 0.8,\ 0.5$에서 $\text{df}_{\text{EN}}$을 구하라.
 
 (나) 일반적으로 $\text{df}_{\text{EN}} \le \lvert \hat S \rvert$이고, 등호는 $\alpha = 1$이거나 $\lambda = 0$일 때만 성립함을 보여라.
 
-(다) 이 공식을 $\alpha \to 0$으로 보내면 능형의 $\text{df}$와 어긋난다. 어디서 어긋나며 왜 그런가?
+(다) 이 공식에서 $\hat S$를 고정한 채 $\alpha \to 0$으로 보내면 능형의 $\text{df}$와 어긋난다. 어디서 어긋나며 왜 그런가?
 
-(라) 이 근사가 참 자유도를 과소평가한다고 볼 근거를 적고, AIC에 쓸 때 어떤 결과가 생기는지 말하라.
+(라) 이 값은 $(\lambda, \alpha)$를 고정했을 때 자유도의 불편추정량이다(§2). 그런데도 $\lambda$와 $\alpha$를 같은 자료의 AIC로 **고르면** 벌점이 실제 복잡도보다 작아지는 까닭을 연습문제 8(다)와 이어 적고, 어떤 결과가 생기는지 말하라.
 
 </div>
 
@@ -728,15 +736,15 @@ $\mathbf{X}^\top\mathbf{X} = \mathbf{I}_{20}$인 직교설계에서 $\sigma = 1$
 
     **(나)** 각 항이 $\dfrac{d_j^2}{d_j^2 + \lambda(1-\alpha)}$이고 $\lambda(1-\alpha) \ge 0$, $d_j^2 > 0$이므로 모든 항이 $(0, 1]$에 있다. 따라서 합은 $\lvert \hat S \rvert$ 이하다. 합이 $\lvert \hat S \rvert$와 같으려면 모든 항이 1이어야 하는데, 항이 1이 되려면 $\lambda(1-\alpha) = 0$이어야 하고 이는 $\alpha = 1$ 또는 $\lambda = 0$과 동치다. 거꾸로 그때는 모든 항이 동시에 1이 되므로 등호가 성립한다. $\square$
 
-    이것이 쪽에서 라쏘에만 $\text{df} = \lvert \hat S \rvert$를 쓰고 엘라스틱넷에는 쓰지 않는 이유다. 라쏘의 $\text{df} = \lvert \hat S \rvert$는 이 근사의 $\alpha = 1$ 특수경우이고, 그 경우에만 깔끔한 정수가 된다.
+    이것이 쪽에서 라쏘에만 $\text{df} = \lvert \hat S \rvert$를 쓰고 엘라스틱넷에는 쓰지 않는 이유다. 라쏘의 $\text{df} = \lvert \hat S \rvert$는 이 공식의 $\alpha = 1$ 특수경우이고, 그 경우에만 깔끔한 정수가 된다.
 
     **(다)** 공식을 그대로 $\alpha \to 0$에 적용하면 $\lambda(1-\alpha) \to 2$이므로 $\text{df} \to \frac{4}{6} + \frac{1}{3} = 1$이다. 그런데 $\alpha = 0$은 **순수 능형**이고 능형은 어떤 계수도 0으로 만들지 못한다(연습문제 3(다)). 따라서 $\alpha = 0$에서 참 $\hat S$는 전체 $p$개 열이어야 하고, 능형의 $\text{df}$는 **$p$개 열 전부**에 대한 대각합 $\sum_{j=1}^{p} d_j^2/(d_j^2+\lambda)$다. 선택된 둘만 센 값은 그보다 반드시 작다.
 
-    어긋나는 지점은 **$\hat S$를 $\alpha$와 무관한 것처럼 둔 것**이다. 실제로는 $\alpha$가 작아질수록 $\hat S$가 커져 $\alpha \to 0^+$에서 $\lvert \hat S \rvert \to p$가 된다. 공식은 $\hat S$를 고정해 놓고 $\lambda(1-\alpha)$만 움직이므로 이 동시 변화를 못 따라간다. **근사가 "근사"인 첫 번째 이유다.**
+    어긋나는 지점은 **$\hat S$를 $\alpha$와 무관한 것처럼 둔 것**이다. 실제로는 $\alpha$가 작아질수록 $\hat S$가 커져 $\alpha \to 0^+$에서 $\lvert \hat S \rvert \to p$가 된다. $\hat S$를 고정해 놓고 $\lambda(1-\alpha)$만 움직이면 이 동시 변화를 못 따라간다. **어긋남은 공식의 탓이 아니라 $\hat S$를 고정한 탓이다.** $\hat S$를 각 $\alpha$에서 다시 구해 넣으면, $\alpha \to 0^+$에서 $\hat S$가 (일반적인 자료에서) $p$개 열 전부가 되고 공식은 능형의 $\text{df}$로 돌아간다.
 
-    **(라)** 두 번째 이유가 더 무겁다. 공식은 $\hat S$를 **자료로 고른 것**인데도 미리 정해진 집합처럼 다룬다. 집합을 고르는 데 쓴 자유도—연습문제 8(다)에서 본, 선택 자체의 비용—가 전혀 들어가 있지 않다. 라쏘에서 $\text{df} = \lvert \hat S \rvert$가 성립하는 것은 SURE 계산이 그 선택의 비용까지 세어 준 **놀라운** 결과였는데, 엘라스틱넷의 이 근사는 그 계산을 하지 않고 $\hat S$를 조건부로 고정해 버린다. 그러므로 $\text{df}_{\text{EN}}$은 참 자유도보다 작게 나온다.
+    **(라)** $(\lambda, \alpha)$를 고정하면 $\hat S$를 자료로 고르는 비용은 이미 공식 안에 들어 있다. 라쏘와 마찬가지로 스타인 보조정리 계산이 $\hat S$의 변동까지 세어 주므로, $\text{df}_{\text{EN}}$의 기댓값이 그 고정된 $(\lambda, \alpha)$에서의 자유도와 정확히 같다(§2). 들어 있지 않은 것은 **$(\lambda, \alpha)$를 고르는 비용**이다. 연습문제 8(다)에서처럼 같은 자료로 격자 위의 후보 가운데 기준이 가장 작은 것을 고르면 $(\hat\lambda, \hat\alpha)$가 확률변수가 되고, 그 선택이 쓴 자유도는 고른 뒤에 가져다 쓴 $\text{df}_{\text{EN}}(\hat\lambda, \hat\alpha)$ 어디에도 기록되지 않는다. 라쏘는 $\lambda$ 하나를 고르는 1차원 탐색이지만 엘라스틱넷은 $(\lambda, \alpha)$의 2차원 격자를 탐색하므로 후보가 훨씬 많고, 그만큼 이 비용이 커진다.
 
-    AIC에 쓰면 벌점 $2\,\text{df}$가 깎이고, 기준은 더 복잡한 모형—더 작은 $\lambda$ 또는 더 많은 변수—을 고른다. **원래도 과다선택하는 쪽으로 기울어 있던 기준이 한 번 더 기운다.** 엘라스틱넷의 $\lambda$와 $\alpha$를 정보기준으로 고르는 것을 권하지 않고 교차검증을 쓰는 실무 관행(§5)이 여기서 나온다.
+    그러면 실제로 쓴 복잡도에 비해 벌점 $2\,\text{df}$가 모자라고, 기준은 더 복잡한 모형—더 작은 $\lambda$ 또는 더 많은 변수—을 고른다. **원래도 과다선택하는 쪽으로 기울어 있던 기준이 한 번 더 기운다.** 엘라스틱넷의 $\lambda$와 $\alpha$를 정보기준으로 고르는 것을 권하지 않고 교차검증을 쓰는 실무 관행(§5)이 여기서 나온다.
 
 <div class="drillbox" markdown>
 

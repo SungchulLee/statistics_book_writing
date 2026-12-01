@@ -856,7 +856,7 @@ $$
 
     **제$2$ 보조정리.** $A_n$이 **독립**이고 $\sum_n P(A_n) = \infty$이면 $P(A_n \text{ i.o.}) = 1$이다.
 
-    **증명 개요.** 여집합 $\{A_n \text{ i.o.}\}^c = \bigcup_m \bigcap_{n \ge m} A_n^c$이므로 각 $m$에서 $P(\bigcap_{n \ge m} A_n^c) = 0$을 보이면 된다. 독립성과 $1 - x \le e^{-x}$에서 $M > m$마다
+    **증명 개요.** 여집합 $\{A_n \text{ i.o.}\}^c = \bigcup_m \bigcap_{n \ge m} A_n^c$이므로 각 $m$에서 $P(\bigcap_{n \ge m} A_n^c) = 0$을 보이면 된다. 독립성(independence)과 $1 - x \le e^{-x}$에서 $M > m$마다
 
     $$
     P\!\left(\bigcap_{n=m}^{M} A_n^c\right) = \prod_{n=m}^{M} \bigl(1 - P(A_n)\bigr) \le \exp\!\left(-\sum_{n=m}^{M} P(A_n)\right) \xrightarrow[M\to\infty]{} 0

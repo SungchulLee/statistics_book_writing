@@ -1078,7 +1078,7 @@ NumPy는 명시적 반복문 없이 원소별 산술을 수행하며, 이는 순
     \operatorname{Cov}(\hat{\boldsymbol\beta}) = \sigma^2 (\mathbf{X}^\top\mathbf{X})^{-1}
     $$
 
-    이 정해 주고, 각 성분의 표준오차는 이 행렬의 대각원소에 제곱근을 씌운 값이다. $\mathbf{X}$의 첫 열은 $1$이고 나머지 열은 서로 독립인 표준정규라 큰수의 법칙으로 $\mathbf{X}^\top\mathbf{X}/n \to \mathbf{I}$, 곧 $\mathbf{X}^\top\mathbf{X} \approx n\mathbf{I}$이므로 대략
+    이 정해 주고, 각 성분의 표준오차는 이 행렬의 대각원소에 제곱근을 씌운 값이다. $\mathbf{X}$의 첫 열은 $1$이고 나머지 열은 서로 독립인 표준정규라 큰수의 법칙(law of large numbers)으로 $\mathbf{X}^\top\mathbf{X}/n \to \mathbf{I}$, 곧 $\mathbf{X}^\top\mathbf{X} \approx n\mathbf{I}$이므로 대략
 
     $$
     \mathrm{SE} \approx \frac{\sigma}{\sqrt n} = \frac{0.5}{\sqrt{50}} = 0.071
@@ -1631,7 +1631,7 @@ $$
 
     인데 정작 필요한 대각 성분은 $40$ KB다. $n = 10^5$이면 $80$ GB가 되어 아예 불가능하다. `einsum`은 대각 성분만 직접 계산하므로 메모리가 $O(n)$이다.
 
-    회귀 진단에서 $h_{ii}$는 늘 필요한 값이므로($\operatorname{Var}(e_i) = \sigma^2(1-h_{ii})$, 쿡 거리, 하나 빼기 잔차) 큰 자료에서 이 계산법을 아는 것이 실제로 도움이 된다.
+    회귀 진단에서 $h_{ii}$는 늘 필요한 값이므로($\operatorname{Var}(e_i) = \sigma^2(1-h_{ii})$, 쿡 거리(Cook's distance), 하나 빼기 잔차) 큰 자료에서 이 계산법을 아는 것이 실제로 도움이 된다.
 
 ---
 

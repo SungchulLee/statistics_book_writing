@@ -35,7 +35,7 @@ $$
 (\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I})\boldsymbol{\beta} = \mathbf{X}^\top\mathbf{y}
 $$
 
-$\mathbf{X}^\top\mathbf{X}$가 양반정치(positive semidefinite)이고 $\lambda > 0$에서 $\lambda\mathbf{I}$가 양정치(positive definite)이므로 그 합은 양정치이고 따라서 가역이다(연습문제 1(c)에서 직접 보인다). 유일한 해는
+$\mathbf{X}^\top\mathbf{X}$가 양의 준정부호(positive semidefinite)이고 $\lambda > 0$에서 $\lambda\mathbf{I}$가 양의 정부호(positive definite)이므로 그 합은 양의 정부호이고 따라서 가역이다(연습문제 1(c)에서 직접 보인다). 유일한 해는
 
 $$
 \hat{\boldsymbol{\beta}}_{\text{ridge}} = (\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I})^{-1}\mathbf{X}^\top\mathbf{y}
@@ -59,13 +59,13 @@ $$
 
 ## 4. SVD 해석
 
-특이값분해 $\mathbf{X} = \mathbf{U}\mathbf{D}\mathbf{V}^\top$은 능형회귀가 OLS를 어떻게 바꾸는지 보여준다. OLS 해는
+특이값분해 $\mathbf{X} = \mathbf{U}\mathbf{D}\mathbf{V}^\top$은 능형회귀가 OLS를 어떻게 바꾸는지 보여준다. 여기서 $\mathbf{U} = [\mathbf{u}_1, \ldots, \mathbf{u}_p]$ 는 정규직교 열을 가진 $n \times p$ 행렬, $\mathbf{V} = [\mathbf{v}_1, \ldots, \mathbf{v}_p]$ 는 $p \times p$ 직교행렬, $\mathbf{D} = \operatorname{diag}(d_1, \ldots, d_p)$, $d_1 \ge \cdots \ge d_p \ge 0$ 이다($n \ge p$ 인 얇은 분해). $\mathbf{X}^\top\mathbf{X} = \mathbf{V}\mathbf{D}^2\mathbf{V}^\top$ 이므로 $d_j^2$ 이 $\mathbf{X}^\top\mathbf{X}$ 의 고윳값이다. $\mathbf{X}$ 가 열계수 $p$ 이면(모든 $d_j > 0$) OLS 해는
 
 $$
 \hat{\boldsymbol{\beta}}_{\text{OLS}} = \sum_{j=1}^p \frac{\mathbf{u}_j^\top\mathbf{y}}{d_j}\,\mathbf{v}_j
 $$
 
-로 쓸 수 있고, 능형 해는 각 항을 축소한 형태다.
+로 쓸 수 있고, 능형 해는 각 항을 축소한 형태다($\mathbf{X}^\top\mathbf{y} = \mathbf{V}\mathbf{D}\mathbf{U}^\top\mathbf{y}$ 와 $(\mathbf{X}^\top\mathbf{X}+\lambda\mathbf{I})^{-1} = \mathbf{V}(\mathbf{D}^2+\lambda\mathbf{I})^{-1}\mathbf{V}^\top$ 를 곱하면 바로 나온다).
 
 $$
 \hat{\boldsymbol{\beta}}_{\text{ridge}} = \sum_{j=1}^p \frac{d_j^2}{d_j^2 + \lambda}\cdot\frac{\mathbf{u}_j^\top\mathbf{y}}{d_j}\,\mathbf{v}_j
@@ -87,17 +87,17 @@ $\rho = 0.95$인 등상관 설명변수 4개, $n = 50$인 자료에서 실제로
 
 ## 5. 편향과 분산
 
-능형 추정량은 편향되어 있다. 편향과 공분산은 다음과 같다.
+$\mathbf{X}$ 를 고정하고 $\mathbf{y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon}$, $E\boldsymbol{\varepsilon} = \mathbf{0}$, $\operatorname{Cov}(\boldsymbol{\varepsilon}) = \sigma^2\mathbf{I}$ 라 하자. $\mathbf{A} = (\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I})^{-1}$ 로 두면 $\hat{\boldsymbol{\beta}}_{\text{ridge}} = \mathbf{A}\mathbf{X}^\top\mathbf{y}$ 이므로 $E\hat{\boldsymbol{\beta}}_{\text{ridge}} = \mathbf{A}\mathbf{X}^\top\mathbf{X}\boldsymbol{\beta} = \boldsymbol{\beta} - \lambda\mathbf{A}\boldsymbol{\beta}$ 이고 $\operatorname{Cov}(\hat{\boldsymbol{\beta}}_{\text{ridge}}) = \mathbf{A}\mathbf{X}^\top(\sigma^2\mathbf{I})\mathbf{X}\mathbf{A}$ 다. 곧 $\lambda > 0$ 이고 $\boldsymbol{\beta} \ne \mathbf{0}$ 이면 능형 추정량은 편향되어 있고, 편향과 공분산은 다음과 같다.
 
 $$
 \text{Bias}(\hat{\boldsymbol{\beta}}_{\text{ridge}}) = -\lambda(\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I})^{-1}\boldsymbol{\beta}
 $$
 
 $$
-\text{Cov}(\hat{\boldsymbol{\beta}}_{\text{ridge}}) = \sigma^2(\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I})^{-1}\mathbf{X}^\top\mathbf{X}(\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I})^{-1}
+\operatorname{Cov}(\hat{\boldsymbol{\beta}}_{\text{ridge}}) = \sigma^2(\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I})^{-1}\mathbf{X}^\top\mathbf{X}(\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I})^{-1}
 $$
 
-$\lambda$가 커지면 편향은 커지고 분산은 작아진다. 호얼과 케너드(1970)의 핵심 결과는 능형 추정량의 전체 [MSE](../../glossary.md#mse)가 OLS보다 엄격히 작아지는 $\lambda > 0$이 **언제나 존재한다**는 것이다.
+$\lambda$가 커지면 편향은 커지고 분산은 작아진다. 전체 [MSE](../../glossary.md#mse)를 $E\lVert\hat{\boldsymbol{\beta}}_{\text{ridge}} - \boldsymbol{\beta}\rVert^2 = \operatorname{tr}\operatorname{Cov}(\hat{\boldsymbol{\beta}}_{\text{ridge}}) + \lVert\text{Bias}\rVert^2$ 로 재면, 호얼과 케너드(1970)의 핵심 결과는 $\mathbf{X}$ 가 열계수 $p$ 이고 $\sigma^2 > 0$ 일 때 능형 추정량의 전체 MSE가 OLS보다 엄격히 작아지는 $\lambda > 0$이 **언제나 존재한다**는 것이다(직교설계에서의 증명은 연습문제 5).
 
 <div class="storybox" markdown>
 
@@ -132,7 +132,7 @@ $1970$ 년에 호얼과 케너드가 바로 그것을 제안했다. 그리고 �
 
 왼쪽 그림에서 네 곡선 모두 가로 파선 아래로 내려가는 구간이 있다는 것이 정리의 모습이다. $\lVert\boldsymbol\beta\rVert = 10$ 인 붉은 곡선은 $\lambda$ 를 조금만 키워도 금세 위로 치솟지만, **$\lambda = 0.27$ 근처에서는 분명히 아래에 있다.**
 
-**그러나 정리는 존재만 보장한다.** 오른쪽에서 보듯 최적 $\lambda$ 는 $\lVert\boldsymbol\beta\rVert$ 에 따라 $203$ 에서 $0.27$ 까지 세 자릿수를 오간다. 그런데 $\boldsymbol\beta$ 는 우리가 모르는 것이다. **「좋은 $\lambda$ 가 있다」와 「그 $\lambda$ 를 안다」 사이의 거리가 이 장의 나머지**이고, [교차검증](../tuning/cross_validation.md)이 그 거리를 메우는 일을 한다.
+**그러나 정리는 존재만 보장한다.** 표에서 보듯 최적 $\lambda$ 는 $\lVert\boldsymbol\beta\rVert$ 에 따라 $203.9$ 에서 $0.27$ 까지 세 자릿수를 오간다. 그런데 $\boldsymbol\beta$ 는 우리가 모르는 것이다. **「좋은 $\lambda$ 가 있다」와 「그 $\lambda$ 를 안다」 사이의 거리가 이 장의 나머지**이고, [교차검증](../tuning/cross_validation.md)이 그 거리를 메우는 일을 한다.
 
 같은 생각이 다른 이름으로도 나타난다. 제임스–스타인 추정량, 경험적 베이즈, 그리고 현대의 거의 모든 기계학습 모형이 쓰는 벌점항이 모두 이 계보에 있다. **편향을 받아들이는 대신 분산을 사 오는 거래**다.
 
@@ -147,7 +147,7 @@ _확인한 곳 — 가우스–마르코프 정리의 BLUE 가 **불편추정량
 OLS는 $p$개의 자유도를 쓴다. 능형 추정량은 그보다 적게 쓰며 그 양은
 
 $$
-\text{df}(\lambda) = \text{tr}\bigl[\mathbf{X}(\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I})^{-1}\mathbf{X}^\top\bigr] = \sum_{j=1}^p \frac{d_j^2}{d_j^2 + \lambda}
+\text{df}(\lambda) = \operatorname{tr}\bigl[\mathbf{X}(\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I})^{-1}\mathbf{X}^\top\bigr] = \sum_{j=1}^p \frac{d_j^2}{d_j^2 + \lambda}
 $$
 
 로 주어진다. 이 값은 $\lambda = 0$에서 $p$, $\lambda \to \infty$에서 $0$까지 단조감소하며, 서로 다른 $\lambda$를 비교할 수 있게 하는 연속적인 복잡도 척도를 제공한다.
@@ -181,7 +181,7 @@ $$
 
 **(b)** $\lambda \to \infty$일 때 $\hat{\boldsymbol{\beta}}_{\text{ridge}} \to \mathbf{0}$임을 보여라.
 
-**(c)** $\mathbf{X}^\top\mathbf{X}$가 특이행렬이더라도 모든 $\lambda > 0$에 대해 $\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I}$가 양정치임을 증명하라.
+**(c)** $\mathbf{X}^\top\mathbf{X}$가 특이행렬이더라도 모든 $\lambda > 0$에 대해 $\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I}$가 양의 정부호임을 증명하라.
 
 </div>
 
@@ -208,7 +208,7 @@ $$
     \mathbf{v}^\top(\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I})\mathbf{v} = \|\mathbf{X}\mathbf{v}\|^2 + \lambda\|\mathbf{v}\|^2 \ge \lambda\|\mathbf{v}\|^2 > 0
     $$
 
-    이다. 첫 항은 항상 0 이상이고 둘째 항은 $\lambda > 0$, $\mathbf{v} \neq \mathbf{0}$에서 엄격히 양수다. $\mathbf{X}\mathbf{v} = \mathbf{0}$인 방향($\mathbf{X}^\top\mathbf{X}$의 영공간)이 있어도 $\lambda\|\mathbf{v}\|^2$이 남으므로 양정치성이 보장된다. $\square$
+    이다. 첫 항은 항상 0 이상이고 둘째 항은 $\lambda > 0$, $\mathbf{v} \neq \mathbf{0}$에서 엄격히 양수다. $\mathbf{X}\mathbf{v} = \mathbf{0}$인 방향($\mathbf{X}^\top\mathbf{X}$의 영공간)이 있어도 $\lambda\|\mathbf{v}\|^2$이 남으므로 양의 정부호성이 보장된다. $\square$
 
     **이것이 $p > n$에서도 능형회귀가 작동하는 이유다.** $\mathbf{X}^\top\mathbf{X}$의 계수(rank)는 최대 $n$이므로 $p > n$이면 반드시 특이행렬이지만, $\lambda\mathbf{I}$가 영공간을 메운다.
 
@@ -279,7 +279,7 @@ $$
 
     또한 `fit_intercept=True`(기본값)이면 sklearn이 내부에서 중심화하므로, 직접 중심화한 자료와 비교할 때는 `fit_intercept=False`로 맞춰야 한다.
 
-    **(b)의 지름길이 왜 성립하는가.** 능형회귀는 선형 평활자(linear smoother)다. 적합값이 $\mathbf{y}$ 에 의존하지 않는 행렬 $\mathbf{H}$ 로 $\hat{\mathbf{y}} = \mathbf{H}\mathbf{y}$ 형태이므로 12.2절 [최소제곱 모의실험](../../ch12/estimation_inference/ols_simulation.md) 연습문제 1의 OLS 항등식이 그대로 확장된다.
+    **(b)의 지름길이 왜 성립하는가.** 능형회귀는 선형 평활자(linear smoother)다. 적합값이 $\mathbf{y}$ 에 의존하지 않는 행렬 $\mathbf{H} = \mathbf{X}(\mathbf{X}^\top\mathbf{X}+\lambda\mathbf{I})^{-1}\mathbf{X}^\top$ 로 $\hat{\mathbf{y}} = \mathbf{H}\mathbf{y}$ 형태다. 게다가 $i$번째 관측값을 뺀 적합도 같은 $\lambda$ 의 능형 문제여서, 그 행렬 $\mathbf{X}^\top\mathbf{X}+\lambda\mathbf{I}-\mathbf{x}_i\mathbf{x}_i^\top$ 의 역을 셔먼–모리슨 공식으로 원래 역행렬로 적을 수 있다. 그래서 12.9절 [모형선택을 위한 교차검증](../../ch12/model_selection/cross_validation.md) 쪽 §3 이 OLS 에서 유도한 항등식이 $(\mathbf{X}^\top\mathbf{X})^{-1}$ 을 $(\mathbf{X}^\top\mathbf{X}+\lambda\mathbf{I})^{-1}$ 로 바꾼 채 그대로 성립한다.
 
     $$
     y_i - \hat{y}_i^{(-i)} = \frac{y_i - \hat{y}_i}{1 - H_{ii}}
@@ -319,7 +319,7 @@ $$
     \widehat{\text{df}}_{\text{lasso}}(\lambda) = \#\{j : \hat\beta_j \neq 0\}
     $$
 
-    즉 **0이 아닌 계수의 개수**다. 조우·헤이스티·팁시라니(Zou, Hastie, Tibshirani, 2007)가 이것이 불편추정량임을 증명했다.
+    즉 **0이 아닌 계수의 개수**다. 조우·헤이스티·팁시라니(Zou, Hastie, Tibshirani, 2007)가 정규오차 $\boldsymbol{\varepsilon} \sim N(\mathbf{0}, \sigma^2\mathbf{I})$ 아래에서 이것이 라쏘 자유도(스타인의 의미)의 불편추정량임을 증명했다.
 
     !!! note "이 결과가 놀라운 이유"
         라쏘는 변수를 **자료에서** 고른다. 보통 자료 기반 선택을 하면 자유도를 그 이상으로 세야 한다(선택 과정 자체가 자유도를 소모하므로). 단계적 선택(stepwise selection)에서 이것이 잘 알려진 문제다.
@@ -411,7 +411,7 @@ $$
 <div class="drillbox" markdown>
 
 **연습문제 5.** <span class="diff hard" title="어려움"></span>
-5절은 "능형의 전체 MSE가 OLS보다 엄격히 작아지는 $\lambda > 0$이 언제나 존재한다"고만 말했다. 직교설계에서 이것을 직접 증명한다. $\mathbf{X}^\top\mathbf{X} = \mathbf{I}_p$이고 $\mathbf{y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon}$, $\text{Cov}(\boldsymbol{\varepsilon}) = \sigma^2\mathbf{I}$라고 하자.
+5절은 "능형의 전체 MSE가 OLS보다 엄격히 작아지는 $\lambda > 0$이 언제나 존재한다"고만 말했다. 직교설계에서 이것을 직접 증명한다. $\mathbf{X}^\top\mathbf{X} = \mathbf{I}_p$이고 $\mathbf{y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon}$, $\operatorname{Cov}(\boldsymbol{\varepsilon}) = \sigma^2\mathbf{I}$라고 하자.
 
 **(a)** $\hat{\boldsymbol{\beta}}_{\text{ridge}} = \hat{\boldsymbol{\beta}}_{\text{OLS}}/(1+\lambda)$임을 보이고, 5절의 두 공식을 써서
 
@@ -439,7 +439,7 @@ $$
 
     $$
     \text{Bias} = -\frac{\lambda}{1+\lambda}\boldsymbol{\beta}, \qquad
-    \text{Cov} = \frac{\sigma^2}{(1+\lambda)^2}\mathbf{I}
+    \operatorname{Cov} = \frac{\sigma^2}{(1+\lambda)^2}\mathbf{I}
     $$
 
     MSE는 분산의 대각합과 편향 제곱노름의 합이므로
@@ -466,7 +466,7 @@ $$
 
     이다. $\sigma^2 > 0$이면 **항상** 음수이므로 $\lambda = 0$의 오른쪽에서 MSE가 떨어진다. 곧 $\text{MSE}(\lambda) < \text{MSE}(0)$인 $\lambda > 0$이 존재한다. 이것이 직교설계에서의 호얼–케너드 결과다.
 
-    도함수가 $\lambda < p\sigma^2/B$에서 음, $\lambda > p\sigma^2/B$에서 양이므로 유일한 최소점은
+    $B > 0$ 이면 도함수가 $\lambda < p\sigma^2/B$에서 음, $\lambda > p\sigma^2/B$에서 양이므로 유일한 최소점은
 
     $$
     \lambda^* = \frac{p\sigma^2}{B} = \frac{p\sigma^2}{\lVert\boldsymbol{\beta}\rVert^2}
@@ -591,7 +591,7 @@ $$
 
 **(b)** 이 표현으로 2절의 존재·유일성 주장을 $\mathbf{X}$의 계수에 대한 가정 없이 다시 설명하라.
 
-**(c)** 늘린 문제의 모자행렬 $\tilde{\mathbf{H}} = \tilde{\mathbf{X}}(\tilde{\mathbf{X}}^\top\tilde{\mathbf{X}})^{-1}\tilde{\mathbf{X}}^\top$은 $p$개의 자유도를 쓴다($\text{tr}\,\tilde{\mathbf{H}} = p$). 그런데 6절은 $\text{df}(\lambda) < p$라고 한다. $\tilde{\mathbf{H}}$를 $n$행과 $p$행으로 나누어 두 주장을 화해시켜라. 4절 그림의 $\lambda = 10$에서는 어떤 수가 되는가?
+**(c)** 늘린 문제의 모자행렬 $\tilde{\mathbf{H}} = \tilde{\mathbf{X}}(\tilde{\mathbf{X}}^\top\tilde{\mathbf{X}})^{-1}\tilde{\mathbf{X}}^\top$은 $p$개의 자유도를 쓴다($\operatorname{tr}\,\tilde{\mathbf{H}} = p$). 그런데 6절은 $\text{df}(\lambda) < p$라고 한다. $\tilde{\mathbf{H}}$를 $n$행과 $p$행으로 나누어 두 주장을 화해시켜라. 4절 그림의 $\lambda = 10$에서는 어떤 수가 되는가?
 
 </div>
 
@@ -624,19 +624,19 @@ $$
     = \begin{pmatrix}\mathbf{X}\mathbf{A}\mathbf{X}^\top & \sqrt{\lambda}\,\mathbf{X}\mathbf{A}\\ \sqrt{\lambda}\,\mathbf{A}\mathbf{X}^\top & \lambda\mathbf{A}\end{pmatrix}
     $$
 
-    이다. 왼쪽 위 $n \times n$ 블록이 바로 6절의 능형 평활행렬이고 그 대각합이 $\text{df}(\lambda)$다. 오른쪽 아래 블록의 대각합은 $\lambda\,\text{tr}(\mathbf{A})$다. 둘을 더하면
+    이다. 왼쪽 위 $n \times n$ 블록이 바로 6절의 능형 평활행렬이고 그 대각합이 $\text{df}(\lambda)$다. 오른쪽 아래 블록의 대각합은 $\lambda\,\operatorname{tr}(\mathbf{A})$다. 둘을 더하면
 
     $$
-    \text{tr}(\mathbf{X}\mathbf{A}\mathbf{X}^\top) + \lambda\,\text{tr}(\mathbf{A})
-    = \text{tr}(\mathbf{A}\mathbf{X}^\top\mathbf{X}) + \text{tr}(\lambda\mathbf{A})
-    = \text{tr}\bigl[\mathbf{A}(\mathbf{X}^\top\mathbf{X}+\lambda\mathbf{I})\bigr]
-    = \text{tr}(\mathbf{I}_p) = p
+    \operatorname{tr}(\mathbf{X}\mathbf{A}\mathbf{X}^\top) + \lambda\,\operatorname{tr}(\mathbf{A})
+    = \operatorname{tr}(\mathbf{A}\mathbf{X}^\top\mathbf{X}) + \operatorname{tr}(\lambda\mathbf{A})
+    = \operatorname{tr}\bigl[\mathbf{A}(\mathbf{X}^\top\mathbf{X}+\lambda\mathbf{I})\bigr]
+    = \operatorname{tr}(\mathbf{I}_p) = p
     $$
 
     이므로
 
     $$
-    \lambda\,\text{tr}\bigl[(\mathbf{X}^\top\mathbf{X}+\lambda\mathbf{I})^{-1}\bigr] = p - \text{df}(\lambda)
+    \lambda\,\operatorname{tr}\bigl[(\mathbf{X}^\top\mathbf{X}+\lambda\mathbf{I})^{-1}\bigr] = p - \text{df}(\lambda)
     $$
 
     이다. 특이값으로 쓰면 왼쪽은 $\sum_j \lambda/(d_j^2+\lambda)$이고 오른쪽은 $\sum_j\bigl[1 - d_j^2/(d_j^2+\lambda)\bigr]$로 항별로 같다.
@@ -808,7 +808,7 @@ $$
 \mathbf{X}^\top\mathbf{X} = n\bigl[(1-\rho)\mathbf{I}_4 + \rho\,\mathbf{1}\mathbf{1}^\top\bigr]
 $$
 
-을 쓴다(4절 자료의 모집단 형태다). 5절의 편향·공분산 공식에서 $\text{MSE}(\lambda) = \text{tr}\,\text{Cov} + \lVert\text{Bias}\rVert^2$를 만들어, $\lVert\boldsymbol{\beta}\rVert = 1$인 두 방향 — 첫 고유벡터인 "평균 방향" $\boldsymbol{\beta} = (1,1,1,1)^\top/2$와 작은 고윳값 쪽의 "차이 방향" $\boldsymbol{\beta} = (1,-1,0,0)^\top/\sqrt{2}$ — 에 대해 $\text{MSE}(0)$, 최적 $\lambda$, 최소 MSE, 이득 배수를 구하라.
+을 쓴다(4절 자료의 모집단 형태다). 5절의 편향·공분산 공식에서 $\text{MSE}(\lambda) = \operatorname{tr}\,\operatorname{Cov} + \lVert\text{Bias}\rVert^2$를 만들어, $\lVert\boldsymbol{\beta}\rVert = 1$인 두 방향 — 첫 고유벡터인 "평균 방향" $\boldsymbol{\beta} = (1,1,1,1)^\top/2$와 작은 고윳값 쪽의 "차이 방향" $\boldsymbol{\beta} = (1,-1,0,0)^\top/\sqrt{2}$ — 에 대해 $\text{MSE}(0)$, 최적 $\lambda$, 최소 MSE, 이득 배수를 구하라.
 
 **(a)** $\mathbf{X}^\top\mathbf{X}$의 고윳값을 손으로 구하고 코드의 출력과 맞춰 보라.
 
@@ -880,7 +880,7 @@ $$
     **(b)** $\lambda = 0$에서는 편향이 $-0\cdot\mathbf{A}\boldsymbol{\beta} = \mathbf{0}$이므로 MSE가 분산뿐이고
 
     $$
-    \text{MSE}(0) = \sigma^2\,\text{tr}\bigl[(\mathbf{X}^\top\mathbf{X})^{-1}\bigr] = \sum_{j=1}^4 \frac{\sigma^2}{\theta_j}
+    \text{MSE}(0) = \sigma^2\,\operatorname{tr}\bigl[(\mathbf{X}^\top\mathbf{X})^{-1}\bigr] = \sum_{j=1}^4 \frac{\sigma^2}{\theta_j}
     = \frac{1}{192.5} + \frac{3}{2.5} = 0.005195 + 1.2 = 1.205195
     $$
 

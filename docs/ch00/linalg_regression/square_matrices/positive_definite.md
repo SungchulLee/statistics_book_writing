@@ -1,26 +1,26 @@
-# 양정치행렬
+# 양의 정부호 행렬
 
 ## 개요
 
 $f(x,\, y) = x^4 + y^4 - 4xy + 1$ 에서 기울기가 $0$ 인 점을 찾는 일은 어렵지 않다. 어려운 것은 그다음이다 — **그 자리가 정말 바닥인가.** 변수가 둘이면 「조금 움직였을 때 값이 늘어나는가」를 한 방향이 아니라 모든 방향에 대해 물어야 하고, 움직인 방향을 $(u,\, v)$ 라 두는 순간 그 물음은 이차형식 하나가 늘 양수인가로 바뀐다. 그 부호를 모든 방향에서 한꺼번에 판정하는 일이 이 쪽의 주제다.
 
-대칭행렬이 0이 아닌 모든 벡터 $\mathbf{x}$에 대해 이차형식 $\mathbf{x}^\top\mathbf{A}\mathbf{x}$을 엄격히 양수로 만들 때 양정치라고 한다. 이 조건은 양의 실수에 대응하는 행렬판이며, $\mathbf{A}$가 가역이고 유일한 촐레스키 분해를 가지며 진짜 내적을 정의함을 보장한다. 통계에서 양정치성은 잘 정의된 공분산행렬(가역이며 밀도를 갖는 다변량 정규분포로 이어진다)과 퇴화한 것을 가르는 기준이다. 이 쪽에서는 정의, 동치인 특성화들, 그리고 촐레스키 분해를 다룬다.
+대칭행렬이 0이 아닌 모든 벡터 $\mathbf{x}$에 대해 이차형식 $\mathbf{x}^\top\mathbf{A}\mathbf{x}$을 엄격히 양수로 만들 때 양의 정부호라고 한다. 이 조건은 양의 실수에 대응하는 행렬판이며, $\mathbf{A}$가 가역이고 유일한 촐레스키 분해를 가지며 진짜 내적을 정의함을 보장한다. 통계에서 양의 정부호성은 잘 정의된 공분산행렬(가역이며 밀도를 갖는 다변량 정규분포로 이어진다)과 퇴화한 것을 가르는 기준이다. 이 쪽에서는 정의, 동치인 특성화들, 그리고 촐레스키 분해를 다룬다.
 
 <div class="defn" markdown>
 
-### 정의 1. 양정치와 양반정치 { .dfn }
+### 정의 1. 양의 정부호와 양의 준정부호 { .dfn }
 
 대칭행렬 $\mathbf{A} \in \mathbb{R}^{n \times n}$이
 
-- 모든 $\mathbf{x} \neq \mathbf{0}$에 대해 $\mathbf{x}^\top\mathbf{A}\mathbf{x} > 0$이면 **양정치**(positive definite, $\mathbf{A} \succ 0$).
-- 모든 $\mathbf{x}$에 대해 $\mathbf{x}^\top\mathbf{A}\mathbf{x} \geq 0$이면 **양반정치**(positive semidefinite, $\mathbf{A} \succeq 0$).
-- $-\mathbf{A} \succ 0$이면 **음정치**(negative definite, $\mathbf{A} \prec 0$).
-- $\mathbf{x}^\top\mathbf{A}\mathbf{x}$가 양수와 음수를 모두 취하면 **부정치**(indefinite).
+- 모든 $\mathbf{x} \neq \mathbf{0}$에 대해 $\mathbf{x}^\top\mathbf{A}\mathbf{x} > 0$이면 **양의 정부호**(positive definite, $\mathbf{A} \succ 0$).
+- 모든 $\mathbf{x}$에 대해 $\mathbf{x}^\top\mathbf{A}\mathbf{x} \geq 0$이면 **양의 준정부호**(positive semidefinite, $\mathbf{A} \succeq 0$).
+- $-\mathbf{A} \succ 0$이면 **음의 정부호**(negative definite, $\mathbf{A} \prec 0$).
+- $\mathbf{x}^\top\mathbf{A}\mathbf{x}$가 양수와 음수를 모두 취하면 **부정부호**(indefinite).
 
 </div>
 
 !!! warning "대칭성을 전제한다"
-    대칭이 아닌 행렬에 대해서도 양정치성을 정의하는 문헌이 있지만, 이 책에서는(그리고 통계학의 거의 전부에서는) 양정치성이 언제나 대칭행렬을 가리킨다.
+    대칭이 아닌 행렬에 대해서도 양의 정부호성을 정의하는 문헌이 있지만, 이 책에서는(그리고 통계학의 거의 전부에서는) 양의 정부호성이 언제나 대칭행렬을 가리킨다.
 
 ---
 
@@ -30,7 +30,7 @@ $f(x,\, y) = x^4 + y^4 - 4xy + 1$ 에서 기울기가 $0$ 인 점을 찾는 일�
 
 <div class="thmbox" markdown>
 
-### 정리 1. 양정치성의 동치 조건 { .thm }
+### 정리 1. 양의 정부호성의 동치 조건 { .thm }
 
 다음은 서로 동치다.
 
@@ -86,12 +86,12 @@ $f(x,\, y) = x^4 + y^4 - 4xy + 1$ 에서 기울기가 $0$ 인 점을 찾는 일�
 
     이다. 이로써 (1) $\Leftrightarrow$ (2), (1) $\Leftrightarrow$ (3), (2) $\Rightarrow$ (4) $\Rightarrow$ (5) $\Rightarrow$ (1)의 고리가 닫혀 다섯 조건이 모두 동치다. $\square$
 
-!!! warning "양반정치는 *선행* 주소행렬식으로 판정되지 않는다"
-    정리 1 의 조건들을 양반정치로 옮길 때 부등호만 완화하면 된다고 생각하기 쉽지만, 조건마다 사정이 다르다.
+!!! warning "양의 준정부호는 *선행* 주소행렬식으로 판정되지 않는다"
+    정리 1 의 조건들을 양의 준정부호로 옮길 때 부등호만 완화하면 된다고 생각하기 쉽지만, 조건마다 사정이 다르다.
 
     - **조건 2 는 그대로 옮겨간다.** $\mathbf{A} \succeq 0$일 필요충분조건은 모든 고윳값이 $\lambda_i \ge 0$인 것이다. 위 증명의 (1) $\Leftrightarrow$ (2) 논법에서 부등호만 바꾸면 된다.
-    - **조건 3 은 옮겨가지 않는다.** $\mathbf{A} = \operatorname{diag}(0, -1)$의 선행 주소행렬식은 $\det(\mathbf{A}_1) = 0$, $\det(\mathbf{A}_2) = 0$으로 둘 다 $\ge 0$이지만 $\mathbf{A}$는 양반정치가 아니다. $\mathbf{x} = (0, 1)^\top$에서 $\mathbf{x}^\top\mathbf{A}\mathbf{x} = -1 < 0$이고 고윳값이 $0, -1$이다. 올바른 판정법은 **모든 주소행렬식** — 행과 열에서 같은 첨자 집합을 골라 만든 $2^n - 1$개의 부분행렬식 — 이 $\ge 0$인 것이다. 위 예에서는 첨자 $\{2\}$를 고른 주소행렬식 $-1 < 0$이 걸러낸다. 선행 주소행렬식만으로 충분한 것은 **엄격한** 부등호(실베스터 판정법)일 때뿐이다.
-    - **조건 4 는 유일성을 잃는다.** 양반정치행렬도 대각 성분이 음이 아닌 하삼각행렬 $\mathbf{L}$로 $\mathbf{A} = \mathbf{L}\mathbf{L}^\top$을 만들 수 있지만, 대각에 0 이 나타나면 $\mathbf{L}$이 유일하지 않다. $\mathbf{A} = \operatorname{diag}(0, 1)$의 경우 임의의 $t \in [-1, 1]$에 대해 $\mathbf{L} = \begin{pmatrix} 0 & 0 \\ t & \sqrt{1 - t^2}\end{pmatrix}$이 모두 $\mathbf{L}\mathbf{L}^\top = \mathbf{A}$를 만족한다. 유일한 촐레스키 분해는 엄격한 양정치성에 딸린 것이다.
+    - **조건 3 은 옮겨가지 않는다.** $\mathbf{A} = \operatorname{diag}(0, -1)$의 선행 주소행렬식은 $\det(\mathbf{A}_1) = 0$, $\det(\mathbf{A}_2) = 0$으로 둘 다 $\ge 0$이지만 $\mathbf{A}$는 양의 준정부호가 아니다. $\mathbf{x} = (0, 1)^\top$에서 $\mathbf{x}^\top\mathbf{A}\mathbf{x} = -1 < 0$이고 고윳값이 $0, -1$이다. 올바른 판정법은 **모든 주소행렬식** — 행과 열에서 같은 첨자 집합을 골라 만든 $2^n - 1$개의 부분행렬식 — 이 $\ge 0$인 것이다. 위 예에서는 첨자 $\{2\}$를 고른 주소행렬식 $-1 < 0$이 걸러낸다. 선행 주소행렬식만으로 충분한 것은 **엄격한** 부등호(실베스터 판정법)일 때뿐이다.
+    - **조건 4 는 유일성을 잃는다.** 양의 준정부호 행렬도 대각 성분이 음이 아닌 하삼각행렬 $\mathbf{L}$로 $\mathbf{A} = \mathbf{L}\mathbf{L}^\top$을 만들 수 있지만, 대각에 0 이 나타나면 $\mathbf{L}$이 유일하지 않다. $\mathbf{A} = \operatorname{diag}(0, 1)$의 경우 임의의 $t \in [-1, 1]$에 대해 $\mathbf{L} = \begin{pmatrix} 0 & 0 \\ t & \sqrt{1 - t^2}\end{pmatrix}$이 모두 $\mathbf{L}\mathbf{L}^\top = \mathbf{A}$를 만족한다. 유일한 촐레스키 분해는 엄격한 양의 정부호성에 딸린 것이다.
     - **조건 5 는 완화가 통한다.** $\mathbf{A} \succeq 0$일 필요충분조건은 $\mathbf{A} = \mathbf{B}^\top\mathbf{B}$인 (계수 부족이어도 되는) 행렬 $\mathbf{B}$가 존재하는 것이다. 이것이 바로 다음 쪽 **[그람 행렬](gram_matrices.md)** 이야기다.
 
 <div class="aibox" markdown>
@@ -111,7 +111,7 @@ q(u,\ v)=12x^{2}u^{2}-8uv+12y^{2}v^{2}
 \begin{pmatrix}u\\ v\end{pmatrix}
 $$
 
-이고, 가운데 대칭행렬 $\mathbf{A}$ 가 정의 1 이 말하는 그 행렬이다. 이 $\mathbf{A}$ 는 $f$ 의 헤세행렬(Hessian matrix)이고, 기울기가 $0$ 인 점에서 헤세행렬이 양정치이면 그 점은 엄격한 극소점, 부정치이면 안장점이다(2계 판정법). 여기에 정리 1 을 걸면 된다.
+이고, 가운데 대칭행렬 $\mathbf{A}$ 가 정의 1 이 말하는 그 행렬이다. 이 $\mathbf{A}$ 는 $f$ 의 헤세행렬(Hessian matrix)이고, 기울기가 $0$ 인 점에서 헤세행렬이 양의 정부호이면 그 점은 엄격한 극소점, 부정부호이면 안장점이다(2계 판정법). 여기에 정리 1 을 걸면 된다.
 
 ```python
 def thm1(x, y):
@@ -134,7 +134,7 @@ for x, y in [(0.0, 0.0), (1.0, 1.0), (-1.0, -1.0)]:
           f" {f(x,y):8.3f} {around:16.3f}")
 ```
 
-실행하면 다음이 나온다.
+출력:
 
 ```text
      점       det A₁    det A₂   정리 1   f(점)    둘레 여덟 방향의 최솟값
@@ -143,22 +143,22 @@ for x, y in [(0.0, 0.0), (1.0, 1.0), (-1.0, -1.0)]:
  (-1.0,-1.0)     12.0     128.0   통과   -1.000           -0.990
 ```
 
-세 자리 모두 기울기가 $0$ 이다. 그런데 정리 1 은 $(0,\ 0)$ 만 **탈락**시킨다. 실제로 그 둘레 여덟 방향의 최솟값이 $0.995$ 로 $f(0,\ 0)=1$ 보다 **낮다** — 내려갈 길이 아직 있다는 뜻이다. 나머지 두 자리는 둘레 값이 모두 더 높아, 정리 1 이 내린 판정(엄격한 극소점)과 맞는다. 여덟 방향을 찍어 본 것은 확인일 뿐이고, 판정 자체는 2계 판정법이 한다. 주소행렬식 둘의 부호가 그 차이를 갈라 준다. 특히 $(0,\ 0)$ 에서는 $\det\mathbf{A}_2=-16 < 0$ 이라 $\mathbf{A}$ 가 **부정치**인데, 이것이 바로 아래 「그림으로 보기」의 셋째 판 — 올라가는 방향과 내려가는 방향이 함께 있는 안장 — 이다.
+세 자리 모두 기울기가 $0$ 이다. 그런데 정리 1 은 $(0,\ 0)$ 만 **탈락**시킨다. 실제로 그 둘레 여덟 방향의 최솟값이 $0.995$ 로 $f(0,\ 0)=1$ 보다 **낮다** — 내려갈 길이 아직 있다는 뜻이다. 나머지 두 자리는 둘레 값이 모두 더 높아, 정리 1 이 내린 판정(엄격한 극소점)과 맞는다. 여덟 방향을 찍어 본 것은 확인일 뿐이고, 판정 자체는 2계 판정법이 한다. 주소행렬식 둘의 부호가 그 차이를 갈라 준다. 특히 $(0,\ 0)$ 에서는 $\det\mathbf{A}_2=-16 < 0$ 이라 $\mathbf{A}$ 가 **부정부호**인데, 이것이 바로 아래 「그림으로 보기」의 셋째 판 — 올라가는 방향과 내려가는 방향이 함께 있는 안장 — 이다.
 
 다만 정리 1 이 통과시켜도 그것은 **그 자리 근처에서만** 바닥이라는 말이다. 멀리 떨어진 곳에 더 낮은 자리가 있는지는 말해 주지 않는다. 이 함수에서도 $(1,\ 1)$ 과 $(-1,\ -1)$ 이 둘 다 통과하는데, 둘 중 어디에 닿을지는 어디서 출발했느냐가 정한다.
 
 </div>
 
 ### 그림으로 보기 — 이차형식은 곡면이다
-이차형식 $q(\mathbf{x}) = \mathbf{x}^\top\mathbf{A}\mathbf{x}$는 평면 위의 각 점에 수 하나를 얹는 함수이므로 곡면으로 그릴 수 있다. 양정치·양반정치·부정치라는 구분은 결국 그 곡면이 어떤 모양인가에 대한 이름이다.
+이차형식 $q(\mathbf{x}) = \mathbf{x}^\top\mathbf{A}\mathbf{x}$는 평면 위의 각 점에 수 하나를 얹는 함수이므로 곡면으로 그릴 수 있다. 양의 정부호·양의 준정부호·부정부호라는 구분은 결국 그 곡면이 어떤 모양인가에 대한 이름이다.
 
 ![이차형식의 그릇 모양](./img/quadratic_form_shapes.png)
 
-왼쪽은 양정치다. $\mathbf{A} = \begin{pmatrix} 4 & 2 \\ 2 & 5 \end{pmatrix}$의 고윳값은 $(9 \pm \sqrt{17})/2$, 대략 $6.56$과 $2.44$로 둘 다 양수다. 위의 증명이 보인 $q = \lambda_1 z_1^2 + \lambda_2 z_2^2$에서 두 계수가 모두 양수이므로 어느 방향으로 나아가도 값이 올라간다. 곡면은 원점에서만 바닥에 닿는 그릇이고, 등고선은 닫힌 타원이다. 이 타원이 곧 신뢰타원이고 마할라노비스 거리의 등거리선이다.
+왼쪽은 양의 정부호다. $\mathbf{A} = \begin{pmatrix} 4 & 2 \\ 2 & 5 \end{pmatrix}$의 고윳값은 $(9 \pm \sqrt{17})/2$, 대략 $6.56$과 $2.44$로 둘 다 양수다. 위의 증명이 보인 $q = \lambda_1 z_1^2 + \lambda_2 z_2^2$에서 두 계수가 모두 양수이므로 어느 방향으로 나아가도 값이 올라간다. 곡면은 원점에서만 바닥에 닿는 그릇이고, 등고선은 닫힌 타원이다. 이 타원이 곧 신뢰타원이고 마할라노비스 거리의 등거리선이다.
 
-가운데는 양반정치다. $\mathbf{A} = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$의 고윳값은 $2$와 $0$이고 $q = (x_1 + x_2)^2$이다. 고윳값 하나가 $0$이 되면 그 방향으로는 곡면이 전혀 올라가지 않아 그릇이 골짜기로 납작해진다. 검은 점선이 그 바닥, 곧 $x_2 = -x_1$인 직선이며 그 위에서는 어디서나 $q = 0$이다. 등고선도 닫히지 않고 평행한 직선이 된다. **공분산행렬이 이 모양이면 자료가 한 직선 위에 갇혀 있다는 뜻이고, $\det = 0$이라 역행렬도 밀도도 존재하지 않는다.**
+가운데는 양의 준정부호다. $\mathbf{A} = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$의 고윳값은 $2$와 $0$이고 $q = (x_1 + x_2)^2$이다. 고윳값 하나가 $0$이 되면 그 방향으로는 곡면이 전혀 올라가지 않아 그릇이 골짜기로 납작해진다. 검은 점선이 그 바닥, 곧 $x_2 = -x_1$인 직선이며 그 위에서는 어디서나 $q = 0$이다. 등고선도 닫히지 않고 평행한 직선이 된다. **공분산행렬이 이 모양이면 자료가 한 직선 위에 갇혀 있다는 뜻이고, $\det = 0$이라 역행렬도 밀도도 존재하지 않는다.**
 
-오른쪽은 부정치다. $\mathbf{A} = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$의 고윳값은 $3$과 $-1$이다. 부호가 엇갈리면 어떤 방향으로는 올라가고($\lambda = 3$의 고유벡터 $(1,1)^\top$ 방향) 어떤 방향으로는 내려가($\lambda = -1$의 고유벡터 $(1,-1)^\top$ 방향) 곡면이 안장이 된다. 주황으로 칠한 곳이 $q < 0$인 영역이고, 두 검은 점선이 $q = 0$인 두 직선 $x_1 = (-2 \pm \sqrt{3})\,x_2$이다. 등고선은 쌍곡선이라 중심을 에워싸지 못한다. 대각 성분이 모두 양수인데도 양정치가 아닐 수 있다는 연습문제 3의 경고가 이 그림이다.
+오른쪽은 부정부호다. $\mathbf{A} = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$의 고윳값은 $3$과 $-1$이다. 부호가 엇갈리면 어떤 방향으로는 올라가고($\lambda = 3$의 고유벡터 $(1,1)^\top$ 방향) 어떤 방향으로는 내려가($\lambda = -1$의 고유벡터 $(1,-1)^\top$ 방향) 곡면이 안장이 된다. 주황으로 칠한 곳이 $q < 0$인 영역이고, 두 검은 점선이 $q = 0$인 두 직선 $x_1 = (-2 \pm \sqrt{3})\,x_2$이다. 등고선은 쌍곡선이라 중심을 에워싸지 못한다. 대각 성분이 모두 양수인데도 양의 정부호가 아닐 수 있다는 연습문제 3의 경고가 이 그림이다.
 
 세 판을 가르는 것은 성분이 아니라 고윳값의 부호다. 선행 주소행렬식도 촐레스키도 결국 이 부호를 다른 방식으로 확인하는 절차이며, 통계에서 "$\boldsymbol{\Sigma} \succ 0$을 요구한다"는 말은 그림의 첫째 판만 허용하겠다는 뜻이다.
 
@@ -170,7 +170,7 @@ for x, y in [(0.0, 0.0), (1.0, 1.0), (-1.0, -1.0)]:
 
 ### 정의 2. 촐레스키 분해 { .dfn }
 
-양정치행렬 $\mathbf{A}$의 **촐레스키 분해**(Cholesky decomposition)는 유일한 인수분해
+양의 정부호 행렬 $\mathbf{A}$의 **촐레스키 분해**(Cholesky decomposition)는 유일한 인수분해
 
 $$
 \mathbf{A} = \mathbf{L}\mathbf{L}^\top
@@ -180,7 +180,7 @@ $$
 
 </div>
 
-촐레스키 분해는 양수의 제곱근을 취하는 것에 대응하는 행렬판이다. 수치적으로 안정적이고 대략 $n^3/3$번의 연산이 필요하며(일반적인 $\mathbf{LU}$ 분해의 절반 비용), 양정치행렬이 관여하는 연립방정식을 푸는 데 선호되는 방법이다.
+촐레스키 분해는 양수의 제곱근을 취하는 것에 대응하는 행렬판이다. 수치적으로 안정적이고 대략 $n^3/3$번의 연산이 필요하며(일반적인 $\mathbf{LU}$ 분해의 절반 비용), 양의 정부호 행렬이 관여하는 연립방정식을 푸는 데 선호되는 방법이다.
 
 ### 2×2 로 판정해 본다
 
@@ -194,7 +194,7 @@ $$
 
 **고윳값 확인:** 고윳값은 $\lambda^2 - 9\lambda + 16 = 0$을 만족하므로 $\lambda = (9 \pm \sqrt{17})/2$이다. 둘 다 양수이므로(대략 6.56과 2.44) $\mathbf{A} \succ 0$이다.
 
-**선행 주소행렬식:** $\det(\mathbf{A}_1) = 4 > 0$이고 $\det(\mathbf{A}_2) = 16 > 0$이다. 둘 다 양수이므로 양정치성이 확인된다.
+**선행 주소행렬식:** $\det(\mathbf{A}_1) = 4 > 0$이고 $\det(\mathbf{A}_2) = 16 > 0$이다. 둘 다 양수이므로 양의 정부호성이 확인된다.
 
 **촐레스키 분해:** $\mathbf{L}$에 대해 푼다.
 
@@ -212,19 +212,19 @@ $$
 
 ---
 
-## 3. 양정치성은 어떤 연산에서 살아남는가
+## 3. 양의 정부호성은 어떤 연산에서 살아남는가
 
-### 양정치행렬은 가역이다
+### 양의 정부호 행렬은 가역이다
 
-$\mathbf{A} \succ 0$이면 모든 고윳값이 양수이므로 $\det(\mathbf{A}) = \prod_i \lambda_i > 0$이다. 따라서 $\mathbf{A}$는 가역이고 $\mathbf{A}^{-1}$도 양정치다(그 고윳값이 $1/\lambda_i > 0$이므로).
+$\mathbf{A} \succ 0$이면 모든 고윳값이 양수이므로 $\det(\mathbf{A}) = \prod_i \lambda_i > 0$이다. 따라서 $\mathbf{A}$는 가역이고 $\mathbf{A}^{-1}$도 양의 정부호다(그 고윳값이 $1/\lambda_i > 0$이므로).
 
 ### 합과 스칼라배
 
-$\mathbf{A} \succ 0$이고 $\mathbf{B} \succ 0$이면 $\mathbf{A} + \mathbf{B} \succ 0$이고, 임의의 $c > 0$에 대해 $c\mathbf{A} \succ 0$이다. 양정치행렬 전체의 집합은 열린 볼록뿔(open convex cone)을 이룬다 — 합과 양수배에 닫혀 있다는 뜻이다.
+$\mathbf{A} \succ 0$이고 $\mathbf{B} \succ 0$이면 $\mathbf{A} + \mathbf{B} \succ 0$이고, 임의의 $c > 0$에 대해 $c\mathbf{A} \succ 0$이다. 양의 정부호 행렬 전체의 집합은 열린 볼록뿔(open convex cone)을 이룬다 — 합과 양수배에 닫혀 있다는 뜻이다.
 
 <div class="thmbox" markdown>
 
-### 정리 2. 합동변환은 양정치성을 보존한다 { .thm }
+### 정리 2. 합동변환은 양의 정부호성을 보존한다 { .thm }
 
 $\mathbf{A} \succ 0$이고 $\mathbf{B}$가 $\operatorname{rank}(\mathbf{B}) = m$인 $n \times m$ 행렬이면 $\mathbb{R}^{m \times m}$에서
 
@@ -240,38 +240,38 @@ $$
 
     $\mathbb{R}^m$의 임의의 $\mathbf{y} \neq \mathbf{0}$에 대해 $\mathbf{x} = \mathbf{B}\mathbf{y}$로 두자. $\mathbf{B}$가 완전 열계수를 가지므로 $\mathbf{x} \neq \mathbf{0}$이고, 따라서 $\mathbf{y}^\top(\mathbf{B}^\top\mathbf{A}\mathbf{B})\mathbf{y} = \mathbf{x}^\top\mathbf{A}\mathbf{x} > 0$이다. $\square$
 
-    이 결과가 $\mathbf{X}$가 완전 열계수를 가질 때 $\mathbf{X}^\top\mathbf{X}$가 양정치인 이유를 설명한다. $\mathbf{I}_n \succ 0$을 $\mathbf{X}$로 합동변환한 것이기 때문이다.
+    이 결과가 $\mathbf{X}$가 완전 열계수를 가질 때 $\mathbf{X}^\top\mathbf{X}$가 양의 정부호인 이유를 설명한다. $\mathbf{I}_n \succ 0$을 $\mathbf{X}$로 합동변환한 것이기 때문이다.
 
 ### 슈어 여인수
 
-대칭 양정치행렬을
+대칭 양의 정부호 행렬을
 
 $$
 \mathbf{M} = \begin{pmatrix} \mathbf{A} & \mathbf{B} \\ \mathbf{B}^\top & \mathbf{C} \end{pmatrix} \succ 0
 $$
 
-으로 분할하면 **슈어 여인수** $\mathbf{S} = \mathbf{C} - \mathbf{B}^\top\mathbf{A}^{-1}\mathbf{B}$도 양정치다. $\mathbf{A}$는 $\mathbf{M}$의 왼쪽 위 블록이므로 정리 1 증명의 (1) $\Rightarrow$ (3)과 같은 논법으로 양정치이고 가역이다. $\mathbf{y} \ne \mathbf{0}$에 대해 $\mathbf{x} = \bigl(-(\mathbf{A}^{-1}\mathbf{B}\mathbf{y})^\top, \mathbf{y}^\top\bigr)^\top \ne \mathbf{0}$을 넣으면 $\mathbf{x}^\top\mathbf{M}\mathbf{x} = \mathbf{y}^\top\mathbf{S}\mathbf{y}$이므로 $\mathbf{y}^\top\mathbf{S}\mathbf{y} > 0$이다. 슈어 여인수는 다변량 정규분포의 조건부 분산에 등장한다.
+으로 분할하면 **슈어 여인수** $\mathbf{S} = \mathbf{C} - \mathbf{B}^\top\mathbf{A}^{-1}\mathbf{B}$도 양의 정부호다. $\mathbf{A}$는 $\mathbf{M}$의 왼쪽 위 블록이므로 정리 1 증명의 (1) $\Rightarrow$ (3)과 같은 논법으로 양의 정부호이고 가역이다. $\mathbf{y} \ne \mathbf{0}$에 대해 $\mathbf{x} = \bigl(-(\mathbf{A}^{-1}\mathbf{B}\mathbf{y})^\top, \mathbf{y}^\top\bigr)^\top \ne \mathbf{0}$을 넣으면 $\mathbf{x}^\top\mathbf{M}\mathbf{x} = \mathbf{y}^\top\mathbf{S}\mathbf{y}$이므로 $\mathbf{y}^\top\mathbf{S}\mathbf{y} > 0$이다. 슈어 여인수는 다변량 정규분포의 조건부 분산에 등장한다.
 
 ---
 
-## 4. 통계와의 연결 — 공분산행렬은 언제나 양반정치다
+## 4. 통계와의 연결 — 공분산행렬은 언제나 양의 준정부호다
 ### 공분산행렬
 
-공분산행렬 $\boldsymbol{\Sigma} = E[(\mathbf{X} - \boldsymbol{\mu})(\mathbf{X} - \boldsymbol{\mu})^\top]$는 언제나 양반정치다. 양정치일 필요충분조건은 $\mathbf{X}$의 어떤 성분도 (상수항을 포함해) 나머지 성분들의 선형결합으로 확률 1로 정확히 쓰이지 않는 것, 곧 $\mathbf{a} \ne \mathbf{0}$인 어떤 $\mathbf{a}$에 대해서도 $\mathbf{a}^\top\mathbf{X}$가 상수가 아닌 것이다($\operatorname{Var}(\mathbf{a}^\top\mathbf{X}) = \mathbf{a}^\top\boldsymbol{\Sigma}\mathbf{a}$이기 때문이다). $\boldsymbol{\Sigma} \succ 0$이면 다변량 정규밀도가 잘 정의된다.
+공분산행렬 $\boldsymbol{\Sigma} = E[(\mathbf{X} - \boldsymbol{\mu})(\mathbf{X} - \boldsymbol{\mu})^\top]$는 언제나 양의 준정부호다. 양의 정부호일 필요충분조건은 $\mathbf{X}$의 어떤 성분도 (상수항을 포함해) 나머지 성분들의 선형결합으로 확률 1로 정확히 쓰이지 않는 것, 곧 $\mathbf{a} \ne \mathbf{0}$인 어떤 $\mathbf{a}$에 대해서도 $\mathbf{a}^\top\mathbf{X}$가 상수가 아닌 것이다($\operatorname{Var}(\mathbf{a}^\top\mathbf{X}) = \mathbf{a}^\top\boldsymbol{\Sigma}\mathbf{a}$이기 때문이다). $\boldsymbol{\Sigma} \succ 0$이면 다변량 정규밀도가 잘 정의된다.
 
 $$
 f(\mathbf{x}) = \frac{1}{(2\pi)^{p/2}|\boldsymbol{\Sigma}|^{1/2}}\exp\!\Bigl(-\frac{1}{2}(\mathbf{x} - \boldsymbol{\mu})^\top\boldsymbol{\Sigma}^{-1}(\mathbf{x} - \boldsymbol{\mu})\Bigr)
 $$
 
-$\boldsymbol{\Sigma}$의 양정치성이 $|\boldsymbol{\Sigma}| > 0$을 보장하고(정규화 상수가 유한하다), $\boldsymbol{\Sigma}^{-1}$도 양정치라 지수부가 $\mathbf{x} \ne \boldsymbol{\mu}$에서 언제나 음수가 된다(밀도가 모든 방향으로 감쇠한다).
+$\boldsymbol{\Sigma}$의 양의 정부호성이 $|\boldsymbol{\Sigma}| > 0$을 보장하고(정규화 상수가 유한하다), $\boldsymbol{\Sigma}^{-1}$도 양의 정부호라 지수부가 $\mathbf{x} \ne \boldsymbol{\mu}$에서 언제나 음수가 된다(밀도가 모든 방향으로 감쇠한다).
 
 ### 최소제곱해의 존재
 
-최소제곱추정량 $\hat{\boldsymbol{\beta}} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}$은 $\mathbf{X}^\top\mathbf{X}$가 가역이어야 한다. $\mathbf{X}^\top\mathbf{X}$는 언제나 양반정치이므로, 가역(양정치)이 되는 것은 정확히 $\mathbf{X}$가 완전 열계수를 가질 때다.
+최소제곱추정량 $\hat{\boldsymbol{\beta}} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}$은 $\mathbf{X}^\top\mathbf{X}$가 가역이어야 한다. $\mathbf{X}^\top\mathbf{X}$는 언제나 양의 준정부호이므로, 가역(양의 정부호)이 되는 것은 정확히 $\mathbf{X}$가 완전 열계수를 가질 때다.
 
 ### 마할라노비스 거리
 
-마할라노비스 거리 $d^2 = (\mathbf{x} - \boldsymbol{\mu})^\top\boldsymbol{\Sigma}^{-1}(\mathbf{x} - \boldsymbol{\mu})$은 $\boldsymbol{\Sigma}^{-1}$에 대한 이차형식이고, $\boldsymbol{\Sigma}$가 양정치이면 $\boldsymbol{\Sigma}^{-1}$도 양정치다. 이 덕분에 $d^2 \geq 0$이고 등호는 $\mathbf{x} = \boldsymbol{\mu}$에서만 성립하여, 진짜 거리에 준하는 측도가 된다.
+마할라노비스 거리 $d^2 = (\mathbf{x} - \boldsymbol{\mu})^\top\boldsymbol{\Sigma}^{-1}(\mathbf{x} - \boldsymbol{\mu})$은 $\boldsymbol{\Sigma}^{-1}$에 대한 이차형식이고, $\boldsymbol{\Sigma}$가 양의 정부호이면 $\boldsymbol{\Sigma}^{-1}$도 양의 정부호다. 이 덕분에 $d^2 \geq 0$이고 등호는 $\mathbf{x} = \boldsymbol{\mu}$에서만 성립하여, 진짜 거리에 준하는 측도가 된다.
 
 ---
 
@@ -280,7 +280,7 @@ $\boldsymbol{\Sigma}$의 양정치성이 $|\boldsymbol{\Sigma}| > 0$을 보장�
 <div class="drillbox" markdown>
 
 **연습문제 1.** <span class="diff easy" title="쉬움"></span>
-선행 주소행렬식 기준을 이용해 $\mathbf{A} = \begin{pmatrix} 4 & 2 \\ 2 & 3 \end{pmatrix}$이 양정치인지 판정하라.
+선행 주소행렬식 기준을 이용해 $\mathbf{A} = \begin{pmatrix} 4 & 2 \\ 2 & 3 \end{pmatrix}$이 양의 정부호인지 판정하라.
 
 </div>
 
@@ -290,7 +290,7 @@ $\boldsymbol{\Sigma}$의 양정치성이 $|\boldsymbol{\Sigma}| > 0$을 보장�
     - 첫 번째 선행 주소행렬식: $a_{11} = 4 > 0$
     - 두 번째 선행 주소행렬식: $\det(\mathbf{A}) = 4 \times 3 - 2 \times 2 = 12 - 4 = 8 > 0$
 
-    모든 선행 주소행렬식이 엄격히 양수이므로 $\mathbf{A}$는 양정치다. 동등하게 고윳값은 $\lambda = \frac{7 \pm \sqrt{49 - 32}}{2} = \frac{7 \pm \sqrt{17}}{2}$이며 둘 다 양수다.
+    모든 선행 주소행렬식이 엄격히 양수이므로 $\mathbf{A}$는 양의 정부호다. 동등하게 고윳값은 $\lambda = \frac{7 \pm \sqrt{49 - 32}}{2} = \frac{7 \pm \sqrt{17}}{2}$이며 둘 다 양수다.
 
 ---
 
@@ -321,30 +321,30 @@ $\mathbf{A} = \begin{pmatrix} 4 & 6 \\ 6 & 13 \end{pmatrix}$의 촐레스키 분
 <div class="drillbox" markdown>
 
 **연습문제 3.** <span class="diff med" title="중간"></span>
-$\mathbf{A}$가 양정치이면 모든 대각 성분 $a_{ii} > 0$임을 증명하라.
+$\mathbf{A}$가 양의 정부호이면 모든 대각 성분 $a_{ii} > 0$임을 증명하라.
 
 </div>
 
 ??? success "풀이"
-    $\mathbf{e}_i$를 $i$번째 표준기저벡터라 하자($i$번째 자리가 $1$이고 나머지는 $0$). $\mathbf{e}_i \neq \mathbf{0}$이고 $\mathbf{A}$가 양정치이므로
+    $\mathbf{e}_i$를 $i$번째 표준기저벡터라 하자($i$번째 자리가 $1$이고 나머지는 $0$). $\mathbf{e}_i \neq \mathbf{0}$이고 $\mathbf{A}$가 양의 정부호이므로
 
     $$
     \mathbf{e}_i^\top \mathbf{A} \mathbf{e}_i > 0
     $$
 
-    이다. 그런데 $\mathbf{e}_i^\top \mathbf{A} \mathbf{e}_i = a_{ii}$이므로 모든 $i$에 대해 $a_{ii} > 0$이다. 역은 성립하지 않음에 유의하라. 대각 성분이 양수라고 양정치성이 보장되지는 않는다(예를 들어 $\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$은 대각 성분이 양수지만 고윳값이 $3$과 $-1$이다).
+    이다. 그런데 $\mathbf{e}_i^\top \mathbf{A} \mathbf{e}_i = a_{ii}$이므로 모든 $i$에 대해 $a_{ii} > 0$이다. 역은 성립하지 않음에 유의하라. 대각 성분이 양수라고 양의 정부호성이 보장되지는 않는다(예를 들어 $\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$은 대각 성분이 양수지만 고윳값이 $3$과 $-1$이다).
 
 ---
 
 <div class="drillbox" markdown>
 
 **연습문제 4.** <span class="diff med" title="중간"></span>
-어떤 공분산행렬 $\boldsymbol{\Sigma}$의 고윳값이 $\lambda_1 = 0.01$과 $\lambda_2 = 100$이다. $\boldsymbol{\Sigma}$는 양정치인가? $\boldsymbol{\Sigma}^{-1}$을 계산할 때의 실무적 함의를 논하라.
+어떤 공분산행렬 $\boldsymbol{\Sigma}$의 고윳값이 $\lambda_1 = 0.01$과 $\lambda_2 = 100$이다. $\boldsymbol{\Sigma}$는 양의 정부호인가? $\boldsymbol{\Sigma}^{-1}$을 계산할 때의 실무적 함의를 논하라.
 
 </div>
 
 ??? success "풀이"
-    그렇다. 두 고윳값이 모두 엄격히 양수이므로 $\boldsymbol{\Sigma}$는 양정치다. 그러나 조건수가 $\kappa = \lambda_{\max}/\lambda_{\min} = 100/0.01 = 10{,}000$으로 매우 크다.
+    그렇다. 두 고윳값이 모두 엄격히 양수이므로 $\boldsymbol{\Sigma}$는 양의 정부호다. 그러나 조건수가 $\kappa = \lambda_{\max}/\lambda_{\min} = 100/0.01 = 10{,}000$으로 매우 크다.
 
     실무적 함의는 다음과 같다.
 
@@ -357,16 +357,16 @@ $\mathbf{A}$가 양정치이면 모든 대각 성분 $a_{ii} > 0$임을 증명�
 <div class="drillbox" markdown>
 
 **연습문제 5.** <span class="diff med" title="중간"></span>
-$\boldsymbol{\Sigma}$가 양정치이면 마할라노비스 거리 $d^2(\mathbf{x}) = (\mathbf{x} - \boldsymbol{\mu})^\top\boldsymbol{\Sigma}^{-1}(\mathbf{x} - \boldsymbol{\mu})$이 0일 필요충분조건이 $\mathbf{x} = \boldsymbol{\mu}$임을 증명하라.
+$\boldsymbol{\Sigma}$가 양의 정부호이면 마할라노비스 거리 $d^2(\mathbf{x}) = (\mathbf{x} - \boldsymbol{\mu})^\top\boldsymbol{\Sigma}^{-1}(\mathbf{x} - \boldsymbol{\mu})$이 0일 필요충분조건이 $\mathbf{x} = \boldsymbol{\mu}$임을 증명하라.
 
 </div>
 
 ??? success "풀이"
-    $\boldsymbol{\Sigma}$가 양정치이므로 $\boldsymbol{\Sigma}^{-1}$도 양정치다(그 고윳값이 $1/\lambda_i > 0$이다).
+    $\boldsymbol{\Sigma}$가 양의 정부호이므로 $\boldsymbol{\Sigma}^{-1}$도 양의 정부호다(그 고윳값이 $1/\lambda_i > 0$이다).
 
     $\mathbf{z} = \mathbf{x} - \boldsymbol{\mu}$로 두면 $d^2 = \mathbf{z}^\top\boldsymbol{\Sigma}^{-1}\mathbf{z}$이다.
 
-    $\boldsymbol{\Sigma}^{-1}$의 양정치성에 의해 모든 $\mathbf{z}$에 대해 $\mathbf{z}^\top\boldsymbol{\Sigma}^{-1}\mathbf{z} \geq 0$이고, 등호는 $\mathbf{z} = \mathbf{0}$일 때에 한해 성립한다.
+    $\boldsymbol{\Sigma}^{-1}$의 양의 정부호성에 의해 모든 $\mathbf{z}$에 대해 $\mathbf{z}^\top\boldsymbol{\Sigma}^{-1}\mathbf{z} \geq 0$이고, 등호는 $\mathbf{z} = \mathbf{0}$일 때에 한해 성립한다.
 
     따라서 $d^2 = 0$일 필요충분조건은 $\mathbf{x} - \boldsymbol{\mu} = \mathbf{0}$, 즉 $\mathbf{x} = \boldsymbol{\mu}$이다. 이는 마할라노비스 거리가 (정치성을 만족하는) 제대로 된 거리에 준하는 측도임을 확인해 준다.
 
@@ -375,12 +375,12 @@ $\boldsymbol{\Sigma}$가 양정치이면 마할라노비스 거리 $d^2(\mathbf{
 <div class="drillbox" markdown>
 
 **연습문제 6.** <span class="diff med" title="중간"></span>
-$\mathbf{A}$가 양정치이면 $\mathbf{A}^{-1}$도 양정치임을 보여라. 또 $\mathbf{A}^{1/2}$(제곱근 행렬)이 존재함을 보여라.
+$\mathbf{A}$가 양의 정부호이면 $\mathbf{A}^{-1}$도 양의 정부호임을 보여라. 또 $\mathbf{A}^{1/2}$(제곱근 행렬)이 존재함을 보여라.
 
 </div>
 
 ??? success "풀이"
-    **역행렬.** $\mathbf{A}$가 양정치이면 가역이다. 임의의 $\mathbf{x} \neq \mathbf{0}$에 대해 $\mathbf{y} = \mathbf{A}^{-1}\mathbf{x}$로 두면 $\mathbf{y} \neq \mathbf{0}$이고
+    **역행렬.** $\mathbf{A}$가 양의 정부호이면 가역이다. 임의의 $\mathbf{x} \neq \mathbf{0}$에 대해 $\mathbf{y} = \mathbf{A}^{-1}\mathbf{x}$로 두면 $\mathbf{y} \neq \mathbf{0}$이고
 
     $$
     \mathbf{x}^\top\mathbf{A}^{-1}\mathbf{x} = (\mathbf{A}\mathbf{y})^\top\mathbf{A}^{-1}(\mathbf{A}\mathbf{y}) = \mathbf{y}^\top\mathbf{A}\mathbf{y} > 0
@@ -395,7 +395,7 @@ $\mathbf{A}$가 양정치이면 $\mathbf{A}^{-1}$도 양정치임을 보여라. 
     \qquad \boldsymbol{\Lambda}^{1/2} = \operatorname{diag}(\sqrt{\lambda_1}, \dots, \sqrt{\lambda_n})
     $$
 
-    로 두면 $(\mathbf{A}^{1/2})^2 = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top = \mathbf{A}$이고, $\mathbf{A}^{1/2}$ 자신도 대칭 양정치다.
+    로 두면 $(\mathbf{A}^{1/2})^2 = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top = \mathbf{A}$이고, $\mathbf{A}^{1/2}$ 자신도 대칭 양의 정부호다.
 
     ```python
     import numpy as np
@@ -426,7 +426,7 @@ $\mathbf{A}$가 양정치이면 $\mathbf{A}^{-1}$도 양정치임을 보여라. 
 <div class="drillbox" markdown>
 
 **연습문제 7.** <span class="diff med" title="중간"></span>
-$\mathbf{A}$, $\mathbf{B}$가 양정치이면 $\mathbf{A} + \mathbf{B}$도 양정치임을 보여라. 그렇다면 곱 $\mathbf{A}\mathbf{B}$는 어떠한가?
+$\mathbf{A}$, $\mathbf{B}$가 양의 정부호이면 $\mathbf{A} + \mathbf{B}$도 양의 정부호임을 보여라. 그렇다면 곱 $\mathbf{A}\mathbf{B}$는 어떠한가?
 
 </div>
 
@@ -437,9 +437,9 @@ $\mathbf{A}$, $\mathbf{B}$가 양정치이면 $\mathbf{A} + \mathbf{B}$도 양�
     \mathbf{x}^\top(\mathbf{A}+\mathbf{B})\mathbf{x} = \underbrace{\mathbf{x}^\top\mathbf{A}\mathbf{x}}_{>0} + \underbrace{\mathbf{x}^\top\mathbf{B}\mathbf{x}}_{>0} > 0
     $$
 
-    이고 $(\mathbf{A}+\mathbf{B})^\top = \mathbf{A}+\mathbf{B}$이므로 양정치다. 같은 논법으로 양정치 + 양반정치도 양정치다.
+    이고 $(\mathbf{A}+\mathbf{B})^\top = \mathbf{A}+\mathbf{B}$이므로 양의 정부호다. 같은 논법으로 양의 정부호 + 양의 준정부호도 양의 정부호다.
 
-    **곱은 그렇지 않다.** 문제는 $\mathbf{A}\mathbf{B}$가 **대칭이 아닐 수 있다**는 데 있다. 양정치성은 대칭행렬에 대해 정의되므로 곱은 애초에 후보가 되지 못한다.
+    **곱은 그렇지 않다.** 문제는 $\mathbf{A}\mathbf{B}$가 **대칭이 아닐 수 있다**는 데 있다. 양의 정부호성은 대칭행렬에 대해 정의되므로 곱은 애초에 후보가 되지 못한다.
 
     ```python
     import numpy as np
@@ -448,7 +448,7 @@ $\mathbf{A}$, $\mathbf{B}$가 양정치이면 $\mathbf{A} + \mathbf{B}$도 양�
     B = np.array([[3., -1.], [-1., 1.]])
     AB = A @ B
 
-    print("A, B 양정치:", np.linalg.eigvalsh(A).min() > 0, np.linalg.eigvalsh(B).min() > 0)
+    print("A, B 양의 정부호:", np.linalg.eigvalsh(A).min() > 0, np.linalg.eigvalsh(B).min() > 0)
     print("A+B 의 고윳값:", np.linalg.eigvalsh(A + B).round(4))
     print("\nAB =\n", AB)
     print("AB 가 대칭인가:", np.allclose(AB, AB.T))
@@ -458,7 +458,7 @@ $\mathbf{A}$, $\mathbf{B}$가 양정치이면 $\mathbf{A} + \mathbf{B}$도 양�
     출력:
 
     ```
-    A, B 양정치: True True
+    A, B 양의 정부호: True True
     A+B 의 고윳값: [3. 5.]
 
     AB =
@@ -468,7 +468,7 @@ $\mathbf{A}$, $\mathbf{B}$가 양정치이면 $\mathbf{A} + \mathbf{B}$도 양�
     AB 의 고윳값: [4.7321 1.2679]
     ```
 
-    다만 곱의 고윳값은 모두 양수다. $\mathbf{A}\mathbf{B}$가 $\mathbf{A}^{1/2}\mathbf{B}\mathbf{A}^{1/2}$(대칭 양정치)와 닮았기 때문이다. **고윳값은 양수지만 대칭이 아니므로 양정치행렬은 아니다.**
+    다만 곱의 고윳값은 모두 양수다. $\mathbf{A}\mathbf{B}$가 $\mathbf{A}^{1/2}\mathbf{B}\mathbf{A}^{1/2}$(대칭 양의 정부호)와 닮았기 때문이다. **고윳값은 양수지만 대칭이 아니므로 양의 정부호 행렬은 아니다.**
 
 ---
 
@@ -480,7 +480,7 @@ $\mathbf{A}$, $\mathbf{B}$가 양정치이면 $\mathbf{A} + \mathbf{B}$도 양�
 </div>
 
 ??? success "풀이"
-    상관행렬은 반드시 **양반정치**여야 한다. $p$ 변수의 등상관행렬 $\mathbf{R} = (1-\rho)\mathbf{I} + \rho\mathbf{J}$($\mathbf{J}$는 성분이 모두 $1$인 행렬)의 고윳값은 잘 알려져 있다.
+    상관행렬은 반드시 **양의 준정부호**여야 한다. $p$ 변수의 등상관행렬 $\mathbf{R} = (1-\rho)\mathbf{I} + \rho\mathbf{J}$($\mathbf{J}$는 성분이 모두 $1$인 행렬)의 고윳값은 잘 알려져 있다.
 
     - $1 + (p-1)\rho$ (중복도 1, 고유벡터 $\mathbf{1}$)
     - $1 - \rho$ (중복도 $p-1$)
@@ -517,7 +517,7 @@ $\mathbf{A}$, $\mathbf{B}$가 양정치이면 $\mathbf{A} + \mathbf{B}$도 양�
 
     **직관.** 셋이 서로 강하게 음의 상관을 갖는 것은 불가능하다. $X_1$이 $X_2$와 반대로 움직이고 $X_2$가 $X_3$과 반대로 움직이면, $X_1$과 $X_3$은 오히려 **같이** 움직이는 경향이 생긴다. 변수가 많아질수록 제약은 더 강해져 하한이 $-1/(p-1)$이 된다.
 
-    **실무적 함의.** 전문가에게 상관계수를 개별적으로 물어 행렬을 채우면 양반정치가 깨지기 쉽다. 그런 행렬로는 모의실험도 마할라노비스 거리 계산도 할 수 없다. 가장 가까운 양반정치행렬로 보정하는 절차가 따로 필요한 이유다.
+    **실무적 함의.** 전문가에게 상관계수를 개별적으로 물어 행렬을 채우면 양의 준정부호가 깨지기 쉽다. 그런 행렬로는 모의실험도 마할라노비스 거리 계산도 할 수 없다. 가장 가까운 양의 준정부호 행렬로 보정하는 절차가 따로 필요한 이유다.
 
 ---
 
@@ -569,16 +569,16 @@ $\mathbf{A}$, $\mathbf{B}$가 양정치이면 $\mathbf{A} + \mathbf{B}$도 양�
 
     표본공분산이 목표와 성분마다 $0.015$ 이내로 맞는다.
 
-    **왜 촐레스키인가.** $\boldsymbol{\Sigma}^{1/2}$(연습문제 6)을 써도 되지만, 촐레스키는 고윳값 분해보다 여러 배 빠르고 삼각행렬이라 곱셈도 싸다. 양정치성이 보장될 때 표준적인 선택이다.
+    **왜 촐레스키인가.** $\boldsymbol{\Sigma}^{1/2}$(연습문제 6)을 써도 되지만, 촐레스키는 고윳값 분해보다 여러 배 빠르고 삼각행렬이라 곱셈도 싸다. 양의 정부호성이 보장될 때 표준적인 선택이다.
 
-    또한 촐레스키는 **양정치성 판정**에도 쓰인다. `np.linalg.cholesky`는 행렬이 양정치가 아니면 예외를 던지므로, 고윳값을 다 구하는 것보다 빠른 검사가 된다.
+    또한 촐레스키는 **양의 정부호성 판정**에도 쓰인다. `np.linalg.cholesky`는 행렬이 양의 정부호가 아니면 예외를 던지므로, 고윳값을 다 구하는 것보다 빠른 검사가 된다.
 
 ---
 
 <div class="drillbox" markdown>
 
 **연습문제 10.** <span class="diff med" title="중간"></span>
-$\mathbf{X}$가 완전 열계수를 갖지 않아 $\mathbf{X}^\top\mathbf{X}$가 특이행렬일 때, $\lambda > 0$에 대해 $\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I}$는 언제나 양정치임을 보여라.
+$\mathbf{X}$가 완전 열계수를 갖지 않아 $\mathbf{X}^\top\mathbf{X}$가 특이행렬일 때, $\lambda > 0$에 대해 $\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I}$는 언제나 양의 정부호임을 보여라.
 
 </div>
 
@@ -616,7 +616,7 @@ $\mathbf{X}$가 완전 열계수를 갖지 않아 $\mathbf{X}^\top\mathbf{X}$가
     lambda=2.0: 최소 고윳값 = 2.000000
     ```
 
-    $\mathbf{X}^\top\mathbf{X}$의 최소 고윳값이 0이라 역행렬이 없지만, $\lambda$를 더하면 곧바로 양정치가 되어 역행렬이 존재한다.
+    $\mathbf{X}^\top\mathbf{X}$의 최소 고윳값이 0이라 역행렬이 없지만, $\lambda$를 더하면 곧바로 양의 정부호가 되어 역행렬이 존재한다.
 
     **이것이 능형회귀가 언제나 풀리는 이유다.** 보통최소제곱은 $p > n$이거나 설명변수(explanatory variable)가 완전히 공선이면 해가 유일하지 않지만,
 
@@ -630,4 +630,4 @@ $\mathbf{X}$가 완전 열계수를 갖지 않아 $\mathbf{X}^\top\mathbf{X}$가
 
 ## 정리하며
 
-양정치성은 이차형식이 엄격히 양수임을 보장하는 행렬의 성질이며, 이는 가역성, 잘 정의된 밀도, 유일한 최소제곱해로 이어진다. 핵심적인 동치 특성화들 — 양의 고윳값, 양의 선행 주소행렬식, 촐레스키 분해의 존재 — 은 서로 다른 계산적·이론적 도구를 제공한다. 통계에서 $\boldsymbol{\Sigma}$의 양정치성이 다변량 정규분포를 떠받치고, $\mathbf{X}^\top\mathbf{X}$의 양정치성이 최소제곱추정량의 존재를 보장한다.
+양의 정부호성은 이차형식이 엄격히 양수임을 보장하는 행렬의 성질이며, 이는 가역성, 잘 정의된 밀도, 유일한 최소제곱해로 이어진다. 핵심적인 동치 특성화들 — 양의 고윳값, 양의 선행 주소행렬식, 촐레스키 분해의 존재 — 은 서로 다른 계산적·이론적 도구를 제공한다. 통계에서 $\boldsymbol{\Sigma}$의 양의 정부호성이 다변량 정규분포를 떠받치고, $\mathbf{X}^\top\mathbf{X}$의 양의 정부호성이 최소제곱추정량의 존재를 보장한다.

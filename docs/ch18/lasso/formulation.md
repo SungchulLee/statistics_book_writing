@@ -26,13 +26,19 @@ $$
 
 ## 2. 미분 불가능성과 부분미분
 
-L2 벌점 $\|\boldsymbol{\beta}\|_2^2$과 달리 L1 노름 $\|\boldsymbol{\beta}\|_1$은 $\beta_j = 0$인 모든 점에서 **미분 불가능**하다. 따라서 기울기를 0으로 두는 것만으로는 안 되고, 비매끄러운 볼록함수로 기울기를 일반화한 **부분미분**(subdifferential)을 쓴다. 한 점에서 그래프를 아래에서 받치는 직선들의 기울기를 모두 모은 집합이며, 미분가능한 점에서는 도함숫값 하나뿐이고 꺾인 점에서는 왼쪽 기울기와 오른쪽 기울기 사이의 구간이 된다.
+L2 벌점 $\|\boldsymbol{\beta}\|_2^2$과 달리 L1 노름 $\|\boldsymbol{\beta}\|_1$은 $\beta_j = 0$인 모든 점에서 **미분 불가능**하다. 따라서 기울기를 0으로 두는 것만으로는 안 되고, 비매끄러운 볼록함수로 기울기를 일반화한 **부분미분**(subdifferential)을 쓴다. 한 점에서 그래프를 아래에서 받치는 직선들의 기울기를 모두 모은 집합이며, 미분가능한 점에서는 도함숫값 하나뿐이고 꺾인 점에서는 왼쪽 기울기와 오른쪽 기울기 사이의 구간이 된다. 식으로 적으면 볼록함수 $f:\mathbb{R}^p \to \mathbb{R}$ 의 점 $\mathbf{b}$ 에서의 부분미분은 $\partial f(\mathbf{b}) = \{\mathbf{g} : f(\mathbf{u}) \ge f(\mathbf{b}) + \mathbf{g}^\top(\mathbf{u} - \mathbf{b})\ \text{모든 } \mathbf{u}\}$ 이고, 볼록함수에서 $\mathbf{b}$ 가 최소점일 필요충분조건은 $\mathbf{0} \in \partial f(\mathbf{b})$ 다.
 
 $$
 \partial|\beta_j| = \begin{cases} \{+1\} & \beta_j > 0 \\ [-1, +1] & \beta_j = 0 \\ \{-1\} & \beta_j < 0 \end{cases}
 $$
 
-$\beta_j = 0$에서 부분미분이 구간 $[-1, +1]$ 전체다. 덕분에 여러 자료 배치에서 $\beta_j = 0$인 채로 최적성 조건이 만족될 수 있으며, 이것이 희소해를 낳는 기제다.
+$\beta_j = 0$에서 부분미분이 구간 $[-1, +1]$ 전체다. §1 의 목적함수에 $\mathbf{0} \in \partial f$ 를 적용하면 라쏘의 최적성 조건(KKT 조건)이 나온다.
+
+$$
+\frac{1}{n}\mathbf{x}_j^\top(\mathbf{y} - \mathbf{X}\hat{\boldsymbol{\beta}}) = \lambda s_j, \qquad s_j \in \partial|\hat\beta_j|, \qquad j = 1, \ldots, p
+$$
+
+곧 $\hat\beta_j \ne 0$ 이면 잔차와 $\mathbf{x}_j$ 의 내적이 정확히 $\pm n\lambda$ 이고, $\hat\beta_j = 0$ 이면 $\lvert\mathbf{x}_j^\top(\mathbf{y} - \mathbf{X}\hat{\boldsymbol{\beta}})\rvert/n \le \lambda$ 이기만 하면 된다. 이 부등식은 한 점이 아니라 구간이므로 여러 자료 배치에서 $\beta_j = 0$인 채로 최적성 조건이 만족될 수 있으며, 이것이 희소해를 낳는 기제다.
 
 ![L1 벌점과 L2 벌점을 더한 1차원 목적함수의 최솟값 위치 비교](./img/soft_threshold_min.png)
 
@@ -42,7 +48,7 @@ $\beta_j = 0$에서 부분미분이 구간 $[-1, +1]$ 전체다. 덕분에 여�
 
 오른쪽 L2 벌점에는 그런 일이 없다. 두 곡선 모두 $\beta = 0$에서 **매끄럽고**, 그 점에서의 기울기는 $-z$ 하나뿐이다. $z \neq 0$이면 이 기울기가 0이 아니므로 $0$은 절대 최솟값이 될 수 없다. 약한 신호 $z = 0.35$조차 $0.22 = 0.35/1.6$으로 축소될 뿐 살아남는다. 강한 신호는 $0.94$가 된다.
 
-두 그림이 말하는 바를 하나로 요약하면 이렇다. **능형은 모든 계수를 같은 비율로 줄이고, 라쏘는 모든 계수의 절댓값에서 같은 양 $\lambda$를 깎되 0을 지나치면 0에서 멈춘다.** 비율로 줄이면 아무리 줄여도 0이 되지 않지만, 같은 양을 깎으면 작은 것부터 바닥에 닿는다. 다음 절의 연성 임계화(soft thresholding) 공식은 이 그림에 이름을 붙인 것에 지나지 않는다.
+두 그림이 말하는 바를 하나로 요약하면 이렇다(계수마다 따로 떨어지는 직교 설계에서). **능형은 모든 계수를 같은 비율로 줄이고, 라쏘는 모든 계수의 절댓값에서 같은 양 $\lambda$를 깎되 0을 지나치면 0에서 멈춘다.** 비율로 줄이면 아무리 줄여도 0이 되지 않지만, 같은 양을 깎으면 작은 것부터 바닥에 닿는다. 다음 절의 연성 임계화(soft thresholding) 공식은 이 그림에 이름을 붙인 것에 지나지 않는다.
 
 ---
 
@@ -72,8 +78,8 @@ $$
 
 라쏘의 결정적 특징은 **희소**(sparse) 해, 곧 대부분의 성분이 0인 해를 만든다는 것이다. $\lambda$가 충분히 크면 $\hat{\boldsymbol{\beta}}_{\text{lasso}}$의 많은 성분이 정확히 0이 된다.
 
-- $\lambda = 0$에서 해는 OLS다($p < n$일 때).
-- $\lambda_{\max} = \frac{1}{n}\|\mathbf{X}^\top\mathbf{y}\|_\infty = \max_j \left|\frac{1}{n}\sum_i x_{ij}y_i\right|$에서 모든 계수가 0이다.
+- $\lambda = 0$에서 해는 OLS다($\mathbf{X}$ 의 계수(rank)가 $p$ 일 때. 그러려면 $p \le n$ 이어야 한다).
+- $\lambda \ge \lambda_{\max} = \frac{1}{n}\|\mathbf{X}^\top\mathbf{y}\|_\infty = \max_j \left|\frac{1}{n}\sum_i x_{ij}y_i\right|$이면 모든 계수가 0이다(§2 의 KKT 조건에 $\hat{\boldsymbol\beta} = \mathbf{0}$ 을 넣은 것이다. 절편(intercept)은 벌점에서 빼므로 $\mathbf{X}$ 와 $\mathbf{y}$ 를 중심화해 둔 것으로 본다).
 - 그 사이에서 $\lambda$를 키우면 계수가 차례로 0이 된다.
 
 !!! warning "$p > n$일 때 라쏘의 한계"
@@ -241,7 +247,7 @@ $\lambda_{\max} = \frac{1}{n}\|\mathbf{X}^\top\mathbf{y}\|_\infty$에서 모든 
 
     가 성립해야 한다. 이 조건이 모든 $j$에서 성립하는 가장 작은 $\lambda$가 곧 최댓값 $\frac{1}{n}\|\mathbf{X}^\top\mathbf{y}\|_\infty$이다.
 
-    $\lambda$가 그보다 조금 작아지면 조건을 처음 위반하는 변수, 즉 **반응변수와 상관이 가장 큰 변수**가 먼저 활성화된다. 이것이 정칙화 경로에서 변수가 등장하는 순서를 결정한다.
+    $\lambda$가 그보다 조금 작아지면 조건을 처음 위반하는 변수, 즉 $\lvert\mathbf{x}_j^\top\mathbf{y}\rvert$ 가 가장 큰 변수(열을 표준화했다면 **반응변수와 상관이 가장 큰 변수**)가 먼저 활성화된다. 이것이 정칙화 경로에서 변수가 등장하는 순서를 결정한다.
 
     **실무적 쓰임:** `sklearn`과 `glmnet`은 $\lambda$ 격자를 $\lambda_{\max}$에서 시작해 로그 간격으로 내려가도록 자동 설정한다. 바닥은 `sklearn`이 $0.001\lambda_{\max}$(`eps=1e-3`)이고, `glmnet`은 $n > p$이면 $0.0001\lambda_{\max}$, $n < p$이면 $0.01\lambda_{\max}$(`lambda.min.ratio`)다. $\lambda_{\max}$보다 큰 값은 계산할 이유가 없다.
 
@@ -699,7 +705,7 @@ $n = 1$, $p = 2$, $\mathbf{X} = \begin{pmatrix} 2 & 1\end{pmatrix}$, $\mathbf{y}
 **연습문제 9.** <span class="diff hard" title="어려움"></span>
 §6 의 표에 있는 세 축소 규칙 — 능형의 비례 축소, 라쏘의 연성 임계화, 최량 부분집합의 경성 임계화 — 가운데 **어느 것이 이기는지는 참값의 모양에 달려 있다.** 직교 설계에서 이를 수로 보여라.
 
-직교 설계에서는 $\hat{\boldsymbol\beta}^{\text{OLS}} \sim N(\boldsymbol\beta,\ \tau^2\mathbf{I})$, $\tau = \sigma/\sqrt{n}$이므로 설계행렬 없이 $\hat{\boldsymbol\beta}^{\text{OLS}}$를 바로 뽑아 세 규칙을 닫힌 꼴로 적용할 수 있다. $p = 5$, $\tau = 1$로 두고 신호의 총량 $\lVert\boldsymbol\beta\rVert^2 = 25$를 고정한 채 두 참값을 비교하라.
+오차가 서로 독립인 $N(0, \sigma^2)$ 이면 직교 설계에서는 $\hat{\boldsymbol\beta}^{\text{OLS}} = \frac{1}{n}\mathbf{X}^\top\mathbf{y} \sim N(\boldsymbol\beta,\ \tau^2\mathbf{I})$, $\tau = \sigma/\sqrt{n}$이므로 설계행렬 없이 $\hat{\boldsymbol\beta}^{\text{OLS}}$를 바로 뽑아 세 규칙을 닫힌 꼴로 적용할 수 있다. $p = 5$, $\tau = 1$로 두고 신호의 총량 $\lVert\boldsymbol\beta\rVert^2 = 25$를 고정한 채 두 참값을 비교하라.
 
 - 희소: $\boldsymbol\beta = (5, 0, 0, 0, 0)$
 - 조밀: $\boldsymbol\beta = (\sqrt5, \sqrt5, \sqrt5, \sqrt5, \sqrt5)$
@@ -779,7 +785,7 @@ $n = 1$, $p = 2$, $\mathbf{X} = \begin{pmatrix} 2 & 1\end{pmatrix}$, $\mathbf{y}
 </div>
 
 ??? success "풀이"
-    **(가)** 각 좌표가 독립이므로 좌표별로 더하면 된다. $\hat\beta_j^{\text{ridge}} = \hat\beta_j/(1+\lambda)$이고 $\mathbb{E}\hat\beta_j = \beta_j$, $\operatorname{Var}(\hat\beta_j) = \tau^2$이므로
+    **(가)** $\lVert\hat{\boldsymbol\beta}^{\text{ridge}} - \boldsymbol\beta\rVert^2$ 는 좌표별 제곱오차의 합이므로 기댓값의 선형성으로 좌표별 MSE 를 더하면 된다(좌표 사이의 독립은 필요 없다). $\hat\beta_j^{\text{ridge}} = \hat\beta_j/(1+\lambda)$이고 $\mathbb{E}\hat\beta_j = \beta_j$, $\operatorname{Var}(\hat\beta_j) = \tau^2$이므로
 
     $$
     \mathbb{E}\hat\beta_j^{\text{ridge}} = \frac{\beta_j}{1+\lambda}, \qquad \text{편향}_j = \frac{\beta_j}{1+\lambda} - \beta_j = -\frac{\lambda\beta_j}{1+\lambda}, \qquad \operatorname{Var} = \frac{\tau^2}{(1+\lambda)^2}

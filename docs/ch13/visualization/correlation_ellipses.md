@@ -536,7 +536,7 @@ $r_{12} = 0.9$, $r_{13} = -0.7$, $r_{14} = 0$, $r_{23} = -0.5$, $r_{24} = 0.3$, 
     1. 대칭이다: $R_{ij} = R_{ji}$.
     2. 모든 대각 성분이 1이다: $R_{ii} = 1$.
     3. 모든 비대각 성분이 $|R_{ij}| \le 1$을 만족한다.
-    4. 양반정치이다: 모든 $\mathbf{v}$에 대해 $\mathbf{v}^\top \mathbf{R}\, \mathbf{v} \ge 0$.
+    4. 양의 준정부호이다: 모든 $\mathbf{v}$에 대해 $\mathbf{v}^\top \mathbf{R}\, \mathbf{v} \ge 0$.
 
     첫 번째 행렬은 고윳값이 $1 + 0.9 = 1.9$와 $1 - 0.9 = 0.1$로 모두 음이 아니므로 타당하다.
 
@@ -823,7 +823,7 @@ $2 \times 2$ 상관행렬 $\mathbf{R} = \begin{pmatrix} 1 & r \\ r & 1 \end{pmat
       0.9    0.9501          0.9300          0.9641
     ```
 
-    **타원만 0.95를 준다.** 이론값은 $D^2 \sim \chi^2_2$ 이므로 $r$ 에 관계없이 정확히 $0.95$ 이고, 세 $r$ 의 모의값이 모두 $0.95$ 에서 $0.001$ 안쪽이다. 반복 $B = 200{,}000$ 의 몬테카를로 표준오차가 $\sqrt{0.95 \times 0.05 / B} \approx 0.0005$ 이므로 그 정도 흔들림은 우연의 범위다.
+    **타원만 0.95를 준다.** 이론값은 $D^2 \sim \chi^2_2$ 이므로 $r$ 에 관계없이 정확히 $0.95$ 이고, 세 $r$ 의 모의값이 모두 $0.95$ 에서 $0.001$ 안쪽이다. 반복 $B = 200{,}000$ 의 몬테카를로(Monte Carlo) 표준오차가 $\sqrt{0.95 \times 0.05 / B} \approx 0.0005$ 이므로 그 정도 흔들림은 우연의 범위다.
 
     | 영역 | $r=0$ | $r=0.9$ |
     |---|---|---|
@@ -965,7 +965,7 @@ $2 \times 2$ 상관행렬 $\mathbf{R} = \begin{pmatrix} 1 & r \\ r & 1 \end{pmat
     D^2(\mathbf{x})=(\mathbf{x}-\boldsymbol\mu)^\top\Sigma^{-1}(\mathbf{x}-\boldsymbol\mu)
     $$
 
-    **$D^2$의 등고선이 곧 타원**이며, $\mathbf{x}\sim N_p(\boldsymbol\mu,\Sigma)$ 이고 $\boldsymbol\mu$, $\Sigma$ 가 참값이면 $D^2\sim\chi^2_p$다. 표본평균과 표본공분산을 넣으면 이 분포는 $n$ 이 클 때의 근사가 된다.
+    **$D^2$의 등고선이 곧 타원**이며, $\mathbf{x}\sim N_p(\boldsymbol\mu,\Sigma)$ 이고 $\boldsymbol\mu$, $\Sigma$ 가 참값이면 $D^2\sim\chi^2_p$다. 표본평균(sample mean)과 표본공분산을 넣으면 이 분포는 $n$ 이 클 때의 근사가 된다.
 
     ```python
     import warnings

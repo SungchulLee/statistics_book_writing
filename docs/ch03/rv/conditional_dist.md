@@ -746,7 +746,7 @@ print("\n자료만 보고 맞춘 값 :", "  ".join(f"{v:.3f}" for v in fit))
 print("정의 2 의 E[Y|X]    :", "  ".join(f"{k + 3.5:.3f}" for k in range(1, 7)))
 ```
 
-실행하면 다음이 나온다.
+출력:
 
 ```text
 g(X) = 7 (늘 같은 값)      제곱오차의 평균 = 5.8517

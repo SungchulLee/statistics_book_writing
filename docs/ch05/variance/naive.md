@@ -90,12 +90,12 @@ $\bar{X}$로부터의 편차제곱합은 **항상** 참 평균 $\mu$로부터의
 
 ## 4. 편향이 있는데도 평균제곱오차가 더 작다
 
-### S-tilde-squared의 분산
+### S̃²의 분산
 정규모집단에서 이렇게 된다.
 
 $$\text{Var}(\tilde{S}^2) = \frac{2(n-1)}{n^2}\sigma^4$$
 
-### S-tilde-squared의 평균제곱오차
+### S̃²의 평균제곱오차
 
 $$\text{MSE}(\tilde{S}^2) = \text{Var}(\tilde{S}^2) + [\text{Bias}(\tilde{S}^2)]^2 = \frac{2(n-1)}{n^2}\sigma^4 + \frac{\sigma^4}{n^2} = \frac{2n-1}{n^2}\sigma^4$$
 
@@ -105,7 +105,7 @@ $$\text{MSE}(\tilde{S}^2) = \text{Var}(\tilde{S}^2) + [\text{Bias}(\tilde{S}^2)]
 
 $$\tilde{S}^2 = \frac{n-1}{n} S^2 \xrightarrow{p} \sigma^2$$
 
-$(n-1)/n \to 1$이고 $S^2 \xrightarrow{p} \sigma^2$이기 때문이다. 뒤의 것은 $\sigma^2 < \infty$ 이면 큰수의 법칙으로 $\frac1n\sum X_i^2 \xrightarrow{p} E[X^2]$, $\bar X \xrightarrow{p} \mu$ 이고 $\tilde S^2 = \frac1n\sum X_i^2 - \bar X^2$ 에 연속사상정리를 쓰면 나온다.
+$(n-1)/n \to 1$이고 $S^2 \xrightarrow{p} \sigma^2$이기 때문이다. 뒤의 것은 $\sigma^2 < \infty$ 이면 큰수의 법칙(law of large numbers)으로 $\frac1n\sum X_i^2 \xrightarrow{p} E[X^2]$, $\bar X \xrightarrow{p} \mu$ 이고 $\tilde S^2 = \frac1n\sum X_i^2 - \bar X^2$ 에 연속사상정리를 쓰면 나온다.
 
 ### 점근적 동등성
 

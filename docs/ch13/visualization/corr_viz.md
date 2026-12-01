@@ -149,7 +149,7 @@ $$
 R_{ij} = \frac{\sum_{t=1}^{n}(x_{ti} - \bar{x}_i)(x_{tj} - \bar{x}_j)}{\sqrt{\sum_{t=1}^{n}(x_{ti} - \bar{x}_i)^2}\;\sqrt{\sum_{t=1}^{n}(x_{tj} - \bar{x}_j)^2}}
 $$
 
-대각 성분은 언제나 $R_{ii} = 1$이고 이 행렬은 양반정치이다(증명은 연습문제 4).
+대각 성분은 언제나 $R_{ii} = 1$이고 이 행렬은 양의 준정부호이다(증명은 연습문제 4).
 
 <div class="exbox" markdown>
 
@@ -614,7 +614,7 @@ _확인한 곳 — 바깥의 사실을 끌어오지 않았다. ①–③ 과 유
 <div class="drillbox" markdown>
 
 **연습문제 4.** <span class="diff med" title="중간"></span>
-변수가 $k$개일 때 상관행렬의 서로 다른 비대각 성분은 몇 개인가? 상관행렬 $\mathbf{R}$이 언제나 양반정치임을 증명하라.
+변수가 $k$개일 때 상관행렬의 서로 다른 비대각 성분은 몇 개인가? 상관행렬 $\mathbf{R}$이 언제나 양의 준정부호임을 증명하라.
 
 </div>
 
@@ -628,7 +628,7 @@ _확인한 곳 — 바깥의 사실을 끌어오지 않았다. ①–③ 과 유
 
     이다.
 
-    $\mathbf{R}$이 양반정치임을 보이기 위해 $\mathbf{Z}$를 표준화된 자료의 $n \times k$ 행렬(각 열의 평균이 0, 분산이 1)이라 하자. 그러면 표본상관행렬은
+    $\mathbf{R}$이 양의 준정부호임을 보이기 위해 $\mathbf{Z}$를 표준화된 자료의 $n \times k$ 행렬(각 열의 평균이 0, 분산이 1)이라 하자. 그러면 표본상관행렬은
 
     $$
     \mathbf{R} = \frac{1}{n-1}\mathbf{Z}^\top \mathbf{Z}
@@ -640,7 +640,7 @@ _확인한 곳 — 바깥의 사실을 끌어오지 않았다. ①–③ 과 유
     \mathbf{v}^\top \mathbf{R}\, \mathbf{v} = \frac{1}{n-1}\mathbf{v}^\top \mathbf{Z}^\top \mathbf{Z}\, \mathbf{v} = \frac{1}{n-1}\|\mathbf{Z}\mathbf{v}\|^2 \ge 0
     $$
 
-    이다. 이차형식이 모든 $\mathbf{v}$에 대해 음이 아니므로 $\mathbf{R}$은 양반정치이다.
+    이다. 이차형식이 모든 $\mathbf{v}$에 대해 음이 아니므로 $\mathbf{R}$은 양의 준정부호이다.
 
 ---
 

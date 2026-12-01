@@ -152,7 +152,7 @@ $$
 
 ## 3. 경우 B: 표본이 크면 표본분산으로 갈아 끼운다
 
-$n_1$과 $n_2$가 모두 크면 사정이 좋다. 각 표본이 i.i.d.이고 $\sigma_i^2 < \infty$이면 중심극한정리(central limit theorem)가 두 표본평균(sample mean)의 근사적 정규성(normality)을 주고, 큰수의 법칙으로 $S_i^2 \xrightarrow{p} \sigma_i^2$이다. 분모의 비 $\sqrt{(S_1^2/n_1 + S_2^2/n_2)/(\sigma_1^2/n_1 + \sigma_2^2/n_2)}$는 $S_i^2/\sigma_i^2$들의 가중평균의 제곱근이므로 $1$로 확률수렴하고, 슬러츠키 정리에 의해 모르는 값을 아는 값으로 바꿔도 $\min(n_1, n_2) \to \infty$에서 극한분포가 그대로 $N(0,1)$로 남는다.
+$n_1$과 $n_2$가 모두 크면 사정이 좋다. 각 표본이 i.i.d.이고 $\sigma_i^2 < \infty$이면 중심극한정리(central limit theorem)가 두 표본평균(sample mean)의 근사적 정규성(normality)을 주고, 큰수의 법칙(law of large numbers)으로 $S_i^2 \xrightarrow{p} \sigma_i^2$이다. 분모의 비 $\sqrt{(S_1^2/n_1 + S_2^2/n_2)/(\sigma_1^2/n_1 + \sigma_2^2/n_2)}$는 $S_i^2/\sigma_i^2$들의 가중평균의 제곱근이므로 $1$로 확률수렴하고, 슬러츠키 정리에 의해 모르는 값을 아는 값으로 바꿔도 $\min(n_1, n_2) \to \infty$에서 극한분포가 그대로 $N(0,1)$로 남는다.
 
 $$
 Z = \frac{(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)}{\sqrt{\frac{S_1^2}{n_1} + \frac{S_2^2}{n_2}}} \approx N(0, 1)

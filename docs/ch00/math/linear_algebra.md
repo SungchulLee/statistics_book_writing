@@ -205,9 +205,9 @@ $$
 
 ## 4. 양(반)정치성
 
-동치 조건과 촐레스키 분해는 [양정치행렬](../linalg_regression/square_matrices/positive_definite.md) 정리 1·2 에서 증명한다.
+동치 조건과 촐레스키 분해는 [양의 정부호 행렬](../linalg_regression/square_matrices/positive_definite.md) 정리 1·2 에서 증명한다.
 
-**대칭**행렬 $\mathbf{A}$ 가 모든 $\mathbf{x}$에 대해 $\mathbf{x}^\top \mathbf{A} \mathbf{x} \ge 0$이면 **양반정치(positive semidefinite)** 라 하고($\mathbf{A} \succeq 0$), 이는 모든 고윳값이 $\ge 0$인 것과 동치다. **양정치(positive definite)** ($\mathbf{A} \succ 0$)는 모든 $\mathbf{x} \neq \mathbf{0}$ 에 대해 $\mathbf{x}^\top\mathbf{A}\mathbf{x} > 0$ 인 것이고, 고윳값이 모두 $> 0$ 인 것과 동치다. **대칭성이 빠지면 고윳값과의 동치가 깨진다** — $\bigl(\begin{smallmatrix}1 & -2\\ 2 & 1\end{smallmatrix}\bigr)$ 은 모든 $\mathbf x$ 에서 $x_1^2 + x_2^2 \ge 0$ 인데 고윳값이 $1 \pm 2i$ 다. 공분산행렬은 언제나 양반정치이며, 어떤 변수도 다른 변수들의 결정론적 선형결합에 상수를 더한 꼴이 아닐 때(상수인 변수도 없을 때) 양정치가 된다. 회귀에서는 $\mathbf{X}^\top \mathbf{X}$ 의 양정치성이 $(\mathbf{X}^\top \mathbf{X})^{-1}$이 존재하고 최소제곱해가 유일하게 정해지기 위해 필요한 바로 그 조건이다. $\mathbf{v}^\top\mathbf{X}^\top\mathbf{X}\mathbf{v} = \|\mathbf{X}\mathbf{v}\|^2$ 이므로 $\mathbf{X}^\top\mathbf{X} \succeq 0$ 은 언제나 성립하고, $\mathbf{X}^\top\mathbf{X} \succ 0$ 은 $\mathbf{X}\mathbf{v} = \mathbf{0} \Rightarrow \mathbf{v} = \mathbf{0}$, 곧 $\operatorname{rank}(\mathbf{X}) = p$(완전 열계수)와 동치다. 이차형식에 의한 특성화와 고윳값에 의한 특성화가 왜 동치인지는 A.3절 **양정치행렬**에서 증명한다.
+**대칭**행렬 $\mathbf{A}$ 가 모든 $\mathbf{x}$에 대해 $\mathbf{x}^\top \mathbf{A} \mathbf{x} \ge 0$이면 **양의 준정부호(positive semidefinite)** 라 하고($\mathbf{A} \succeq 0$), 이는 모든 고윳값이 $\ge 0$인 것과 동치다. **양의 정부호(positive definite)** ($\mathbf{A} \succ 0$)는 모든 $\mathbf{x} \neq \mathbf{0}$ 에 대해 $\mathbf{x}^\top\mathbf{A}\mathbf{x} > 0$ 인 것이고, 고윳값이 모두 $> 0$ 인 것과 동치다. **대칭성이 빠지면 고윳값과의 동치가 깨진다** — $\bigl(\begin{smallmatrix}1 & -2\\ 2 & 1\end{smallmatrix}\bigr)$ 은 모든 $\mathbf x$ 에서 $x_1^2 + x_2^2 \ge 0$ 인데 고윳값이 $1 \pm 2i$ 다. 공분산행렬은 언제나 양의 준정부호이며, 어떤 변수도 다른 변수들의 결정론적 선형결합에 상수를 더한 꼴이 아닐 때(상수인 변수도 없을 때) 양의 정부호가 된다. 회귀에서는 $\mathbf{X}^\top \mathbf{X}$ 의 양의 정부호성이 $(\mathbf{X}^\top \mathbf{X})^{-1}$이 존재하고 최소제곱해가 유일하게 정해지기 위해 필요한 바로 그 조건이다. $\mathbf{v}^\top\mathbf{X}^\top\mathbf{X}\mathbf{v} = \|\mathbf{X}\mathbf{v}\|^2$ 이므로 $\mathbf{X}^\top\mathbf{X} \succeq 0$ 은 언제나 성립하고, $\mathbf{X}^\top\mathbf{X} \succ 0$ 은 $\mathbf{X}\mathbf{v} = \mathbf{0} \Rightarrow \mathbf{v} = \mathbf{0}$, 곧 $\operatorname{rank}(\mathbf{X}) = p$(완전 열계수)와 동치다. 이차형식에 의한 특성화와 고윳값에 의한 특성화가 왜 동치인지는 A.3절 **양의 정부호 행렬**에서 증명한다.
 
 ---
 
@@ -313,7 +313,7 @@ $$
     print(f"H 의 고윳값 중 1 에 가까운 것: {np.sum(np.isclose(eig_H, 1))} 개")
     print(f"H 의 고윳값 중 0 에 가까운 것: {np.sum(np.isclose(eig_H, 0))} 개")
 
-    # === X'X 의 스펙트럼 분해 (대칭이고 여기서는 양정치다) ===
+    # === X'X 의 스펙트럼 분해 (대칭이고 여기서는 양의 정부호다) ===
     eigvals, eigvecs = np.linalg.eigh(X.T @ X)
     print(f"고윳값: {eigvals.round(2)}")
     print(f"고윳값의 합 {eigvals.sum():.2f} = tr(X'X) {np.trace(X.T @ X):.2f}")
@@ -545,7 +545,7 @@ $$
 <div class="drillbox" markdown>
 
 **연습문제 8.** <span class="diff med" title="중간"></span>
-$\operatorname{Cov}(\mathbf{A}\mathbf{X}) = \mathbf{A}\,\operatorname{Cov}(\mathbf{X})\,\mathbf{A}^\top$를 증명하고, 이로부터 공분산행렬이 항상 양반정치임을 보여라. 세 자산 포트폴리오에 적용해 분산투자 효과를 확인하라.
+$\operatorname{Cov}(\mathbf{A}\mathbf{X}) = \mathbf{A}\,\operatorname{Cov}(\mathbf{X})\,\mathbf{A}^\top$를 증명하고, 이로부터 공분산행렬이 항상 양의 준정부호임을 보여라. 세 자산 포트폴리오에 적용해 분산투자 효과를 확인하라.
 
 </div>
 
@@ -560,13 +560,13 @@ $\operatorname{Cov}(\mathbf{A}\mathbf{X}) = \mathbf{A}\,\operatorname{Cov}(\math
 
     이다. $\mathbf{A}$가 상수라 기댓값 밖으로 빠져나온 것이 전부다.
 
-    **양반정치성.** $\mathbf{A}$ 자리에 행벡터 $\mathbf{c}^\top$를 넣으면 좌변이 스칼라 확률변수의 분산이므로
+    **양의 준정부호성.** $\mathbf{A}$ 자리에 행벡터 $\mathbf{c}^\top$를 넣으면 좌변이 스칼라 확률변수의 분산이므로
 
     $$
     \mathbf{c}^\top\boldsymbol{\Sigma}\mathbf{c} = \operatorname{Var}(\mathbf{c}^\top\mathbf{X}) \ge 0
     $$
 
-    이고, 이것이 모든 $\mathbf{c}$에 대해 성립한다. 즉 **공분산행렬의 양반정치성은 "분산은 음수가 될 수 없다"를 행렬로 옮겨 적은 것일 뿐이다.** $\mathbf{c} \ne \mathbf{0}$ 에서 등호는 $\mathbf{c}^\top\mathbf{X}$가 (거의 확실히) 상수일 때, 곧 변수들 사이에 완전한 선형관계가 있을 때만 성립한다. $\square$
+    이고, 이것이 모든 $\mathbf{c}$에 대해 성립한다. 즉 **공분산행렬의 양의 준정부호성은 "분산은 음수가 될 수 없다"를 행렬로 옮겨 적은 것일 뿐이다.** $\mathbf{c} \ne \mathbf{0}$ 에서 등호는 $\mathbf{c}^\top\mathbf{X}$가 (거의 확실히) 상수일 때, 곧 변수들 사이에 완전한 선형관계가 있을 때만 성립한다. $\square$
 
     ```python
     import numpy as np
@@ -639,7 +639,7 @@ $\operatorname{Cov}(\mathbf{A}\mathbf{X}) = \mathbf{A}\,\operatorname{Cov}(\math
     \mathbf{v}^\top(\mathbf{X}^\top\mathbf{X})\mathbf{v} = \|\mathbf{X}\mathbf{v}\|^2 \ge 0
     $$
 
-    이다. $\mathbf{X}$가 완전 열계수이면 $\mathbf{X}\mathbf{v} \ne \mathbf{0}$이라 헤세행렬이 양정치가 되어 $S$가 순볼록(strictly convex)이고, 기울기가 $\mathbf{0}$ 인 점인 정류점(stationary point)은 유일한 전역 최소점이다. $\square$
+    이다. $\mathbf{X}$가 완전 열계수이면 $\mathbf{X}\mathbf{v} \ne \mathbf{0}$이라 헤세행렬이 양의 정부호가 되어 $S$가 순볼록(strictly convex)이고, 기울기가 $\mathbf{0}$ 인 점인 정류점(stationary point)은 유일한 전역 최소점이다. $\square$
 
     ```python
     import numpy as np
@@ -730,7 +730,7 @@ $$
 
     **$h_{ii} \to 1$일 때.** 분모가 $0$으로 가면서 예측오차가 폭발한다. 뜻은 이렇다. 관측 $i$가 설명변수의 공간에서 워낙 외따로 떨어져 있어 그 점을 빼면 **그 위치를 짚어 줄 다른 관측이 없다.** 실제로 $h_{ii} = 1$이면 회귀선이 그 점을 정확히 통과해 $e_i = 0$이 되고, 모형은 그 점에 대해 아무것도 검증하지 못한다.
 
-    이 때문에 $h_{ii} > 2p/n$인 관측을 높은 지렛점으로 보아 따로 살핀다. 쿡 거리도 $e_i$와 $h_{ii}$를 같은 방식으로 결합해 만든다.
+    이 때문에 $h_{ii} > 2p/n$인 관측을 높은 지렛점으로 보아 따로 살핀다. 쿡 거리(Cook's distance)도 $e_i$와 $h_{ii}$를 같은 방식으로 결합해 만든다.
 
     위 출력에서 PRESS가 [SSE](../../glossary.md#sse)의 두 배 가까이($1.8$배) 된다는 점도 눈여겨보라. 같은 자료로 적합하고 같은 자료로 평가하면 성능이 낙관적으로 나온다는 사실이 한 줄로 드러난다.
 

@@ -52,7 +52,7 @@ $$
 
 ## 3. 통계량 — 차의 분산은 빼지지 않고 더해진다
 
-표본평균의 차이 $\bar{X} - \bar{Y}$는 $\mu_1 - \mu_2$의 불편추정량이고, $H_0$ 아래에서 그 기댓값이 $\delta_0$이다. 두 표본이 독립이므로 $\bar{X} - \bar{Y}$의 분산은 각 분산의 합이다.
+표본평균의 차이 $\bar{X} - \bar{Y}$는 $\mu_1 - \mu_2$의 불편추정량(unbiased estimator)이고, $H_0$ 아래에서 그 기댓값이 $\delta_0$이다. 두 표본이 독립이므로 $\bar{X} - \bar{Y}$의 분산은 각 분산의 합이다.
 
 $$
 \operatorname{Var}(\bar{X} - \bar{Y}) = \frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}

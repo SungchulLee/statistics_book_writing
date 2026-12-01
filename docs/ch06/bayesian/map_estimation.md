@@ -532,7 +532,7 @@ MAP 추정값만 보고할 때 놓치는 것을 정리하고, 사후분포를 �
        H = \frac{(\hat\theta_{\text{eff}}-\hat\theta_{\text{rob}})^2}{\operatorname{Var}(\hat\theta_{\text{rob}})-\operatorname{Var}(\hat\theta_{\text{eff}})}\ \overset{a}{\sim}\ \chi^2_1
        $$
 
-       효율적이지만 가정에 민감한 추정량과, 덜 효율적이지만 로버스트한 추정량을 비교한다. 모형이 맞다는 귀무가설 아래 $\hat\theta_{\text{eff}}$ 가 점근적으로 효율적이면 $\operatorname{Cov}(\hat\theta_{\text{eff}}, \hat\theta_{\text{rob}}) = \operatorname{Var}(\hat\theta_{\text{eff}})$ 가 되어 분모가 차의 분산이 되고, $H$ 는 점근적으로 $\chi^2_1$ 을 따른다(모수가 $k$ 개이면 이차형식으로 $\chi^2_k$).
+       효율적이지만 가정에 민감한 추정량과, 덜 효율적이지만 로버스트한 추정량을 비교한다. 모형이 맞다는 귀무가설(null hypothesis) 아래 $\hat\theta_{\text{eff}}$ 가 점근적으로 효율적이면 $\operatorname{Cov}(\hat\theta_{\text{eff}}, \hat\theta_{\text{rob}}) = \operatorname{Var}(\hat\theta_{\text{eff}})$ 가 되어 분모가 차의 분산이 되고, $H$ 는 점근적으로 $\chi^2_1$ 을 따른다(모수가 $k$ 개이면 이차형식으로 $\chi^2_k$).
 
     2. **이상치(outlier)가 있는가.** 최대가능도(정규 가정)만 크게 움직이면 몇몇 관측값이 끌고 있을 가능성이 높다. 관측값을 하나씩 빼 보는 영향력 진단을 한다.
 

@@ -32,7 +32,7 @@ $$
 
 ??? proof "증명"
 
-    $\boldsymbol\Sigma$ 는 대칭이므로 **스펙트럼 정리**(spectral theorem)에 따라 직교행렬 $\mathbf{U}$ 로 대각화되고, 양정치(positive definite)이므로 $\lambda_i > 0$ 이다. $\boldsymbol\Sigma^{-1} = \mathbf{U}\mathbf{D}^{-1}\mathbf{U}^\top$ 이므로 $\mathbf{y} = \mathbf{U}^\top(\mathbf{x}-\boldsymbol\mu)$ 로 좌표를 돌리면
+    $\boldsymbol\Sigma$ 는 대칭이므로 **스펙트럼 정리**(spectral theorem)에 따라 직교행렬 $\mathbf{U}$ 로 대각화되고, 양의 정부호(positive definite)이므로 $\lambda_i > 0$ 이다. $\boldsymbol\Sigma^{-1} = \mathbf{U}\mathbf{D}^{-1}\mathbf{U}^\top$ 이므로 $\mathbf{y} = \mathbf{U}^\top(\mathbf{x}-\boldsymbol\mu)$ 로 좌표를 돌리면
 
     $$
     (\mathbf{x}-\boldsymbol\mu)^\top\boldsymbol\Sigma^{-1}(\mathbf{x}-\boldsymbol\mu)
@@ -404,7 +404,7 @@ $\boldsymbol{\Sigma} = \begin{pmatrix}1 & 0 \\ 0 & 0.3\end{pmatrix}$의 고윳�
 </div>
 
 ??? success "풀이"
-    공분산행렬 $\boldsymbol{\Sigma}$는 양반정치(positive semidefinite)이다. 즉 모든 $\mathbf{v}$에 대해 $\mathbf{v}^\top\boldsymbol{\Sigma}\mathbf{v} \ge 0$이다. $\mathbf{v}^\top\boldsymbol{\Sigma}\mathbf{v} = \operatorname{Var}(\mathbf{v}^\top\mathbf{X})$ 이고 분산은 음수가 될 수 없기 때문이다. $\lambda$가 고유벡터 $\mathbf{u}$($\|\mathbf{u}\| = 1$)에 대응하는 고윳값이면 이렇게 된다.
+    공분산행렬 $\boldsymbol{\Sigma}$는 양의 준정부호(positive semidefinite)이다. 즉 모든 $\mathbf{v}$에 대해 $\mathbf{v}^\top\boldsymbol{\Sigma}\mathbf{v} \ge 0$이다. $\mathbf{v}^\top\boldsymbol{\Sigma}\mathbf{v} = \operatorname{Var}(\mathbf{v}^\top\mathbf{X})$ 이고 분산은 음수가 될 수 없기 때문이다. $\lambda$가 고유벡터 $\mathbf{u}$($\|\mathbf{u}\| = 1$)에 대응하는 고윳값이면 이렇게 된다.
 
     $$
     0 \le \mathbf{u}^\top\boldsymbol{\Sigma}\mathbf{u} = \mathbf{u}^\top(\lambda\mathbf{u}) = \lambda
@@ -476,7 +476,7 @@ $\boldsymbol\Sigma^{1/2} = \mathbf{U}\mathbf{D}^{1/2}\mathbf{U}^\top$로 두면 
     |---|---|---|
     | 모양 | 대칭 | 하삼각 |
     | 계산량 | $O(d^3)$, 상수가 큼(반복 알고리즘) | 약 $d^3/3$ 번의 연산, 빠름 |
-    | 유일성 | 양정치 제곱근으로 유일 | 대각이 양수인 것으로 유일 |
+    | 유일성 | 양의 정부호 제곱근으로 유일 | 대각이 양수인 것으로 유일 |
     | 기하 | 회전 없이 각 주축 방향으로만 늘림 | 늘리면서 회전도 섞임 |
 
     **난수 생성에는 촐레스키가 낫다.** 더 빠르고 어느 쪽을 쓰든 분포는 같기 때문이다.

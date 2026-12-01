@@ -1235,7 +1235,7 @@ $$
 <div class="drillbox" markdown>
 
 **연습문제 10.** <span class="diff hard" title="어려움"></span>
-연습문제 9 의 자료를 층화 대신 **회귀**로 조정해 보자. 교호작용 없이 $S$ 를 설명변수로 넣어
+연습문제 9 의 자료를 층화 대신 **회귀**로 조정해 보자. 교호작용(interaction) 없이 $S$ 를 설명변수로 넣어
 
 $$
 Y = a + b\,T + c\,S + u

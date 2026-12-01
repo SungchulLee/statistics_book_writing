@@ -764,7 +764,7 @@ $a = b = 1$(균등 사전분포)이면 어떻게 되는가?
     \text{Var}(\theta \mid \text{data}) \approx \frac{(a + k)(b + n - k)}{(a + b + n)^3} \approx \frac{\theta_0(1 - \theta_0)}{n}
     $$
 
-    여기서 $\theta_0$는 참 모수이다. 마지막 근사는 큰수의 법칙으로 $k/n \to \theta_0$ (거의 확실하게)이고 $a$, $b$ 가 고정되어 있어 $(a+k)/(a+b+n) \to \theta_0$, $(b+n-k)/(a+b+n) \to 1-\theta_0$ 이기 때문이다. 사후분산은 $O(1/n)$의 속도로 줄어들며, 이는 MLE의 표집분산(sampling variance)이 줄어드는 속도와 같다. 사후분포가 빈도주의 표준오차가 줄어드는 것과 같은 속도로 참값 주위에 집중된다는 뜻이다.
+    여기서 $\theta_0$는 참 모수이다. 마지막 근사는 큰수의 법칙(law of large numbers)으로 $k/n \to \theta_0$ (거의 확실하게)이고 $a$, $b$ 가 고정되어 있어 $(a+k)/(a+b+n) \to \theta_0$, $(b+n-k)/(a+b+n) \to 1-\theta_0$ 이기 때문이다. 사후분산은 $O(1/n)$의 속도로 줄어들며, 이는 MLE의 표집분산(sampling variance)이 줄어드는 속도와 같다. 사후분포가 빈도주의 표준오차가 줄어드는 것과 같은 속도로 참값 주위에 집중된다는 뜻이다.
 
 <div class="drillbox" markdown>
 

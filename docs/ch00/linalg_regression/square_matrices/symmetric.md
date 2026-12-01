@@ -144,7 +144,7 @@ $$
 \mathbf{A}^k = \mathbf{Q}\boldsymbol{\Lambda}^k\mathbf{Q}^\top, \quad f(\mathbf{A}) = \mathbf{Q}\operatorname{diag}\!\bigl(f(\lambda_1), \dots, f(\lambda_n)\bigr)\mathbf{Q}^\top
 $$
 
-이다. 특히 모든 $\lambda_i \ge 0$일 때 $\mathbf{A}^{1/2} = \mathbf{Q}\operatorname{diag}(\sqrt{\lambda_1}, \dots, \sqrt{\lambda_n})\mathbf{Q}^\top$가 유일한 대칭 양반정치 제곱근이다.
+이다. 특히 모든 $\lambda_i \ge 0$일 때 $\mathbf{A}^{1/2} = \mathbf{Q}\operatorname{diag}(\sqrt{\lambda_1}, \dots, \sqrt{\lambda_n})\mathbf{Q}^\top$가 유일한 대칭 양의 준정부호 제곱근이다.
 
 ### 레일리 몫
 
@@ -191,7 +191,7 @@ for a, b, c in ((3, 1, 2), (5, 2, -1), (1, 0, 4), (2, 3, 2)):
     print(f"{a:4d} {b:4d} {c:4d}  [{lo:9.6f}, {hi:9.6f}]  [{ev[0]:9.6f}, {ev[1]:9.6f}]")
 ```
 
-실행하면 다음이 나온다.
+출력:
 
 ```text
    a    b    c    판별식이 주는 범위       행렬 [[a,b],[b,c]] 의 고윳값
@@ -224,7 +224,7 @@ $$
 ## 4. 통계와의 연결 — 공분산행렬이 대칭인 까닭
 ### 공분산행렬
 
-확률벡터 $\mathbf{X} \in \mathbb{R}^p$에 대해 $\boldsymbol{\Sigma} = \mathbb{E}[(\mathbf{X} - \boldsymbol{\mu})(\mathbf{X} - \boldsymbol{\mu})^\top]$는 대칭이고 양반정치다. 그 스펙트럼 분해가 주성분 방향과 각 방향의 분산을 정의한다.
+확률벡터 $\mathbf{X} \in \mathbb{R}^p$에 대해 $\boldsymbol{\Sigma} = \mathbb{E}[(\mathbf{X} - \boldsymbol{\mu})(\mathbf{X} - \boldsymbol{\mu})^\top]$는 대칭이고 양의 준정부호다. 그 스펙트럼 분해가 주성분 방향과 각 방향의 분산을 정의한다.
 
 ### 정규방정식
 
@@ -453,7 +453,7 @@ $$
 <div class="drillbox" markdown>
 
 **연습문제 8.** <span class="diff hard" title="어려움"></span>
-모든 대칭 양반정치행렬 $\mathbf{A}$가 $\mathbf{A}^{1/2} \mathbf{A}^{1/2} = \mathbf{A}$를 만족하는 유일한 대칭 양반정치 제곱근 $\mathbf{A}^{1/2}$을 가짐을 보여라.
+모든 대칭 양의 준정부호 행렬 $\mathbf{A}$가 $\mathbf{A}^{1/2} \mathbf{A}^{1/2} = \mathbf{A}$를 만족하는 유일한 대칭 양의 준정부호 제곱근 $\mathbf{A}^{1/2}$을 가짐을 보여라.
 
 </div>
 
@@ -464,9 +464,9 @@ $$
     \mathbf{A}^{1/2} := \mathbf{Q}\operatorname{diag}(\sqrt{\lambda_1}, \dots, \sqrt{\lambda_n})\mathbf{Q}^\top
     $$
 
-    로 정의한다. 이것은 대칭이고(대칭 조각들의 곱 $\mathbf{Q}\mathbf{D}\mathbf{Q}^\top$) 양반정치다($\sqrt{\lambda_i} \ge 0$). 직접 확인하면 $\mathbf{A}^{1/2}\mathbf{A}^{1/2} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top = \mathbf{A}$이다.
+    로 정의한다. 이것은 대칭이고(대칭 조각들의 곱 $\mathbf{Q}\mathbf{D}\mathbf{Q}^\top$) 양의 준정부호다($\sqrt{\lambda_i} \ge 0$). 직접 확인하면 $\mathbf{A}^{1/2}\mathbf{A}^{1/2} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top = \mathbf{A}$이다.
 
-    **유일성:** $\mathbf{B}$가 $\mathbf{B}^2 = \mathbf{A}$인 대칭 양반정치행렬이라 하자. $\mu_i \ge 0$인 $\mathbf{M} = \operatorname{diag}(\mu_i)$로 $\mathbf{B} = \mathbf{Q}'\mathbf{M}\mathbf{Q}'^\top$와 같이 대각화한다. 그러면 $\mathbf{B}^2 = \mathbf{Q}'\mathbf{M}^2 \mathbf{Q}'^\top = \mathbf{A}$이므로, $\mathbf{B}\mathbf{q} = \mu\mathbf{q}$ 이면 $\mathbf{A}\mathbf{q} = \mathbf{B}^2\mathbf{q} = \mu^2\mathbf{q}$ 이다. 곧 $\mathbf{B}$ 의 고유벡터는 모두 $\mathbf{A}$ 의 고유벡터이고, 고윳값은 $\mu^2$ 이 된다. 이제 $\mathbf{A}$ 의 고윳값 $\lambda$ 의 고유공간 $E_\lambda$ 를 보자. $\mathbf{Q}'$ 의 열은 $\mathbb{R}^n$ 의 기저이고 각 열이 $\mathbf{A}$ 의 어떤 고유공간에 들어가므로, $E_\lambda$ 는 $\mu_i^2 = \lambda$ 인 열들이 펴는 공간이다. $\mu_i \ge 0$ 이므로 그런 열에서는 $\mu_i = \sqrt{\lambda}$ 하나뿐이고, 따라서 $\mathbf{B}$ 는 $E_\lambda$ 위에서 $\sqrt{\lambda}$ 배로 작용한다. $\mathbf{A}^{1/2}$ 도 $E_\lambda$ 위에서 $\sqrt{\lambda}$ 배이고 고유공간들이 $\mathbb{R}^n$ 을 채우므로 $\mathbf{B} = \mathbf{A}^{1/2}$ 이다. $\square$
+    **유일성:** $\mathbf{B}$가 $\mathbf{B}^2 = \mathbf{A}$인 대칭 양의 준정부호 행렬이라 하자. $\mu_i \ge 0$인 $\mathbf{M} = \operatorname{diag}(\mu_i)$로 $\mathbf{B} = \mathbf{Q}'\mathbf{M}\mathbf{Q}'^\top$와 같이 대각화한다. 그러면 $\mathbf{B}^2 = \mathbf{Q}'\mathbf{M}^2 \mathbf{Q}'^\top = \mathbf{A}$이므로, $\mathbf{B}\mathbf{q} = \mu\mathbf{q}$ 이면 $\mathbf{A}\mathbf{q} = \mathbf{B}^2\mathbf{q} = \mu^2\mathbf{q}$ 이다. 곧 $\mathbf{B}$ 의 고유벡터는 모두 $\mathbf{A}$ 의 고유벡터이고, 고윳값은 $\mu^2$ 이 된다. 이제 $\mathbf{A}$ 의 고윳값 $\lambda$ 의 고유공간 $E_\lambda$ 를 보자. $\mathbf{Q}'$ 의 열은 $\mathbb{R}^n$ 의 기저이고 각 열이 $\mathbf{A}$ 의 어떤 고유공간에 들어가므로, $E_\lambda$ 는 $\mu_i^2 = \lambda$ 인 열들이 펴는 공간이다. $\mu_i \ge 0$ 이므로 그런 열에서는 $\mu_i = \sqrt{\lambda}$ 하나뿐이고, 따라서 $\mathbf{B}$ 는 $E_\lambda$ 위에서 $\sqrt{\lambda}$ 배로 작용한다. $\mathbf{A}^{1/2}$ 도 $E_\lambda$ 위에서 $\sqrt{\lambda}$ 배이고 고유공간들이 $\mathbb{R}^n$ 을 채우므로 $\mathbf{B} = \mathbf{A}^{1/2}$ 이다. $\square$
 
     통계적 쓰임: **마할라노비스 백색화 변환** $\mathbf{Z} = \boldsymbol{\Sigma}^{-1/2}(\mathbf{X} - \boldsymbol{\mu})$는 $\boldsymbol{\Sigma}^{-1/2}$이 존재할 때 공분산이 단위행렬인 벡터를 만들어낸다.
 
@@ -558,7 +558,7 @@ $$
 
     **통계적 의미.** $\mathbf{y} \sim N(\mathbf{0}, \sigma^2\mathbf{I})$일 때 두 이차형식 $\mathbf{y}^\top\mathbf{A}\mathbf{y}$와 $\mathbf{y}^\top\mathbf{B}\mathbf{y}$가 **독립일 필요충분조건은 $\mathbf{A}\mathbf{B} = \mathbf{O}$**이다(크레이그 정리). 이때 $\mathbf{B}\mathbf{A} = (\mathbf{A}\mathbf{B})^\top = \mathbf{O}$ 이므로 두 행렬은 교환하고, 위의 결과에 따라 공통의 고유기저로 함께 대각화된다. 특히 $\mathbf{A}$, $\mathbf{B}$가 사영이면 $\mathbf{A}\mathbf{B} = \mathbf{O}$은 두 부분공간이 직교한다는 뜻이다.
 
-    분산분석(analysis of variance)에서 집단 간 제곱합과 집단 내 제곱합이 독립인 것이 바로 이 조건 덕분이고, 그래서 귀무가설 아래에서 두 카이제곱을 각자의 자유도로 나눈 비가 $F$ 분포를 따른다. **교환성과 직교성이 분포 이론의 독립성(independence)으로 번역되는 자리다.**
+    분산분석(analysis of variance)에서 집단 간 제곱합과 집단 내 제곱합이 독립인 것이 바로 이 조건 덕분이고, 그래서 귀무가설(null hypothesis) 아래에서 두 카이제곱을 각자의 자유도로 나눈 비가 $F$ 분포를 따른다. **교환성과 직교성이 분포 이론의 독립성(independence)으로 번역되는 자리다.**
 
 ---
 
@@ -566,4 +566,4 @@ $$
 
 대칭행렬은 실수 고윳값과 직교하는 고유벡터를 가지며 직교대각화 $\mathbf{A} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top$를 허용한다. 이 구조는 $\mathbf{A}$의 거듭제곱, 역행렬, 함수를 고윳값에 대한 스칼라 연산으로 환원한다. 공분산행렬, 그람 행렬, 사영행렬이 모두 대칭이므로, 스펙트럼 정리는 주성분분석과 이차형식과 회귀 이론의 일꾼이 된다.
 
-다음 쪽 **[양정치행렬](positive_definite.md)**로 넘어간다. 대칭행렬 가운데 이차형식이 언제나 **양수**인 것들이며, 양의 실수에 대응하는 행렬판이다. 공분산행렬이 가역이고 최소제곱해가 유일한 것이 모두 이 조건이다.
+다음 쪽 **[양의 정부호 행렬](positive_definite.md)**로 넘어간다. 대칭행렬 가운데 이차형식이 언제나 **양수**인 것들이며, 양의 실수에 대응하는 행렬판이다. 공분산행렬이 가역이고 최소제곱해가 유일한 것이 모두 이 조건이다.

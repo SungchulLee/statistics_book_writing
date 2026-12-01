@@ -646,7 +646,7 @@ $$
     (\mathbf X^\top \mathbf X + \lambda \mathbf I)\boldsymbol\beta = \mathbf X^\top \mathbf y
     $$
 
-    이고, $\lambda > 0$이면 $\mathbf X^\top \mathbf X + \lambda \mathbf I$가 항상 양정치라 역행렬이 존재한다. **$\mathbf X$가 완전공선이어도 능형은 답을 준다**는 것이 이 한 줄의 내용이다. 이계도함수가 $2(\mathbf X^\top\mathbf X + \lambda\mathbf I) \succ 0$이므로 이 정류점이 최소점이다.
+    이고, $\lambda > 0$이면 $\mathbf X^\top \mathbf X + \lambda \mathbf I$가 항상 양의 정부호라 역행렬이 존재한다. **$\mathbf X$가 완전공선이어도 능형은 답을 준다**는 것이 이 한 줄의 내용이다. 이계도함수가 $2(\mathbf X^\top\mathbf X + \lambda\mathbf I) \succ 0$이므로 이 정류점이 최소점이다.
 
     수축의 모양을 보려면 고유분해 $\mathbf X^\top \mathbf X = \mathbf V \mathbf D \mathbf V^\top$를 넣는다. $\mathbf D = \operatorname{diag}(d_1, \ldots, d_p)$이고 $\mathbf V$가 직교이므로
 
@@ -1389,7 +1389,7 @@ $$
 <div class="drillbox" markdown>
 
 **연습문제 10.** <span class="diff hard" title="어려움"></span>
-보기 2 는 VIF 로, 보기 7 은 고윳값과 조건수로 같은 자료를 진단했다. 두 진단이 얼마나 묶여 있는지 보자. 설명변수들의 표본상관행렬을 $\mathbf R$($p \times p$, 양정치), 그 고윳값을 $\mu_1 \ge \cdots \ge \mu_p > 0$이라 하고 모형에는 상수항이 있다고 한다.
+보기 2 는 VIF 로, 보기 7 은 고윳값과 조건수로 같은 자료를 진단했다. 두 진단이 얼마나 묶여 있는지 보자. 설명변수들의 표본상관행렬을 $\mathbf R$($p \times p$, 양의 정부호), 그 고윳값을 $\mu_1 \ge \cdots \ge \mu_p > 0$이라 하고 모형에는 상수항이 있다고 한다.
 
 **(1)** $\text{VIF}_j = (\mathbf R^{-1})_{jj}$임을 보이시오.
 

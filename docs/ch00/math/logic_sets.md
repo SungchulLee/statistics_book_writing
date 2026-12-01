@@ -61,7 +61,7 @@ $$
 
 오일러는 $1760$ 년부터 $1762$ 년까지 브란덴부르크–슈베트의 공주 프리데리케 샤를로테와 그 동생 루이제에게 $234$ 통의 편지를 썼다. 물리와 철학을 두루 다룬 이 편지들은 상트페테르부르크에서 $1768$ 년에 두 권으로 먼저 나왔고, 마지막 한 권은 $1774$ 년 프랑크푸르트에서 나왔다. 사진은 제 $2$ 권, 논리를 이야기하던 대목이다.
 
-네 칸이 이 쪽의 앞 두 절을 나누어 갖는다. 칸마다 머리에 이름표가 찍혀 있어 무엇이 어디인지 그림만 보고도 읽힌다 — 위 두 칸이 「Universelle」(전칭), 아래 두 칸이 「Particulière」(특칭), 왼쪽이 「Affirmative」(긍정), 오른쪽이 「Négative」(부정)이다.
+네 칸이 이 쪽의 앞 두 절을 나누어 갖는다. 칸마다 머리에 레이블이 찍혀 있어 무엇이 어디인지 그림만 보고도 읽힌다 — 위 두 칸이 「Universelle」(전칭), 아래 두 칸이 「Particulière」(특칭), 왼쪽이 「Affirmative」(긍정), 오른쪽이 「Négative」(부정)이다.
 
 - 「Tout $A$ est $B$」 — 원 $A$ 가 원 $B$ 안에 들어간다. 정의 2 의 $P \subseteq Q$ 다.
 - 「Nul $A$ n'est pas $B$」 — 두 원이 떨어져 나란히 놓인다. $P \cap Q = \varnothing$ 이다.
@@ -72,7 +72,7 @@ $$
 
 원으로 삼단논법을 따지는 일은 오일러 이전에도 있었지만, 이 편지가 워낙 널리 읽힌 탓에 그림에는 그의 이름이 붙어 **오일러 원**이라 불린다. 백 년쯤 뒤 영국의 **존 벤**($1834$–$1923$)이 이 방식을 고쳐, 일어날 수 있는 경우를 빠짐없이 그려 놓고 비어 있는 칸을 지워 나가는 그림을 $1880$ 년에 내놓았다. 정작 벤 자신은 그것을 여전히 「오일러의 원」이라 불렀다.
 
-_확인한 곳 — [MacTutor 「Leonhard Euler's letters to a German Princess」](https://mathshistory.st-andrews.ac.uk/Extras/Euler_letters/) · [Wikipedia 「Letters to a German Princess」](https://en.wikipedia.org/wiki/Letters_to_a_German_Princess) — $1760$–$1762$ 년에 쓴 $234$ 통이고, 앞의 두 권이 $1768$ 년 상트페테르부르크, 마지막 권이 $1774$ 년 프랑크푸르트에서 나왔다 · 표제와 네 칸의 이름표(Affirmative·Négative, Universelle·Particulière), 프랑스어 네 문구, 그리고 아래 두 칸이 같은 꼴로 겹친 두 원을 쓰면서 글자 $A$ 의 자리만 달리한다는 것은 사진에서 직접 읽었다 · 네 꼴이 제 $2$ 권의 논리 편지에 있다는 것은 [$1775$ 년판 제 $2$ 권 스캔](https://archive.org/details/bim_eighteenth-century_lettres-a-une-princesse-_euler-leonhard_1775_2)의 $95$–$97$ 쪽에서 확인했다(그 판은 본문에서 「Nul A n'est B」로 적고 도판에만 「pas」가 들어간다) · **쪽 번호는 적지 않았다** — 잘라 실은 이 도판에는 쪽 번호가 보이지 않고, [Commons 파일 쪽](https://commons.wikimedia.org/wiki/File:Euler_(1768)_E344_p._101.png)의 출처 줄이 $1768$ 년판 제 $2$ 권 $101$ 쪽이라 적고 있을 뿐이어서 원본 스캔으로 확인하지 못했다(archive.org 의 $1768$ 년 제 $2$ 권 스캔에는 논리 편지가 들어 있지 않고, Euler Archive 의 E$344$ 는 내려받기가 막힌다) · 벤이 $1880$ 년에 내놓으면서도 이 그림을 「Eulerian Circles」라 불렀다는 것은 [Wikipedia 「Venn diagram」](https://en.wikipedia.org/wiki/Venn_diagram)_
+_확인한 곳 — [MacTutor 「Leonhard Euler's letters to a German Princess」](https://mathshistory.st-andrews.ac.uk/Extras/Euler_letters/) · [Wikipedia 「Letters to a German Princess」](https://en.wikipedia.org/wiki/Letters_to_a_German_Princess) — $1760$–$1762$ 년에 쓴 $234$ 통이고, 앞의 두 권이 $1768$ 년 상트페테르부르크, 마지막 권이 $1774$ 년 프랑크푸르트에서 나왔다 · 표제와 네 칸의 레이블(Affirmative·Négative, Universelle·Particulière), 프랑스어 네 문구, 그리고 아래 두 칸이 같은 꼴로 겹친 두 원을 쓰면서 글자 $A$ 의 자리만 달리한다는 것은 사진에서 직접 읽었다 · 네 꼴이 제 $2$ 권의 논리 편지에 있다는 것은 [$1775$ 년판 제 $2$ 권 스캔](https://archive.org/details/bim_eighteenth-century_lettres-a-une-princesse-_euler-leonhard_1775_2)의 $95$–$97$ 쪽에서 확인했다(그 판은 본문에서 「Nul A n'est B」로 적고 도판에만 「pas」가 들어간다) · **쪽 번호는 적지 않았다** — 잘라 실은 이 도판에는 쪽 번호가 보이지 않고, [Commons 파일 쪽](https://commons.wikimedia.org/wiki/File:Euler_(1768)_E344_p._101.png)의 출처 줄이 $1768$ 년판 제 $2$ 권 $101$ 쪽이라 적고 있을 뿐이어서 원본 스캔으로 확인하지 못했다(archive.org 의 $1768$ 년 제 $2$ 권 스캔에는 논리 편지가 들어 있지 않고, Euler Archive 의 E$344$ 는 내려받기가 막힌다) · 벤이 $1880$ 년에 내놓으면서도 이 그림을 「Eulerian Circles」라 불렀다는 것은 [Wikipedia 「Venn diagram」](https://en.wikipedia.org/wiki/Venn_diagram)_
 
 </div>
 

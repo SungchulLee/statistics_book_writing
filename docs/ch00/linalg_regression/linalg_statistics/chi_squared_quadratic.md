@@ -566,7 +566,7 @@ $\mathbf{y} \sim N(\mathbf{X}\boldsymbol{\beta}, \sigma^2\mathbf{I}_n)$이라 �
 
     따라서 이 $H_0$ 아래에서 $F = (\mathrm{SSR}/p)/(\mathrm{SSE}/(n-p)) \sim F_{p, n-p}$이다.
 
-    **다만 이것은 통상의 "전체 F 검정"이 아니다.** 여기서 검정한 $H_0$은 절편까지 포함해 $\boldsymbol{\beta}$의 **모든** 성분이 0이라는 가설이다. 실무에서 회귀표에 찍히는 전체 F 검정은 절편은 남겨 두고 기울기만 0인지를 묻는 가설이므로, $\mathbf{H}$ 자리에 $\mathbf{H} - \tfrac{1}{n}\mathbf{J}$(절편만 있는 모형의 사영을 걷어낸 것)가 들어가 자유도가 $p$가 아니라 $p - 1$이 된다. 그래서 이 문제의 $\mathbf{y}^\top\mathbf{H}\mathbf{y}$ 는 원점 기준의 회귀제곱합이고, 이 책이 $\text{SST} = \text{SSR} + \text{SSE}$ 에서 쓰는 중심화한 SSR $= \mathbf{y}^\top(\mathbf{H} - \tfrac{1}{n}\mathbf{J})\mathbf{y}$ 와는 $n\bar{y}^2$ 만큼 다르다. 연습문제 4에서 중심화한 쪽을 다룬다.
+    **다만 이것은 통상의 "전체 F 검정"이 아니다.** 여기서 검정한 $H_0$은 절편까지 포함해 $\boldsymbol{\beta}$의 **모든** 성분이 0이라는 가설이다. 실무에서 회귀표에 찍히는 전체 F 검정은 절편은 남겨 두고 기울기만 0인지를 묻는 가설이므로, $\mathbf{H}$ 자리에 $\mathbf{H} - \tfrac{1}{n}\mathbf{J}$(절편만 있는 모형의 사영을 걷어낸 것)가 들어가 자유도가 $p$가 아니라 $p - 1$이 된다. 그래서 이 문제의 $\mathbf{y}^\top\mathbf{H}\mathbf{y}$ 는 원점 기준의 회귀제곱합이고, 이 책이 $\text{SST} = \text{SSR} + \text{SSE}$ 에서 쓰는 중심화한 [SSR](../../../glossary.md#ssr) $= \mathbf{y}^\top(\mathbf{H} - \tfrac{1}{n}\mathbf{J})\mathbf{y}$ 와는 $n\bar{y}^2$ 만큼 다르다. 연습문제 4에서 중심화한 쪽을 다룬다.
 
 ---
 

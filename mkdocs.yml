@@ -206,7 +206,7 @@ nav:
                 - 오염을 늘리면 어느 평균이 먼저 무너지는가: ch05/mean/robust_means.md
             - 5.13 분산의 추정:
                 - 소박한 분산추정량: ch05/variance/naive.md
-                - Bessel 수정: ch05/variance/bessels.md
+                - 베셀 수정: ch05/variance/bessels.md
                 - 분산추정량의 평균제곱오차: ch05/variance/mse_comparison.md
                 - 로버스트 분산추정량: ch05/variance/robust_variance.md
             - 5.14 정규성이 없을 때의 추정:
@@ -302,7 +302,7 @@ nav:
                 - 가족단위 오류율: ch09/multiple_testing/fwer.md
                 - 본페로니와 홀름 보정: ch09/multiple_testing/bonferroni_holm.md
             - 9.7 거짓발견율 ★:
-                - 거짓발견율 (Benjamini-Hochberg): ch09/multiple_testing/fdr.md
+                - 거짓발견율 (벤자미니–호크버그): ch09/multiple_testing/fdr.md
 
         - 10 분산분석:
             - 장 개요: ch10/index.md
@@ -725,7 +725,7 @@ nav:
                 - 대각합과 고윳값: ch00/linalg_regression/square_matrices/trace_eigenvalues.md
                 - 멱등행렬: ch00/linalg_regression/square_matrices/idempotent.md
                 - 대칭행렬: ch00/linalg_regression/square_matrices/symmetric.md
-                - 양정치행렬: ch00/linalg_regression/square_matrices/positive_definite.md
+                - 양의 정부호 행렬: ch00/linalg_regression/square_matrices/positive_definite.md
                 - 그람 행렬: ch00/linalg_regression/square_matrices/gram_matrices.md
                 - 사영행렬: ch00/linalg_regression/square_matrices/projection.md
                 - 직교사영행렬: ch00/linalg_regression/square_matrices/orthogonal_projection.md

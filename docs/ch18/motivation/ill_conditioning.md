@@ -8,7 +8,7 @@
 
 ## 1. 조건수
 
-행렬 $\mathbf{A}$의 **조건수**는 $\mathbf{A}\mathbf{x} = \mathbf{b}$의 해가 $\mathbf{b}$의 교란에 얼마나 민감한지를 정량화한다. $\mathbf{X}^\top\mathbf{X}$처럼 대칭 양반정치 행렬에서는
+행렬 $\mathbf{A}$의 **조건수**(condition number)는 $\mathbf{A}\mathbf{x} = \mathbf{b}$의 해가 $\mathbf{b}$의 교란에 얼마나 민감한지를 정량화한다. 이 쪽에서는 스펙트럼 노름으로 정의한다. 가역행렬이면 $\kappa(\mathbf{A}) = \lVert\mathbf{A}\rVert_2\,\lVert\mathbf{A}^{-1}\rVert_2 = \sigma_{\max}(\mathbf{A})/\sigma_{\min}(\mathbf{A})$($\sigma$ 는 특이값)이고, 특이행렬이면 $\kappa(\mathbf{A}) = \infty$ 로 둔다. $\mathbf{X}^\top\mathbf{X}$처럼 대칭 양의 준정부호 행렬에서는 특이값이 곧 고윳값이므로
 
 $$
 \kappa(\mathbf{X}^\top\mathbf{X}) = \frac{\lambda_{\max}(\mathbf{X}^\top\mathbf{X})}{\lambda_{\min}(\mathbf{X}^\top\mathbf{X})}
@@ -45,6 +45,8 @@ OLS 연립방정식 $(\mathbf{X}^\top\mathbf{X})\hat{\boldsymbol{\beta}} = \math
 $$
 \frac{\|\delta\hat{\boldsymbol{\beta}}\|}{\|\hat{\boldsymbol{\beta}}\|} \leq \kappa(\mathbf{X}^\top\mathbf{X})\,\frac{\|\delta(\mathbf{X}^\top\mathbf{y})\|}{\|\mathbf{X}^\top\mathbf{y}\|}
 $$
+
+두 걸음이면 나온다. $\mathbf{A} = \mathbf{X}^\top\mathbf{X}$, $\mathbf{g} = \mathbf{X}^\top\mathbf{y}$ 라 쓰면 $\delta\hat{\boldsymbol\beta} = \mathbf{A}^{-1}\delta\mathbf{g}$ 이므로 $\lVert\delta\hat{\boldsymbol\beta}\rVert \le \lVert\delta\mathbf{g}\rVert/\lambda_{\min}$ 이고, $\mathbf{g} = \mathbf{A}\hat{\boldsymbol\beta}$ 이므로 $\lVert\mathbf{g}\rVert \le \lambda_{\max}\lVert\hat{\boldsymbol\beta}\rVert$ 다. 앞의 부등식을 뒤의 부등식으로 나누면 위 식이다. 등호는 $\delta\mathbf{g}$ 가 최소 고윳값의 고유벡터, $\hat{\boldsymbol\beta}$ 가 최대 고윳값의 고유벡터 방향일 때 성립한다.
 
 즉 $\hat{\boldsymbol{\beta}}$의 상대오차가 교란의 상대크기 대비 최대 $\kappa(\mathbf{X}^\top\mathbf{X})$배까지 증폭될 수 있다. 조건수가 $10^6$이면 자료의 여섯째 소수점에 있는 교란이 계수 추정값의 첫째 자리를 바꿀 수 있다.
 
@@ -86,7 +88,7 @@ $$
 
 문제는 $\lambda$의 크기다. 파란 사각형($\lambda = 0.01$)은 바닥을 $0.001$에서 $0.011$로 열한 배 올려 조건수를 $7993$에서 $728$로 줄인다. 주황 마름모($\lambda = 1$)는 바닥을 $1.001$까지 올려 조건수를 $8.98$로 만든다. 무려 890배 감소다. **꼭대기 고윳값 $7.993$은 $\lambda = 1$을 더해도 $8.993$으로 거의 그대로**라는 점을 눈으로 확인하라. 정칙화가 잘 결정된 방향을 거의 건드리지 않는다는 말의 정확한 의미가 이것이다.
 
-오른쪽은 $\lambda$를 연속적으로 바꾸며 조건수를 추적한 것이다. 두 곡선 모두 왼쪽에서는 **평평하다.** $\rho = 0.999$ 곡선은 $\lambda < 0.001$ 구간에서 $7993$에 머물고, $\rho = 0.99$ 곡선은 $\lambda < 0.01$ 구간에서 $793$에 머문다. 세로 점선으로 표시한 각자의 $\lambda_{\min}$을 넘어서야 비로소 내려가기 시작한다. **$\lambda$가 $\lambda_{\min}$보다 훨씬 작으면 안정화는 거의 일어나지 않는다.** 이 쪽의 연습문제 3에서 $\lambda = 0.01$(그 자료의 $\lambda_{\min} = 0.016$보다 작다)이 거의 도움이 되지 않았던 것도 같은 사정이다.
+오른쪽은 $\lambda$를 연속적으로 바꾸며 조건수를 추적한 것이다. 두 곡선 모두 왼쪽에서는 **평평하다.** $\lambda$가 $\lambda_{\min}$의 $10$분의 $1$ 아래이면 조건수는 원래 값($\rho = 0.999$ 에서 $7993$, $\rho = 0.99$ 에서 $793$)의 $90\%$ 넘게 남는다. 세로 점선으로 표시한 각자의 $\lambda_{\min}$에서 조건수가 절반이 되고(연습문제 4), 그 위로 가야 가파르게 내려간다. **$\lambda$가 $\lambda_{\min}$보다 훨씬 작으면 안정화는 거의 일어나지 않는다.** 이 쪽의 연습문제 3에서 $\lambda = 0.01$(그 자료의 $\lambda_{\min} = 0.016$보다 작다)이 거의 도움이 되지 않았던 것도 같은 사정이다.
 
 두 곡선이 $\lambda \approx 0.3$ 부근부터 거의 겹친다는 점도 읽을 만하다. $\lambda \gg \lambda_{\min}$이면 조건수는 $(\lambda_{\max} + \lambda)/\lambda \approx \lambda_{\max}/\lambda$로, 원래 행렬이 얼마나 나빴는지와 무관해진다. 충분히 큰 $\lambda$ 앞에서는 모든 불량조건이 똑같아진다. 그러므로 **$\lambda$를 고를 때 기준으로 삼아야 할 척도는 $\lambda_{\min} = d_p^2$이지 $1.0$ 같은 기본값이 아니다.**
 
@@ -167,7 +169,7 @@ $$
 | 최소 고윳값 | 기계 엡실론 근처 | 수치적으로 특이 |
 | 설명변수 $j$의 VIF | $> 10$ | 그 변수가 선형종속에 관여 |
 
-분산팽창인자([VIF](../../glossary.md#vif))는 다중공선성(multicollinearity)에 관한 다음 절에서 자세히 다룬다.
+분산팽창인자([VIF](../../glossary.md#vif))는 다중공선성(multicollinearity)을 다루는 다음 쪽 [다중공선성과 정칙화](multicollinearity.md)에서 자세히 다룬다.
 
 ---
 
@@ -303,7 +305,13 @@ $$
 
     **세 가지를 읽어야 한다.**
 
-    **첫째, $\mathbf{y}$를 교란하는 것과 $\mathbf{X}^\top\mathbf{y}$를 교란하는 것은 전혀 다르다.** $\mathbf{y}$의 잡음이 $\mathbf{X}^\top$을 통과하면서 걸러진다. $\mathbf{X}^\top\delta\mathbf{y}$는 $\mathbf{X}$의 열공간 구조를 따르므로 불량조건 방향에 거의 놓이지 않는다. 그래서 증폭이 $4.8$배에 그친다.
+    **첫째, $\mathbf{y}$를 교란하는 것과 $\mathbf{X}^\top\mathbf{y}$를 교란하는 것은 전혀 다르다.** $\mathbf{y}$의 잡음이 $\mathbf{X}^\top$을 통과하면서 걸러진다. SVD $\mathbf{X} = \mathbf{U}\mathbf{D}\mathbf{V}^\top$ 로 쓰면 $\mathbf{X}^\top\delta\mathbf{y} = \mathbf{V}\mathbf{D}\mathbf{U}^\top\delta\mathbf{y}$ 이므로 $\mathbf{v}_j$ 방향 성분이 $d_j(\mathbf{u}_j^\top\delta\mathbf{y})$ 다. 불량조건 방향(작은 $d_j$)의 성분이 미리 $d_j$ 배로 깎이므로, $(\mathbf{X}^\top\mathbf{X})^{-1}$ 이 그 방향에 곱하는 $1/d_j^2$ 가운데 $1/d_j$ 만 남는다. 실제로 $\lVert\delta\hat{\boldsymbol\beta}\rVert \le \lVert\delta\mathbf{y}\rVert/d_p$ 와 $\lVert\hat{\mathbf{y}}\rVert = \lVert\mathbf{X}\hat{\boldsymbol\beta}\rVert \le d_1\lVert\hat{\boldsymbol\beta}\rVert$ 를 나누면
+    
+    $$
+    \frac{\lVert\delta\hat{\boldsymbol\beta}\rVert}{\lVert\hat{\boldsymbol\beta}\rVert} \le \kappa(\mathbf{X})\,\frac{\lVert\mathbf{y}\rVert}{\lVert\hat{\mathbf{y}}\rVert}\,\frac{\lVert\delta\mathbf{y}\rVert}{\lVert\mathbf{y}\rVert}, \qquad \kappa(\mathbf{X}) = \frac{d_1}{d_p} = \sqrt{\kappa(\mathbf{X}^\top\mathbf{X})} \approx 129
+    $$
+    
+    이다. 적합이 좋으면($\lVert\hat{\mathbf{y}}\rVert \approx \lVert\mathbf{y}\rVert$) $\mathbf{y}$ 교란의 증폭은 $16{,}602$ 가 아니라 $129$ 로 묶이고, 무작위 교란에서는 그보다도 훨씬 작은 $4.8$배에 그친다.
 
     이것이 실무에서 중요하다. **관측 잡음은 조건수가 예고하는 만큼 위험하지 않다.** 진짜 위험한 것은 $\mathbf{X}$ 자체의 오차와 $\mathbf{X}^\top\mathbf{X}$를 계산·저장하는 과정의 반올림이다. 그래서 수치 라이브러리는 $\mathbf{X}^\top\mathbf{X}$를 만들지 않고 QR 분해나 SVD로 직접 최소제곱을 푼다.
 
@@ -774,7 +782,7 @@ $$
     10000.0000        0.9490        1.0000
     ```
 
-    **조건수 기준은 처방이 아니다.** 조건수를 $10^4$로 딱 내리는 $\lambda$는 $0.0105$이고 그때 MSE는 $232.85 \to 120.99$로 절반이 된다. 그런데 MSE를 최소로 하는 $\lambda^\ast = 6.9695$에서는 MSE가 $0.0140$, 네 자리 줄어든다. **통계적으로 최적인 $\lambda$가 조건수 기준이 요구하는 값의 $664$배다.** 본문 6절 표를 "$\lambda$를 여기까지만 올려라"로 읽으면 크게 손해를 본다. 그 기준은 경보일 뿐이다. 그리고 $\lambda^\ast$에서도 조건수는 $38.97$까지 내려가 있으니, **MSE를 최적화하면 조건수는 알아서 따라 내려온다.** 거꾸로는 성립하지 않는다.
+    **조건수 기준은 처방이 아니다.** 조건수를 $10^4$로 딱 내리는 $\lambda$는 $0.0105$이고 그때 MSE는 $232.85 \to 120.99$로 절반이 된다. 그런데 MSE를 최소로 하는 $\lambda^\ast = 6.9695$에서는 MSE가 $0.0140$, 네 자리 줄어든다. **통계적으로 최적인 $\lambda$가 조건수 기준이 요구하는 값의 약 $660$배다.** 본문 6절 표를 "$\lambda$를 여기까지만 올려라"로 읽으면 크게 손해를 본다. 그 기준은 경보일 뿐이다. 그리고 $\lambda^\ast$에서도 조건수는 $38.97$까지 내려가 있으니, **MSE를 최적화하면 조건수는 알아서 따라 내려온다.** 거꾸로는 성립하지 않는다.
 
     유효 자유도 열을 같이 보라. $\lambda^\ast$에서 $1.0098$이다. 여덟 변수 중 사실상 하나만 남기는 것이 최적이고, $\rho = 0.999$짜리 자료에서 그것이 옳다.
 
@@ -803,7 +811,7 @@ $$
     \mathbf{X}^\top(\mathbf{X}\mathbf{X}^\top + \lambda\mathbf{I}) = \mathbf{X}^\top\mathbf{X}\mathbf{X}^\top + \lambda\mathbf{X}^\top = (\mathbf{X}^\top\mathbf{X}+\lambda\mathbf{I})\mathbf{X}^\top
     $$
 
-    $\lambda > 0$이면 $\mathbf{X}^\top\mathbf{X}+\lambda\mathbf{I}$($p\times p$)와 $\mathbf{X}\mathbf{X}^\top+\lambda\mathbf{I}$($n\times n$)가 모두 양정치라 역행렬이 있다. 왼쪽에 $(\mathbf{X}^\top\mathbf{X}+\lambda\mathbf{I})^{-1}$을, 오른쪽에 $(\mathbf{X}\mathbf{X}^\top+\lambda\mathbf{I})^{-1}$을 곱하면 주장한 등식이다. $\square$
+    $\lambda > 0$이면 $\mathbf{X}^\top\mathbf{X}+\lambda\mathbf{I}$($p\times p$)와 $\mathbf{X}\mathbf{X}^\top+\lambda\mathbf{I}$($n\times n$)가 모두 양의 정부호라 역행렬이 있다. 왼쪽에 $(\mathbf{X}^\top\mathbf{X}+\lambda\mathbf{I})^{-1}$을, 오른쪽에 $(\mathbf{X}\mathbf{X}^\top+\lambda\mathbf{I})^{-1}$을 곱하면 주장한 등식이다. $\square$
 
     실무적 이득이 둘이다. $p > n$이면 역행렬 크기가 $p \times p$에서 $n \times n$으로 줄고, 더 중요하게는 왼쪽 식이 $\lambda \downarrow 0$에서 $\kappa \to \infty$로 터지는 반면 오른쪽 식의 $\mathbf{X}\mathbf{X}^\top$은 완전계수(full rank) 행렬이라 안정하다. 아래 코드가 오른쪽 식을 쓰는 까닭이다.
 

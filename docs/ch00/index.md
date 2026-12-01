@@ -28,7 +28,7 @@
 - **[대각합과 고윳값](linalg_regression/square_matrices/trace_eigenvalues.md)** — 대각합은 고윳값의 합과 같다.
 - **[멱등행렬](linalg_regression/square_matrices/idempotent.md)** — 고윳값이 0 또는 1인 행렬, 사영의 토대.
 - **[대칭행렬](linalg_regression/square_matrices/symmetric.md)** — 스펙트럼 정리: 실수 고윳값과 직교 고유벡터.
-- **[양정치행렬](linalg_regression/square_matrices/positive_definite.md)** — 이차형식에 의한 특성화와 고윳값에 의한 특성화.
+- **[양의 정부호 행렬](linalg_regression/square_matrices/positive_definite.md)** — 이차형식에 의한 특성화와 고윳값에 의한 특성화.
 - **[그람 행렬](linalg_regression/square_matrices/gram_matrices.md)** — $\mathbf{X}^\top \mathbf{X}$의 성질과 최소제곱에서의 역할.
 - **[사영행렬](linalg_regression/square_matrices/projection.md)** — 치역과 영공간이 함께 사영을 정한다.
 - **[직교사영행렬](linalg_regression/square_matrices/orthogonal_projection.md)** — 모자 행렬과 회귀의 기하학.
@@ -56,5 +56,5 @@
 2. 수열, 극한, 점근 표기는 통계학의 수렴 정리들을 떠받치는 결정론적 틀을 제공한다.
 3. 선형대수 표기와 설계행렬 형식은 다변량 통계와 회귀의 언어이다.
 4. 파이썬, NumPy, pandas, Matplotlib은 이 책 전반에서 쓰는 계산 도구 모음을 이룬다.
-5. 특수한 행렬(멱등, 대칭, 양정치, 사영)은 회귀와 가설검정에서 직접적인 통계적 해석을 갖는다.
+5. 특수한 행렬(멱등, 대칭, 양의 정부호, 사영)은 회귀와 가설검정에서 직접적인 통계적 해석을 갖는다.
 6. 표준정규벡터의 이차형식이 그 행렬이 대칭 멱등일 때 카이제곱분포를 따른다는 사실이 행렬대수와 추론에 쓰이는 표집분포(sampling distribution)를 잇는다.

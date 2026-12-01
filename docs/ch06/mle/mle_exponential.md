@@ -156,7 +156,7 @@ $$
 E\!\left[\frac{1}{\bar{X}}\right] > \frac{1}{E[\bar{X}]} = \frac{1}{1/\lambda} = \lambda
 $$
 
-따라서 MLE는 평균적으로 $\lambda$를 과대추정한다. 다만 이 편향은 $n \to \infty$일 때 사라지며, 큰수의 법칙으로 $\bar X \to 1/\lambda$ 이고 $1/x$ 가 연속이므로 $\hat\lambda$ 는 일치추정량이다.
+따라서 MLE는 평균적으로 $\lambda$를 과대추정한다. 다만 이 편향은 $n \to \infty$일 때 사라지며, 큰수의 법칙(law of large numbers)으로 $\bar X \to 1/\lambda$ 이고 $1/x$ 가 연속이므로 $\hat\lambda$ 는 일치추정량(consistent estimator)이다.
 
 **피셔 정보량.** 관측값 하나당 피셔 정보량은
 
@@ -172,7 +172,7 @@ $$
 \sqrt n\,(\hat\lambda - \lambda) \xrightarrow{d} N\!\left(0,\ \frac{1}{I_1(\lambda)}\right) = N(0,\ \lambda^2)
 $$
 
-이고, 이것을 근사분산 $\operatorname{Var}(\hat{\lambda}) \approx 1/I_n(\lambda) = \lambda^2/n$ 으로 읽는다. 같은 결과를 델타 방법으로도 확인할 수 있다 — 중심극한정리로 $\sqrt n(\bar X - 1/\lambda) \xrightarrow{d} N(0, 1/\lambda^2)$ 이고 $g(x) = 1/x$ 의 도함수가 $g'(1/\lambda) = -\lambda^2 \ne 0$ 이므로 점근분산이 $\lambda^4 \cdot (1/\lambda^2) = \lambda^2$ 이다. 표준오차는 근사적으로 $\lambda / \sqrt{n}$ 이다. 이것은 **점근** 진술이다 — 유한표본의 정확한 분산은 $\operatorname{Var}(\hat\lambda) = n^2\lambda^2/\{(n-1)^2(n-2)\}$ ($n > 2$) 로 $\lambda^2/n$ 보다 크고, $n \le 2$ 이면 무한하다(「정리하며」 참고).
+이고, 이것을 근사분산 $\operatorname{Var}(\hat{\lambda}) \approx 1/I_n(\lambda) = \lambda^2/n$ 으로 읽는다. 같은 결과를 델타 방법으로도 확인할 수 있다 — 중심극한정리(central limit theorem)로 $\sqrt n(\bar X - 1/\lambda) \xrightarrow{d} N(0, 1/\lambda^2)$ 이고 $g(x) = 1/x$ 의 도함수가 $g'(1/\lambda) = -\lambda^2 \ne 0$ 이므로 점근분산이 $\lambda^4 \cdot (1/\lambda^2) = \lambda^2$ 이다. 표준오차는 근사적으로 $\lambda / \sqrt{n}$ 이다. 이것은 **점근** 진술이다 — 유한표본의 정확한 분산은 $\operatorname{Var}(\hat\lambda) = n^2\lambda^2/\{(n-1)^2(n-2)\}$ ($n > 2$) 로 $\lambda^2/n$ 보다 크고, $n \le 2$ 이면 무한하다(「정리하며」 참고).
 
 ---
 

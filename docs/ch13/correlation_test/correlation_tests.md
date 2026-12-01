@@ -1574,7 +1574,7 @@ $H_0:\rho=\rho_0$($\rho_0\neq0$) 검정과 $H_0:\rho=0$ 검정이 왜 다른 통
 <div class="drillbox" markdown>
 
 **연습문제 7.** <span class="diff hard" title="어려움"></span>
-$H_0:\rho=0$의 $t$ 검정은 **정규성을 요구하는가?** 여러 분포에서 제1종 오류를 확인하라.
+$H_0:\rho=0$의 $t$ 검정은 **정규성을 요구하는가?** 여러 분포에서 제1종 오류(type I error)를 확인하라.
 
 </div>
 
@@ -1629,7 +1629,7 @@ $H_0:\rho=0$의 $t$ 검정은 **정규성을 요구하는가?** 여러 분포에
 
     **코시의 작은 표본**($n=10$에서 0.077, $n=30$에서 0.064)이 가장 눈에 띄는 이탈이고, $n=100$이면 0.047로 회복된다.
 
-    **왜 로버스트한가.** $H_0:\rho=0$ **그리고 두 변수가 독립**이면, $Y$를 어떻게 뒤섞어도 분포가 같다. 즉 **교환가능성**(exchangeability)이 성립한다. 점근적으로는 한 줄이다. 두 분산이 유한하면 $r$ 은 $\frac1n\sum \tilde X_i \tilde Y_i/(\sigma_X\sigma_Y)$ 와 $o_p(n^{-1/2})$ 만큼만 다르고($\tilde X$, $\tilde Y$ 는 중심화한 변수), 독립이면 $\operatorname{Var}(\tilde X\tilde Y) = \sigma_X^2\sigma_Y^2$ 이므로 중심극한정리로 $\sqrt{n}\,r \xrightarrow{d} \mathcal N(0,1)$ 이다. 이 극한에 정규성은 들어가지 않는다. 코시는 분산이 유한하다는 조건을 어기므로 이 논증 밖에 있고, 작은 $n$ 에서 이탈이 가장 큰 것도 코시다.
+    **왜 로버스트한가.** $H_0:\rho=0$ **그리고 두 변수가 독립**이면, $Y$를 어떻게 뒤섞어도 분포가 같다. 즉 **교환가능성**(exchangeability)이 성립한다. 점근적으로는 한 줄이다. 두 분산이 유한하면 $r$ 은 $\frac1n\sum \tilde X_i \tilde Y_i/(\sigma_X\sigma_Y)$ 와 $o_p(n^{-1/2})$ 만큼만 다르고($\tilde X$, $\tilde Y$ 는 중심화한 변수), 독립이면 $\operatorname{Var}(\tilde X\tilde Y) = \sigma_X^2\sigma_Y^2$ 이므로 중심극한정리(central limit theorem)로 $\sqrt{n}\,r \xrightarrow{d} \mathcal N(0,1)$ 이다. 이 극한에 정규성은 들어가지 않는다. 코시는 분산이 유한하다는 조건을 어기므로 이 논증 밖에 있고, 작은 $n$ 에서 이탈이 가장 큰 것도 코시다.
 
     ```text
     독립 + H0 → (x_i, y_σ(i)) 의 분포가 모든 순열 σ 에서 동일
@@ -1976,7 +1976,7 @@ $H_0:\rho=0$의 $t$ 검정은 **정규성을 요구하는가?** 여러 분포에
 
     **오류율이 0.05에서 0.30까지 간다.**
 
-    **다만 코드가 찍은 「설계효과」 열 $1+(m-1)\rho_I$ 는 평균의 설계효과이고, 상관 검정의 것이 아니다.** $H_0$ 아래 $X \perp Y$ 이고 둘 다 분산이 $1$, 군집내상관이 각각 $\rho_X$, $\rho_Y$ 라 하자. 같은 군집의 서로 다른 두 관측 $i \ne j$ 에 대해 독립성으로 $\operatorname{Cov}(X_iY_i,\, X_jY_j) = E[X_iX_j]\,E[Y_iY_j] = \rho_X\rho_Y$ 이므로
+    **다만 코드가 찍은 「설계효과」 열 $1+(m-1)\rho_I$ 는 평균의 설계효과이고, 상관 검정의 것이 아니다.** $H_0$ 아래 $X \perp Y$ 이고 둘 다 분산이 $1$, 군집내상관이 각각 $\rho_X$, $\rho_Y$ 라 하자. 같은 군집의 서로 다른 두 관측 $i \ne j$ 에 대해 독립성(independence)으로 $\operatorname{Cov}(X_iY_i,\, X_jY_j) = E[X_iX_j]\,E[Y_iY_j] = \rho_X\rho_Y$ 이므로
 
     $$
     \operatorname{Var}\Big(\sum_{i=1}^{n} X_iY_i\Big) = n\big[1 + (m-1)\rho_X\rho_Y\big]

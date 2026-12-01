@@ -83,7 +83,7 @@ $$
 Z = \frac{S}{\sqrt{\frac{n(n-1)(2n+5)}{18}}}
 $$
 
-이다. $H_0$ 아래에서 $n \to \infty$ 이면 $Z \xrightarrow{d} \mathcal{N}(0, 1)$ 이다($\hat\tau = S/\binom{n}{2}$ 가 U 통계량이므로 U 통계량의 중심극한정리에서 나온다. 증명은 생략한다). 실무에서는 보통 $n$이 $10$을 넘으면 쓸 만하다고 본다.
+이다. $H_0$ 아래에서 $n \to \infty$ 이면 $Z \xrightarrow{d} \mathcal{N}(0, 1)$ 이다($\hat\tau = S/\binom{n}{2}$ 가 U 통계량이므로 U 통계량의 중심극한정리(central limit theorem)에서 나온다. 증명은 생략한다). 실무에서는 보통 $n$이 $10$을 넘으면 쓸 만하다고 본다.
 
 ### 동점 보정 — 분산을 깎는다
 

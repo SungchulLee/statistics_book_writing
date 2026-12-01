@@ -18,7 +18,7 @@
 
 ### 정의 1. 표본분산의 표준오차 { .dfn }
 
-**$S^2$의 표준오차**(standard error, SE)는 그 표집분포의 표준편차이다.
+**$S^2$의 표준오차**(standard error, [SE](../../glossary.md#se))는 그 표집분포의 표준편차이다.
 
 $$
 \text{SE}(S^2) = \sqrt{\text{Var}(S^2)}

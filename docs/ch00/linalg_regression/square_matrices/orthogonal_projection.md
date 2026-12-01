@@ -147,7 +147,7 @@ print("남는 벡터  =", [round(v, 4) for v in res])
 print("수직 확인  =", round(dot(res, a), 12) + 0, round(dot(res, b), 12) + 0)
 ```
 
-실행하면 다음이 나온다.
+출력:
 
 ```text
 s, t      = 1.1667 1.5

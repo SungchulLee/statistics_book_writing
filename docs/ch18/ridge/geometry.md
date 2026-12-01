@@ -14,7 +14,7 @@ $$
 \text{SSE}(\boldsymbol{\beta}) = \|\mathbf{y} - \mathbf{X}\boldsymbol{\beta}\|^2
 $$
 
-이다. 이는 $\boldsymbol{\beta}$의 볼록 이차함수이며 그 등위집합([SSE](../../glossary.md#sse)가 일정한 등고선)은 [OLS](../../glossary.md#ols) 추정값 $\hat{\boldsymbol{\beta}}_{\text{OLS}}$를 중심으로 하는 **타원**이다. 타원의 모양과 방향은 $\mathbf{X}^\top\mathbf{X}$의 고유구조가 결정한다.
+이다. 이는 $\boldsymbol{\beta}$의 볼록 이차함수이며, $\mathbf{X}^\top\mathbf{X}$ 가 양의 정부호이면(곧 $\mathbf{X}$ 가 열계수 $p$ 이면) $\text{SSE}(\boldsymbol{\beta}) = \text{SSE}(\hat{\boldsymbol{\beta}}_{\text{OLS}}) + (\boldsymbol{\beta} - \hat{\boldsymbol{\beta}}_{\text{OLS}})^\top\mathbf{X}^\top\mathbf{X}(\boldsymbol{\beta} - \hat{\boldsymbol{\beta}}_{\text{OLS}})$ 로 쓸 수 있으므로 그 등위집합([SSE](../../glossary.md#sse)가 일정한 등고선)은 [OLS](../../glossary.md#ols) 추정값 $\hat{\boldsymbol{\beta}}_{\text{OLS}}$를 중심으로 하는 **타원**이다. 타원의 모양과 방향은 $\mathbf{X}^\top\mathbf{X}$의 고유구조가 결정한다.
 
 - 타원의 축은 $\mathbf{X}^\top\mathbf{X}$의 고유벡터와 정렬된다.
 - 축의 길이는 고윳값의 제곱근에 반비례한다.
@@ -40,7 +40,7 @@ $$
 
 ## 3. 접점으로서의 능형 해
 
-능형 추정값은 L2 공 안(또는 경계 위)에서 SSE를 최소화하는 점이다. 기하적으로는 중심 $\hat{\boldsymbol{\beta}}_{\text{OLS}}$에서 SSE 타원을 줄여 나가다가 공에 처음 닿는 점이 $\hat{\boldsymbol{\beta}}_{\text{ridge}}$다.
+능형 추정값은 L2 공 안(또는 경계 위)에서 SSE를 최소화하는 점이다. 기하적으로는 $\hat{\boldsymbol{\beta}}_{\text{OLS}}$가 공 밖에 있을 때, 중심 $\hat{\boldsymbol{\beta}}_{\text{OLS}}$에서 SSE 값을 키워 가며 타원을 넓혀 나가다가 공에 처음 닿는 점이 $\hat{\boldsymbol{\beta}}_{\text{ridge}}$다.
 
 이 접점에서 [KKT](../../glossary.md#kkt) 조건은
 
@@ -58,7 +58,7 @@ SSE의 기울기(OLS 중심에서 바깥을 향한다)가 제약의 기울기(�
 
 ![SSE 타원이 두 크기의 L2 공에 접하는 점과 원점까지 이어지는 능형 자취](./img/ridge_tangency.png)
 
-상관 $0.9$인 설명변수 두 개, $n = 50$인 자료에서 실제로 그린 그림이다. 파란 별이 OLS 해 $(1.204,\ 0.832)$이고, 회색 타원은 그 둘레의 SSE 등고선이다. 등고선이 오른쪽 위에서 왼쪽 아래로 길게 누운 것은 두 설명변수가 상관되어 있기 때문이다. **그 긴 방향이 자료가 결정하지 못한 방향이다.**
+상관 $0.9$인 설명변수 두 개, $n = 50$인 자료에서 실제로 그린 그림이다. 파란 별이 OLS 해 $(1.204,\ 0.832)$이고, 회색 타원은 그 둘레의 SSE 등고선이다. 등고선이 왼쪽 위에서 오른쪽 아래로, 곧 $(1, -1)$ 방향으로 길게 누운 것은 두 설명변수가 양의 상관을 갖기 때문이다($\mathbf{X}^\top\mathbf{X}$ 의 큰 고윳값의 고유벡터가 $(1, 1)$ 방향이라 그쪽 축이 짧다). **그 긴 방향이 자료가 결정하지 못한 방향이다.**
 
 예산 $t$를 정하면 점선 원이 하나 그려진다. 주황 원($\sqrt{t} = 1.131$)에서 시작해 보자. OLS 해는 이 원 밖에 있으므로 쓸 수 없고, 원 안에서 SSE를 가장 작게 만드는 점을 찾아야 한다. 그 점이 주황 타원과 주황 원이 만나는 곳, $(0.815,\ 0.784)$다. 이 타원보다 작은 타원은 원과 만나지 못하고, 큰 타원은 원과 두 점에서 만나 최소가 아니다. **딱 한 점에서 스치는 타원**이 정답이라는 것이 접점 조건의 내용이다. 이 $t$에 대응하는 벌점은 $\lambda = 20$이다.
 
@@ -112,6 +112,8 @@ print("    h        날것 |beta|-1     접선만 |beta|-1")
 for h in (0.2, 0.1, 0.05, 0.025):
     print(f"{h:7.4f}     {norm_after(h, False) - 1:+.8f}      {norm_after(h, True) - 1:+.8f}")
 ```
+
+출력:
 
 ```text
     h        날것 |beta|-1     접선만 |beta|-1
@@ -267,7 +269,7 @@ $t$가 커지면($\lambda$가 작아지면) 제약이 느슨해지고 가능영�
 
     비가 $0.6910 \to 0.9620 \to 1.0182$로 **커지고 1 을 넘어간다**. 처음에는 $\hat\beta_1$이 더 컸는데 $\lambda = 120$에서는 $\hat\beta_2$가 더 크다. 자취는 직선이 아니다. $\lambda = 20$에서 $\beta_1$은 32.3% 줄었는데 $\beta_2$는 5.8%만 줄었다는 것도 같은 사실의 다른 표현이다.
 
-    **(나)** $\mathbf{A} = \mathbf{X}^\top\mathbf{X}$가 양정치(positive definite)일 때
+    **(나)** $\mathbf{A} = \mathbf{X}^\top\mathbf{X}$가 양의 정부호(positive definite)일 때
 
     $$
     \hat{\boldsymbol{\beta}}(\lambda) = (\mathbf{A} + \lambda\mathbf{I})^{-1}\mathbf{X}^\top\mathbf{y} = (\mathbf{A} + \lambda\mathbf{I})^{-1}\mathbf{A}\,\hat{\boldsymbol{\beta}}_{\text{OLS}}
@@ -414,7 +416,7 @@ $t$가 커지면($\lambda$가 작아지면) 제약이 느슨해지고 가능영�
 
     이다. 따라서 $\hat{\boldsymbol{\beta}}(\lambda) \approx \mathbf{X}^\top\mathbf{y}/\lambda$이고, 자취는 $\mathbf{X}^\top\mathbf{y}$ 방향을 따라 원점으로 들어온다. $\square$
 
-    **(나)** $\mathbf{X}^\top\mathbf{y} = \sum_j d_j(\mathbf{u}_j^\top\mathbf{y})\mathbf{v}_j$이고 $\alpha_j = \mathbf{v}_j^\top\hat{\boldsymbol{\beta}}_{\text{OLS}} = (\mathbf{u}_j^\top\mathbf{y})/d_j$이므로 $d_j(\mathbf{u}_j^\top\mathbf{y}) = d_j^2\alpha_j$다. 즉 극한 방향은 OLS 좌표를 $d_j^2$으로 **가중한** 벡터다. $d_1^2$이 가장 크므로($\alpha_1 \neq 0$인 한) 이 가중은 **첫 주성분 방향을 끝까지 살려 둔다**. 작은 고윳값 방향은 $d_j^2/d_1^2$ 배로 눌려 먼저 사라진다.
+    **(나)** $\mathbf{X}^\top\mathbf{y} = \sum_j d_j(\mathbf{u}_j^\top\mathbf{y})\mathbf{v}_j$이고 $\alpha_j = \mathbf{v}_j^\top\hat{\boldsymbol{\beta}}_{\text{OLS}} = (\mathbf{u}_j^\top\mathbf{y})/d_j$이므로 $d_j(\mathbf{u}_j^\top\mathbf{y}) = d_j^2\alpha_j$다. 즉 극한 방향은 OLS 좌표를 $d_j^2$으로 **가중한** 벡터다. $d_1^2$이 가장 크므로($\alpha_1 \neq 0$인 한) 이 가중은 **첫 주성분 방향에 가장 큰 무게를 준다**. 작은 고윳값 방향의 성분은 OLS 에서의 몫에 비해 $d_j^2/d_1^2$ 배로 눌린 채 원점에 들어온다.
 
     **(다)** $\mathbf{X}^\top\mathbf{y} = (1,\ 0.9)^\top$이므로 극한 방향의 기울기는 $0.9$다. 반면 $\hat{\boldsymbol{\beta}}_{\text{OLS}} = (1,0)^\top$의 기울기는 $0$이다. 실제로 연습문제 5 의 닫힌 꼴에서
 

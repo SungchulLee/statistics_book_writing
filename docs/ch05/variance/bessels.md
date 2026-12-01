@@ -96,7 +96,7 @@ $$\text{MSE}(S^2) = \operatorname{Var}(S^2) = \frac{2\sigma^4}{n-1} \quad \text{
 
 ### 일치성
 
-분산이 유한하면 정규가 아니어도 $S^2$은 $\sigma^2$에 대해 일치한다. $S^2 = \frac{n}{n-1}\left(\frac1n\sum_i X_i^2 - \bar X^2\right)$ 에서 큰수의 법칙으로 $\frac1n\sum_i X_i^2 \xrightarrow{p} \sigma^2+\mu^2$, $\bar X \xrightarrow{p} \mu$ 이고, 연속사상정리로 아래가 따라 나온다.
+분산이 유한하면 정규가 아니어도 $S^2$은 $\sigma^2$에 대해 일치한다. $S^2 = \frac{n}{n-1}\left(\frac1n\sum_i X_i^2 - \bar X^2\right)$ 에서 큰수의 법칙(law of large numbers)으로 $\frac1n\sum_i X_i^2 \xrightarrow{p} \sigma^2+\mu^2$, $\bar X \xrightarrow{p} \mu$ 이고, 연속사상정리로 아래가 따라 나온다.
 
 $$S^2 \xrightarrow{p} \sigma^2 \quad (n \to \infty)$$
 

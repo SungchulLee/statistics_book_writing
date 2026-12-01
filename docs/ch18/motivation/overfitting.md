@@ -22,7 +22,7 @@ $$
 \text{Err}_{\text{test}} = E\bigl[(y_0 - \hat{f}(x_0))^2\bigr]
 $$
 
-모형 복잡도가 커지면 훈련오차는 단조감소한다. 관측된 자료에 맞출 자유도가 늘어나기 때문이다. 반면 검정오차는 특징적인 **U자 곡선**을 그린다. 모형이 진짜 신호를 포착하는 동안 감소하다가, 잡음을 맞추기 시작하면 증가한다.
+모형들이 서로 포함 관계에 있고(낮은 차수의 다항식이 높은 차수의 특수한 경우이듯) 각각을 최소제곱으로 맞추면, 복잡도가 커질 때 훈련오차는 늘지 않는다. 큰 모형의 최소화 범위가 작은 모형의 해를 포함하므로 관측된 자료에 맞출 자유도만 늘어나기 때문이다. 반면 검정오차는 특징적인 **U자 곡선**을 그린다. 모형이 진짜 신호를 포착하는 동안 감소하다가, 잡음을 맞추기 시작하면 증가한다.
 
 $\text{Err}_{\text{test}} - \text{Err}_{\text{train}}$의 격차는 모형 복잡도와 함께 커진다. 정칙화는 모형을 제약하여 이 격차를 통제하고 검정오차를 최솟값 근처에 유지한다.
 
@@ -52,7 +52,7 @@ for n in (1, 3, 9):
     print(f"{n:3d} {inside:16.3f} {out:22.1f}")
 ```
 
-실행하면 다음이 나온다.
+출력:
 
 ```text
 차수   자료 안 최대오차   x=10 에서의 값(참값 50)
@@ -63,7 +63,7 @@ for n in (1, 3, 9):
 
 $9$ 차는 열 점을 **오차 $0$** 으로 지난다. 훈련오차만 보면 흠잡을 데가 없다. 그런데 자료 바깥으로 **한 칸** 나가자 $50$ 이어야 할 값이 $706$ 이 된다 — 열네 배다. $1$ 차는 자료 안에서 $1.064$ 만큼 어긋나지만 바깥에서는 소수 첫째 자리까지 참값과 같은 $50.0$ 을 내놓는다. **훈련오차와 검정오차가 정반대로 움직였다** — 위 문단이 말한 U자 곡선의 오른쪽 가지다.
 
-까닭은 양 끝을 최고차항이 정한다는 그 한 줄이다. $9$ 차로 맞춘 식의 $x^{9}$ 항은 변동 열 개를 모두 지나가게 하려고 생긴 것인데, 자료 안에서는 다른 항들과 맞물려 눌려 있다가 **$x$ 가 자료 범위를 벗어나는 순간 혼자 남는다.** 다음 절의 말로 하면 $9$ 차의 **편향은 $0$ 이고 분산이 터진 것**이다(직선은 $9$ 차 다항식에 포함되므로 $9$ 차 적합도(goodness of fit) 불편이다). $1$ 차는 참 모형이 직선이므로 편향도 $0$ 이고 분산은 작다. 그 둘의 합이 가장 작은 자리가 여기서는 $1$ 차 쪽이다.
+까닭은 양 끝을 최고차항이 정한다는 그 한 줄이다. $9$ 차로 맞춘 식의 $x^{9}$ 항은 변동 열 개를 모두 지나가게 하려고 생긴 것인데, 자료 안에서는 다른 항들과 맞물려 눌려 있다가 **$x$ 가 자료 범위를 벗어나는 순간 혼자 남는다.** 다음 절의 말로 하면 $9$ 차의 **편향은 $0$ 이고 분산이 터진 것**이다(직선은 $9$ 차 다항식에 포함되므로 $9$ 차로 맞춘 것도 불편이다). $1$ 차는 참 모형이 직선이므로 편향도 $0$ 이고 분산은 작다. 그 둘의 합이 가장 작은 자리가 여기서는 $1$ 차 쪽이다.
 
 그래서 자료를 맞추는 쪽에서는 차수를 올리는 대신 **자료의 일부를 일부러 떼어 놓고** 거기서 재어 본다. 안에서 재면 차수가 높을수록 좋아 보이지만, 떼어 둔 자료에서 재면 어느 차수부터 나빠지는지가 보인다. 다만 이것도 떼어 둔 자료가 **같은 범위 안**에 있을 때의 이야기다. 정말로 자료 밖을 묻는 일 — 내일을 묻는 일 — 에 대해서는 이 경고 말고는 기댈 것이 없다.
 
@@ -73,11 +73,13 @@ $9$ 차는 열 점을 **오차 $0$** 으로 지난다. 훈련오차만 보면 �
 
 ## 2. 편향–분산 분해
 
-고정된 입력 $x_0$에서의 검정오차는 근본적인 분해를 갖는다. 참 자료생성과정을 $y = f(x) + \varepsilon$이라 하고 $\varepsilon$의 평균은 0, 분산은 $\sigma^2$이라 하자. 아래 기댓값은 크기 $n$인 훈련집합 전체에 대한 것이다.
+고정된 입력 $x_0$에서의 검정오차는 근본적인 분해를 갖는다. 참 자료생성과정을 $y = f(x) + \varepsilon$이라 하고 $\varepsilon$의 평균은 0, 분산은 $\sigma^2$이라 하자. 새 관측은 $y_0 = f(x_0) + \varepsilon_0$이고 $\varepsilon_0$은 훈련집합과 독립이다. 아래 기댓값은 크기 $n$인 훈련집합과 $\varepsilon_0$ 전체에 대한 것이다.
 
 $$
 E\bigl[(y_0 - \hat{f}(x_0))^2\bigr] = \underbrace{\bigl(f(x_0) - E[\hat{f}(x_0)]\bigr)^2}_{\text{편향}^2} + \underbrace{E\bigl[(\hat{f}(x_0) - E[\hat{f}(x_0)])^2\bigr]}_{\text{분산}} + \sigma^2
 $$
+
+증명은 한 줄이다. $y_0 - \hat{f}(x_0) = \varepsilon_0 + \bigl(f(x_0) - E[\hat{f}(x_0)]\bigr) + \bigl(E[\hat{f}(x_0)] - \hat{f}(x_0)\bigr)$로 쪼개 제곱하고 기댓값을 취하면, $\varepsilon_0$이 훈련집합과 독립이고 평균이 0이며 $E\bigl[\hat{f}(x_0) - E[\hat{f}(x_0)]\bigr] = 0$이므로 교차항이 모두 사라진다.
 
 각 항의 해석은 분명하다.
 
@@ -97,10 +99,10 @@ $$
 OLS의 편향은 0이지만(불편이다) 분산은
 
 $$
-\text{Var}(\hat{\boldsymbol{\beta}}_{\text{OLS}}) = \sigma^2 (\mathbf{X}^\top\mathbf{X})^{-1}
+\operatorname{Var}(\hat{\boldsymbol{\beta}}_{\text{OLS}}) = \sigma^2 (\mathbf{X}^\top\mathbf{X})^{-1}
 $$
 
-이다. $p$가 $n$에 비해 크거나 $\mathbf{X}$의 열이 거의 선형종속이면 $\mathbf{X}^\top\mathbf{X}$의 작은 고윳값이 $0$ 에 가까워지고 $(\mathbf{X}^\top\mathbf{X})^{-1}$의 고윳값이 커진다. 이는 모든 계수 추정값의 분산을 부풀린다.
+이다. $p$가 $n$에 가깝거나 $\mathbf{X}$의 열이 거의 선형종속이면 $\mathbf{X}^\top\mathbf{X}$의 작은 고윳값이 $0$ 에 가까워지고 $(\mathbf{X}^\top\mathbf{X})^{-1}$의 고윳값이 커진다. 이는 모든 계수 추정값의 분산을 부풀린다.
 
 OLS의 기대 표본내 예측오차는 다음처럼 쓸 수 있다.
 
@@ -114,7 +116,9 @@ $$
 E\bigl[\text{Err}_{\text{test}}\bigr] = \sigma^2\Bigl(1 + \frac{p}{n}\Bigr)
 $$
 
-이다. 두 양의 격차는 $2\sigma^2 p/n$으로 모수 개수에 선형으로 커진다. $p$가 $n$에 가까워지면 훈련오차는 0으로 가는데 이 검정오차는 잡음 바닥의 두 배인 $2\sigma^2$까지 오르고, 새 $x_0$에서 재는 표본외 검정오차는 발산한다(아래 쪽지).
+이다. 두 식은 참 모형이 $\mathbf{y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon}$, $E\boldsymbol{\varepsilon} = \mathbf{0}$, $\operatorname{Var}(\boldsymbol{\varepsilon}) = \sigma^2\mathbf{I}_n$이고 $\mathbf{X}$의 열 계수가 $p$일 때 정확히 성립한다. 모자행렬 $\mathbf{H} = \mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top$은 계수 $p$인 사영행렬이므로 $\operatorname{tr}\mathbf{H} = p$이고, 잔차가 $(\mathbf{I}-\mathbf{H})\boldsymbol{\varepsilon}$이므로 $E\|(\mathbf{I}-\mathbf{H})\boldsymbol{\varepsilon}\|^2 = \sigma^2\operatorname{tr}(\mathbf{I}-\mathbf{H}) = \sigma^2(n-p)$다. 새 반응 $\mathbf{y}^* = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon}^*$($\boldsymbol{\varepsilon}^*$는 $\boldsymbol{\varepsilon}$과 독립)에 대해서는 $\mathbf{y}^* - \mathbf{H}\mathbf{y} = \boldsymbol{\varepsilon}^* - \mathbf{H}\boldsymbol{\varepsilon}$이므로 $E\|\mathbf{y}^* - \mathbf{H}\mathbf{y}\|^2 = n\sigma^2 + \sigma^2\operatorname{tr}\mathbf{H} = \sigma^2(n+p)$다. 둘을 $n$으로 나누면 위의 두 식이다.
+
+두 양의 격차는 $2\sigma^2 p/n$으로 모수 개수에 선형으로 커진다. $p$가 $n$에 가까워지면 훈련오차는 0으로 가는데 이 검정오차는 잡음 바닥의 두 배인 $2\sigma^2$까지 오르고, 새 $x_0$에서 재는 표본외 검정오차는 발산한다(아래 쪽지).
 
 !!! note "이 두 공식이 말하는 '검정오차'의 범위"
     위 $\text{Err}_{\text{test}}$는 **같은 설계행렬 $\mathbf{X}$에서 새로운 $\mathbf{y}$를 관측할 때**의 표본내 예측오차다. 새로운 $x_0$까지 무작위로 뽑는 완전한 표본외 오차는 이보다 크며 $\mathbf{X}$의 분포에 의존한다.
@@ -177,13 +181,13 @@ $$
 \hat{\boldsymbol{\beta}}_{\text{reg}} = \arg\min_{\boldsymbol{\beta}} \left\{\|\mathbf{y} - \mathbf{X}\boldsymbol{\beta}\|^2 + \lambda\, P(\boldsymbol{\beta})\right\}
 $$
 
-벌점 $\lambda\, P(\boldsymbol{\beta})$는 계수를 0 쪽으로 축소하여 의도적으로 편향을 들여온다. 그 대가로 분산을 줄이며, 그 감소폭이 클 때가 많다. 정칙화 추정량의 전체 [MSE](../../glossary.md#mse)는
+벌점 $\lambda\, P(\boldsymbol{\beta})$는 계수를 0 쪽으로 축소하여 의도적으로 편향을 들여온다. 그 대가로 분산을 줄이며, 그 감소폭이 클 때가 많다. 정칙화 추정량의 전체 [MSE](../../glossary.md#mse)는 벡터에 대해
 
 $$
-\text{MSE}(\hat{\boldsymbol{\beta}}_{\text{reg}}) = \text{Bias}^2(\hat{\boldsymbol{\beta}}_{\text{reg}}) + \text{Var}(\hat{\boldsymbol{\beta}}_{\text{reg}})
+\text{MSE}(\hat{\boldsymbol{\beta}}_{\text{reg}}) = E\|\hat{\boldsymbol{\beta}}_{\text{reg}} - \boldsymbol{\beta}\|^2 = \bigl\|E[\hat{\boldsymbol{\beta}}_{\text{reg}}] - \boldsymbol{\beta}\bigr\|^2 + \operatorname{tr}\operatorname{Var}(\hat{\boldsymbol{\beta}}_{\text{reg}})
 $$
 
-로 쓸 수 있다. **모든** $\boldsymbol{\beta}$에 대해, 능형 추정량의 MSE가 OLS보다 작아지는 $\lambda > 0$이 존재한다. 이것이 능형회귀(ridge regression)에 대한 호얼–케너드 존재정리이며, 다른 벌점에 대해서도 유사한 결과가 성립한다.
+로 쓸 수 있다(편향 벡터의 노름 제곱과 공분산행렬의 대각합). **모든** $\boldsymbol{\beta}$에 대해, 능형 추정량의 MSE가 OLS보다 작아지는 $\lambda > 0$이 존재한다. 그 $\lambda$의 범위는 $\boldsymbol{\beta}$와 $\sigma^2$에 의존하므로 미리 알 수는 없다. 이것이 능형회귀(ridge regression)에 대한 호얼–케너드 존재정리이며(직교설계에서의 증명은 연습문제 4), 다른 벌점에 대해서도 유사한 결과가 성립한다.
 
 ![복잡도를 늘릴 때 훈련오차와 검정오차가 갈라지는 모습과, 능형 벌점을 키울 때 편향의 제곱과 분산이 트레이드오프를 이루는 모습](./img/train_test_gap.png)
 
@@ -193,7 +197,7 @@ $$
 
 오른쪽은 같은 이야기를 벌점 쪽에서 본 것이다. $n = 40$, $p = 8$, 설명변수 상관 $\rho = 0.9$, 참 계수 $\boldsymbol{\beta} = 2 \cdot \mathbf{1}_8$에서 능형 추정량의 $E\|\hat{\boldsymbol{\beta}} - \boldsymbol{\beta}\|^2$을 편향의 제곱과 분산으로 쪼갰다. $\lambda$가 작을 때 편향의 제곱은 $0.008$로 사실상 0이지만 분산이 $2.33$이다. 오차가 거의 전부 분산이다. $\lambda$를 키우면 주황 곡선(편향의 제곱)이 올라가고 파랑 곡선(분산)이 내려가는데, **올라가는 속도보다 내려가는 속도가 훨씬 빠른 구간**이 존재한다. 그래서 보라색 총 MSE가 아래로 꺾인다.
 
-최적점은 $\lambda = 16$에서 MSE $0.22$이며, 회색 점선으로 표시한 OLS의 $2.35$보다 **10배 작다.** 그 자리에서 편향의 제곱은 $0.099$, 분산은 $0.125$로 거의 같은 크기다. 최적 벌점이란 두 항이 균형을 이루는 지점이라는 말이 이 숫자에 담겨 있다. 물론 $\lambda$를 더 키우면 편향이 폭주하여 $\lambda = 1000$에서는 MSE가 $18$까지 오른다. 벌점은 많을수록 좋은 것이 아니라 **적당해야** 좋은 것이고, 그 "적당함"을 자료에서 찾는 일이 이 장의 조정 절 주제다.
+최적점은 $\lambda = 16$에서 MSE $0.22$이며, 회색 점선으로 표시한 OLS의 $2.35$보다 **10배 작다.** 그 자리에서 편향의 제곱은 $0.099$, 분산은 $0.125$로 거의 같은 크기다. 최적 벌점이란 두 항이 균형을 이루는 지점이라는 말이 이 숫자에 담겨 있다. 물론 $\lambda$를 더 키우면 편향이 폭주하여 $\lambda = 1000$에서는 MSE가 $18$까지 오른다. 벌점은 많을수록 좋은 것이 아니라 **적당해야** 좋은 것이고, 그 "적당함"을 자료에서 찾는 일이 18.5절 [λ 선택을 위한 교차검증](../tuning/cross_validation.md)의 주제다.
 
 !!! tip "편향이 왜 도움이 되는가에 대한 직관"
     0에 가까운 모수를 추정한다고 상상해 보라. OLS는 불편이지만 잡음이 큰 추정값을 준다. 0 쪽으로 축소하는 정칙화 추정량은 작은 편향을 갖는 대신 분산을 크게 줄인다. 참 모수가 0에서 너무 멀지 않다면 총오차가 줄어든다.
@@ -211,7 +215,7 @@ $$
 | 큰 $\lambda$ | 큼 | 작음 | 강하게 제약됨 |
 | $\lambda \to \infty$ | 최대 | 0 | 영모형 ($\hat{\boldsymbol{\beta}} = \mathbf{0}$) |
 
-최적의 $\lambda$를 고르려면 교차검증(cross-validation) 같은 자료 기반 방법이 필요하며, 이 장의 조정 절에서 자세히 다룬다.
+최적의 $\lambda$를 고르려면 교차검증(cross-validation) 같은 자료 기반 방법이 필요하며, 18.5절 [λ 선택을 위한 교차검증](../tuning/cross_validation.md)에서 자세히 다룬다.
 
 ---
 
@@ -279,7 +283,7 @@ $$
 
     **이것은 "OLS는 최적 선형 불편추정량(unbiased estimator)이다"라는 가우스–마르코프(Gauss–Markov) 정리와 모순되지 않는다.** 가우스–마르코프 정리는 **선형 불편** 추정량 중에서 OLS가 최소분산임을 말한다. 능형은 편향되어 있으므로 그 경쟁 범위 밖에 있다. MSE 기준을 쓰면 편향추정량이 이길 여지가 열린다.
 
-    실무적 함의: **$\lambda$를 자료에서 고를 수만 있다면 정칙화가 손해를 볼 이유가 없다.** 위험은 $\lambda$를 잘못 고르는 데 있고, 그래서 교차검증이 필요하다.
+    실무적 함의: **알맞은 $\lambda$를 알 수만 있다면 정칙화가 손해를 볼 이유가 없다.** 그런데 그 $\lambda$는 모르는 $\boldsymbol{\beta}$에 달려 있으므로 자료에서 추정해야 하고, 위험은 $\lambda$를 잘못 고르는 데 있다. 그래서 교차검증이 필요하다.
 
 ---
 
@@ -392,7 +396,7 @@ $E[\text{Err}_{\text{train}}] = \sigma^2(1 - p/n)$과 $E[\text{Err}_{\text{test}
     **(나) MSE.** 직교설계에서 $\hat{\boldsymbol{\beta}}_{\text{OLS}} = \boldsymbol{\beta} + \mathbf{X}^\top\boldsymbol{\varepsilon} \sim N(\boldsymbol{\beta}, \sigma^2\mathbf{I}_p)$다. 좌표마다
 
     $$
-    \text{Bias}_j = \frac{\beta_j}{1+\lambda} - \beta_j = -\frac{\lambda\beta_j}{1+\lambda}, \qquad \text{Var}_j = \frac{\sigma^2}{(1+\lambda)^2}
+    \text{Bias}_j = \frac{\beta_j}{1+\lambda} - \beta_j = -\frac{\lambda\beta_j}{1+\lambda}, \qquad \operatorname{Var}_j = \frac{\sigma^2}{(1+\lambda)^2}
     $$
 
     이므로 $B = \|\boldsymbol{\beta}\|^2$이라 쓰면
@@ -634,7 +638,7 @@ sklearn 의 `Lasso` 는 $\frac{1}{2n}\lVert\mathbf{y}-\mathbf{X}\boldsymbol{\bet
     | 16 | 0.5000 | 0.2000 | 0.0588 | **0.7588** |
     | 100 | 0.1379 | 0.0385 | 0.0099 | **0.1863** |
 
-    표를 가로로 읽는 것이 중요하다. $\lambda = 4$에서 가장 긴 방향($d^2 = 16$)은 $80\%$가 남았는데 가장 짧은 방향($d^2 = 1$)은 $20\%$만 남았다. **능형은 모든 방향을 똑같이 누르지 않는다.** $\lambda$를 $d_j^2$과 견주어, $d_j^2 \gg \lambda$인 방향은 거의 건드리지 않고 $d_j^2 \ll \lambda$인 방향을 지운다. 그리고 분산 $\sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}$을 부풀리는 범인이 바로 작은 $d_j$다(3 절). **능형은 분산이 큰 방향을 골라서 누른다.** 12 장의 다중공선성(multicollinearity)과 [VIF](../../glossary.md#vif) 가 가리키던 그 방향이다.
+    표를 가로로 읽는 것이 중요하다. $\lambda = 4$에서 가장 긴 방향($d^2 = 16$)은 $80\%$가 남았는데 가장 짧은 방향($d^2 = 1$)은 $20\%$만 남았다. **능형은 모든 방향을 똑같이 누르지 않는다.** $\lambda$를 $d_j^2$과 견주어, $d_j^2 \gg \lambda$인 방향은 거의 건드리지 않고 $d_j^2 \ll \lambda$인 방향을 지운다. 그리고 분산 $\sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}$을 부풀리는 범인이 바로 작은 $d_j$다(3 절). **능형은 분산이 큰 방향을 골라서 누른다.** 12.7절 [다중공선성과 분산팽창인자](../../ch12/diagnostics/multicollinearity.md)의 다중공선성(multicollinearity)과 [VIF](../../glossary.md#vif) 가 가리키던 그 방향이다.
 
     **(다) 단조성과 양 끝.** 각 항의 도함수가
 
@@ -652,6 +656,8 @@ sklearn 의 `Lasso` 는 $\frac{1}{2n}\lVert\mathbf{y}-\mathbf{X}\boldsymbol{\bet
 
     로 낙관 편향이 **정확히 절반**이 된다. $\text{df}$가 3에서 1.5로 줄었으니 당연하다.
 
+    이 치환은 근사가 아니다. 적합값이 $\hat{\mathbf{y}} = \mathbf{H}_\lambda\mathbf{y}$인 선형평활기에서는 3 절의 계산을 그대로 따라가면 같은 $\mathbf{X}$에서의 낙관 편향이 $\frac{2}{n}\sum_i \operatorname{Cov}(\hat y_i, y_i) = \frac{2\sigma^2}{n}\operatorname{tr}\mathbf{H}_\lambda$로 정확히 나온다. OLS 는 $\operatorname{tr}\mathbf{H} = p$인 특수한 경우다.
+
     여기서 두 가지를 읽어야 한다. 첫째, 정칙화는 계수만 줄이는 것이 아니라 **훈련오차가 거짓말하는 양까지 줄인다.** 복잡도를 깎았으므로 과적합할 거리도 줄어든 것이다. 둘째, $C_p$나 AIC 를 능형에 쓰려면 벌점항을 $2p\hat\sigma^2$이 아니라 $2\,\text{df}(\lambda)\,\hat\sigma^2$으로 적어야 한다. 모수의 **개수**를 세면 능형은 언제나 $p$개를 쓰는 것으로 보이지만 실제로 쓰는 양은 그보다 적다.
 
     라쏘는 사정이 다르다. 라쏘에서는 **0이 아닌 계수의 개수**가 유효 자유도의 불편추정량이 된다. 연습문제 6 의 해는 네 좌표 중 셋이 0이 아니었으니 $\text{df} \approx 3$이다. 능형은 $p$개를 조금씩 쓰고 라쏘는 몇 개를 온전히 쓴다는 차이가 자유도 계산에도 그대로 나타난다.
@@ -661,7 +667,7 @@ sklearn 의 `Lasso` 는 $\frac{1}{2n}\lVert\mathbf{y}-\mathbf{X}\boldsymbol{\bet
 <div class="drillbox" markdown>
 
 **연습문제 8.** <span class="diff hard" title="어려움"></span>
-6 장의 [MAP](../../glossary.md#map) 정리는 능형이 정규 사전분포(prior distribution), 라쏘가 라플라스 사전분포의 MAP 임을 말한다. 직교설계를 1차원으로 줄여 $z \mid \theta \sim N(\theta, \sigma^2)$로 보고, (가) 사전분포 $\theta\sim N(0,\tau^2)$의 MAP 이 $z/(1+\lambda)$이고 $\lambda = \sigma^2/\tau^2$임을 보이고 사후평균과 비교하라. (나) 라플라스 사전분포 $\pi(\theta)\propto e^{-\lvert\theta\rvert/b}$의 MAP 이 연성 임계화임을 보여라. (다) 그런데 **$z \ne 0$이면 라플라스 사후분포(posterior distribution)의 평균은 결코 0이 아니다**를 증명하라. (라) 이 셋이 함께 말하는 바를 적고, (가)의 $\lambda$와 연습문제 4 의 $\lambda^*$가 어떻게 들어맞는지 확인하라.
+6.3절 [최대사후확률 추정](../../ch06/bayesian/map_estimation.md)의 [MAP](../../glossary.md#map) 정리는 능형이 정규 사전분포(prior distribution), 라쏘가 라플라스 사전분포의 MAP 임을 말한다. 직교설계를 1차원으로 줄여 $z \mid \theta \sim N(\theta, \sigma^2)$로 보고, (가) 사전분포 $\theta\sim N(0,\tau^2)$의 MAP 이 $z/(1+\lambda)$이고 $\lambda = \sigma^2/\tau^2$임을 보이고 사후평균과 비교하라. (나) 라플라스 사전분포 $\pi(\theta)\propto e^{-\lvert\theta\rvert/b}$의 MAP 이 연성 임계화임을 보여라. (다) 그런데 **$z \ne 0$이면 라플라스 사후분포(posterior distribution)의 평균은 결코 0이 아니다**를 증명하라. (라) 이 셋이 함께 말하는 바를 적고, (가)의 $\lambda$와 연습문제 4 의 $\lambda^*$가 어떻게 들어맞는지 확인하라.
 
 </div>
 
@@ -720,7 +726,7 @@ sklearn 의 `Lasso` 는 $\frac{1}{2n}\lVert\mathbf{y}-\mathbf{X}\boldsymbol{\bet
 
     여기서 불일치가 생긴다. 정규–정규에서는 최빈값과 평균이 같아 능형이 MAP 이면서 베이즈추정량이지만, 라플라스에서는 최빈값과 평균이 다르므로 **라쏘는 제곱손실의 베이즈추정량이 아니다.** 같은 사전분포에서 사후평균을 쓰는 "베이즈 라쏘"의 추정값은 0이 하나도 없는 빽빽한 벡터가 된다. 변수선택을 원한다면 최빈값을 골라야 하고, 제곱손실 예측을 원한다면 평균이 낫다. **벌점의 모양이 희소성을 주는 것이 아니라, 벌점의 꼭짓점과 "최적화"라는 선택이 함께 희소성을 준다.**
 
-    끝으로 (가)의 $\lambda = \sigma^2/\tau^2$과 연습문제 4 의 $\lambda^* = p\sigma^2/\|\boldsymbol{\beta}\|^2$을 견주자. 참 계수가 사전분포 $N(0,\tau^2)$에서 뽑힌 것이라면 $E\|\boldsymbol{\beta}\|^2 = p\tau^2$이므로
+    끝으로 (가)의 $\lambda = \sigma^2/\tau^2$과 연습문제 4 의 $\lambda^* = p\sigma^2/\|\boldsymbol{\beta}\|^2$을 견주자. 참 계수가 사전분포 $N(0,\tau^2)$에서 독립으로 뽑힌 것이라면 $E\|\boldsymbol{\beta}\|^2 = p\tau^2$이다. 연습문제 4 의 $g(\lambda)$는 $B = \|\boldsymbol{\beta}\|^2$에 대해 1차식이므로 사전분포로 평균한 MSE 는 $B$ 자리에 $p\tau^2$을 넣은 $(\lambda^2 p\tau^2 + p\sigma^2)/(1+\lambda)^2$이고, 그 최소점은 (라)와 같은 계산으로
 
     $$
     \lambda^* = \frac{p\sigma^2}{p\tau^2} = \frac{\sigma^2}{\tau^2} = \lambda
@@ -733,7 +739,7 @@ sklearn 의 `Lasso` 는 $\frac{1}{2n}\lVert\mathbf{y}-\mathbf{X}\boldsymbol{\bet
 <div class="drillbox" markdown>
 
 **연습문제 9.** <span class="diff hard" title="어려움"></span>
-교차검증에서 변수선택을 **폴드 밖에서** 하면 무슨 일이 생기는지 수로 보여라. $n = 50$, $p = 500$이고 $\mathbf{y}$를 $\mathbf{X}$와 **완전히 무관한** 표준정규 잡음으로 만들면 정직한 예측오차는 $\text{Var}(y) = 1$이다. (가) 전체 자료로 $\lvert$상관$\rvert$ 상위 10개 변수를 고른 뒤 5겹 교차검증을 하면 무엇이 보고되는가. (나) 선택을 폴드 안으로 옮기면 어떻게 달라지는가. (다) 정상적인 쪽의 값이 1보다 큰 이유를 3 절의 공식으로 설명하라.
+교차검증에서 변수선택을 **폴드 밖에서** 하면 무슨 일이 생기는지 수로 보여라. $n = 50$, $p = 500$이고 $\mathbf{y}$를 $\mathbf{X}$와 **완전히 무관한** 표준정규 잡음으로 만들면 정직한 예측오차는 $\operatorname{Var}(y) = 1$이다. (가) 전체 자료로 $\lvert$상관$\rvert$ 상위 10개 변수를 고른 뒤 5겹 교차검증을 하면 무엇이 보고되는가. (나) 선택을 폴드 안으로 옮기면 어떻게 달라지는가. (다) 정상적인 쪽의 값이 1보다 큰 이유를 3 절의 공식으로 설명하라.
 
 </div>
 
@@ -799,6 +805,7 @@ sklearn 의 `Lasso` 는 $\frac{1}{2n}\lVert\mathbf{y}-\mathbf{X}\boldsymbol{\bet
     $$
 
     이 기대된다. 코드의 `Ridge(alpha=1.0)`은 계수를 조금 축소하므로 이 값을 오히려 약간 낮추는 쪽이다. 그런데도 실측 $1.3740$이 이보다 큰 데는 까닭이 둘 있다. 3 절 쪽지가 말했듯 이 공식은 같은 $\mathbf{X}$에서 재는 표본내 오차라, 새 $x$에서 재는 교차검증 오차는 그보다 크다. 그리고 변수선택 자체가 "그 훈련폴드에서 가장 그럴듯해 보이는" 열을 고르느라 추가 분산을 들여온다. **쓸모없는 변수를 넣는 값은 잡음 바닥 위로 대략 $\sigma^2 p/n$만큼 청구된다.**
+
     실무 규칙은 하나다. **자료를 보는 모든 단계가 폴드 안에 들어가야 한다.** 변수선택, 표준화(연습문제 5), 결측 대체, 이상치(outlier) 제거, $\lambda$ 선택이 모두 그렇다. sklearn 에서는 `make_pipeline(StandardScaler(), SelectKBest(...), Ridge(...))`을 만들어 그 **파이프라인 전체**를 `cross_val_score`에 넘기면 된다. 표준화만 밖에서 한 경우의 누수는 이 보기보다 훨씬 작지만 방향은 똑같이 낙관적이다.
 
 ---

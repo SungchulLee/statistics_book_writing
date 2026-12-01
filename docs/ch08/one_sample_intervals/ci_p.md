@@ -2942,7 +2942,7 @@ $\S 4$ 보기 8 의 오른쪽 패널에 나타난 톱니에서 $n = 29 \to 30$�
 </div>
 
 ??? success "풀이"
-    **점근적으로는 참이다.** $0 < p < 1$ 을 고정하고 $n \to \infty$를 보내면 중심극한정리로 $(\hat p - p)/\sqrt{p(1-p)/n} \xrightarrow{d} N(0,1)$ 이다. 또 큰수의 법칙으로 $\hat p$ 가 $p$ 로 확률수렴하므로 연속사상정리로 $\sqrt{\hat p(1-\hat p)} \to \sqrt{p(1-p)} > 0$ (확률수렴)이고, 슬러츠키 정리에 의해
+    **점근적으로는 참이다.** $0 < p < 1$ 을 고정하고 $n \to \infty$를 보내면 중심극한정리로 $(\hat p - p)/\sqrt{p(1-p)/n} \xrightarrow{d} N(0,1)$ 이다. 또 큰수의 법칙(law of large numbers)으로 $\hat p$ 가 $p$ 로 확률수렴하므로 연속사상정리로 $\sqrt{\hat p(1-\hat p)} \to \sqrt{p(1-p)} > 0$ (확률수렴)이고, 슬러츠키 정리에 의해
 
     $$
     \frac{\hat p - p}{\sqrt{\hat p(1-\hat p)/n}} \xrightarrow{d} N(0,1)

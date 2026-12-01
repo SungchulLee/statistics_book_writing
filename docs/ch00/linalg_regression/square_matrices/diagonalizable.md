@@ -353,7 +353,7 @@ $$
 
 이다. 여기서 $\mathbf{z} = \mathbf{Q}^\top\mathbf{x}$이다. 이는 이차형식을 가중된 제곱합(sum of squares)으로 분리해 주며, 카이제곱분포(chi-squared distribution)를 유도하는 데 필수적이다.
 
-- **행렬의 역.** $\boldsymbol{\Sigma} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top$가 양정치일 때 $\boldsymbol{\Sigma}^{-1} = \mathbf{Q}\boldsymbol{\Lambda}^{-1}\mathbf{Q}^\top = \mathbf{Q}\operatorname{diag}(1/\lambda_1, \dots, 1/\lambda_n)\mathbf{Q}^\top$이다. 고유분해를 이미 구해 두었다면 역행렬을 따로 풀 필요가 없고, 작은 고윳값 $\lambda_i$가 역행렬에서 $1/\lambda_i$로 커지므로 $\boldsymbol{\Sigma}$가 특이에 가까울 때 역행렬이 왜 불안정해지는지도 이 식에서 바로 보인다.
+- **행렬의 역.** $\boldsymbol{\Sigma} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top$가 양의 정부호일 때 $\boldsymbol{\Sigma}^{-1} = \mathbf{Q}\boldsymbol{\Lambda}^{-1}\mathbf{Q}^\top = \mathbf{Q}\operatorname{diag}(1/\lambda_1, \dots, 1/\lambda_n)\mathbf{Q}^\top$이다. 고유분해를 이미 구해 두었다면 역행렬을 따로 풀 필요가 없고, 작은 고윳값 $\lambda_i$가 역행렬에서 $1/\lambda_i$로 커지므로 $\boldsymbol{\Sigma}$가 특이에 가까울 때 역행렬이 왜 불안정해지는지도 이 식에서 바로 보인다.
 
 ---
 

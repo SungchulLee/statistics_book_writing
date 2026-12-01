@@ -258,9 +258,9 @@ $$
 
 ??? proof "증명"
 
-    $\mathbf{C}$의 계수가 $q$이고 $(\mathbf{X}^\top\mathbf{X})^{-1}$이 양정치이므로 $\boldsymbol{\Omega} = \mathbf{C}(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{C}^\top$는 $q \times q$ 양정치행렬이고 따라서 가역이다. 정리 1에서 $\mathbf{C}\hat{\boldsymbol{\beta}} \sim N(\mathbf{C}\boldsymbol{\beta}, \sigma^2\boldsymbol{\Omega})$이므로 $H_0$ 아래에서 $\mathbf{C}\hat{\boldsymbol{\beta}} \sim N(\mathbf{0}, \sigma^2\boldsymbol{\Omega})$이다.
+    $\mathbf{C}$의 계수가 $q$이고 $(\mathbf{X}^\top\mathbf{X})^{-1}$이 양의 정부호이므로 $\boldsymbol{\Omega} = \mathbf{C}(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{C}^\top$는 $q \times q$ 양의 정부호 행렬이고 따라서 가역이다. 정리 1에서 $\mathbf{C}\hat{\boldsymbol{\beta}} \sim N(\mathbf{C}\boldsymbol{\beta}, \sigma^2\boldsymbol{\Omega})$이므로 $H_0$ 아래에서 $\mathbf{C}\hat{\boldsymbol{\beta}} \sim N(\mathbf{0}, \sigma^2\boldsymbol{\Omega})$이다.
 
-    분자의 이차형식은 마할라노비스 꼴이다. $\mathbf{u} = \boldsymbol{\Omega}^{-1/2}\mathbf{C}\hat{\boldsymbol{\beta}}/\sigma \sim N(\mathbf{0}, \mathbf{I}_q)$로 백색화(whitening)하면($\boldsymbol{\Omega}^{-1/2}$은 양정치행렬 $\boldsymbol{\Omega}$의 대칭 제곱근의 역행렬이다)
+    분자의 이차형식은 마할라노비스 꼴이다. $\mathbf{u} = \boldsymbol{\Omega}^{-1/2}\mathbf{C}\hat{\boldsymbol{\beta}}/\sigma \sim N(\mathbf{0}, \mathbf{I}_q)$로 백색화(whitening)하면($\boldsymbol{\Omega}^{-1/2}$은 양의 정부호 행렬 $\boldsymbol{\Omega}$의 대칭 제곱근의 역행렬이다)
 
     $$
     \frac{(\mathbf{C}\hat{\boldsymbol{\beta}})^\top\boldsymbol{\Omega}^{-1}(\mathbf{C}\hat{\boldsymbol{\beta}})}{\sigma^2} = \mathbf{u}^\top\mathbf{u} \sim \chi^2_q
@@ -284,7 +284,7 @@ $$
 F = \frac{\text{SSR}/(p - 1)}{\text{SSE}/(n - p)} = \frac{\text{MSR}}{\text{MSE}}
 $$
 
-여기서 $\text{SSR} = \hat{\mathbf{y}}^\top\hat{\mathbf{y}} - n\bar{Y}^2$이 회귀제곱합(regression sum of squares, SSR)이고, MSR과 MSE는 두 제곱합을 각자의 자유도로 나눈 평균제곱이다. $H_0$ 아래에서 $F \sim F_{p-1,\,n-p}$이다.
+여기서 $\text{SSR} = \hat{\mathbf{y}}^\top\hat{\mathbf{y}} - n\bar{Y}^2$이 회귀제곱합(regression sum of squares, [SSR](../../../glossary.md#ssr))이고, MSR과 [MSE](../../../glossary.md#mse)는 두 제곱합을 각자의 자유도로 나눈 평균제곱이다. $H_0$ 아래에서 $F \sim F_{p-1,\,n-p}$이다.
 
 사영의 언어로는 $\text{SSR} = \lVert(\mathbf{H} - \tfrac{1}{n}\mathbf{J})\mathbf{y}\rVert^2$이다. 절편만 있는 모형의 사영 $\tfrac{1}{n}\mathbf{J}$를 $\mathbf{H}$에서 걷어낸 것이 계수 $p-1$인 직교사영이기 때문에 자유도가 $p$가 아니라 $p-1$이다.
 
@@ -298,7 +298,7 @@ $$
 
 ### 정리 6. 가우스–마르코프 { .thm }
 
-가정 $E[\boldsymbol{\varepsilon}] = \mathbf{0}$과 $\operatorname{Var}(\boldsymbol{\varepsilon}) = \sigma^2\mathbf{I}_n$ 아래에서(정규성은 필요 없다) 최소제곱추정량 $\hat{\boldsymbol{\beta}}$은 **최량선형불편추정량(best linear unbiased estimator, BLUE)** 이다. 즉 $\boldsymbol{\beta}$의 모든 선형불편추정량 가운데 최소제곱추정량이 (행렬 순서의 의미에서) 가장 작은 분산을 갖는다. 행렬 순서란 두 대칭행렬에 대해 $\mathbf{A} - \mathbf{B}$가 양반정치일 때 $\mathbf{A} \succeq \mathbf{B}$로 적는 것을 말한다.
+가정 $E[\boldsymbol{\varepsilon}] = \mathbf{0}$과 $\operatorname{Var}(\boldsymbol{\varepsilon}) = \sigma^2\mathbf{I}_n$ 아래에서(정규성은 필요 없다) 최소제곱추정량 $\hat{\boldsymbol{\beta}}$은 **최량선형불편추정량(best linear unbiased estimator, BLUE)** 이다. 즉 $\boldsymbol{\beta}$의 모든 선형불편추정량 가운데 최소제곱추정량이 (행렬 순서의 의미에서) 가장 작은 분산을 갖는다. 행렬 순서란 두 대칭행렬에 대해 $\mathbf{A} - \mathbf{B}$가 양의 준정부호일 때 $\mathbf{A} \succeq \mathbf{B}$로 적는 것을 말한다.
 
 </div>
 
@@ -318,7 +318,7 @@ $$
     \operatorname{Var}(\tilde{\boldsymbol{\beta}}) = \sigma^2\mathbf{A}\mathbf{A}^\top = \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1} + \sigma^2\mathbf{D}\mathbf{D}^\top
     $$
 
-    이다. $\mathbf{D}\mathbf{D}^\top \succeq 0$이므로 양반정치 순서에서 $\operatorname{Var}(\tilde{\boldsymbol{\beta}}) \succeq \operatorname{Var}(\hat{\boldsymbol{\beta}})$이고, 등호는 $\mathbf{D} = \mathbf{O}$, 곧 $\tilde{\boldsymbol{\beta}} = \hat{\boldsymbol{\beta}}$일 때만 성립한다. 연습문제 9에서 같은 계산을 다시 밟는다. $\square$
+    이다. $\mathbf{D}\mathbf{D}^\top \succeq 0$이므로 양의 준정부호 순서에서 $\operatorname{Var}(\tilde{\boldsymbol{\beta}}) \succeq \operatorname{Var}(\hat{\boldsymbol{\beta}})$이고, 등호는 $\mathbf{D} = \mathbf{O}$, 곧 $\tilde{\boldsymbol{\beta}} = \hat{\boldsymbol{\beta}}$일 때만 성립한다. 연습문제 9에서 같은 계산을 다시 밟는다. $\square$
 
     **가정에서 무엇이 빠졌는지 보라.** 정규성은 쓰지 않았고 $E[\boldsymbol{\varepsilon}] = \mathbf{0}$과 $\operatorname{Var}(\boldsymbol{\varepsilon}) = \sigma^2\mathbf{I}$만 썼다. 반면 $\operatorname{Var}(\boldsymbol{\varepsilon}) = \sigma^2\mathbf{I}$, 곧 오차가 등분산이면서 서로 무상관이라는 가정은 반드시 쓴다. 이것이 깨지면 최소제곱은 여전히 불편이지만 더 이상 최량이 아니다(연습문제 10).
 
@@ -666,7 +666,7 @@ $\hat{\boldsymbol{\beta}} \sim N(\boldsymbol{\beta}, \sigma^2(\mathbf{X}^\top\ma
 <div class="drillbox" markdown>
 
 **연습문제 9.** <span class="diff hard" title="어려움"></span>
-가우스–마르코프 정리를 증명하라. 임의의 선형 불편추정량 $\tilde{\boldsymbol{\beta}} = \mathbf{A}\mathbf{y}$에 대해 $\operatorname{Var}(\tilde{\boldsymbol{\beta}}) - \operatorname{Var}(\hat{\boldsymbol{\beta}})$이 양반정치임을 보여라.
+가우스–마르코프 정리를 증명하라. 임의의 선형 불편추정량 $\tilde{\boldsymbol{\beta}} = \mathbf{A}\mathbf{y}$에 대해 $\operatorname{Var}(\tilde{\boldsymbol{\beta}}) - \operatorname{Var}(\hat{\boldsymbol{\beta}})$이 양의 준정부호임을 보여라.
 
 </div>
 
@@ -716,7 +716,7 @@ $\operatorname{Var}(\boldsymbol{\varepsilon}) = \sigma^2\mathbf{V}$($\mathbf{V} 
 ??? success "풀이"
     **불편성은 유지된다.** $E[\hat{\boldsymbol{\beta}}] = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{X}\boldsymbol{\beta} = \boldsymbol{\beta}$는 오차의 공분산 구조와 무관하다.
 
-    **효율은 잃는다.** 분산이 $\sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{V}\mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}$이 되어 GLS의 $\sigma^2(\mathbf{X}^\top\mathbf{V}^{-1}\mathbf{X})^{-1}$보다 양반정치 순서에서 작지 않다. 까닭은 가우스–마르코프 정리 하나다. $\mathbf{V}^{-1/2}$를 곱한 모형 $\mathbf{V}^{-1/2}\mathbf{y} = \mathbf{V}^{-1/2}\mathbf{X}\boldsymbol{\beta} + \mathbf{V}^{-1/2}\boldsymbol{\varepsilon}$은 오차 공분산이 $\sigma^2\mathbf{I}$이므로 정리 6의 가정을 만족하고, 그 모형의 최소제곱추정량이 바로 $\hat{\boldsymbol{\beta}}_{\text{GLS}}$다. 보통최소제곱 추정량도 $\mathbf{y}$의 선형불편추정량이므로 정리 6에 의해 분산이 GLS보다 작을 수 없고, 두 추정량이 같은 특수한 경우가 아니면 대개 엄밀히 크다.
+    **효율은 잃는다.** 분산이 $\sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{V}\mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}$이 되어 GLS의 $\sigma^2(\mathbf{X}^\top\mathbf{V}^{-1}\mathbf{X})^{-1}$보다 양의 준정부호 순서에서 작지 않다. 까닭은 가우스–마르코프 정리 하나다. $\mathbf{V}^{-1/2}$를 곱한 모형 $\mathbf{V}^{-1/2}\mathbf{y} = \mathbf{V}^{-1/2}\mathbf{X}\boldsymbol{\beta} + \mathbf{V}^{-1/2}\boldsymbol{\varepsilon}$은 오차 공분산이 $\sigma^2\mathbf{I}$이므로 정리 6의 가정을 만족하고, 그 모형의 최소제곱추정량이 바로 $\hat{\boldsymbol{\beta}}_{\text{GLS}}$다. 보통최소제곱 추정량도 $\mathbf{y}$의 선형불편추정량이므로 정리 6에 의해 분산이 GLS보다 작을 수 없고, 두 추정량이 같은 특수한 경우가 아니면 대개 엄밀히 크다.
 
     ```python
     import numpy as np

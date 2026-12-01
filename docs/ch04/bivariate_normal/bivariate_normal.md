@@ -14,7 +14,7 @@
 
 ### 정의 1. 이변량 정규분포 { .dfn }
 
-확률벡터 $\mathbf{X} = (X_1, X_2)^\top$ 의 밀도가 양정치(positive definite) 행렬 $\boldsymbol\Sigma$ 와 벡터 $\boldsymbol\mu$ 에 대해
+확률벡터 $\mathbf{X} = (X_1, X_2)^\top$ 의 밀도가 양의 정부호(positive definite) 행렬 $\boldsymbol\Sigma$ 와 벡터 $\boldsymbol\mu$ 에 대해
 
 $$
 f(\mathbf{x}) = \frac{1}{2\pi|\boldsymbol{\Sigma}|^{1/2}} \exp\!\left(-\frac{1}{2}(\mathbf{x} - \boldsymbol{\mu})^\top \boldsymbol{\Sigma}^{-1}(\mathbf{x} - \boldsymbol{\mu})\right)
@@ -26,7 +26,7 @@ $$
 \boldsymbol\Sigma = \begin{pmatrix} \sigma_1^2 & \rho\sigma_1\sigma_2 \\ \rho\sigma_1\sigma_2 & \sigma_2^2\end{pmatrix}, \qquad |\boldsymbol\Sigma| = \sigma_1^2\sigma_2^2(1 - \rho^2)
 $$
 
-이고, $\boldsymbol\Sigma$ 가 양정치라는 조건은 $|\rho| < 1$ 과 같다.
+이고, $\boldsymbol\Sigma$ 가 양의 정부호라는 조건은 $|\rho| < 1$ 과 같다.
 
 </div>
 
@@ -296,7 +296,7 @@ $$
 
 ??? proof "증명"
 
-    $\boldsymbol\Sigma$ 는 대칭이고 양정치이므로 $\boldsymbol\Sigma = V\Lambda V^\top$ 로 **직교 대각화**된다. $V$ 의 열이 고유벡터, $\Lambda = \operatorname{diag}(\lambda_1, \lambda_2)$ 이고 $\lambda_i > 0$ 이다. $\mathbf{y} = V^\top(\mathbf{x}-\boldsymbol\mu)$ 로 좌표를 돌리면 $\boldsymbol\Sigma^{-1} = V\Lambda^{-1}V^\top$ 이므로 이차형식이
+    $\boldsymbol\Sigma$ 는 대칭이고 양의 정부호이므로 $\boldsymbol\Sigma = V\Lambda V^\top$ 로 **직교 대각화**된다. $V$ 의 열이 고유벡터, $\Lambda = \operatorname{diag}(\lambda_1, \lambda_2)$ 이고 $\lambda_i > 0$ 이다. $\mathbf{y} = V^\top(\mathbf{x}-\boldsymbol\mu)$ 로 좌표를 돌리면 $\boldsymbol\Sigma^{-1} = V\Lambda^{-1}V^\top$ 이므로 이차형식이
 
     $$
     (\mathbf{x}-\boldsymbol\mu)^\top\boldsymbol\Sigma^{-1}(\mathbf{x}-\boldsymbol\mu) = \mathbf{y}^\top\Lambda^{-1}\mathbf{y} = \frac{y_1^2}{\lambda_1} + \frac{y_2^2}{\lambda_2}
@@ -662,7 +662,7 @@ $\boldsymbol\Sigma^{-1}$을 직접 계산해 이변량 정규밀도를 $\rho$로
 - **모양은 전적으로 $\boldsymbol\Sigma$ 가 정한다.** 등밀도 등고선이 타원이고, $\rho=0$ 이면 축에 나란한 타원(두 분산까지 같으면 원), $\rho\ne0$ 이면 기울어진 타원이다. $|\rho|$ 가 1 에 가까울수록 타원이 납작해진다.
 - **지수 안의 $(\mathbf{x}-\boldsymbol\mu)^\top\boldsymbol\Sigma^{-1}(\mathbf{x}-\boldsymbol\mu)$ 가 마할라노비스 거리의 제곱**이다. 상관을 고려한 거리이며, 이 값이 일정한 곳이 곧 등고선이다.
 - **결합정규이면 무상관이 곧 독립이다.** $\rho=0$ 이면 밀도가 두 일변량 밀도의 곱으로 쪼개진다. 일반 분포에서는 성립하지 않는 특별한 성질이며([3.4절 독립성과 무상관성의 차이](../../ch03/rv/independence_vs_zero_corr.md)), 주변분포가 각각 정규인 것만으로는 부족하고 **결합**정규여야 한다.
-- **$\boldsymbol\Sigma$ 는 양정치여야 한다.** 그렇지 않으면 역행렬도 밀도도 존재하지 않는다. 2차원에서는 두 분산이 양수일 때 이 조건이 $|\rho| < 1$ 과 같고(연습문제 6), 상관계수를 임의로 정할 수 없는 이유가 그것이다.
+- **$\boldsymbol\Sigma$ 는 양의 정부호여야 한다.** 그렇지 않으면 역행렬도 밀도도 존재하지 않는다. 2차원에서는 두 분산이 양수일 때 이 조건이 $|\rho| < 1$ 과 같고(연습문제 6), 상관계수를 임의로 정할 수 없는 이유가 그것이다.
 
 이어지는 두 절이 이 분포를 두 방향에서 해부한다. **조건부분포**는 한 변수를 고정했을 때 남는 분포를 보고, **고유분해**는 타원의 축을 직접 찾는다.
 

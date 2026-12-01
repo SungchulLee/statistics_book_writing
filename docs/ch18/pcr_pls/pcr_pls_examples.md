@@ -18,7 +18,7 @@ King County 주택 자료에서 수치형 변수 아홉 개로 최소제곱을 �
 PCR은 두 단계로 진행된다.
 
 1. **차원축소.** $X$의 주성분 $Z_1, \dots, Z_M$을 계산한다. 여기서 $Z_m = X v_m$이고
-   $v_m$은 $X^\top X$의 $m$번째 고유벡터다.
+   $v_m$은 $X^\top X$의 고유벡터를 고윳값이 큰 순서로 늘어놓은 것 가운데 $m$번째다.
 2. **회귀.** $Z_1, \dots, Z_M$ 위에 $y$를 OLS로 회귀시킨다.
 
 성분의 개수 $M \le p$는 교차검증으로 고르는 조율모수다.
@@ -61,7 +61,7 @@ PCA가 $X$만의 분산이 최대인 방향을 찾는 것과 달리, PLS는 $X$ 
 PLS는 다음과 같은 상황에서 PCR을 능가하는 경향이 있다.
 
 - $X$에서 분산이 가장 큰 방향이 반응변수와 정렬되어 있지 않을 때.
-- 적은 수의 지도 성분만으로 $X$--$y$ 관계를 충분히 포착할 수 있을 때.
+- 적은 수의 지도 성분만으로 $X$–$y$ 관계를 충분히 포착할 수 있을 때.
 
 ---
 
@@ -435,7 +435,8 @@ $1993$ 년 『Technometrics』 $5$ 월호에 **일디코 프랭크**와 **제롬
 
 $p = 200$, $n = 50$ 으로 분광학을 흉내 내어 재어 보았다. 잠재요인 넷이 매끈한
 봉우리로 $200$ 개 채널을 만들고, 그 가운데 하나는 $y$ 와 무관하다. 모든 조율모수는
-교차검증으로 고르고 $60$ 번 반복했다.
+교차검증으로 고르고 $60$ 번 반복했다. $p > n$ 이라 최소제곱해가 하나로 정해지지
+않으므로 OLS 자리에는 노름이 가장 작은 해(무어–펜로즈 유사역행렬)를 썼다.
 
 ![다섯 방법의 시험 MSE, 주성분 방향마다의 축소 인자, 그리고 PLS 의 축소 인자가 1 을 넘는 자리](./img/ff_ranking.png)
 
@@ -519,7 +520,7 @@ JSTOR 스캔본으로 읽었다 — 요약의 차례 문장(「연구한 모든 
     Z^\top Z = V^\top X^\top X V = D^2
     $$
 
-    이며, $D^2 = \text{diag}(d_1^2, \dots, d_p^2)$는 $X^\top X$의 고윳값을 담는다. 또한
+    이며, $D^2 = \operatorname{diag}(d_1^2, \dots, d_p^2)$는 $X^\top X$의 고윳값을 담는다. 또한
     $Z^\top y = V^\top X^\top y$이므로
 
     $$
@@ -565,7 +566,7 @@ JSTOR 스캔본으로 읽었다 — 요약의 차례 문장(「연구한 모든 
 
     PLS는 **더 적은** 성분을 필요로 할 가능성이 크다. $X$만의 분산이 아니라 $y$와의 공분산을
     최대화하는 방향을 만들기 때문이다. 어떤 방향이 $X$의 분산을 거의 설명하지 못하더라도
-    $y$와 강하게 연관되어 있으면 PLS는 그 방향을 일찍 집어낸다. 경험적으로 PLS는 2--5개
+    $y$와 강하게 연관되어 있으면 PLS는 그 방향을 일찍 집어낸다. 경험적으로 PLS는 2–5개
     성분만으로 7개 성분을 쓴 PCR과 비슷하거나 더 나은 성능을 내는 경우가 많다.
 
 <div class="drillbox" markdown>
@@ -632,7 +633,7 @@ JSTOR 스캔본으로 읽었다 — 요약의 차례 문장(「연구한 모든 
 
 <div class="drillbox" markdown>
 
-**연습문제 5.** <span class="diff hard" title="어려움"></span> 첫 PLS 방향 $w_1$이 $\|w\| = 1$ 아래에서 $\text{Cov}(Xw, y)^2$을 최대화함을
+**연습문제 5.** <span class="diff hard" title="어려움"></span> 첫 PLS 방향 $w_1$이 $\|w\| = 1$ 아래에서 $\operatorname{Cov}(Xw, y)^2$을 최대화함을
 증명하고, 이것이 $w_1 \propto X^\top y$와 동치임을 보여라.
 
 </div>
@@ -642,11 +643,11 @@ JSTOR 스캔본으로 읽었다 — 요약의 차례 문장(「연구한 모든 
     구하고자 하는 것은
 
     $$
-    w_1 = \arg\max_{\|w\|=1} \left[\text{Cov}(Xw, y)\right]^2
+    w_1 = \arg\max_{\|w\|=1} \left[\operatorname{Cov}(Xw, y)\right]^2
     $$
 
     이다. $X$와 $y$가 중심화되어 있다고 하면
-    $\text{Cov}(Xw, y) = \frac{1}{n-1}(Xw)^\top y = \frac{1}{n-1}w^\top X^\top y$이다.
+    $\operatorname{Cov}(Xw, y) = \frac{1}{n-1}(Xw)^\top y = \frac{1}{n-1}w^\top X^\top y$이다.
     $\|w\| = 1$ 아래에서 $[w^\top X^\top y]^2$을 최대화하는 것은 $|w^\top X^\top y|$를
     최대화하는 것과 같다.
 
@@ -656,7 +657,7 @@ JSTOR 스캔본으로 읽었다 — 요약의 차례 문장(「연구한 모든 
     |w^\top (X^\top y)| \le \|w\| \cdot \|X^\top y\| = \|X^\top y\|
     $$
 
-    이고, 등호는 $w \propto X^\top y$일 때 성립한다. 따라서
+    이고, $X^\top y \ne 0$ 이면 등호는 $w \propto X^\top y$, 곧 $w = \pm X^\top y/\|X^\top y\|$ 일 때에만 성립한다. 부호를 양으로 정하면
 
     $$
     w_1 = \frac{X^\top y}{\|X^\top y\|}
@@ -1088,7 +1089,7 @@ $$
     \hat\gamma_m^{\text{OLS}} = \frac{u_m^\top y}{d_m} \sim N\!\left(\gamma_m,\ \frac{\sigma^2}{d_m^2}\right)
     $$
 
-    다. $u_1,\dots,u_p$ 가 정규직교이므로 $\operatorname{Cov}(u_m^\top y, u_k^\top y) = \sigma^2 u_m^\top u_k = 0$ $(m\ne k)$ 이고, 정규라서 무상관이 독립이다. $\square$
+    다. $u_1,\dots,u_p$ 가 정규직교이므로 $\operatorname{Cov}(u_m^\top y, u_k^\top y) = \sigma^2 u_m^\top u_k = 0$ $(m\ne k)$ 이고, $U^\top y$ 가 결합정규이므로 무상관이 곧 독립이다. $\square$
 
     **(2)** $V$ 가 직교이므로 노름이 보존된다.
 
@@ -1138,9 +1139,9 @@ $$
     \operatorname{MSE}'(0) = -2\sigma^2\sum_{m=1}^{p}\frac{1}{d_m^4} < 0
     $$
 
-    이다. $\operatorname{MSE}$ 가 $\lambda = 0$ 에서 미분가능하고 도함수가 **엄격히 음수**이므로, 충분히 작은 $\lambda > 0$ 에서 $\operatorname{MSE}(\lambda) < \operatorname{MSE}(0) = \operatorname{MSE}_{\text{OLS}}$ 다. 곧 **어떤 $\beta$, 어떤 $X$ 에서도 OLS 를 이기는 능형이 존재한다.** $\square$
+    이다. $\operatorname{MSE}$ 가 $\lambda = 0$ 에서 미분가능하고 도함수가 **엄격히 음수**이므로, 충분히 작은 $\lambda > 0$ 에서 $\operatorname{MSE}(\lambda) < \operatorname{MSE}(0) = \operatorname{MSE}_{\text{OLS}}$ 다. 곧 $\sigma^2 > 0$ 이고 $X$ 가 계수 $p$ 인 한 **어떤 $\beta$, 어떤 $X$ 에서도 OLS 를 이기는 능형이 존재한다.** $\square$
 
-    왜 그런지는 도함수의 출처를 보면 된다. $\lambda = 0$ 근방에서 편향은 $\lambda^2$ 으로 자라고 분산은 $\lambda$ 의 **일차**로 줄어든다. 처음 한 걸음은 분산이 이기게 되어 있다. 이것이 "편향을 사서 분산을 판다"는 거래가 $\lambda = 0$ 에서 반드시 이득인 까닭이다.
+    왜 그런지는 도함수의 출처를 보면 된다. $\lambda = 0$ 근방에서 편향의 제곱은 $\lambda^2$ 으로 자라고 분산은 $\lambda$ 의 **일차**로 줄어든다. 처음 한 걸음은 분산이 이기게 되어 있다. 이것이 "편향을 사서 분산을 판다"는 거래가 $\lambda = 0$ 에서 반드시 이득인 까닭이다.
 
     **(4)** $f_m'(\lambda) = 0$ 은 $\lambda\gamma_m^2 = \sigma^2$, 곧
 
@@ -1178,7 +1179,7 @@ PCR 과 PLS 의 **결정적 차이**는 $\mathbf y$ 를 보느냐다.
 | PLS | $\mathbf X$ 와 $\mathbf y$ 의 공분산 (**지도**) |
 
 - **PLS 는 반응과의 관련성을 함께 본다.** 그래서 대개 **더 적은 성분으로 같은 예측 성능**을 낸다.
-- **PCR 이 뒤처지는 전형적 상황.** 분산이 큰 방향이 $\mathbf y$ 와 무관할 때이며, 인공자료로 그런 경우를 만들어 보면 차이가 뚜렷하다.
+- **PCR 이 뒤처지는 전형적 상황.** 분산이 큰 방향이 $\mathbf y$ 와 무관할 때이며, 인공자료로 그런 경우를 만들어 보면 차이가 뚜렷하다(연습문제 8 에서는 $R^2$ 가 $0$ 과 $1$ 로 갈렸다).
 - **PLS 는 과적합(overfitting) 위험이 조금 더 크다.** $\mathbf y$ 를 쓰므로 성분 선택 자체가 자료에 적응하며, 교차검증이 더 중요하다.
 - **둘 다 해석이 어렵다.** 성분에 실질적 의미를 붙이기 힘든 것은 마찬가지다.
 - **능형·라쏘와 목적이 겹친다.** 실무에서는 정칙화 쪽이 더 널리 쓰이지만, 화학계량학처럼 $p\gg n$ 이 극단적인 분야에서는 PLS 가 표준이다.

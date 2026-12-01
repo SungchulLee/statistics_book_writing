@@ -36,7 +36,7 @@ _확인한 곳 — 이 쪽 [「$n \le 50$ 이라는 벽과 그 벽이 무너진 
 
 2. **기댓값**: 표준정규분포에서 크기 $n$인 표본의 순서통계량의 기댓값 $m_i$를 계산한다. 이 값들의 벡터를 $\mathbf{m}^\top = [m_1, m_2, \dots, m_n]$이라 하자.
 
-3. **공분산행렬**: 표준정규 순서통계량의 공분산행렬 $\Sigma$를 이용해 가중치 $a_i$를 만든다. 정규 표본이면 $X_{(i)} = \mu + \sigma m_i + \varepsilon_i$, $\operatorname{Cov}(\boldsymbol{\varepsilon}) = \sigma^2\Sigma$ 인 선형모형이 되고, 이 모형의 일반화최소제곱(generalized least squares) 기울기 $\hat\sigma = \mathbf{m}^\top\Sigma^{-1}\mathbf{X}_{(\cdot)} / \mathbf{m}^\top\Sigma^{-1}\mathbf{m}$ 이 $\sigma$ 의 최량선형불편추정량(BLUE)이다(아래의 대칭성 때문에 $\mathbf{1}^\top\Sigma^{-1}\mathbf{m} = 0$ 이어서 기울기가 절편과 따로 풀린다). 여기서 $\mathbf{X}_{(\cdot)} = (X_{(1)}, \dots, X_{(n)})^\top$ 이다. 가중치는 그 계수 $\mathbf{m}^\top\Sigma^{-1}$ 을 길이 $1$ 로 맞춘 것이다. 가중치 벡터를 $\mathbf{a}^\top = [a_1, a_2, \dots, a_n]$이라 하면
+3. **공분산행렬**: 표준정규 순서통계량의 공분산행렬 $\Sigma$를 이용해 가중치 $a_i$를 만든다. 정규 표본이면 $X_{(i)} = \mu + \sigma m_i + \varepsilon_i$, $\operatorname{Cov}(\boldsymbol{\varepsilon}) = \sigma^2\Sigma$ 인 선형모형이 되고, 이 모형의 일반화최소제곱(generalized least squares) 기울기 $\hat\sigma = \mathbf{m}^\top\Sigma^{-1}\mathbf{X}_{(\cdot)} / \mathbf{m}^\top\Sigma^{-1}\mathbf{m}$ 이 $\sigma$ 의 최량선형불편추정량(BLUE)이다(아래의 대칭성 때문에 $\mathbf{1}^\top\Sigma^{-1}\mathbf{m} = 0$ 이어서 기울기가 절편(intercept)과 따로 풀린다). 여기서 $\mathbf{X}_{(\cdot)} = (X_{(1)}, \dots, X_{(n)})^\top$ 이다. 가중치는 그 계수 $\mathbf{m}^\top\Sigma^{-1}$ 을 길이 $1$ 로 맞춘 것이다. 가중치 벡터를 $\mathbf{a}^\top = [a_1, a_2, \dots, a_n]$이라 하면
 
     $$
     [a_1, a_2, \dots, a_n] = \frac{[m_1, m_2, \dots, m_n]\Sigma^{-1}}{\sqrt{[m_1, m_2, \dots, m_n]\Sigma^{-1}\Sigma^{-1}[m_1, m_2, \dots, m_n]^\top}}

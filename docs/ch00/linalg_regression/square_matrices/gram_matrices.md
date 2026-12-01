@@ -4,7 +4,7 @@
 
 설명변수(explanatory variable) 두 열로 된 설계행렬에서 $\mathbf{X}^\top\mathbf{X}$ 를 계산하면 $\bigl(\begin{smallmatrix}14&13\\13&21\end{smallmatrix}\bigr)$ 처럼 네 수가 나오는데, **이 넷이 모두 내적이다.** 대각의 $14$ 는 첫 설명변수의 제곱합(sum of squares)이고 비대각의 $13$ 은 두 설명변수가 얼마나 같은 방향을 향하는지를 재며, 행렬식 $125$ 가 $0$ 이 아니라는 것이 곧 두 열이 일차독립이라는 뜻이다. 최소제곱해가 유일하게 정해지는지가 이 네 수의 산술로 판정된다.
 
-벡터들의 모임을 행렬 $\mathbf{X}$의 열로 배열하면, 곱 $\mathbf{X}^\top\mathbf{X}$는 모든 쌍의 내적을 하나의 행렬에 모아 담는다. 이 **그람 행렬(Gram matrix)** 은 언제나 대칭이고 양반정치이며, 열벡터들의 기하(각도와 길이)를 부호화한다. 회귀에서 그람 행렬 $\mathbf{X}^\top\mathbf{X}$는 정규방정식(normal equations)에 등장하고, 그 가역성이 최소제곱해의 유일성을 결정하며, 그 고윳값이 추정량의 수치적 안정성을 좌우한다. 그람 행렬을 이해하면 회귀해의 존재에 대한 대수적 조건과 설명변수들의 일차독립성이라는 기하적 개념이 연결된다.
+벡터들의 모임을 행렬 $\mathbf{X}$의 열로 배열하면, 곱 $\mathbf{X}^\top\mathbf{X}$는 모든 쌍의 내적을 하나의 행렬에 모아 담는다. 이 **그람 행렬(Gram matrix)** 은 언제나 대칭이고 양의 준정부호이며, 열벡터들의 기하(각도와 길이)를 부호화한다. 회귀에서 그람 행렬 $\mathbf{X}^\top\mathbf{X}$는 정규방정식(normal equations)에 등장하고, 그 가역성이 최소제곱해의 유일성을 결정하며, 그 고윳값이 추정량의 수치적 안정성을 좌우한다. 그람 행렬을 이해하면 회귀해의 존재에 대한 대수적 조건과 설명변수들의 일차독립성이라는 기하적 개념이 연결된다.
 
 <div class="defn" markdown>
 
@@ -24,22 +24,22 @@ $$
 
 ---
 
-## 1. 대칭성과 양반정치성
+## 1. 대칭성과 양의 준정부호성
 
 <div class="thmbox" markdown>
 
-### 정리 1. 그람 행렬은 대칭 양반정치다 { .thm }
+### 정리 1. 그람 행렬은 대칭 양의 준정부호다 { .thm }
 
 임의의 행렬 $\mathbf{X} \in \mathbb{R}^{n \times p}$에 대해 그람 행렬 $\mathbf{G} = \mathbf{X}^\top\mathbf{X}$는
 
 1. **대칭이다**: $\mathbf{G}^\top = (\mathbf{X}^\top\mathbf{X})^\top = \mathbf{X}^\top\mathbf{X} = \mathbf{G}$
-2. **양반정치다**: 모든 $\mathbf{y} \in \mathbb{R}^p$에 대해 $\mathbf{y}^\top\mathbf{G}\mathbf{y} \geq 0$
+2. **양의 준정부호다**: 모든 $\mathbf{y} \in \mathbb{R}^p$에 대해 $\mathbf{y}^\top\mathbf{G}\mathbf{y} \geq 0$
 
 </div>
 
 ??? proof "증명"
 
-    **대칭성**은 전치를 두 번 취하면 바로 나오므로 양반정치성만 보이면 된다. 임의의 $\mathbf{y} \in \mathbb{R}^p$에 대해
+    **대칭성**은 전치를 두 번 취하면 바로 나오므로 양의 준정부호성만 보이면 된다. 임의의 $\mathbf{y} \in \mathbb{R}^p$에 대해
 
     $$
     \mathbf{y}^\top\mathbf{G}\mathbf{y} = \mathbf{y}^\top\mathbf{X}^\top\mathbf{X}\mathbf{y} = (\mathbf{X}\mathbf{y})^\top(\mathbf{X}\mathbf{y}) = \lVert\mathbf{X}\mathbf{y}\rVert^2 \geq 0
@@ -49,13 +49,13 @@ $$
 
 ---
 
-## 2. 그람 행렬이 언제 양정치인가
+## 2. 그람 행렬이 언제 양의 정부호인가
 
 <div class="thmbox" markdown>
 
-### 정리 2. 그람 행렬의 양정치성 { .thm }
+### 정리 2. 그람 행렬의 양의 정부호성 { .thm }
 
-그람 행렬 $\mathbf{G} = \mathbf{X}^\top\mathbf{X}$가 양정치일 필요충분조건은 $\mathbf{X}$가 완전 열계수를 갖는 것이다(즉 $\operatorname{rank}(\mathbf{X}) = p$).
+그람 행렬 $\mathbf{G} = \mathbf{X}^\top\mathbf{X}$가 양의 정부호일 필요충분조건은 $\mathbf{X}$가 완전 열계수를 갖는 것이다(즉 $\operatorname{rank}(\mathbf{X}) = p$).
 
 </div>
 
@@ -63,10 +63,10 @@ $$
 
     위 계산에서 $\mathbf{y}^\top\mathbf{G}\mathbf{y} = \lVert\mathbf{X}\mathbf{y}\rVert^2$이다. 이것이 모든 $\mathbf{y} \neq \mathbf{0}$에 대해 엄격히 양수일 필요충분조건은 모든 $\mathbf{y} \neq \mathbf{0}$에 대해 $\mathbf{X}\mathbf{y} \neq \mathbf{0}$인 것이고, 이는 $\ker(\mathbf{X}) = \{\mathbf{0}\}$, 즉 $\mathbf{X}$가 완전 열계수를 갖는 것과 동치다. $\square$
 
-    **회귀에 대한 귀결.** 정규방정식의 해(최소제곱해)는 $\mathbf{X}$의 계수와 무관하게 언제나 존재한다(연습문제 10). 그 해가 유일하여 $\hat{\boldsymbol{\beta}} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}$로 쓸 수 있을 필요충분조건은 $\mathbf{X}^\top\mathbf{X}$가 양정치인 것이며, 이는 설명변수 열들이 일차독립일 때에 한해 성립한다.
+    **회귀에 대한 귀결.** 정규방정식의 해(최소제곱해)는 $\mathbf{X}$의 계수와 무관하게 언제나 존재한다(연습문제 10). 그 해가 유일하여 $\hat{\boldsymbol{\beta}} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}$로 쓸 수 있을 필요충분조건은 $\mathbf{X}^\top\mathbf{X}$가 양의 정부호인 것이며, 이는 설명변수 열들이 일차독립일 때에 한해 성립한다.
 
-!!! warning "「그람 행렬은 양정치다」는 틀린 말이다"
-    정리 1 과 정리 2 의 차이를 뭉개면 안 된다. $\mathbf{X}^\top\mathbf{X}$는 **언제나** 양반정치이지만, 양정치인 것은 $\mathbf{X}$의 열이 일차독립일 때에 **한해서**다. 열이 하나라도 다른 열들의 선형결합이면 그 결합계수 $\mathbf{c} \ne \mathbf{0}$에 대해 $\mathbf{X}\mathbf{c} = \mathbf{0}$이므로 $\mathbf{c}^\top(\mathbf{X}^\top\mathbf{X})\mathbf{c} = 0$이고, $\mathbf{X}^\top\mathbf{X}$는 고윳값 0 을 갖는 **특이행렬**이 된다. $\det(\mathbf{X}^\top\mathbf{X}) = 0$이니 역행렬이 없고 정규방정식의 해가 유일하지 않다.
+!!! warning "「그람 행렬은 양의 정부호다」는 틀린 말이다"
+    정리 1 과 정리 2 의 차이를 뭉개면 안 된다. $\mathbf{X}^\top\mathbf{X}$는 **언제나** 양의 준정부호이지만, 양의 정부호인 것은 $\mathbf{X}$의 열이 일차독립일 때에 **한해서**다. 열이 하나라도 다른 열들의 선형결합이면 그 결합계수 $\mathbf{c} \ne \mathbf{0}$에 대해 $\mathbf{X}\mathbf{c} = \mathbf{0}$이므로 $\mathbf{c}^\top(\mathbf{X}^\top\mathbf{X})\mathbf{c} = 0$이고, $\mathbf{X}^\top\mathbf{X}$는 고윳값 0 을 갖는 **특이행렬**이 된다. $\det(\mathbf{X}^\top\mathbf{X}) = 0$이니 역행렬이 없고 정규방정식의 해가 유일하지 않다.
 
     회귀에서 **완전 공선성**이 치명적인 이유가 정확히 이것이다. 이를테면 $k$개 수준을 갖는 범주형 변수의 모든 수준에 지시변수를 주면서 절편(intercept)까지 넣으면 지시변수들의 합이 절편 열 $\mathbf{1}$과 같아져 열이 종속이 되고($\mathbf{c} = (1, -1, \dots, -1)^\top$가 영공간에 들어간다), $(\mathbf{X}^\top\mathbf{X})^{-1}$이 존재하지 않는다. 이른바 더미변수 함정이다. **거의** 공선인 경우는 역행렬이 존재하기는 하지만 최소고윳값이 0 에 가까워 추정이 불안정해지며, 이것이 아래에서 다루는 다중공선성(multicollinearity)이다.
 
@@ -120,7 +120,7 @@ $$
 
 ## 4. 그람 행렬의 고윳값
 
-$\mathbf{G} = \mathbf{X}^\top\mathbf{X}$가 대칭 양반정치이므로 그 고윳값 $\lambda_1 \geq \lambda_2 \geq \cdots \geq \lambda_p \geq 0$은 모두 음이 아니다. 이 고윳값들은 $\mathbf{X}$의 **특이값**의 제곱이다. $n \ge p$라 하고 $\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$가 특이값분해([SVD](../../../glossary.md#svd))라면($\mathbf{U}$와 $\mathbf{V}$는 직교행렬이고 $\boldsymbol{\Sigma}$는 대각 자리에 특이값 $\sigma_1 \ge \cdots \ge \sigma_p \ge 0$을 둔 $n \times p$ 행렬이다)
+$\mathbf{G} = \mathbf{X}^\top\mathbf{X}$가 대칭 양의 준정부호이므로 그 고윳값 $\lambda_1 \geq \lambda_2 \geq \cdots \geq \lambda_p \geq 0$은 모두 음이 아니다. 이 고윳값들은 $\mathbf{X}$의 **특이값**의 제곱이다. $n \ge p$라 하고 $\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$가 특이값분해([SVD](../../../glossary.md#svd))라면($\mathbf{U}$와 $\mathbf{V}$는 직교행렬이고 $\boldsymbol{\Sigma}$는 대각 자리에 특이값 $\sigma_1 \ge \cdots \ge \sigma_p \ge 0$을 둔 $n \times p$ 행렬이다)
 
 $$
 \mathbf{X}^\top\mathbf{X} = \mathbf{V}\boldsymbol{\Sigma}^\top\boldsymbol{\Sigma}\mathbf{V}^\top = \mathbf{V}\operatorname{diag}(\sigma_1^2, \dots, \sigma_p^2)\mathbf{V}^\top
@@ -168,7 +168,7 @@ $$
 
 **대칭성 확인:** 이 행렬은 분명히 대칭이다($g_{12} = g_{21} = 13$).
 
-**양정치성 확인:** $\det(\mathbf{X}^\top\mathbf{X}) = 14 \cdot 21 - 13^2 = 294 - 169 = 125 > 0$이고 $g_{11} = 14 > 0$이므로 $\mathbf{X}^\top\mathbf{X} \succ 0$이다. 이는 $\mathbf{X}$의 두 열이 일차독립임을 확인해 준다.
+**양의 정부호성 확인:** $\det(\mathbf{X}^\top\mathbf{X}) = 14 \cdot 21 - 13^2 = 294 - 169 = 125 > 0$이고 $g_{11} = 14 > 0$이므로 $\mathbf{X}^\top\mathbf{X} \succ 0$이다. 이는 $\mathbf{X}$의 두 열이 일차독립임을 확인해 준다.
 
 **해석:** 성분 $g_{11} = 14 = \lVert\mathbf{v}_1\rVert^2$은 첫 번째 설명변수의 제곱합이다. 성분 $g_{12} = 13 = \mathbf{v}_1^\top\mathbf{v}_2$는 두 설명변수가 얼마나 같은 방향을 향하는지를 잰다. 설명변수들이 직교했다면 이 성분이 0이 되고 그람 행렬은 대각행렬이 되었을 것이다.
 
@@ -273,7 +273,7 @@ _확인한 곳 — 「그람과 슈미트의 이름이 이 과정에 함께 붙�
 ## 8. 통계와의 연결 — 그람 행렬이 정규방정식을 푼다
 ### 정규방정식
 
-최소제곱의 정규방정식은 $\mathbf{X}^\top\mathbf{X}\hat{\boldsymbol{\beta}} = \mathbf{X}^\top\mathbf{y}$이다. 그람 행렬 $\mathbf{X}^\top\mathbf{X}$가 이 연립방정식의 계수행렬이다. ($\mathbf{X}$가 완전 열계수를 가질 때의) 양정치성이 유일한 해를 보장한다.
+최소제곱의 정규방정식은 $\mathbf{X}^\top\mathbf{X}\hat{\boldsymbol{\beta}} = \mathbf{X}^\top\mathbf{y}$이다. 그람 행렬 $\mathbf{X}^\top\mathbf{X}$가 이 연립방정식의 계수행렬이다. ($\mathbf{X}$가 완전 열계수를 가질 때의) 양의 정부호성이 유일한 해를 보장한다.
 
 ### 최소제곱추정량의 분산
 
@@ -296,7 +296,7 @@ $\mathbf{X}$가 중심화된 자료행렬(관측값에서 열 평균을 뺀 것)
 <div class="drillbox" markdown>
 
 **연습문제 1.** <span class="diff easy" title="쉬움"></span>
-$\mathbf{X} = \begin{pmatrix} 1 & 2 \\ 1 & 3 \\ 1 & 5 \end{pmatrix}$이라 하자. 그람 행렬 $\mathbf{X}^\top\mathbf{X}$를 계산하고 그것이 대칭이며 양정치임을 확인하라.
+$\mathbf{X} = \begin{pmatrix} 1 & 2 \\ 1 & 3 \\ 1 & 5 \end{pmatrix}$이라 하자. 그람 행렬 $\mathbf{X}^\top\mathbf{X}$를 계산하고 그것이 대칭이며 양의 정부호임을 확인하라.
 
 </div>
 
@@ -309,14 +309,14 @@ $\mathbf{X} = \begin{pmatrix} 1 & 2 \\ 1 & 3 \\ 1 & 5 \end{pmatrix}$이라 하�
 
     이다.
 
-    대칭성은 $(\mathbf{X}^\top\mathbf{X})^\top = \mathbf{X}^\top\mathbf{X}$로부터 곧바로 따라온다. 양정치성의 경우 선행 주소행렬식이 $3 > 0$이고 $\det = 3 \times 38 - 10^2 = 114 - 100 = 14 > 0$이므로 $\mathbf{X}^\top\mathbf{X}$는 양정치다. 동등하게 $\mathbf{X}$의 계수가 2이므로(두 열이 일차독립이므로) $\mathbf{X}^\top\mathbf{X}$가 양정치다.
+    대칭성은 $(\mathbf{X}^\top\mathbf{X})^\top = \mathbf{X}^\top\mathbf{X}$로부터 곧바로 따라온다. 양의 정부호성의 경우 선행 주소행렬식이 $3 > 0$이고 $\det = 3 \times 38 - 10^2 = 114 - 100 = 14 > 0$이므로 $\mathbf{X}^\top\mathbf{X}$는 양의 정부호다. 동등하게 $\mathbf{X}$의 계수가 2이므로(두 열이 일차독립이므로) $\mathbf{X}^\top\mathbf{X}$가 양의 정부호다.
 
 ---
 
 <div class="drillbox" markdown>
 
 **연습문제 2.** <span class="diff med" title="중간"></span>
-임의의 실행렬 $\mathbf{X}$에 대해 $\mathbf{X}^\top\mathbf{X}$가 언제나 양반정치이고, 양정치일 필요충분조건이 $\mathbf{X}$가 완전 열계수를 갖는 것임을 증명하라.
+임의의 실행렬 $\mathbf{X}$에 대해 $\mathbf{X}^\top\mathbf{X}$가 언제나 양의 준정부호이고, 양의 정부호일 필요충분조건이 $\mathbf{X}$가 완전 열계수를 갖는 것임을 증명하라.
 
 </div>
 
@@ -327,7 +327,7 @@ $\mathbf{X} = \begin{pmatrix} 1 & 2 \\ 1 & 3 \\ 1 & 5 \end{pmatrix}$이라 하�
     \mathbf{v}^\top(\mathbf{X}^\top\mathbf{X})\mathbf{v} = (\mathbf{X}\mathbf{v})^\top(\mathbf{X}\mathbf{v}) = \lVert \mathbf{X}\mathbf{v} \rVert^2 \geq 0
     $$
 
-    이다. 이것이 0일 필요충분조건은 $\mathbf{X}\mathbf{v} = \mathbf{0}$, 즉 $\mathbf{v} \in \ker(\mathbf{X})$인 것이다. $\mathbf{X}$가 완전 열계수를 가지면 $\ker(\mathbf{X}) = \{\mathbf{0}\}$이므로 모든 $\mathbf{v} \neq \mathbf{0}$에 대해 $\mathbf{v}^\top(\mathbf{X}^\top\mathbf{X})\mathbf{v} > 0$이고 이것이 양정치성이다. 역으로 $\mathbf{X}$가 완전 열계수를 갖지 않으면 $\mathbf{X}\mathbf{v} = \mathbf{0}$인 $\mathbf{v} \neq \mathbf{0}$이 존재하여 이차형식이 0이 된다.
+    이다. 이것이 0일 필요충분조건은 $\mathbf{X}\mathbf{v} = \mathbf{0}$, 즉 $\mathbf{v} \in \ker(\mathbf{X})$인 것이다. $\mathbf{X}$가 완전 열계수를 가지면 $\ker(\mathbf{X}) = \{\mathbf{0}\}$이므로 모든 $\mathbf{v} \neq \mathbf{0}$에 대해 $\mathbf{v}^\top(\mathbf{X}^\top\mathbf{X})\mathbf{v} > 0$이고 이것이 양의 정부호성이다. 역으로 $\mathbf{X}$가 완전 열계수를 갖지 않으면 $\mathbf{X}\mathbf{v} = \mathbf{0}$인 $\mathbf{v} \neq \mathbf{0}$이 존재하여 이차형식이 0이 된다.
 
 ---
 
@@ -348,18 +348,18 @@ $\mathbf{X}$의 열들이 거의 공선적일 때 $\mathbf{X}^\top\mathbf{X}$의
 <div class="drillbox" markdown>
 
 **연습문제 4.** <span class="diff med" title="중간"></span>
-표본 공분산행렬 $\mathbf{S} = \frac{1}{n-1}\mathbf{X}_c^\top\mathbf{X}_c$($\mathbf{X}_c$는 평균 중심화된 자료행렬)가 양반정치임을 보여라. 어떤 조건에서 양정치가 되는가?
+표본 공분산행렬 $\mathbf{S} = \frac{1}{n-1}\mathbf{X}_c^\top\mathbf{X}_c$($\mathbf{X}_c$는 평균 중심화된 자료행렬)가 양의 준정부호임을 보여라. 어떤 조건에서 양의 정부호가 되는가?
 
 </div>
 
 ??? success "풀이"
-    $\mathbf{S} = \frac{1}{n-1}\mathbf{X}_c^\top\mathbf{X}_c$는 그람 행렬의 양의 스칼라배이므로 양반정치성을 물려받는다.
+    $\mathbf{S} = \frac{1}{n-1}\mathbf{X}_c^\top\mathbf{X}_c$는 그람 행렬의 양의 스칼라배이므로 양의 준정부호성을 물려받는다.
 
     $$
     \mathbf{v}^\top\mathbf{S}\mathbf{v} = \frac{1}{n-1}\lVert \mathbf{X}_c \mathbf{v} \rVert^2 \geq 0
     $$
 
-    $\mathbf{S}$가 양정치일 필요충분조건은 $\mathbf{X}_c$가 완전 열계수를 갖는 것이며, 이를 위해서는 $n - 1 \geq p$가 필요하다(중심화가 계수를 많아야 1만큼 줄이기 때문이다). 실무적으로는 표본 공분산행렬이 가역이려면 변수보다 관측값이 많아야 한다는($n > p$) 뜻이다. $p \ge n$이면 $\mathbf{S}$가 특이행렬이 되어 정칙화나 차원축소 같은 기법이 필요하다.
+    $\mathbf{S}$가 양의 정부호일 필요충분조건은 $\mathbf{X}_c$가 완전 열계수를 갖는 것이며, 이를 위해서는 $n - 1 \geq p$가 필요하다(중심화가 계수를 많아야 1만큼 줄이기 때문이다). 실무적으로는 표본 공분산행렬이 가역이려면 변수보다 관측값이 많아야 한다는($n > p$) 뜻이다. $p \ge n$이면 $\mathbf{S}$가 특이행렬이 되어 정칙화나 차원축소 같은 기법이 필요하다.
 
 ---
 
@@ -513,7 +513,7 @@ $\mathbf{X}$의 각 열을 평균 0, 길이 1로 표준화한 행렬을 $\mathbf
     | $\frac{1}{n-1}\mathbf{X}_c^\top\mathbf{X}_c$ | 중심화 | 분산 |
     | $\mathbf{Z}^\top\mathbf{Z}$ | 중심화 + 정규화 | $1$ |
 
-    상관행렬이 언제나 양반정치인 이유도 여기서 나온다. **상관행렬 역시 그람 행렬이기 때문이다.**
+    상관행렬이 언제나 양의 준정부호인 이유도 여기서 나온다. **상관행렬 역시 그람 행렬이기 때문이다.**
 
 ---
 
@@ -597,7 +597,7 @@ $\mathbf{X} \in \mathbb{R}^{n \times p}$의 열이 만드는 평행육면체의 
 
     **기하적 의미.** $\det(\mathbf{X}^\top\mathbf{X}) = 0$은 부피가 0이라는 뜻이고, 이는 열들이 더 낮은 차원의 부분공간에 눌려 있다는 것, 곧 **일차종속**이라는 뜻이다.
 
-    이것이 본문의 양정치성 정리와 정확히 같은 이야기를 기하로 옮긴 것이다. 완전 열계수 $\iff$ 부피 $> 0$ $\iff$ $\mathbf{X}^\top\mathbf{X} \succ 0$ $\iff$ 최소제곱해가 유일하다.
+    이것이 본문의 양의 정부호성 정리와 정확히 같은 이야기를 기하로 옮긴 것이다. 완전 열계수 $\iff$ 부피 $> 0$ $\iff$ $\mathbf{X}^\top\mathbf{X} \succ 0$ $\iff$ 최소제곱해가 유일하다.
 
     부피가 0은 아니지만 매우 작은 경우가 곧 **다중공선성**이다. 해가 존재하기는 하지만 납작한 평행육면체 위에서 결정되므로 불안정하다.
 
@@ -656,6 +656,6 @@ $\mathbf{X} \in \mathbb{R}^{n \times p}$의 열이 만드는 평행육면체의 
 
 ## 정리하며
 
-그람 행렬 $\mathbf{X}^\top\mathbf{X}$는 $\mathbf{X}$의 열들 사이의 모든 쌍의 내적을 대칭 양반정치행렬에 모은다. **언제나** 양반정치이지만 양정치가 되는 것은 열들이 일차독립일 때에 **한해서**이며, 이것이 최소제곱해가 유일하기 위한 조건이다. 열이 종속이면 $\mathbf{X}^\top\mathbf{X}$는 특이행렬이 되고, 이것이 완전 공선성이 회귀를 막아 세우는 지점이다. 계수는 언제나 보존되어 $\operatorname{rank}(\mathbf{X}^\top\mathbf{X}) = \operatorname{rank}(\mathbf{X})$다. 그람 행렬의 고윳값은 조건수를 통해 회귀의 수치적 안정성을 좌우하고, 그 비대각 구조는 설명변수들이 얼마나 같은 방향을 향하는지를 잰다. 열을 중심화하고 길이를 1 로 맞추면 그것이 곧 상관행렬이다(연습문제 7).
+그람 행렬 $\mathbf{X}^\top\mathbf{X}$는 $\mathbf{X}$의 열들 사이의 모든 쌍의 내적을 대칭 양의 준정부호 행렬에 모은다. **언제나** 양의 준정부호이지만 양의 정부호가 되는 것은 열들이 일차독립일 때에 **한해서**이며, 이것이 최소제곱해가 유일하기 위한 조건이다. 열이 종속이면 $\mathbf{X}^\top\mathbf{X}$는 특이행렬이 되고, 이것이 완전 공선성이 회귀를 막아 세우는 지점이다. 계수는 언제나 보존되어 $\operatorname{rank}(\mathbf{X}^\top\mathbf{X}) = \operatorname{rank}(\mathbf{X})$다. 그람 행렬의 고윳값은 조건수를 통해 회귀의 수치적 안정성을 좌우하고, 그 비대각 구조는 설명변수들이 얼마나 같은 방향을 향하는지를 잰다. 열을 중심화하고 길이를 1 로 맞추면 그것이 곧 상관행렬이다(연습문제 7).
 
 다음 쪽 **[사영행렬](projection.md)**로 넘어간다. 최소제곱해 $\hat{\boldsymbol\beta} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}$ 를 $\mathbf{y}$ 에 대한 하나의 선형변환으로 묶으면 모자 행렬 $\mathbf{H} = \mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top$ 가 나오고, 그것이 사영이다. 여기서 본 **그람 행렬이 가역이어야** 그 식이 써진다.

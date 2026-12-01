@@ -1211,7 +1211,7 @@ $F \sim F_{d_1,d_2}$이면 $\log F$의 분포가 거의 대칭이다 — 연습�
 <div class="drillbox" markdown>
 
 **연습문제 20.** <span class="diff hard" title="어려움"></span>
-정규성이 성립하면 $F$ 검정이 **최량**인가? 등분산에 대한 **가능도비 검정**(likelihood ratio test)을 유도하고, $F$ 검정과의 관계를 밝혀라.
+정규성이 성립하면 $F$ 검정이 **최량**인가? 등분산에 대한 **가능도비(likelihood ratio) 검정**(likelihood ratio test)을 유도하고, $F$ 검정과의 관계를 밝혀라.
 
 </div>
 

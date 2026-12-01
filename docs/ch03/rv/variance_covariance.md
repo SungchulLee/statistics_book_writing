@@ -542,7 +542,7 @@ for name, v in [("그대로", sc), ("√d 로 나눈 뒤", sc / np.sqrt(d))]:
     print(f"{name:<13} 가장 큰 몫의 평균 {p.max(axis=1).mean():.3f}  (고르면 0.125)")
 ```
 
-실행하면 다음이 나온다.
+출력:
 
 ```text
  차원 d   내적의 표준편차      √d    √d 로 나눈 뒤
@@ -897,7 +897,7 @@ $\sigma^2\!\left[\rho+\frac{1-\rho}{n}\right]$ 과 사진의 네 곡선은 **이
 <div class="drillbox" markdown>
 
 **연습문제 7.** <span class="diff med" title="중간"></span>
-아무 대칭행렬이나 공분산행렬이 될 수는 없다. **$\Sigma$가 반드시 양반정치(positive semidefinite)여야 함**을 보이고, 그 제약이 상관계수들 사이에 어떤 관계를 강요하는지 밝혀라.
+아무 대칭행렬이나 공분산행렬이 될 수는 없다. **$\Sigma$가 반드시 양의 준정부호(positive semidefinite)여야 함**을 보이고, 그 제약이 상관계수들 사이에 어떤 관계를 강요하는지 밝혀라.
 
 </div>
 
@@ -910,7 +910,7 @@ $\sigma^2\!\left[\rho+\frac{1-\rho}{n}\right]$ 과 사진의 네 곡선은 **이
     = \mathbf{a}^\top\Sigma\,\mathbf{a}
     $$
 
-    이다. **분산은 음수가 될 수 없으므로** 모든 $\mathbf{a}$에 대해 $\mathbf{a}^\top\Sigma\mathbf{a}\ge0$, 곧 $\Sigma$는 **양반정치**여야 한다. 동치로 모든 고윳값이 음이 아니어야 한다.
+    이다. **분산은 음수가 될 수 없으므로** 모든 $\mathbf{a}$에 대해 $\mathbf{a}^\top\Sigma\mathbf{a}\ge0$, 곧 $\Sigma$는 **양의 준정부호**여야 한다. 동치로 모든 고윳값이 음이 아니어야 한다.
 
     **상관계수에 대한 제약.** $3\times3$ 상관행렬에서 $\rho_{12},\rho_{13}$이 주어지면 $\rho_{23}$은 아무 값이나 될 수 없다. 행렬식이 음이 아니려면
 

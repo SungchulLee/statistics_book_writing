@@ -49,56 +49,56 @@ _확인한 곳 — 13.3절 [교란변수](confounding/confounding_variables.md)�
 
 피어슨 상관계수는 12.1절이 직선을 긋기 전에 세운다([상관의 이해](../ch12/linear_regression/understanding.md) · [피어슨 상관계수](../ch12/linear_regression/pearson.md)). 이 절은 그 뒤에 오는 측도들이다 — 직선을 전제하지 않는 순위 기반 측도, 이진 변수가 낀 경우, 그리고 셋째 변수를 덜어 낸 상관:
 
-- **[스피어만 순위상관](correlation/spearman.md)** --- 관측값의 순위에 기반한 비모수(nonparametric) 측도로, (반드시 선형은 아닌) 단조 관계를 포착한다.
-- **[켄들의 타우](correlation/kendall.md)** --- 일치쌍과 불일치쌍을 세는 순위 기반 상관계수로, 이상치(outlier)에 로버스트하고 동점은 분모를 조정한 $\tau_b$ 로 다룬다.
-- **[점이연 상관과 파이 계수](correlation/special_cases.md)** --- 이진 변수가 관련된 상황(하나는 연속형이고 하나는 이진이거나, 둘 다 이진인 경우)을 위한 특화된 상관 측도.
-- **[부분상관](correlation/partial.md)** --- 하나 이상의 다른 변수의 효과를 통제한 뒤 두 변수 사이의 연관을 잰다.
+- **[스피어만 순위상관](correlation/spearman.md)** — 관측값의 순위에 기반한 비모수(nonparametric) 측도로, (반드시 선형은 아닌) 단조 관계를 포착한다.
+- **[켄들의 타우](correlation/kendall.md)** — 일치쌍과 불일치쌍을 세는 순위 기반 상관계수로, 이상치(outlier)에 로버스트하고 동점은 분모를 조정한 $\tau_b$ 로 다룬다.
+- **[점이연 상관과 파이 계수](correlation/special_cases.md)** — 이진 변수가 관련된 상황(하나는 연속형이고 하나는 이진이거나, 둘 다 이진인 경우)을 위한 특화된 상관 측도.
+- **[부분상관](correlation/partial.md)** — 하나 이상의 다른 변수의 효과를 통제한 뒤 두 변수 사이의 연관을 잰다.
 
 ### 13.2 생태학적 상관 ★
 
 집계된 자료가 개인 수준의 관계를 어떻게 오도할 수 있는지 다룬다:
 
-- **[생태학적 오류](ecological_correlation/ecological_fallacy.md)** --- 집단 수준(집계) 상관 자료로부터 개인 수준의 연관을 추론하는 잘못.
-- **[심슨의 역설](ecological_correlation/simpsons_paradox.md)** --- 집계 자료에서 나타나는 경향이 자료를 하위집단으로 나누면 뒤집히거나 사라지는 현상.
-- **[집계 편향](ecological_correlation/aggregation_bias.md)** --- 개인 수준 자료를 상위 수준에서 요약할 때 생기는 체계적 왜곡으로, 연관의 겉보기 강도나 방향을 바꾼다.
+- **[생태학적 오류](ecological_correlation/ecological_fallacy.md)** — 집단 수준(집계) 상관 자료로부터 개인 수준의 연관을 추론하는 잘못.
+- **[심슨의 역설](ecological_correlation/simpsons_paradox.md)** — 집계 자료에서 나타나는 경향이 자료를 하위집단으로 나누면 뒤집히거나 사라지는 현상.
+- **[집계 편향](ecological_correlation/aggregation_bias.md)** — 개인 수준 자료를 상위 수준에서 요약할 때 생기는 체계적 왜곡으로, 연관의 겉보기 강도나 방향을 바꾼다.
 
 ### 13.3 상관, 인과, 교란 ★
 
 상관만으로 인과를 말할 수 없는 이유와 숨은 변수의 역할:
 
-- **[교란변수](confounding/confounding_variables.md)** --- 설명변수(explanatory variable)와 결과 모두에 영향을 주어 둘 사이에 허위 연관을 만드는 제3의 변수. 그 변수를 **재지 못했을 때**(잠복변수·공통원인)가 왜 더 어려운지도 같은 쪽에서 다룬다.
-- **[허위상관](confounding/spurious_correlations.md)** --- 진짜 인과관계가 아니라 우연, 교란, 자료 채굴에서 생기는 통계적으로 유의한 상관.
-- **[교란과 인과 시연](confounding/confounding_causation_demo.md)** --- 앞의 두 쪽을 모의자료로 손에 쥐어 본다. 처치가 결과에 **아무 효과가 없는데도** 교란변수 하나가 유의한 회귀계수를 만들어 내는 자리, 그리고 소박한 처치효과 추정값의 **부호가 아예 반대로** 나오는 자리를 각각 만든다. 프리시–워–러벨 정리가 왜 그 둘을 같은 식으로 설명하는지도 여기 있다.
+- **[교란변수](confounding/confounding_variables.md)** — 설명변수(explanatory variable)와 결과 모두에 영향을 주어 둘 사이에 허위 연관을 만드는 제3의 변수. 그 변수를 **재지 못했을 때**(잠복변수·공통원인)가 왜 더 어려운지도 같은 쪽에서 다룬다.
+- **[허위상관](confounding/spurious_correlations.md)** — 진짜 인과관계가 아니라 우연, 교란, 자료 채굴에서 생기는 통계적으로 유의한 상관.
+- **[교란과 인과 시연](confounding/confounding_causation_demo.md)** — 앞의 두 쪽을 모의자료로 손에 쥐어 본다. 처치가 결과에 **아무 효과가 없는데도** 교란변수 하나가 유의한 회귀계수를 만들어 내는 자리, 그리고 소박한 처치효과 추정값의 **부호가 아예 반대로** 나오는 자리를 각각 만든다. 프리시–워–러벨 정리가 왜 그 둘을 같은 식으로 설명하는지도 여기 있다.
 
 ### 13.4 인과 ★
 
 참된 인과관계를 확립하는 틀과 방법:
 
-- **[인과 추론의 기준](causation/causal_criteria.md)** --- 고전적 기준(시간적 선행, 공변, 교란요인의 배제)과 무엇이 인과의 증거가 되는지에 대한 현대적 관점.
-- **[무작위 실험과 인과](causation/experiments_causation.md)** --- 무작위 배정이 교란을 제거하여 인과 주장에 가장 강한 증거를 제공하는 방식.
-- **[도구변수 (입문)](causation/instrumental_variables.md)** --- 처치에는 영향을 주지만 결과에는 직접 영향을 주지 않는 변수를 활용하여 관찰자료에서 인과효과를 추정하는 기법.
-- **[방향성 비순환 그래프(DAG)](causation/dags.md)** --- 인과 가정을 부호화하고 교란요인을 찾아내며 분석에서 무엇을 통제할지 결정하는 그래프 틀.
-- **[인과추론 모의실험](causation/causal_simulations.md)** --- 참값을 알고 있는 자료를 만들어 교란과 심슨의 역설을 눈으로 본다. 이 절의 결론은 둘이 **같은 병의 두 얼굴**이라는 것이다.
+- **[인과 추론의 기준](causation/causal_criteria.md)** — 고전적 기준(시간적 선행, 공변, 교란요인의 배제)과 무엇이 인과의 증거가 되는지에 대한 현대적 관점.
+- **[무작위 실험과 인과](causation/experiments_causation.md)** — 무작위 배정이 교란을 제거하여 인과 주장에 가장 강한 증거를 제공하는 방식.
+- **[도구변수 (입문)](causation/instrumental_variables.md)** — 처치에는 영향을 주지만 결과에는 직접 영향을 주지 않는 변수를 활용하여 관찰자료에서 인과효과를 추정하는 기법.
+- **[방향성 비순환 그래프(DAG)](causation/dags.md)** — 인과 가정을 부호화하고 교란요인을 찾아내며 분석에서 무엇을 통제할지 결정하는 그래프 틀.
+- **[인과추론 모의실험](causation/causal_simulations.md)** — 참값을 알고 있는 자료를 만들어 교란과 심슨의 역설을 눈으로 본다. 이 절의 결론은 둘이 **같은 병의 두 얼굴**이라는 것이다.
 
 ### 13.5 상관 검정
 
 여러 상관 측도의 유의성에 대한 형식적 가설검정:
 
-- **[피어슨의 $r$ 검정 (상관에 대한 t 검정)](correlation_test/test_pearson.md)** --- 모집단 피어슨 상관이 0과 유의하게 다른지 판정하는 $t$ 기반 검정.
-- **[스피어만의 $\rho$ 검정](correlation_test/test_spearman.md)** --- 정확법이나 근사법으로 스피어만 순위상관의 유의성을 검정한다.
-- **[켄들의 $\tau$ 검정](correlation_test/test_kendall.md)** --- 작은 표본에서는 정확분포로, 큰 표본에서는 정규근사로 켄들 타우의 유의성을 검정한다.
-- **[두 상관의 비교](correlation_test/comparing_correlations.md)** --- 두 상관계수가 서로 유의하게 다른지 검정하는 방법(예: 피셔의 $z$ 변환).
-- **[세 검정을 같은 자료에서 견주기](correlation_test/correlation_tests.md)** --- 앞의 세 검정을 **한 자료에 함께 돌린다.** 선형·단조·이상치가 섞인 세 가지 자료를 만들어, 어느 자리에서 셋의 답이 갈리는지와 작은 표본에서 켄들이 더 믿을 만한 까닭을 본다.
+- **[피어슨의 $r$ 검정 (상관에 대한 t 검정)](correlation_test/test_pearson.md)** — 모집단 피어슨 상관이 0과 유의하게 다른지 판정하는 $t$ 기반 검정.
+- **[스피어만의 $\rho$ 검정](correlation_test/test_spearman.md)** — 정확법이나 근사법으로 스피어만 순위상관의 유의성을 검정한다.
+- **[켄들의 $\tau$ 검정](correlation_test/test_kendall.md)** — 작은 표본에서는 정확분포로, 큰 표본에서는 정규근사로 켄들 타우의 유의성을 검정한다.
+- **[두 상관의 비교](correlation_test/comparing_correlations.md)** — 두 상관계수가 서로 유의하게 다른지 검정하는 방법(예: 피셔의 $z$ 변환).
+- **[세 검정을 같은 자료에서 견주기](correlation_test/correlation_tests.md)** — 앞의 세 검정을 **한 자료에 함께 돌린다.** 선형·단조·이상치가 섞인 세 가지 자료를 만들어, 어느 자리에서 셋의 답이 갈리는지와 작은 표본에서 켄들이 더 믿을 만한 까닭을 본다.
 
 ### 13.6 상관의 시각화
 
 상관을 눈으로 보는 도구. 재는 법(12.1·13.1)과 검정하는 법(13.5)에 이어 **보이는 법**을 모았다:
 
-- **[상관 시각화](visualization/corr_viz.md)** --- 상관 구조가 알려진 네 변수를 만들어, 열지도와 산점도(scatter plot) 행렬이 선형 의존을 어떻게 한눈에 드러내는지 본다.
-- **[상관 타원 그림](visualization/correlation_ellipses.md)** --- 칸마다 타원의 모양·방향·크기로 상관을 부호화한다. **회색조 인쇄와 색각 이상**에서도 읽히는 것이 색 열지도에 없는 값이다.
-- **[회귀와 상관 그림](visualization/regression_correlation_plot.md)** --- $r$ 이 **기울기와 잡음 두 가지**에 어떻게 의존하는지 여덟 설정으로 늘어놓는다. $r$ 이 작다는 것이 기울기가 작다는 뜻이 아님을 눈으로 가른다.
-- **[상관 열지도](visualization/heatmaps.md)** --- 상관행렬을 색으로 부호화한 2차원 시각화로, 여러 변수에 걸친 연관 패턴을 한꺼번에 드러낸다.
-- **[쌍 그림과 산점도 행렬](visualization/pairplots.md)** --- 모든 변수 쌍에 대한 이변량 산점도를 격자로 배열한 것으로, 비선형 패턴과 이상치를 찾는 데 유용하다.
+- **[상관 시각화](visualization/corr_viz.md)** — 상관 구조가 알려진 네 변수를 만들어, 열지도와 산점도(scatter plot) 행렬이 선형 의존을 어떻게 한눈에 드러내는지 본다.
+- **[상관 타원 그림](visualization/correlation_ellipses.md)** — 칸마다 타원의 모양·방향·크기로 상관을 부호화한다. **회색조 인쇄와 색각 이상**에서도 읽히는 것이 색 열지도에 없는 값이다.
+- **[회귀와 상관 그림](visualization/regression_correlation_plot.md)** — $r$ 이 **기울기와 잡음 두 가지**에 어떻게 의존하는지 여덟 설정으로 늘어놓는다. $r$ 이 작다는 것이 기울기가 작다는 뜻이 아님을 눈으로 가른다.
+- **[상관 열지도](visualization/heatmaps.md)** — 상관행렬을 색으로 부호화한 2차원 시각화로, 여러 변수에 걸친 연관 패턴을 한꺼번에 드러낸다.
+- **[쌍 그림과 산점도 행렬](visualization/pairplots.md)** — 모든 변수 쌍에 대한 이변량 산점도를 격자로 배열한 것으로, 비선형 패턴과 이상치를 찾는 데 유용하다.
 
 ### 연습문제 — 쪽마다 끝에 있다
 상관의 계산과 비교, 연관의 시각화, 교란요인과 생태학적 오류의 식별, 실제 자료에 대한 상관 검정의 적용을 다루는 연습문제.
@@ -109,11 +109,11 @@ _확인한 곳 — 13.3절 [교란변수](confounding/confounding_variables.md)�
 
 이 장은 다음 내용 위에 세워진다.
 
-- **3장** (확률의 기초) --- 확률변수와 기댓값, [결합분포와 주변분포](../ch03/rv/joint.md), [공분산과 상관계수](../ch03/rv/variance_covariance.md), 그리고 [독립성과 무상관성의 차이](../ch03/rv/independence_vs_zero_corr.md).
-- **4장** (분포) --- [이변량 정규분포](../ch04/bivariate_normal/bivariate_normal.md). **결합정규이면** 무상관이 곧 독립이고 조건부평균이 직선이다. 일반 분포에서는 둘 다 보장되지 않는다 — $r$ 이 무엇을 재고 있는지가 거기서 정해진다.
-- **2장** (기술통계) --- 산점도, 수치 요약, 탐색적 자료분석. 특히 [기술통계를 처음부터 구현하기](../ch02/spread/descriptive_stats_weed_prices.md) §6 이 **공분산과 $r$ 을 손으로 구현해** 실제 CA·NY 가격 48개월치에 적용하고, 추세를 걷어내며 $r$ 이 $0.9970$ 에서 $0.0515$ 로 주저앉는 것까지 보인다.
-- **12장** 선형회귀(linear regression) --- 12.1절의 [상관의 이해](../ch12/linear_regression/understanding.md)와 [피어슨 상관계수](../ch12/linear_regression/pearson.md)가 이 장의 출발점이다. 부분상관(13.1)과 13.3·13.4 는 최소제곱과 회귀계수의 말로 적혀 있다.
-- **9장** (가설검정) --- 귀무가설(null hypothesis)과 대립가설(alternative hypothesis), $p$ 값, 유의수준.
+- **3장** (확률의 기초) — 확률변수와 기댓값, [결합분포와 주변분포](../ch03/rv/joint.md), [공분산과 상관계수](../ch03/rv/variance_covariance.md), 그리고 [독립성과 무상관성의 차이](../ch03/rv/independence_vs_zero_corr.md).
+- **4장** (분포) — [이변량 정규분포](../ch04/bivariate_normal/bivariate_normal.md). **결합정규이면** 무상관이 곧 독립이고 조건부평균이 직선이다. 일반 분포에서는 둘 다 보장되지 않는다 — $r$ 이 무엇을 재고 있는지가 거기서 정해진다.
+- **2장** (기술통계) — 산점도, 수치 요약, 탐색적 자료분석. 특히 [기술통계를 처음부터 구현하기](../ch02/spread/descriptive_stats_weed_prices.md) §6 이 **공분산과 $r$ 을 손으로 구현해** 실제 CA·NY 가격 48개월치에 적용하고, 추세를 걷어내며 $r$ 이 $0.9970$ 에서 $0.0515$ 로 주저앉는 것까지 보인다.
+- **12장** 선형회귀(linear regression) — 12.1절의 [상관의 이해](../ch12/linear_regression/understanding.md)와 [피어슨 상관계수](../ch12/linear_regression/pearson.md)가 이 장의 출발점이다. 부분상관(13.1)과 13.3·13.4 는 최소제곱과 회귀계수의 말로 적혀 있다.
+- **9장** (가설검정) — 귀무가설(null hypothesis)과 대립가설(alternative hypothesis), $p$ 값, 유의수준.
 
 ---
 

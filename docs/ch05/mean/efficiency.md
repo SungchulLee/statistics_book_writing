@@ -14,7 +14,7 @@ $$
 \operatorname{Var}(\hat{\theta}) = \frac{1}{n \, I(\theta)}
 $$
 
-여기서 $I(\theta) = E\big[(\partial_\theta \log f(X;\theta))^2\big]$ 는 관측값 하나에 대한 피셔 정보량이다. 이 등식을 만족하는 불편추정량은 하한이 성립하는 정칙 모형 안에서 $\theta$의 모든 불편추정량 중 가장 작은 분산을 갖는다. 정칙 조건이 깨지는 모형(예: 지지집합이 $\theta$ 에 의존하는 균등분포 $U(0, \theta)$)에서는 이 하한 자체가 성립하지 않는다.
+여기서 $I(\theta) = E\big[(\partial_\theta \log f(X;\theta))^2\big]$ 는 관측값 하나에 대한 피셔 정보량이다. 이 등식을 만족하는 불편추정량은 하한이 성립하는 정칙 모형 안에서 $\theta$의 모든 불편추정량 중 가장 작은 분산을 갖는다. 정칙 조건이 깨지는 모형(예: 지지집합이 $\theta$ 에 의존하는 균등분포(uniform distribution) $U(0, \theta)$)에서는 이 하한 자체가 성립하지 않는다.
 
 ---
 

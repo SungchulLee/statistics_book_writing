@@ -224,7 +224,7 @@
     },
     "CRLB": {
       "ko": "크라메르–라오 하한",
-      "en": "Cramer-Rao lower bound",
+      "en": "Cramér–Rao lower bound",
       "def": "ch07/theory/efficiency_crlb.md"
     },
     "UMVUE": {

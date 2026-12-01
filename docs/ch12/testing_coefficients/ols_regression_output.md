@@ -575,7 +575,7 @@ _확인한 곳 — 포브스의 논문 서지(「XIV.—Further Experiments and 
     $$
 
     거꾸로 이 꼴이 성립하면 $j$ 번째 열이 나머지 열과 직교해야 한다. $\mathbf{A} = \mathbf{X}^\top\mathbf{X}$ 에서 $j$ 행의 비대각 부분을 $\mathbf{a}_j$, $j$ 를 뺀 블록을 $\mathbf{A}_{-j}$ 라 하면 블록 역행렬(슈어 보완) 공식으로
-    $[\mathbf{A}^{-1}]_{jj} = 1/(A_{jj} - \mathbf{a}_j^\top\mathbf{A}_{-j}^{-1}\mathbf{a}_j)$ 이고, $\mathbf{A}_{-j}^{-1}$ 이 양정치이므로 $\mathbf{a}_j^\top\mathbf{A}_{-j}^{-1}\mathbf{a}_j \ge 0$ 이며 등호는 $\mathbf{a}_j = \mathbf{0}$ 일 때뿐이다. 그러므로 $[\mathbf{A}^{-1}]_{jj} = 1/A_{jj}$ 는 $j$ 번째 열이 나머지 열(절편 열 포함)과 모두 직교할 때만 성립한다.
+    $[\mathbf{A}^{-1}]_{jj} = 1/(A_{jj} - \mathbf{a}_j^\top\mathbf{A}_{-j}^{-1}\mathbf{a}_j)$ 이고, $\mathbf{A}_{-j}^{-1}$ 이 양의 정부호이므로 $\mathbf{a}_j^\top\mathbf{A}_{-j}^{-1}\mathbf{a}_j \ge 0$ 이며 등호는 $\mathbf{a}_j = \mathbf{0}$ 일 때뿐이다. 그러므로 $[\mathbf{A}^{-1}]_{jj} = 1/A_{jj}$ 는 $j$ 번째 열이 나머지 열(절편 열 포함)과 모두 직교할 때만 성립한다.
 
     일반적으로 $(\mathbf{X}^\top\mathbf{X})^{-1}$의 대각원소는 $\mathbf{X}^\top\mathbf{X}$ 대각원소의 역수가 아니다. 위 식에서 보듯 $\mathbf{X}^\top\mathbf{X}$의 비대각원소(중심화한 설명변수라면 설명변수 사이의 상관)가 역행렬의 대각원소를 부풀리기 때문이다. 이 팽창을 재는 것이 분산팽창인자([VIF](../../glossary.md#vif))이다.
 

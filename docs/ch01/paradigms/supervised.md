@@ -55,7 +55,7 @@ $$
 \mathbb{E}\!\left[(Y - \hat{f}(\mathbf{x}_0))^2\right] = \underbrace{\left(\mathbb{E}[\hat{f}(\mathbf{x}_0)] - f^*(\mathbf{x}_0)\right)^2}_{\text{편향}^2} + \underbrace{\operatorname{Var}(\hat{f}(\mathbf{x}_0))}_{\text{분산}} + \underbrace{\sigma^2}_{\text{줄일 수 없는 잡음}}
 $$
 
-가 성립한다. 기댓값은 훈련 표본 $\mathcal{D}_n$ 과 $\mathbf{x}_0$ 에서 새로 관측되는 $Y$ 양쪽에 대해 취한 것이고, 새 $Y$ 는 $\mathcal{D}_n$ 과 독립이다. 유도는 두 걸음이다. $Y - \hat f(\mathbf{x}_0) = (Y - f^*(\mathbf{x}_0)) + (f^*(\mathbf{x}_0) - \hat f(\mathbf{x}_0))$ 로 쪼개면 독립성과 $\mathbb{E}[Y - f^*(\mathbf{x}_0)] = 0$ 때문에 교차항이 사라져 $\sigma^2 + \mathbb{E}[(\hat f(\mathbf{x}_0) - f^*(\mathbf{x}_0))^2]$ 이 남고, 둘째 항을 $\mathbb{E}[\hat f(\mathbf{x}_0)]$ 둘레로 같은 방식으로 쪼갠 것이 편향² 과 분산이다. **세 항 가운데 마지막 것은 어떤 방법으로도 줄일 수 없다.** $\sigma^2 = \operatorname{Var}(Y \mid \mathbf{X} = \mathbf{x}_0)$ 은 자료생성 과정 자체의 잡음이므로, 설령 $f^*$ 를 정확히 알아낸다 해도 예측오차는 $\sigma^2$ 에서 멈춘다. 편향과 분산만 적어 놓고 "오차를 $0$ 으로 보낼 수 있다"고 읽는 것이 이 분해에서 가장 흔한 오독이다(5.11절 [편향–분산 분해와 평균제곱오차](../../ch05/estimators/bias_variance.md)에서 다시 다룬다).
+가 성립한다. 기댓값은 훈련 표본 $\mathcal{D}_n$ 과 $\mathbf{x}_0$ 에서 새로 관측되는 $Y$ 양쪽에 대해 취한 것이고, 새 $Y$ 는 $\mathcal{D}_n$ 과 독립이다. 유도는 두 걸음이다. $Y - \hat f(\mathbf{x}_0) = (Y - f^*(\mathbf{x}_0)) + (f^*(\mathbf{x}_0) - \hat f(\mathbf{x}_0))$ 로 쪼개면 독립성(independence)과 $\mathbb{E}[Y - f^*(\mathbf{x}_0)] = 0$ 때문에 교차항이 사라져 $\sigma^2 + \mathbb{E}[(\hat f(\mathbf{x}_0) - f^*(\mathbf{x}_0))^2]$ 이 남고, 둘째 항을 $\mathbb{E}[\hat f(\mathbf{x}_0)]$ 둘레로 같은 방식으로 쪼갠 것이 편향² 과 분산이다. **세 항 가운데 마지막 것은 어떤 방법으로도 줄일 수 없다.** $\sigma^2 = \operatorname{Var}(Y \mid \mathbf{X} = \mathbf{x}_0)$ 은 자료생성 과정 자체의 잡음이므로, 설령 $f^*$ 를 정확히 알아낸다 해도 예측오차는 $\sigma^2$ 에서 멈춘다. 편향과 분산만 적어 놓고 "오차를 $0$ 으로 보낼 수 있다"고 읽는 것이 이 분해에서 가장 흔한 오독이다(5.11절 [편향–분산 분해와 평균제곱오차](../../ch05/estimators/bias_variance.md)에서 다시 다룬다).
 
 단순한 모형(선형회귀(linear regression), 얕은 트리)은 편향이 크고 분산이 작다. 유연한 모형(심층 신경망, 큰 앙상블)은 편향이 작고 분산이 크다. 지도학습의 기예는 주어진 표본 크기에서 편향과 분산의 트레이드오프(trade-off)가 가장 유리한 지점에 오도록 모형 복잡도를 고르는 데 있다.
 
@@ -79,13 +79,13 @@ $$
 
 <figure markdown>
 ![왼쪽은 네 사분면이 번갈아 두 범주가 되는 자료를 선 하나로 가르려는 시도가 실패하는 산점도, 오른쪽은 자료를 2000 배 늘려도 선형 모형의 정확도가 0.5 에서 움직이지 않고 곱 항을 더한 모형만 천장까지 올라가는 그림](img/perceptron_xor.png){ width="900" }
-  <figcaption markdown>참 규칙은 $x_1 x_2 > 0$ 이고 이름표의 $5\%$ 를 뒤집어 잡음을 넣었다. 두 모형 모두 로지스틱 회귀이며 다른 것은 설명변수(explanatory variable) 목록뿐이다.</figcaption>
+  <figcaption markdown>참 규칙은 $x_1 x_2 > 0$ 이고 레이블의 $5\%$ 를 뒤집어 잡음을 넣었다. 두 모형 모두 로지스틱 회귀이며 다른 것은 설명변수(explanatory variable) 목록뿐이다.</figcaption>
 </figure>
 
 오른쪽 그림이 핵심이다. 자료를 $50$ 개에서 $100{,}000$ 개로 **$2{,}000$ 배** 늘려도
 $x_1, x_2$ 만 쓰는 모형은 $0.498$ 에서 꼼짝하지 않는다. 동전 던지기다. 같은 자료에
 $x_1 x_2$ 라는 항 **하나**를 더해 주면 $0.849$ 에서 출발해 $0.946$ 까지 올라간다 —
-이름표 잡음이 정하는 천장 $0.95$ 에 거의 닿는다.
+레이블 잡음이 정하는 천장 $0.95$ 에 거의 닿는다.
 
 두 곡선의 차이가 편향이고, 두 번째 곡선이 올라가는 모양이 분산이 줄어드는 모습이다. **첫
 번째 곡선에는 올라갈 모양 자체가 없다.** 자료를 더 모으는 일, 더 오래 학습시키는 일,

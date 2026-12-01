@@ -507,7 +507,7 @@ $\mathbf{A}$가 멱등이면서 **가역**이면 $\mathbf{A} = \mathbf{I}$임을
 <div class="drillbox" markdown>
 
 **연습문제 9.** <span class="diff med" title="중간"></span>
-일원배치 분산분석의 제곱합 분해는 항등행렬을 서로 직교하는 멱등행렬 셋으로 쪼개는 것과 같다. $n = 9$이고 크기가 $3, 4, 2$인 세 집단이 있을 때 이를 수치로 확인하라.
+일원배치 분산분석(one-way analysis of variance)의 제곱합 분해는 항등행렬을 서로 직교하는 멱등행렬 셋으로 쪼개는 것과 같다. $n = 9$이고 크기가 $3, 4, 2$인 세 집단이 있을 때 이를 수치로 확인하라.
 
 </div>
 
@@ -558,7 +558,7 @@ $\mathbf{A}$가 멱등이면서 **가역**이면 $\mathbf{A} = \mathbf{I}$임을
 
     세 행렬이 모두 대칭 멱등이고, 계수가 $1, 2, 6$으로 합이 $9 = n$이며, 서로의 곱이 영행렬이다.
 
-    이 계수들이 그대로 **자유도**다. 집단 간 $k-1 = 2$, 집단 내 $n-k = 6$. 분산분석표의 자유도가 어디서 오는지가 여기서 드러난다. 연습문제 6의 결과에 의해 계수가 더해지고, 직교성 덕분에, 정규성(normality) 아래에서(오차가 정규분포를 따르면) $\mathbf{P}_2\mathbf{y}$와 $\mathbf{P}_3\mathbf{y}$가 독립이고 $\mathbf{y}^\top\mathbf{P}_3\mathbf{y}/\sigma^2 \sim \chi^2_6$이며, 귀무가설(집단평균이 모두 같다) 아래에서는 $\mathbf{y}^\top\mathbf{P}_2\mathbf{y}/\sigma^2 \sim \chi^2_2$이기도 해서 $F$ 검정이 성립한다.
+    이 계수들이 그대로 **자유도**다. 집단 간 $k-1 = 2$, 집단 내 $n-k = 6$. 분산분석표의 자유도가 어디서 오는지가 여기서 드러난다. 연습문제 6의 결과에 의해 계수가 더해지고, 직교성 덕분에, 정규성(normality) 아래에서(오차가 정규분포를 따르면) $\mathbf{P}_2\mathbf{y}$와 $\mathbf{P}_3\mathbf{y}$가 독립이고 $\mathbf{y}^\top\mathbf{P}_3\mathbf{y}/\sigma^2 \sim \chi^2_6$이며, 귀무가설(null hypothesis, 집단평균이 모두 같다) 아래에서는 $\mathbf{y}^\top\mathbf{P}_2\mathbf{y}/\sigma^2 \sim \chi^2_2$이기도 해서 $F$ 검정이 성립한다.
 
 <div class="drillbox" markdown>
 

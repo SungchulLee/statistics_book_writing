@@ -226,7 +226,7 @@ $$
     M = 10_000                    # 반복 횟수
     EPS = 0.2                     # ε (σ 단위)
 
-    # 이름 -> (표본추출기, 평균 μ, 표준편차 σ, 라벨, 이산인가)
+    # 이름 -> (표본추출기, 평균 μ, 표준편차 σ, 레이블, 이산인가)
     DISTRIBUTIONS = {
         "uniform": (lambda rng, s: rng.uniform(0, 1, s),
                     0.5, np.sqrt(1 / 12), "Uniform(0,1)", False),

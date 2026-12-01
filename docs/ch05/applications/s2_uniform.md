@@ -488,7 +488,7 @@ $n$이 크면 $S^2$의 분포가 어떤 정규분포로 수렴하는지 적고, 
 
 ??? success "풀이"
     $S^2$은 사실상 $(X_i - \mu)^2$들의 평균이므로 중심극한정리가 적용된다. 정확히는
-    $S^2 = \frac{n}{n-1}\bigl[\frac1n\sum_i (X_i-\mu)^2 - (\bar X-\mu)^2\bigr]$ 에서 $\sqrt n\,(\bar X-\mu)^2 = \{\sqrt n\,(\bar X-\mu)\}(\bar X-\mu)$ 가 $0$ 으로 확률수렴하고 $n/(n-1) \to 1$ 이므로, 슬러츠키 정리에 의해 $\sqrt n\,(S^2-\sigma^2)$ 은 독립동일분포인 $(X_i-\mu)^2$(평균 $\sigma^2$, 분산 $\mu_4-\sigma^4$)의 표본평균과 같은 극한분포를 갖는다. 필요한 조건은 $\mu_4 < \infty$ 하나이고, 유계인 균등분포는 이를 만족한다.
+    $S^2 = \frac{n}{n-1}\bigl[\frac1n\sum_i (X_i-\mu)^2 - (\bar X-\mu)^2\bigr]$ 에서 $\sqrt n\,(\bar X-\mu)^2 = \{\sqrt n\,(\bar X-\mu)\}(\bar X-\mu)$ 가 $0$ 으로 확률수렴하고 $n/(n-1) \to 1$ 이므로, 슬러츠키 정리에 의해 $\sqrt n\,(S^2-\sigma^2)$ 은 독립동일분포인 $(X_i-\mu)^2$(평균 $\sigma^2$, 분산 $\mu_4-\sigma^4$)의 표본평균(sample mean)과 같은 극한분포를 갖는다. 필요한 조건은 $\mu_4 < \infty$ 하나이고, 유계인 균등분포는 이를 만족한다.
 
     $$
     \sqrt n\,(S^2 - \sigma^2) \;\xrightarrow{d}\; N\!\left(0,\ \mu_4 - \sigma^4\right) = N\!\left(0,\ (\beta_2-1)\sigma^4\right)
