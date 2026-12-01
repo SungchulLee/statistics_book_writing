@@ -35,11 +35,11 @@ $$
 y^{(i)} = \alpha + \beta x^{(i)} + \varepsilon^{(i)}
 $$
 
-여기서 $\varepsilon^{(i)} \sim N(0, \sigma^2)$이고 $\sigma^2$은 고정되어 있다.
+여기서 $x^{(i)}$ 는 주어진 수로 보고, 오차 $\varepsilon^{(i)}$ 는 **서로 독립**이며 $\varepsilon^{(i)} \sim N(0, \sigma^2)$이고 $\sigma^2$은 고정되어 있다.
 
 ### 가능도함수
 
-각 $y^{(i)}$가 $y^{(i)} \sim N(\alpha + \beta x^{(i)}, \sigma^2)$을 따르므로 가능도함수는 다음과 같다.
+각 $y^{(i)}$가 서로 독립으로 $y^{(i)} \sim N(\alpha + \beta x^{(i)}, \sigma^2)$을 따르므로 가능도함수는 밀도의 곱이다.
 
 $$
 L(\alpha, \beta) = \prod_{i=1}^m \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{1}{2\sigma^2} \left(y^{(i)} - \alpha - \beta x^{(i)}\right)^2\right)
@@ -77,7 +77,7 @@ $$
 
 오른쪽이 앞 식의 증명을 눈으로 확인한 것이다. $(\alpha, \beta)$를 2500쌍 무작위로 뽑아 각각의 잔차제곱합과 로그가능도를 계산해 찍었다. 점들이 흩어지지 않고 **완벽한 직선** 하나 위에 놓인다. 실제로 두 값의 상관계수는 $-1.000000$이다. 직선의 기울기는 $-1/(2\sigma^2) = -0.50$이며, 이것이 로그가능도 식의 $-\mathrm{SSE}/(2\sigma^2)$ 항 그대로다. [SSE](../../glossary.md#sse)를 줄이는 방향과 $\ln L$을 키우는 방향은 같은 방향이므로, 한쪽의 최적점이 다른 쪽의 최적점이다. 붉은 별이 그 공통 최적점이고 이 자료에서 $\mathrm{SSE} = 4.80$, 적합 직선은 $y = 0.51 + 1.03x$이다.
 
-이 동등성이 **어디까지** 가는지도 그림에서 읽을 수 있다. 직선이 되려면 $\sigma^2$이 $(\alpha, \beta)$에 의존하지 않아야 한다. 오차가 정규가 아니면 로그가능도는 SSE의 선형함수가 아니게 되고 두 방법이 갈라진다. 예컨대 오차가 라플라스분포면 로그가능도는 잔차의 **절댓값 합**에 대한 식이 되어 MLE는 최소제곱이 아니라 최소절대편차(least absolute deviations) 회귀가 된다. 그러니 "제곱을 최소화한다"는 관행은 하늘에서 떨어진 것이 아니라 정규 가정이 준 것이다. 다만 뒤에서 볼 가우스–마르코프 정리는 정규성(normality) 없이도 최소제곱을 따로 정당화해 준다.
+이 동등성이 **어디까지** 가는지도 그림에서 읽을 수 있다. 직선이 되려면 $\sigma^2$이 $(\alpha, \beta)$에 의존하지 않아야 한다. 오차가 정규가 아니면 로그가능도는 SSE의 선형함수가 아니게 되고 두 방법이 갈라진다. 예컨대 오차가 라플라스분포면 로그가능도는 잔차의 **절댓값 합**에 대한 식이 되어 MLE는 최소제곱이 아니라 최소절대편차(least absolute deviations) 회귀가 된다. 그러니 "제곱을 최소화한다"는 관행은 하늘에서 떨어진 것이 아니라 정규 가정이 준 것이다. 다만 가우스–마르코프 정리(부록 A.4 [표집분포 (일반 최소제곱)](../../ch00/linalg_regression/linalg_statistics/sampling_dist_general_ols.md) 정리 6)는 정규성(normality) 없이도 최소제곱을 따로 정당화해 준다.
 
 ---
 
@@ -112,7 +112,7 @@ $$
 \end{array}
 $$
 
-여기서 $\overline{x^2}$ 과 $\overline{xy}$ 는 $x_i^2$ 과 $x_i y_i$ 의 표본평균(sample mean)이고, $s_x^2 = \overline{x^2} - (\bar x)^2$ 은 표본분산(sample variance), $s_{xy} = \overline{xy} - \bar x\bar y$ 는 표본공분산, $\rho = s_{xy}/(s_x s_y)$ 는 표본상관계수다.
+여기서 $\overline{x^2}$ 과 $\overline{xy}$ 는 $x_i^2$ 과 $x_i y_i$ 의 표본평균(sample mean)이고, $s_x^2 = \overline{x^2} - (\bar x)^2$ 은 표본분산(sample variance), $s_{xy} = \overline{xy} - \bar x\bar y$ 는 표본공분산, $\rho = s_{xy}/(s_x s_y)$ 는 표본상관계수다. 여기서 $s_x^2$ 과 $s_{xy}$ 는 $n$ 으로 나눈 꼴인데, $n-1$ 로 나누어도 비 $s_{xy}/s_x^2$ 과 $\rho$ 는 그대로다.
 
 ---
 
@@ -149,7 +149,7 @@ $$
 ab'-a'b=n\sum x_i^2-\left(\sum x_i\right)^2
 $$
 
-인데, 이 값은 $x_i$ 들이 **모두 같을 때에만** $0$ 이다. 같은 자리에서 몇 번을 재든 직선의
+인데, 이 값은 $n\sum\left(x_i-\bar x\right)^2$ 과 같으므로 $x_i$ 들이 **모두 같을 때에만** $0$ 이다. 같은 자리에서 몇 번을 재든 직선의
 기울기는 정해지지 않는다는 당연한 말이, 「$D=0$ 이면 해가 하나로 정해지지 않는다」와
 같은 말이 된다. 그리고 이 $D$ 는 다음 절 §3 의 $\det\left(\mathbf{X}^\top\mathbf{X}\right)$
 바로 그것이다 — 설계행렬이 $\mathbf{X}=\left[\mathbf{1}\ \ \mathbf{x}\right]$ 이면
@@ -178,13 +178,13 @@ print(f"소거로 푼 답   a = {a:.6f},  b = {b:.6f}")
 fit = np.polyfit(x, y, 1)               # 널리 쓰는 도구의 답과 맞추어 본다
 print(f"np.polyfit    a = {fit[0]:.6f},  b = {fit[1]:.6f}")
 
-# x 들이 서로 가까우면 어떻게 되는가 — 판정식이 말한 「갈림」의 임계값이다
+# x 들이 서로 가까우면 어떻게 되는가 — 판정식이 말한 「갈림」의 경계다
 for xs in (x, np.array([100., 100.2, 100.4, 100.6, 100.8, 101.])):
     d = (xs * xs).sum() * len(xs) - xs.sum() ** 2
     print(f"x 가 {xs[0]:.1f}~{xs[-1]:.1f} 일 때   ab' - a'b = {d:.2f}")
 ```
 
-실행하면 다음이 나온다.
+출력:
 
 ```text
      91 a +   21 b =  183.40
@@ -197,8 +197,8 @@ x 가 1.0~6.0 일 때   ab' - a'b = 105.00
 x 가 100.0~101.0 일 때   ab' - a'b = 4.20
 ```
 
-손으로 소거해 얻은 두 수가 널리 쓰이는 도구의 답과 소수 여섯째 자리까지 같다. 도구가 속으로
-하는 일이 **§2 의 소거**라는 뜻이다. 자료가 $y=2x$ 에서 조금씩 흔들렸으므로 기울기가
+손으로 소거해 얻은 두 수가 널리 쓰이는 도구의 답과 소수 여섯째 자리까지 같다. 도구가 내놓는
+답이 **§2 의 정규방정식의 해**라는 뜻이다. 자료가 $y=2x$ 에서 조금씩 흔들렸으므로 기울기가
 $2$ 가 아니라 $2.02$ 로 나온 것도 그럴듯하다.
 
 마지막 두 줄이 이 방법이 어디서 위태로워지는지를 보여 준다. $x$ 들을 $100$ 에서 $101$ 사이의 좁은 구간에 모아 놓기만
@@ -264,7 +264,7 @@ _확인한 곳 — 피아치가 $1801$ 년 $1$ 월 $1$ 일 세레스를 발견�
 
 ## 3. 정규방정식(행렬 형태)
 
-설명변수(explanatory variable)가 $d$개인 일반적인 경우 이렇게 된다.
+설명변수(explanatory variable)가 $d$개인 일반적인 경우를 행렬로 적는다. $\mathbf X$ 는 $i$ 행이 $(1,\ x_1^{(i)},\ \ldots,\ x_d^{(i)})$ 인 $m \times (d+1)$ 설계행렬(design matrix), $\boldsymbol\theta = (\beta_0, \beta_1, \ldots, \beta_d)^\top$ 는 모수벡터, $\mathbf y = (y^{(1)}, \ldots, y^{(m)})^\top$ 는 반응벡터다(5절 (f) 가 풀어 적는다). 마지막 화살표는 $\mathbf X^\top\mathbf X$ 가 가역일 때의 것이다.
 
 $$
 \text{argmin}_{\boldsymbol{\theta}} \; J(\boldsymbol{\theta})
@@ -322,7 +322,7 @@ $$
 **정규방정식은 풀 수 없는 식을 풀 수 있는 식으로 바꾼 것이다.** 점들이 모두 한 직선(평면) 위에 정확히 놓여 있다면 $\mathbf X \boldsymbol\theta = \mathbf y$ 를 그대로 풀면 된다. 그러나 보통은 식이 $m$ 개, 미지수가 $d+1$ 개라 들머리에서 말한 대로 **식이 남아돌고**, $\mathbf X \boldsymbol\theta = \mathbf y$ 를 만족하는 $\boldsymbol\theta$ 가 없다. 그때 양변에 $\mathbf X^\top$ 를 곱한 $\mathbf X^\top \mathbf X \boldsymbol\theta = \mathbf X^\top \mathbf y$ 는 식이 $d+1$ 개로 줄어 미지수 수와 같아지고, 그 해가 바로 위에서 미분으로 얻은 최소제곱 해다. 완벽하게 맞는 경우에는 두 식의 해가 같으므로 정규방정식은 늘 쓸 수 있다.
 
 !!! note "역행렬은 언제 존재하는가"
-    행렬 $\mathbf{X}^\top\mathbf{X}$가 가역인 것은 $\mathbf{X}$가 완전 열계수(full column rank)를 가질 때, 곧 어떤 설명변수도 나머지의 완전한 선형결합이 아닐 때에 한한다. 이 조건이 무너지면(다중공선성(multicollinearity)) 능형회귀(ridge regression) 같은 정칙화 기법을 쓸 수 있다.
+    행렬 $\mathbf{X}^\top\mathbf{X}$가 가역인 것은 $\mathbf{X}$가 완전 열계수(full column rank)를 가질 때, 곧 $\mathbf X$ 의 어떤 열도(절편 열 $\mathbf 1$ 을 포함해) 나머지 열의 일차결합이 아닐 때에 한한다. $\mathbf X^\top\mathbf X\mathbf u = \mathbf 0$ 이면 $\mathbf u^\top\mathbf X^\top\mathbf X\mathbf u = \|\mathbf X\mathbf u\|^2 = 0$ 이라 $\mathbf X\mathbf u = \mathbf 0$ 이므로 두 행렬의 영공간이 같기 때문이다. 이 조건이 무너지면(완전한 다중공선성(multicollinearity)) 능형회귀(ridge regression) 같은 정칙화 기법을 쓸 수 있다.
 
 ---
 
@@ -372,7 +372,7 @@ $$
 y^{(i)} = \alpha + \beta x^{(i)} + \varepsilon^{(i)}
 $$
 
-여기서 $\varepsilon^{(i)} \sim N(0, \sigma^2)$이고 $\sigma^2$은 고정되어 있다.
+여기서 $\varepsilon^{(i)}$ 는 서로 독립이며 $\varepsilon^{(i)} \sim N(0, \sigma^2)$이고 $\sigma^2$은 고정되어 있다.
 
 **(a)** 이 모형의 가능도함수 $L(\alpha, \beta)$를 유도하라.
 
@@ -549,7 +549,7 @@ OLS 잔차의 합이 0임을 보여라. 곧 $e_i = y_i - \hat{y}_i$일 때 $\sum
 ??? success "풀이"
     적합값 $\hat{Y} = X\hat{\beta} = X(X^TX)^{-1}X^TY = HY$는 $Y$를 $X$의 열공간 위로 **직교사영**한 것이다($H = X(X^TX)^{-1}X^T$ 를 모자행렬(hat matrix)이라 부른다). 잔차벡터 $e = Y - \hat{Y} = (I - H)Y$는 열공간과 직교한다.
 
-    기하학적으로 OLS는 $X$의 열공간에서 유클리드 거리로 $Y$에 가장 가까운 점을 찾는다. 피타고라스 정리에서 분해 $\|Y\|^2 = \|\hat{Y}\|^2 + \|e\|^2$을 얻으며, 이는 ($Y$와 $\hat{Y}$를 중심화하면) $\text{SST} = \text{SSR} + \text{SSE}$에 해당한다.
+    기하학적으로 OLS는 $X$의 열공간에서 유클리드 거리로 $Y$에 가장 가까운 점을 찾는다. 피타고라스 정리에서 분해 $\|Y\|^2 = \|\hat{Y}\|^2 + \|e\|^2$을 얻으며, 절편이 있는 모형에서는 이것이 ($Y$와 $\hat{Y}$를 중심화하면) $\text{SST} = \text{SSR} + \text{SSE}$에 해당한다(절편이 없으면 깨진다 — 연습문제 7).
 
 <div class="drillbox" markdown>
 
@@ -718,7 +718,7 @@ OLS 잔차의 합이 0임을 보여라. 곧 $e_i = y_i - \hat{y}_i$일 때 $\sum
 
     각 추정값은 자기 기준에서만 이긴다. 평균은 제곱합(sum of squares)을, 중앙값은 절댓값합을 최소화하므로 두 열의 승자가 서로 바뀌는 것이 당연하다.
 
-    **(d)** $y = (0, 1, t)$, $t \ge 1$에서 $\bar y = (1 + t)/3 \to \infty$이지만 중앙값은 $t \ge 1$인 동안 언제나 $1$로 **변하지 않는다**. 한 점 하나가 OLS 추정값을 원하는 어디로든 끌고 갈 수 있는 반면 중앙값은 꿈쩍하지 않는다. 그래서 라플라스 꼬리를 가정하는 것(= 최소절대편차)이 이상치(outlier)에 로버스트하다.
+    **(d)** $y = (0, 1, t)$, $t \ge 1$에서 $\bar y = (1 + t)/3 \to \infty$이지만 중앙값은 $t \ge 1$인 동안 언제나 $1$로 **변하지 않는다**. 점 하나가 OLS 추정값을 원하는 어디로든 끌고 갈 수 있는 반면 중앙값은 꿈쩍하지 않는다. 그래서 라플라스 꼬리를 가정하는 것(= 최소절대편차)이 이상치(outlier)에 로버스트하다.
 
 <div class="drillbox" markdown>
 
@@ -917,7 +917,7 @@ $$
 <div class="drillbox" markdown>
 
 **연습문제 10.** <span class="diff hard" title="어려움"></span>
-1절은 동등성이 "어디까지" 가는지 물으며 $\sigma^2$이 $(\alpha, \beta)$에 의존하지 않아야 한다고 했다. 이번에는 $\sigma^2$이 관측마다 다른 경우를 본다. $\varepsilon^{(i)} \sim N(0, \sigma^2 / w_i)$이고 가중값 $w_i > 0$은 알려져 있으며 서로 독립이라 하자.
+1절은 동등성이 "어디까지" 가는지 물으며 $\sigma^2$이 $(\alpha, \beta)$에 의존하지 않아야 한다고 했다. 이번에는 $\sigma^2$이 관측마다 다른 경우를 본다. $\varepsilon^{(i)} \sim N(0, \sigma^2 / w_i)$이고 가중치 $w_i > 0$은 알려져 있으며 서로 독립이라 하자.
 
 **(a)** 로그가능도함수를 적고, MLE가 **가중** 잔차제곱합 $\sum_i w_i (y^{(i)} - \alpha - \beta x^{(i)})^2$을 최소화하는 것과 같음을 보여라.
 
@@ -959,7 +959,7 @@ $$
     \hat{\boldsymbol\theta}_{\mathbf W} = \left(\mathbf X^\top \mathbf W \mathbf X\right)^{-1}\mathbf X^\top \mathbf W \mathbf y
     $$
 
-    $\mathbf W = c\mathbf I$이면 $c$가 분자와 분모에서 약분되어 $\hat{\boldsymbol\theta} = (\mathbf X^\top \mathbf X)^{-1}\mathbf X^\top \mathbf y$로 돌아온다. 곧 **가중값이 모두 같으면 가중 자체가 아무 일도 하지 않는다**.
+    $\mathbf W = c\mathbf I$이면 $c$가 분자와 분모에서 약분되어 $\hat{\boldsymbol\theta} = (\mathbf X^\top \mathbf X)^{-1}\mathbf X^\top \mathbf y$로 돌아온다. 곧 **가중치가 모두 같으면 가중 자체가 아무 일도 하지 않는다**.
 
     **(c)** $\mathbf W^{1/2} = \mathrm{diag}(\sqrt{w_1}, \ldots, \sqrt{w_m})$으로 $\tilde{\mathbf X} = \mathbf W^{1/2}\mathbf X$, $\tilde{\mathbf y} = \mathbf W^{1/2}\mathbf y$를 만들면
 
@@ -1006,7 +1006,7 @@ $$
     \end{array}
     $$
 
-    각 적합이 자기 기준에서만 이긴다. 가중 적합은 네 배로 믿는 셋째 점($x = 2$)의 잔차를 $-1/3$에서 $-2/21 \approx -0.095$로 줄이는 대신 첫째 점의 잔차를 키웠다. 가중값이 맞다면 이쪽이 MLE이며, 여기서 OLS를 쓰면 추정량은 여전히 불편이지만 최소분산은 아니다. 가우스–마르코프 정리가 요구하는 등분산 가정이 깨졌기 때문이다.
+    각 적합이 자기 기준에서만 이긴다. 가중 적합은 네 배로 믿는 셋째 점($x = 2$)의 잔차를 $-1/3$에서 $-2/21 \approx -0.095$로 줄이는 대신 첫째 점의 잔차를 키웠다. 가중치가 맞다면 이쪽이 MLE이며, 여기서 OLS를 쓰면 추정량은 여전히 불편이지만 최소분산은 아니다. 가우스–마르코프 정리가 요구하는 등분산 가정이 깨졌기 때문이다.
 
 ---
 
@@ -1018,6 +1018,6 @@ $$
 - **최대가능도.** 오차가 정규라고 가정하면 로그가능도의 최대화가 잔차제곱합의 최소화와 같아진다. **정규 가정 아래에서 두 원리가 만나는 것**이며, 제곱을 쓰는 관행에 근거를 준다.
 - **정규방정식.** $\mathbf X^\top\mathbf X\hat{\boldsymbol\beta}=\mathbf X^\top\mathbf y$ 이며, 기하적으로는 **잔차가 열공간과 직교**한다는 조건이다.
 - **세 번째 관점이 가장 일반적이다.** 정규성도 필요 없고, 부록 A의 사영 그림으로 곧바로 읽힌다.
-- **가우스–마르코프 정리가 최소제곱을 정당화한다.** 오차가 무상관이고 등분산이면(정규성 없이도) 최소제곱이 **선형 불편추정량(unbiased estimator) 중 최소분산**이다.
+- **가우스–마르코프 정리가 최소제곱을 정당화한다.** 선형모형이 옳고 $\mathbf X$ 가 완전 열계수이며 오차가 평균 $0$ 에 무상관·등분산이면(정규성 없이도) 최소제곱이 **선형 불편추정량(unbiased estimator) 중 최소분산**이다(부록 A.4 [표집분포 (일반 최소제곱)](../../ch00/linalg_regression/linalg_statistics/sampling_dist_general_ols.md) 정리 6).
 
 다음 쪽 **[단순 OLS 추정량의 표집분포](sampling_dist_simple.md)**로 넘어간다. 추정값의 불확실성을 다룬다.
