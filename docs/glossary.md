@@ -113,6 +113,7 @@ rate` 로는 나온다.
 | 다중회귀 | multiple regression |
 | 단계적 선택 | stepwise selection |
 | 단순회귀 | simple linear regression |
+| 단순효과 | simple effect |
 | 대립가설 | alternative hypothesis |
 | 대응표본 | paired samples |
 | 독립성 | independence |
@@ -154,6 +155,7 @@ rate` 로는 나온다.
 | 신뢰수준 | confidence level |
 | 실험계획 | experimental design |
 | 양측검정 | two-sided test |
+| 역페어링 | inverse pairing |
 | 연속성 수정 | continuity correction |
 | 예측구간 | prediction interval |
 | 오차항 | error term |
@@ -174,6 +176,7 @@ rate` 로는 나온다.
 | 점추정 | point estimation |
 | 정규방정식 | normal equations |
 | 정규성 | normality |
+| 정페어링 | direct pairing |
 | 제1종 오류 | type I error |
 | 제2종 오류 | type II error |
 | 제곱합 | sum of squares |
