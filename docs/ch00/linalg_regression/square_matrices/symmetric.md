@@ -83,7 +83,7 @@ $$
     귀납법 대신 이렇게 정리해도 된다. 서로 다른 고윳값의 고유공간들은 (2)에 의해 서로 직교하므로, 각 고유공간 안에서 그람–슈미트를 돌려 정규직교기저를 얻고 그것들을 이어 붙이면 $\mathbf{Q}$가 된다(연습문제 4). 다만 이 방식은 각 고유공간의 차원이 고윳값의 대수적 중복도와 같다는 사실 — 곧 대칭행렬이 대각화 가능하다는 사실 — 을 따로 확보해야 하므로, 위 귀납법이 더 자족적이다.
 
 !!! note "직교성이 결론의 일부다"
-    "대칭이면 [대각화 가능](diagonalizable.md)하다"는 것만으로는 스펙트럼 정리를 다 말한 것이 아니다. 대각화 가능성은 $\mathbf{A} = \mathbf{P}\boldsymbol{\Lambda}\mathbf{P}^{-1}$인 가역 $\mathbf{P}$의 존재만 주장하지만, 스펙트럼 정리는 그 $\mathbf{P}$를 **직교행렬**로 잡을 수 있다고 말한다. 뒤에서 쓰는 것은 거의 전부 이 직교성이다. $\mathbf{Q}^{-1} = \mathbf{Q}^\top$이므로 역행렬을 계산할 필요가 없고, $\mathbf{z} = \mathbf{Q}^\top\mathbf{x}$가 길이와 각을 보존하므로 $\mathbf{z} \sim N(\mathbf{0}, \sigma^2\mathbf{I})$가 유지되며(A.4절의 이차형식과 카이제곱분포), 주성분들이 무상관이 된다.
+    "대칭이면 [대각화 가능](diagonalizable.md)하다"는 것만으로는 스펙트럼 정리를 다 말한 것이 아니다. 대각화 가능성은 $\mathbf{A} = \mathbf{P}\boldsymbol{\Lambda}\mathbf{P}^{-1}$인 가역 $\mathbf{P}$의 존재만 주장하지만, 스펙트럼 정리는 그 $\mathbf{P}$를 **직교행렬**로 잡을 수 있다고 말한다. 뒤에서 쓰는 것은 거의 전부 이 직교성이다. $\mathbf{Q}^{-1} = \mathbf{Q}^\top$이므로 역행렬을 계산할 필요가 없고, $\mathbf{z} = \mathbf{Q}^\top\mathbf{x}$가 길이와 각을 보존하므로 $\mathbf{z} \sim N(\mathbf{0}, \sigma^2\mathbf{I})$가 유지되며(A.4절 [카이제곱분포와 이차형식](../linalg_statistics/chi_squared_quadratic.md)), 주성분들이 무상관이 된다.
 
     실대칭이라는 가정도 결론에 실제로 필요하다. 복소행렬에서는 대칭($\mathbf{A} = \mathbf{A}^\top$)이 아니라 **에르미트**($\mathbf{A} = \overline{\mathbf{A}}^\top = \mathbf{A}^*$)가 옳은 조건이다. 복소대칭행렬 $\mathbf{A} = \begin{pmatrix} 1 & i \\ i & -1 \end{pmatrix}$은 $\mathbf{A}^2 = \mathbf{0}$이므로 고윳값이 $0$뿐이고 $\mathbf{A} \ne \mathbf{0}$이라 대각화조차 되지 않는다. 반면 에르미트행렬은 언제나 실수 고윳값과 유니터리 고유기저($\mathbf{A} = \mathbf{U}\boldsymbol{\Lambda}\mathbf{U}^*$, $\mathbf{U}^*\mathbf{U} = \mathbf{I}$)를 갖는다. 위 증명의 (1)에서 이미 켤레를 썼다는 점이 그 힌트다. 이 책에서 다루는 공분산행렬·그람 행렬·사영행렬은 모두 실행렬이므로 실대칭판으로 충분하다.
 
@@ -166,7 +166,7 @@ $$
 y=\frac{\mathbf{x}^{\top}\mathbf{A}\mathbf{x}}{\mathbf{x}^{\top}\mathbf{x}}=\frac{ax^{2}+2bx+c}{x^{2}+1}
 $$
 
-분모를 곱해 $x$ 에 대한 이차식으로 옮기면 $(a-y)x^{2}+2bx+(c-y)=0$ 이고, 이 식을 만족하는 **실수 $x$ 가 있어야** 하므로 판별식이 $0$ 이상이어야 한다. 정리하면
+분모를 곱해 $x$ 에 대한 이차식으로 옮기면 $(a-y)x^{2}+2bx+(c-y)=0$ 이고, 이 식을 만족하는 **실수 $x$ 가 있어야** 하므로 판별식이 $0$ 이상이어야 한다($a-y=0$ 이면 식이 일차가 되지만, 그때도 $y=a$ 는 아래 부등식을 만족한다. 또 $\mathbf{x}=(x,\ 1)^{\top}$ 꼴은 방향 $(1,\ 0)^{\top}$ 하나를 빠뜨리는데, 그 방향의 값 $a$ 는 $x\to\pm\infty$ 의 극한이므로 경계값은 바뀌지 않는다). 정리하면
 
 $$
 y^{2}-(a+c)\,y+(ac-b^{2})\le 0
@@ -534,7 +534,7 @@ $$
     = \mathbf{Q}\boldsymbol{\Lambda}_2\boldsymbol{\Lambda}_1\mathbf{Q}^\top = \mathbf{B}\mathbf{A}
     $$
 
-    이다. 역방향은 $\mathbf{A}$의 각 고유공간이 $\mathbf{B}$에 의해 불변임을 보인 뒤 그 안에서 $\mathbf{B}$를 대각화하면 된다.
+    이다. 역방향($\Rightarrow$)은 $\mathbf{A}$의 각 고유공간이 $\mathbf{B}$에 의해 불변임을 보인 뒤 그 안에서 $\mathbf{B}$를 대각화하면 된다. $\mathbf{A}\mathbf{v} = \lambda\mathbf{v}$이면 $\mathbf{A}(\mathbf{B}\mathbf{v}) = \mathbf{B}\mathbf{A}\mathbf{v} = \lambda\,\mathbf{B}\mathbf{v}$이므로 $\mathbf{B}\mathbf{v}$도 같은 고유공간 $E_\lambda$에 있다. $E_\lambda$의 정규직교기저를 열로 갖는 $\mathbf{W}$에 대해 $\mathbf{W}^\top\mathbf{B}\mathbf{W}$는 대칭이므로 스펙트럼 정리로 정규직교 고유기저를 갖고, 정리 1 증명의 (3)과 같은 논법으로 그것이 $E_\lambda$ 안에서 $\mathbf{B}$의 고유벡터가 된다. 그 벡터들은 $\mathbf{A}$의 고유벡터이기도 하며, 고유공간들을 모두 이어 붙이면 공통의 정규직교 고유기저가 된다.
 
     ```python
     import numpy as np
@@ -558,7 +558,7 @@ $$
 
     **통계적 의미.** $\mathbf{y} \sim N(\mathbf{0}, \sigma^2\mathbf{I})$일 때 두 이차형식 $\mathbf{y}^\top\mathbf{A}\mathbf{y}$와 $\mathbf{y}^\top\mathbf{B}\mathbf{y}$가 **독립일 필요충분조건은 $\mathbf{A}\mathbf{B} = \mathbf{O}$**이다(크레이그 정리). 이때 $\mathbf{B}\mathbf{A} = (\mathbf{A}\mathbf{B})^\top = \mathbf{O}$ 이므로 두 행렬은 교환하고, 위의 결과에 따라 공통의 고유기저로 함께 대각화된다. 특히 $\mathbf{A}$, $\mathbf{B}$가 사영이면 $\mathbf{A}\mathbf{B} = \mathbf{O}$은 두 부분공간이 직교한다는 뜻이다.
 
-    분산분석(analysis of variance)에서 집단 간 제곱합과 집단 내 제곱합이 독립인 것이 바로 이 조건 덕분이고, 그래서 두 카이제곱의 비가 $F$ 분포를 따른다. **교환성과 직교성이 분포 이론의 독립성(independence)으로 번역되는 자리다.**
+    분산분석(analysis of variance)에서 집단 간 제곱합과 집단 내 제곱합이 독립인 것이 바로 이 조건 덕분이고, 그래서 귀무가설 아래에서 두 카이제곱을 각자의 자유도로 나눈 비가 $F$ 분포를 따른다. **교환성과 직교성이 분포 이론의 독립성(independence)으로 번역되는 자리다.**
 
 ---
 

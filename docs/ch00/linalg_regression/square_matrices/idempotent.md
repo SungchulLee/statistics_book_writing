@@ -114,7 +114,7 @@ $$
 
 ### 교환되는 멱등행렬의 곱
 
-$\mathbf{A}$와 $\mathbf{B}$가 멱등이고 $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$이면 $\mathbf{A}\mathbf{B}$도 멱등이다. (교환성이 없으면 성립하지 않을 수 있다.)
+$\mathbf{A}$와 $\mathbf{B}$가 멱등이고 $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$이면 $\mathbf{A}\mathbf{B}$도 멱등이다. 가운데의 $\mathbf{B}\mathbf{A}$를 $\mathbf{A}\mathbf{B}$로 바꾸면 $(\mathbf{A}\mathbf{B})^2 = \mathbf{A}(\mathbf{B}\mathbf{A})\mathbf{B} = \mathbf{A}^2\mathbf{B}^2 = \mathbf{A}\mathbf{B}$이기 때문이다. (교환성이 없으면 성립하지 않을 수 있다.)
 
 ---
 
@@ -398,6 +398,8 @@ $\mathbf{A}$가 멱등이면 $\mathbf{I} - \mathbf{A}$도 멱등임을 증명하
     \operatorname{tr}(\mathbf{H}) = \operatorname{tr}\!\bigl((\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{X}\bigr) = \operatorname{tr}(\mathbf{I}_p) = p
     $$
 
+    이다.
+
 
 <div class="drillbox" markdown>
 
@@ -439,7 +441,7 @@ $\mathbf{A}, \mathbf{B}$가 $\mathbb{R}^{n \times n}$의 대칭 멱등행렬이�
 
     **계수:** 대각합–계수 항등식에 의해 $\operatorname{rank}(\mathbf{A} + \mathbf{B}) = \operatorname{tr}(\mathbf{A} + \mathbf{B}) = \operatorname{tr}(\mathbf{A}) + \operatorname{tr}(\mathbf{B}) = \operatorname{rank}(\mathbf{A}) + \operatorname{rank}(\mathbf{B})$이다. $\square$
 
-    통계적 쓰임: 서로 직교하는 사영행렬 $\mathbf{P}_i$로 이루어진 분산분석 분해 $\mathbf{y} = \mathbf{P}_1\mathbf{y} + \mathbf{P}_2\mathbf{y} + \cdots$에서, 이 연습문제가 계수(따라서 $\chi^2$ 자유도)의 합이 $n$이 됨을 보장한다.
+    통계적 쓰임: 서로 직교하고 합이 $\mathbf{I}$인 대칭 사영행렬 $\mathbf{P}_i$로 이루어진 분산분석 분해 $\mathbf{y} = \mathbf{P}_1\mathbf{y} + \mathbf{P}_2\mathbf{y} + \cdots$에서, 이 연습문제를 거듭 쓰면 계수(따라서 $\chi^2$ 자유도)의 합이 $\operatorname{rank}(\mathbf{I}) = n$이 된다.
 
 <div class="drillbox" markdown>
 
@@ -505,7 +507,7 @@ $\mathbf{A}$가 멱등이면서 **가역**이면 $\mathbf{A} = \mathbf{I}$임을
 <div class="drillbox" markdown>
 
 **연습문제 9.** <span class="diff med" title="중간"></span>
-일원분산분석의 제곱합 분해는 항등행렬을 서로 직교하는 멱등행렬 셋으로 쪼개는 것과 같다. $n = 9$이고 크기가 $3, 4, 2$인 세 집단이 있을 때 이를 수치로 확인하라.
+일원배치 분산분석의 제곱합 분해는 항등행렬을 서로 직교하는 멱등행렬 셋으로 쪼개는 것과 같다. $n = 9$이고 크기가 $3, 4, 2$인 세 집단이 있을 때 이를 수치로 확인하라.
 
 </div>
 
@@ -556,7 +558,7 @@ $\mathbf{A}$가 멱등이면서 **가역**이면 $\mathbf{A} = \mathbf{I}$임을
 
     세 행렬이 모두 대칭 멱등이고, 계수가 $1, 2, 6$으로 합이 $9 = n$이며, 서로의 곱이 영행렬이다.
 
-    이 계수들이 그대로 **자유도**다. 집단 간 $k-1 = 2$, 집단 내 $n-k = 6$. 분산분석표의 자유도가 어디서 오는지가 여기서 드러난다. 연습문제 6의 결과에 의해 계수가 더해지고, 직교성 덕분에 (정규성(normality) 아래에서) 제곱합들이 독립인 카이제곱이 되어 $F$ 검정이 성립한다.
+    이 계수들이 그대로 **자유도**다. 집단 간 $k-1 = 2$, 집단 내 $n-k = 6$. 분산분석표의 자유도가 어디서 오는지가 여기서 드러난다. 연습문제 6의 결과에 의해 계수가 더해지고, 직교성 덕분에, 정규성(normality) 아래에서(오차가 정규분포를 따르면) $\mathbf{P}_2\mathbf{y}$와 $\mathbf{P}_3\mathbf{y}$가 독립이고 $\mathbf{y}^\top\mathbf{P}_3\mathbf{y}/\sigma^2 \sim \chi^2_6$이며, 귀무가설(집단평균이 모두 같다) 아래에서는 $\mathbf{y}^\top\mathbf{P}_2\mathbf{y}/\sigma^2 \sim \chi^2_2$이기도 해서 $F$ 검정이 성립한다.
 
 <div class="drillbox" markdown>
 
@@ -611,7 +613,7 @@ $\mathbf{y} \sim N(\mathbf{0}, \sigma^2\mathbf{I})$이고 $\mathbf{A}$가 계수
 
     이다. $z_i/\sigma$가 서로 독립인 표준정규이므로 $\mathbf{y}^\top\mathbf{A}\mathbf{y}/\sigma^2 = \sum_{i=1}^{r} (z_i/\sigma)^2$은 **독립인 표준정규 제곱 $r$개의 합**이다. 이것이 카이제곱의 정의다.
 
-    이 사실이 회귀와 분산분석 전체를 떠받친다. $\text{SSE}/\sigma^2 = \mathbf{y}^\top(\mathbf{I}-\mathbf{H})\mathbf{y}/\sigma^2 \sim \chi^2_{n-p}$인 것도 $\mathbf{I}-\mathbf{H}$가 계수 $n-p$인 대칭 멱등행렬이기 때문이다.
+    이 사실이 회귀와 분산분석 전체를 떠받친다. $\text{SSE}/\sigma^2 = \mathbf{y}^\top(\mathbf{I}-\mathbf{H})\mathbf{y}/\sigma^2 \sim \chi^2_{n-p}$인 것도 $\mathbf{I}-\mathbf{H}$가 계수 $n-p$인 대칭 멱등행렬이기 때문이다. $\mathbf{y} \sim N(\mathbf{X}\boldsymbol{\beta}, \sigma^2\mathbf{I})$로 평균이 $\mathbf{0}$이 아니어도 $(\mathbf{I}-\mathbf{H})\mathbf{X} = \mathbf{0}$(연습문제 5)이라 $\mathbf{y}^\top(\mathbf{I}-\mathbf{H})\mathbf{y} = \boldsymbol{\varepsilon}^\top(\mathbf{I}-\mathbf{H})\boldsymbol{\varepsilon}$이 되어 위 결과가 그대로 쓰인다.
 
 ---
 

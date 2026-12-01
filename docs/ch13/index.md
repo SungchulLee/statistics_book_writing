@@ -50,7 +50,7 @@ _확인한 곳 — 13.3절 [교란변수](confounding/confounding_variables.md)�
 피어슨 상관계수는 12.1절이 직선을 긋기 전에 세운다([상관의 이해](../ch12/linear_regression/understanding.md) · [피어슨 상관계수](../ch12/linear_regression/pearson.md)). 이 절은 그 뒤에 오는 측도들이다 — 직선을 전제하지 않는 순위 기반 측도, 이진 변수가 낀 경우, 그리고 셋째 변수를 덜어 낸 상관:
 
 - **[스피어만 순위상관](correlation/spearman.md)** --- 관측값의 순위에 기반한 비모수(nonparametric) 측도로, (반드시 선형은 아닌) 단조 관계를 포착한다.
-- **[켄들의 타우](correlation/kendall.md)** --- 일치쌍과 불일치쌍을 세는 순위 기반 상관계수로, 이상치(outlier)와 동점에 로버스트하다.
+- **[켄들의 타우](correlation/kendall.md)** --- 일치쌍과 불일치쌍을 세는 순위 기반 상관계수로, 이상치(outlier)에 로버스트하고 동점은 분모를 조정한 $\tau_b$ 로 다룬다.
 - **[점이연 상관과 파이 계수](correlation/special_cases.md)** --- 이진 변수가 관련된 상황(하나는 연속형이고 하나는 이진이거나, 둘 다 이진인 경우)을 위한 특화된 상관 측도.
 - **[부분상관](correlation/partial.md)** --- 하나 이상의 다른 변수의 효과를 통제한 뒤 두 변수 사이의 연관을 잰다.
 
@@ -86,7 +86,7 @@ _확인한 곳 — 13.3절 [교란변수](confounding/confounding_variables.md)�
 
 - **[피어슨의 $r$ 검정 (상관에 대한 t 검정)](correlation_test/test_pearson.md)** --- 모집단 피어슨 상관이 0과 유의하게 다른지 판정하는 $t$ 기반 검정.
 - **[스피어만의 $\rho$ 검정](correlation_test/test_spearman.md)** --- 정확법이나 근사법으로 스피어만 순위상관의 유의성을 검정한다.
-- **[켄들의 $\tau$ 검정](correlation_test/test_kendall.md)** --- 표본이 클 때 정규근사를 이용해 켄들 타우의 유의성을 검정한다.
+- **[켄들의 $\tau$ 검정](correlation_test/test_kendall.md)** --- 작은 표본에서는 정확분포로, 큰 표본에서는 정규근사로 켄들 타우의 유의성을 검정한다.
 - **[두 상관의 비교](correlation_test/comparing_correlations.md)** --- 두 상관계수가 서로 유의하게 다른지 검정하는 방법(예: 피셔의 $z$ 변환).
 - **[세 검정을 같은 자료에서 견주기](correlation_test/correlation_tests.md)** --- 앞의 세 검정을 **한 자료에 함께 돌린다.** 선형·단조·이상치가 섞인 세 가지 자료를 만들어, 어느 자리에서 셋의 답이 갈리는지와 작은 표본에서 켄들이 더 믿을 만한 까닭을 본다.
 
@@ -110,7 +110,7 @@ _확인한 곳 — 13.3절 [교란변수](confounding/confounding_variables.md)�
 이 장은 다음 내용 위에 세워진다.
 
 - **3장** (확률의 기초) --- 확률변수와 기댓값, [결합분포와 주변분포](../ch03/rv/joint.md), [공분산과 상관계수](../ch03/rv/variance_covariance.md), 그리고 [독립성과 무상관성의 차이](../ch03/rv/independence_vs_zero_corr.md).
-- **4장** (분포) --- [이변량 정규분포](../ch04/bivariate_normal/bivariate_normal.md). **결합정규일 때에만** 무상관이 독립과 같아지고 조건부평균이 직선이 된다 — $r$ 이 무엇을 재고 있는지가 거기서 정해진다.
+- **4장** (분포) --- [이변량 정규분포](../ch04/bivariate_normal/bivariate_normal.md). **결합정규이면** 무상관이 곧 독립이고 조건부평균이 직선이다. 일반 분포에서는 둘 다 보장되지 않는다 — $r$ 이 무엇을 재고 있는지가 거기서 정해진다.
 - **2장** (기술통계) --- 산점도, 수치 요약, 탐색적 자료분석. 특히 [기술통계를 처음부터 구현하기](../ch02/spread/descriptive_stats_weed_prices.md) §6 이 **공분산과 $r$ 을 손으로 구현해** 실제 CA·NY 가격 48개월치에 적용하고, 추세를 걷어내며 $r$ 이 $0.9970$ 에서 $0.0515$ 로 주저앉는 것까지 보인다.
 - **12장** 선형회귀(linear regression) --- 12.1절의 [상관의 이해](../ch12/linear_regression/understanding.md)와 [피어슨 상관계수](../ch12/linear_regression/pearson.md)가 이 장의 출발점이다. 부분상관(13.1)과 13.3·13.4 는 최소제곱과 회귀계수의 말로 적혀 있다.
 - **9장** (가설검정) --- 귀무가설(null hypothesis)과 대립가설(alternative hypothesis), $p$ 값, 유의수준.

@@ -143,7 +143,7 @@ $\mathbf{A} \in \mathbb{R}^{n \times n}$이 (실수 위에서) 대각화 가능�
 
 ??? proof "증명"
 
-    서로 다른 고윳값을 $\lambda_1, \dots, \lambda_r$이라 하자. 보조정리 1 에 의해 $\mathbf{A}$의 일차독립인 고유벡터의 최대 개수는 정확히 $\sum_{i=1}^r m_g(\lambda_i)$다. 한편 특성다항식의 차수가 $n$이므로 언제나 $\sum_{i=1}^r m_a(\lambda_i) \le n$이고, 등호는 1번이 성립할 때다.
+    $\mathbf{A}$의 서로 다른 **실수** 고윳값을 $\lambda_1, \dots, \lambda_r$이라 하자(실수 고유벡터는 실수 고윳값에만 딸린다). 보조정리 1 에 의해 $\mathbf{A}$의 일차독립인 고유벡터의 최대 개수는 정확히 $\sum_{i=1}^r m_g(\lambda_i)$다. 한편 특성다항식의 차수가 $n$이므로 언제나 $\sum_{i=1}^r m_a(\lambda_i) \le n$이고, 등호는 1번이 성립할 때다.
 
     $(\Leftarrow)$ 1번에서 $\sum_i m_a(\lambda_i) = n$이고 2번에서 $\sum_i m_g(\lambda_i) = \sum_i m_a(\lambda_i) = n$이므로, 일차독립인 실수 고유벡터가 $n$개 있다. 정리 1 에 의해 대각화 가능하다.
 
@@ -154,7 +154,7 @@ $\mathbf{A} \in \mathbb{R}^{n \times n}$이 (실수 위에서) 대각화 가능�
 정리 2 가 정확한 판정이지만, 실제로는 다음 두 충분조건만으로 끝나는 경우가 많다.
 
 - **서로 다른 실수 고윳값.** $\mathbf{A}$가 서로 다른 **실수** 고윳값을 $n$개 가지면 각 고윳값의 두 중복도가 모두 1 이므로 정리 2 의 두 조건이 성립한다. 대응하는 고유벡터들은 보조정리 1 에 의해 일차독립이다.
-- **대칭행렬.** 모든 실대칭행렬은 대각화 가능하다(스펙트럼 정리). 나아가 고유벡터를 정규직교로 고를 수 있으므로 $\mathbf{P}$가 직교행렬이 된다.
+- **대칭행렬.** 모든 실대칭행렬은 대각화 가능하다(스펙트럼 정리, [대칭행렬](symmetric.md) 정리 1). 나아가 고유벡터를 정규직교로 고를 수 있으므로 $\mathbf{P}$가 직교행렬이 된다.
 
 !!! danger "충분조건일 뿐 필요조건이 아니다"
     "고윳값이 서로 다르다"는 조건은 한쪽 방향으로만 쓸 수 있다. 항등행렬 $\mathbf{I}_n$은 고윳값이 $\lambda = 1$ 하나뿐이지만(대수적 중복도 $n$) 이미 대각행렬이므로 당연히 대각화 가능하다. 더 일반적으로 실대칭행렬은 고윳값이 겹쳐도 언제나 대각화 가능하다. 통계에 나오는 행렬 가운데 고윳값이 겹치는 경우가 오히려 흔하다는 점을 기억해 두면 좋다. 모자 행렬 $\mathbf{H}$의 고윳값은 0 과 1 두 개뿐이다.
@@ -193,7 +193,7 @@ $$
 
 은 대수적 중복도가 2인 중복 고윳값 $\lambda = 2$를 갖지만, 고유공간 $\ker(\mathbf{A} - 2\mathbf{I}) = \operatorname{span}\{(1, 0)^\top\}$의 차원은 1이다(기하적 중복도 1). 정리 2 의 2번이 깨지므로 $\mathbf{A}$는 대각화 가능하지 않다.
 
-앞의 회전행렬과는 실패의 종류가 다르다는 점을 짚어 두자. 회전행렬은 고윳값이 실수가 아니어서 실패했을 뿐 $\mathbb{C}$ 위에서는 대각화되지만, 이 행렬은 고윳값이 실수인데도 고유벡터가 모자라 **복소수를 허용해도 대각화되지 않는다.** 중복도 계산이 $\mathbb{C}$ 위에서도 그대로여서 $m_g = 1 < 2 = m_a$이기 때문이다. 이렇게 고유벡터가 모자라 어떤 수 체계에서도 대각화되지 않는 행렬을 결손행렬(defective matrix)이라 한다. 이런 행렬은 대각형까지는 못 가고 조르당 표준형(Jordan normal form)이라 부르는 준대각형까지만 갈 수 있는데, 다행히 통계에서 다루는 행렬은 거의 모두 대칭이고 대칭행렬은 언제나 대각화 가능하다.
+앞의 회전행렬과는 실패의 종류가 다르다는 점을 짚어 두자. 회전행렬은 고윳값이 실수가 아니어서 실패했을 뿐 $\mathbb{C}$ 위에서는 대각화되지만, 이 행렬은 고윳값이 실수인데도 고유벡터가 모자라 **복소수를 허용해도 대각화되지 않는다.** 중복도 계산이 $\mathbb{C}$ 위에서도 그대로여서 $m_g = 1 < 2 = m_a$이기 때문이다. 이렇게 고유벡터가 모자라 어떤 수 체계에서도 대각화되지 않는 행렬을 결손행렬(defective matrix)이라 한다. 이런 행렬은 대각형까지는 못 가고 조르당 표준형(Jordan normal form), 곧 조르당 블록을 대각에 늘어놓은 블록대각형까지만 갈 수 있는데, 다행히 통계에서 다루는 행렬은 거의 모두 대칭이고 대칭행렬은 언제나 대각화 가능하다.
 
 ---
 
@@ -211,13 +211,13 @@ $$
 e^{\mathbf{A}} = \mathbf{P}\operatorname{diag}(e^{\lambda_1}, \dots, e^{\lambda_n})\mathbf{P}^{-1}
 $$
 
-이다. 더 일반적으로, 고윳값들 위에서 정의된 임의의 함수 $f$에 대해
+이다. 더 일반적으로, 고윳값들 위에서 정의된 임의의 함수 $f$에 대해 $f(\mathbf{A})$를
 
 $$
 f(\mathbf{A}) = \mathbf{P}\operatorname{diag}\!\bigl(f(\lambda_1), \dots, f(\lambda_n)\bigr)\mathbf{P}^{-1}
 $$
 
-이다.
+로 정의한다. $f$가 다항식이면 이것은 $\sum_k c_k\mathbf{A}^k$ 와 같고(위의 거듭제곱 공식을 항마다 쓴다), $f$가 모든 고윳값을 품는 원판에서 수렴하는 멱급수이면 급수로 정의한 $f(\mathbf{A})$ 와 같다. 행렬 지수가 그 경우다.
 
 $\S 1$ 의 첫 예에서 얻은 분해를 쓰면 $\mathbf{A}^{10} = \mathbf{P}\operatorname{diag}(2^{10}, 3^{10})\mathbf{P}^{-1} = \mathbf{P}\operatorname{diag}(1024, 59049)\mathbf{P}^{-1}$이다.
 
@@ -322,7 +322,7 @@ $\boldsymbol{\Sigma}^{-1}$ 이든($\S 3$), 다루는 행렬이 대칭인 한 위
 써도 된다.
 
 **대칭이 아니면 쓰지 말아야 한다.** 연속시간 마르코프 연쇄의 전이확률
-$\mathbf{P}(t) = e^{t\mathbf{Q}}$ 에서 생성행렬 $\mathbf{Q}$ 는 대칭이 아니고,
+$\mathbf{P}(t) = e^{t\mathbf{Q}}$ 에서 생성행렬 $\mathbf{Q}$ 는 일반적으로 대칭이 아니고,
 다상태 생존모형이나 구획모형도 마찬가지다. 그런 자리에서는 고유벡터 공식 대신
 `scipy.linalg.expm` 을 쓴다. **종이 위에서 맞는 식이 계산기 위에서도 맞는 알고리듬인
 것은 아니다.**
@@ -353,7 +353,7 @@ $$
 
 이다. 여기서 $\mathbf{z} = \mathbf{Q}^\top\mathbf{x}$이다. 이는 이차형식을 가중된 제곱합(sum of squares)으로 분리해 주며, 카이제곱분포(chi-squared distribution)를 유도하는 데 필수적이다.
 
-- **행렬의 역.** $\boldsymbol{\Sigma} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top$가 양정치일 때 $\boldsymbol{\Sigma}^{-1} = \mathbf{Q}\boldsymbol{\Lambda}^{-1}\mathbf{Q}^\top = \mathbf{Q}\operatorname{diag}(1/\lambda_1, \dots, 1/\lambda_n)\mathbf{Q}^\top$이며, 이는 계산 효율이 좋고 수치적으로도 안정적이다.
+- **행렬의 역.** $\boldsymbol{\Sigma} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top$가 양정치일 때 $\boldsymbol{\Sigma}^{-1} = \mathbf{Q}\boldsymbol{\Lambda}^{-1}\mathbf{Q}^\top = \mathbf{Q}\operatorname{diag}(1/\lambda_1, \dots, 1/\lambda_n)\mathbf{Q}^\top$이다. 고유분해를 이미 구해 두었다면 역행렬을 따로 풀 필요가 없고, 작은 고윳값 $\lambda_i$가 역행렬에서 $1/\lambda_i$로 커지므로 $\boldsymbol{\Sigma}$가 특이에 가까울 때 역행렬이 왜 불안정해지는지도 이 식에서 바로 보인다.
 
 ---
 
@@ -459,7 +459,7 @@ $\mathbf{A}$가 $\mathbf{A} = \mathbf{P}\boldsymbol{\Lambda}\mathbf{P}^{-1}$로 
 </div>
 
 ??? success "풀이"
-    스펙트럼 정리는 모든 실대칭행렬이 (중복도를 세어) $n$개의 실수 고윳값과 $n$개의 정규직교 고유벡터를 온전히 가짐을 보장한다. 구체적으로, 서로 다른 고윳값에 대응하는 고유벡터는 직교하고, 중복 고윳값의 경우 그 고유공간을 그람–슈미트로 정규직교화할 수 있다. 이 고유벡터들을 $\mathbf{Q}$의 열로 배열하면 직교행렬($\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}$)이 되므로 $\mathbf{A} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top$이다.
+    스펙트럼 정리([대칭행렬](symmetric.md) 정리 1, 증명은 그 쪽에 있다)는 모든 실대칭행렬이 (중복도를 세어) $n$개의 실수 고윳값과 $n$개의 정규직교 고유벡터를 온전히 가짐을 보장한다. 구체적으로, 서로 다른 고윳값에 대응하는 고유벡터는 직교하고, 중복 고윳값의 경우 그 고유공간을 그람–슈미트로 정규직교화할 수 있다. 이 고유벡터들을 $\mathbf{Q}$의 열로 배열하면 직교행렬($\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}$)이 되므로 $\mathbf{A} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^\top$이다.
 
     공분산행렬 $\boldsymbol{\Sigma}$에 대해 이 스펙트럼 분해가 주성분분석([PCA](../../../glossary.md#pca))의 토대다. 고유벡터가 주성분 방향을 주고, 고윳값이 각 성분이 설명하는 분산을 주며, $\mathbf{Q}$의 직교성은 주성분들이 서로 무상관임을 뜻한다. 이 분해는 계산도 단순하게 만든다: $\boldsymbol{\Sigma}^{-1} = \mathbf{Q}\boldsymbol{\Lambda}^{-1}\mathbf{Q}^\top$이고 $\boldsymbol{\Sigma}^{1/2} = \mathbf{Q}\boldsymbol{\Lambda}^{1/2}\mathbf{Q}^\top$이다.
 
@@ -562,7 +562,7 @@ $\mathbf{A}$가 $\mathbf{A} = \mathbf{P}\boldsymbol{\Lambda}\mathbf{P}^{-1}$로 
 
     특성다항식은 $\lambda^2 - 1.7\lambda + 0.7 = (\lambda - 1)(\lambda - 0.7)$이므로 고윳값은 $1$과 $0.7$이다. 확률행렬은 행의 합이 1이므로 $\mathbf{P}\mathbf{1} = \mathbf{1}$, 곧 언제나 $\lambda = 1$을 갖는다.
 
-    $n \to \infty$이면 $1^n = 1$은 남고 $0.7^n \to 0$이다. 따라서 $\boldsymbol{\Lambda}^n \to \operatorname{diag}(1, 0)$이고 $\mathbf{P}^n$은 $\lambda = 1$의 고유벡터가 만드는 계수 1 행렬로 수렴한다.
+    $n \to \infty$이면 $1^n = 1$은 남고 $0.7^n \to 0$이다. 따라서 $\boldsymbol{\Lambda}^n \to \operatorname{diag}(1, 0)$이고 $\mathbf{P}^n$은 $\lambda = 1$의 오른쪽 고유벡터 $\mathbf{1}$과 왼쪽 고유벡터 $\boldsymbol{\pi}^\top$($\boldsymbol{\pi}^\top\mathbf{P} = \boldsymbol{\pi}^\top$, $\boldsymbol{\pi}^\top\mathbf{1} = 1$)의 곱인 계수 1 행렬 $\mathbf{1}\boldsymbol{\pi}^\top$로 수렴한다.
 
     ```python
     import numpy as np
@@ -699,7 +699,7 @@ $\mathbf{A}$가 대각화 가능하고 고윳값이 모두 $|\lambda_i| < 1$이�
 
     **스펙트럼 반지름** $\rho(\mathbf{A}) = \max_i|\lambda_i|$이 $1$보다 작은지가 안정성을 가른다.
 
-    통계에서 이 조건이 등장하는 대표적인 곳이 **시계열의 정상성**이다. [AR](../../../glossary.md#ar)($p$) 과정을 벡터 형태로 쓰면 계수행렬의 스펙트럼 반지름이 1보다 작을 때에 한해 정상 과정이 된다. AR(1) $X_t = \phi X_{t-1} + \varepsilon_t$에서 $|\phi| < 1$이라는 익숙한 조건이 그 특수한 경우다.
+    통계에서 이 조건이 등장하는 대표적인 곳이 **시계열의 정상성**이다. [AR](../../../glossary.md#ar)($p$) 과정을 벡터 형태로 쓰면 계수행렬(동반행렬)의 스펙트럼 반지름이 1보다 작을 때에 한해 과거 충격만으로 쓰이는 인과적(causal) 정상 과정이 된다. AR(1) $X_t = \phi X_{t-1} + \varepsilon_t$에서 $|\phi| < 1$이라는 익숙한 조건이 그 특수한 경우다.
 
 ---
 

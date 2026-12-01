@@ -20,13 +20,13 @@ $$
 f(\mathbf{x}) = \frac{1}{2\pi|\boldsymbol{\Sigma}|^{1/2}} \exp\!\left(-\frac{1}{2}(\mathbf{x} - \boldsymbol{\mu})^\top \boldsymbol{\Sigma}^{-1}(\mathbf{x} - \boldsymbol{\mu})\right)
 $$
 
-이면 $\mathbf{X}$ 는 평균 $\boldsymbol\mu$, 공분산행렬 $\boldsymbol\Sigma$ 인 **이변량 정규분포**를 따른다고 하고 $\mathbf{X} \sim N_2(\boldsymbol\mu, \boldsymbol\Sigma)$ 로 적는다. 두 분산과 상관계수로 적으면
+이면 $\mathbf{X}$ 는 평균 $\boldsymbol\mu$, 공분산행렬 $\boldsymbol\Sigma$ 인 **이변량 정규분포**(bivariate normal distribution)를 따른다고 하고 $\mathbf{X} \sim N_2(\boldsymbol\mu, \boldsymbol\Sigma)$ 로 적는다. 두 표준편차 $\sigma_1, \sigma_2 > 0$ 과 상관계수 $\rho$ 로 적으면
 
 $$
 \boldsymbol\Sigma = \begin{pmatrix} \sigma_1^2 & \rho\sigma_1\sigma_2 \\ \rho\sigma_1\sigma_2 & \sigma_2^2\end{pmatrix}, \qquad |\boldsymbol\Sigma| = \sigma_1^2\sigma_2^2(1 - \rho^2)
 $$
 
-이다.
+이고, $\boldsymbol\Sigma$ 가 양정치라는 조건은 $|\rho| < 1$ 과 같다.
 
 </div>
 
@@ -100,7 +100,7 @@ $$
     \frac{y_1^2}{\lambda_1} + \frac{y_2^2}{\lambda_2} = c
     $$
 
-    가 되므로 **축 방향은 고유벡터**이고 **반길이는 $\sqrt{\lambda_i c}$**다. 95% 타원이면 연습문제 5가 보이는 대로 $c = \chi^2_{2,\,0.95} = 5.9915$다.
+    가 되므로 **축 방향은 고유벡터**이고 **반길이는 $\sqrt{\lambda_i c}$**다. 95% 타원이면 연습문제 5가 보이는 대로 $c = \chi^2_{0.95,\,2} = 5.9915$다.
 
     네 $\boldsymbol\Sigma$의 고윳값을 구한다. 대각행렬인 1번과 4번은 고윳값이 대각성분 그 자체이고 고유벡터가 좌표축이다. 2번과 3번은 $\begin{pmatrix}4&\pm2.8\\\pm2.8&4\end{pmatrix}$ 꼴이라 특성방정식 $(4-\lambda)^2 = 2.8^2$에서 $\lambda = 4 \pm 2.8$, 곧 $6.8$과 $1.2$다(연습문제 3).
 
@@ -194,7 +194,7 @@ $$
 
     ![Bivariate Normal: 3D Surface (top) and Contour (bottom)](./img/bivariate_normal_30.png)
 
-    위줄의 곡면은 첫째가 가장 낮고 넓게 퍼졌으며 둘째와 셋째가 더 높고 뾰족하다. 아래줄의 등고선은 첫째가 원, 둘째가 우상향 타원, 셋째가 좌상향 타원, 넷째가 세로로 늘어난 타원이다. 수로 재 본다.
+    위줄의 곡면은 세로축의 척도가 칸마다 다르므로 봉우리 높이는 세로축의 수로 읽어야 한다. 넷째가 약 $0.0155$ 로 가장 낮고 넓게 퍼졌고, 첫째가 약 $0.040$, 둘째와 셋째가 약 $0.056$ 으로 가장 높고 뾰족하다. 아래줄의 등고선은 첫째가 원, 둘째가 우상향 타원, 셋째가 좌상향 타원, 넷째가 세로로 늘어난 타원이다. 수로 재 본다.
 
     ```python
     import numpy as np
@@ -261,24 +261,24 @@ $$
 
     **$\rho = 0$인 둘이 왜 다른가.** 첫째와 넷째가 모두 $\rho = 0$인데 넓이가 $75.29$와 $192.88$로 $2.6$배 차이 난다. $\rho$는 **기울기**만 말하고 **크기**는 말하지 않기 때문이다. 넷째는 기울지 않았을 뿐이고 세로로 $9.48$, 가로로 $6.48$까지 늘어나 있다. 코드 주석의 "타원이 늘어난 것과 기운 것은 다른 이야기다"가 이 두 줄의 대비다.
 
-    **대각합과 행렬식이 다른 것을 센다.** 첫째·둘째·셋째의 대각합이 모두 $8.0$으로 같다. 곧 $\text{Var}(X_1) + \text{Var}(X_2)$가 같다는 뜻이다. 그런데 넓이는 $75.29$ 대 $53.77$로 다르다. 상관이 붙으면 총분산은 그대로인데 **타원이 좁아진다.** 분산이 한 방향으로 몰리기 때문이다($6.8$과 $1.2$로 쪼개진다). 대각합은 고윳값의 합, 행렬식은 고윳값의 곱이라 같은 합을 어떻게 쪼개는지에 따라 곱이 달라지고, $\lambda_1 = \lambda_2$일 때 곱이 최대가 된다. **원이 같은 총분산에서 가장 넓은 타원이다.**
+    **대각합과 행렬식이 다른 것을 센다.** 첫째·둘째·셋째의 대각합이 모두 $8.0$으로 같다. 곧 $\operatorname{Var}(X_1) + \operatorname{Var}(X_2)$가 같다는 뜻이다. 그런데 넓이는 $75.29$ 대 $53.77$로 다르다. 상관이 붙으면 총분산은 그대로인데 **타원이 좁아진다.** 분산이 한 방향으로 몰리기 때문이다($6.8$과 $1.2$로 쪼개진다). 대각합은 고윳값의 합, 행렬식은 고윳값의 곱이라 같은 합을 어떻게 쪼개는지에 따라 곱이 달라지고, $\lambda_1 = \lambda_2$일 때 곱이 최대가 된다. **원이 같은 총분산에서 가장 넓은 타원이다.**
 
-    **95% 타원은 정말 95%를 담는다.** 네 설정에서 모의로 잰 포함률이 $0.9497 \sim 0.9505$이고 $z$가 $-0.88$에서 $+1.49$ 사이다. $c = \chi^2_{2,\,0.95}$라는 선택이 $\boldsymbol\Sigma$에 상관없이 작동한다는 것이 확인된다. 연습문제 5가 보이는 대로 마할라노비스 거리의 제곱이 $\boldsymbol\Sigma$와 무관하게 $\chi^2_2$를 따르기 때문이다.
+    **95% 타원은 정말 95%를 담는다.** 네 설정에서 모의로 잰 포함률이 $0.9497 \sim 0.9505$이고 $z$가 $-0.88$에서 $+1.49$ 사이다. $c = \chi^2_{0.95,\,2}$라는 선택이 $\boldsymbol\Sigma$에 상관없이 작동한다는 것이 확인된다. 연습문제 5가 보이는 대로 마할라노비스 거리의 제곱이 $\boldsymbol\Sigma$와 무관하게 $\chi^2_2$를 따르기 때문이다.
 
 ---
 
 ## 3. 등고선 타원 읽기
 
 - **$\rho = 0$이고 분산이 같을 때:** 등고선이 원이다. $X_1$과 $X_2$가 독립이며 산포가 동일하다.
-- **$\rho > 0$:** 타원이 $X_1 = X_2$ 대각선 방향으로 기운다. 양의 연관성이다.
-- **$\rho < 0$:** 타원이 $X_1 = -X_2$ 방향으로 기운다. 음의 연관성이다.
+- **$\rho > 0$:** 타원의 장축이 우상향(기울기가 양수)으로 기운다. 양의 연관성이다. 두 분산이 같으면 장축이 정확히 $X_1 = X_2$ 대각선 방향이다.
+- **$\rho < 0$:** 타원의 장축이 우하향으로 기운다. 음의 연관성이다. 두 분산이 같으면 장축이 정확히 $X_1 = -X_2$ 방향이다.
 - **분산이 다를 때:** 분산이 큰 축 방향으로 타원이 길쭉해진다.
 
 <div class="thmbox" markdown>
 
 ### 정리 2. 봉우리 높이와 타원 넓이의 곱은 공분산행렬과 무관하다 { .thm }
 
-$\mathbf{X} \sim N_2(\boldsymbol\mu, \boldsymbol\Sigma)$ 의 등밀도 집합
+$\mathbf{X} \sim N_2(\boldsymbol\mu, \boldsymbol\Sigma)$ 와 $c > 0$ 에 대해 등밀도 곡선이 둘러싸는 영역
 
 $$
 E_c = \{\mathbf{x} : (\mathbf{x}-\boldsymbol\mu)^\top\boldsymbol\Sigma^{-1}(\mathbf{x}-\boldsymbol\mu) \le c\}
@@ -375,7 +375,7 @@ $\boldsymbol{\Sigma} = \begin{pmatrix}4&2.8\\2.8&4\end{pmatrix}$인 이변량 �
 
 ??? success "풀이"
     $$
-    \rho = \frac{\text{Cov}(X_1, X_2)}{\sigma_1 \sigma_2} = \frac{2.8}{\sqrt{4}\sqrt{4}} = \frac{2.8}{4} = 0.7
+    \rho = \frac{\operatorname{Cov}(X_1, X_2)}{\sigma_1 \sigma_2} = \frac{2.8}{\sqrt{4}\sqrt{4}} = \frac{2.8}{4} = 0.7
     $$
 
 ---
@@ -388,7 +388,7 @@ $\boldsymbol{\Sigma} = \begin{pmatrix}4&2.8\\2.8&4\end{pmatrix}$인 이변량 �
 </div>
 
 ??? success "풀이"
-    $\rho = 0$이면 공분산행렬이 대각행렬 $\boldsymbol{\Sigma} = \text{diag}(\sigma_1^2, \sigma_2^2)$이다. 그러면 이렇게 된다.
+    $\rho = 0$이면 공분산행렬이 대각행렬 $\boldsymbol{\Sigma} = \operatorname{diag}(\sigma_1^2, \sigma_2^2)$이다. 그러면 이렇게 된다.
 
     $$
     f(x_1, x_2) = \frac{1}{2\pi\sigma_1\sigma_2}\exp\!\left(-\frac{(x_1-\mu_1)^2}{2\sigma_1^2} - \frac{(x_2-\mu_2)^2}{2\sigma_2^2}\right) = f_1(x_1)\cdot f_2(x_2)
@@ -456,7 +456,7 @@ $(\mathbf{X}-\boldsymbol\mu)^\top\boldsymbol\Sigma^{-1}(\mathbf{X}-\boldsymbol\m
     $\boldsymbol\Sigma^{-1/2}(\mathbf{X}-\boldsymbol\mu) = \mathbf{Z} \sim N(\mathbf{0}, I)$로 두면 이차형식이 $Z_1^2 + Z_2^2$이고, 이는 자유도 2인 카이제곱분포(chi-squared distribution)를 따른다. 따라서 95% 영역은
 
     $$
-    (\mathbf{x}-\boldsymbol\mu)^\top\boldsymbol\Sigma^{-1}(\mathbf{x}-\boldsymbol\mu) \le \chi^2_{2,\,0.95} = 5.991
+    (\mathbf{x}-\boldsymbol\mu)^\top\boldsymbol\Sigma^{-1}(\mathbf{x}-\boldsymbol\mu) \le \chi^2_{0.95,\,2} = 5.991
     $$
 
     이다.
@@ -641,7 +641,7 @@ $\boldsymbol\Sigma^{-1}$을 직접 계산해 이변량 정규밀도를 $\rho$로
 
     **$\rho = 0$이면** 지수가 $-(z_1^2+z_2^2)/2$가 되어 두 인수로 깔끔히 쪼개진다. 이것이 연습문제 2의 독립성이다.
 
-    **$\rho \ne 0$이면** 교차항 $-2\rho z_1z_2$가 살아남는다. 이 항 때문에 지수가 곱으로 분해되지 않고, 바로 그것이 의존성의 정체다. $\rho > 0$이면 $z_1$과 $z_2$가 같은 부호일 때 교차항이 지수를 덜 음수로 만들어(즉 밀도를 높여) 타원을 $45^\circ$ 방향으로 기울인다.
+    **$\rho \ne 0$이면** 교차항 $-2\rho z_1z_2$가 살아남는다. 이 항 때문에 지수가 곱으로 분해되지 않고, 바로 그것이 의존성의 정체다. $\rho > 0$이면 $z_1$과 $z_2$가 같은 부호일 때 교차항이 지수를 덜 음수로 만들어(즉 밀도를 높여) 표준화한 $(z_1, z_2)$ 평면에서 타원을 $45^\circ$ 방향으로 기울인다.
 
     분모의 $1-\rho^2$도 눈여겨볼 만하다. $|\rho|$가 커지면 이 값이 작아져 지수의 절댓값이 커지므로, 장축에서 조금만 벗어나도 밀도가 급격히 떨어진다. 타원이 납작해지는 것이 이 분모의 작용이다.
 

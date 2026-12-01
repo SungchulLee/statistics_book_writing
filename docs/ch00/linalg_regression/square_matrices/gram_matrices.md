@@ -10,7 +10,7 @@
 
 ### 정의 1. 그람 행렬 { .dfn }
 
-$\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_p \in \mathbb{R}^n$을 벡터들의 모임이라 하고, 이 벡터들을 열로 갖는 행렬을 $\mathbf{X} = (\mathbf{v}_1 \mid \mathbf{v}_2 \mid \cdots \mid \mathbf{v}_p) \in \mathbb{R}^{n \times p}$이라 하자. **그람 행렬**은
+$\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_p \in \mathbb{R}^n$을 벡터들의 모임이라 하고, 이 벡터들을 열로 갖는 행렬을 $\mathbf{X} = (\mathbf{v}_1 \mid \mathbf{v}_2 \mid \cdots \mid \mathbf{v}_p) \in \mathbb{R}^{n \times p}$이라 하자. **그람 행렬**(Gram matrix)은
 
 $$
 \mathbf{G} = \mathbf{X}^\top\mathbf{X} \in \mathbb{R}^{p \times p}
@@ -63,7 +63,7 @@ $$
 
     위 계산에서 $\mathbf{y}^\top\mathbf{G}\mathbf{y} = \lVert\mathbf{X}\mathbf{y}\rVert^2$이다. 이것이 모든 $\mathbf{y} \neq \mathbf{0}$에 대해 엄격히 양수일 필요충분조건은 모든 $\mathbf{y} \neq \mathbf{0}$에 대해 $\mathbf{X}\mathbf{y} \neq \mathbf{0}$인 것이고, 이는 $\ker(\mathbf{X}) = \{\mathbf{0}\}$, 즉 $\mathbf{X}$가 완전 열계수를 갖는 것과 동치다. $\square$
 
-    **회귀에 대한 귀결.** 최소제곱추정량 $\hat{\boldsymbol{\beta}} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}$이 존재하고 유일할 필요충분조건은 $\mathbf{X}^\top\mathbf{X}$가 양정치인 것이며, 이는 설명변수 열들이 일차독립일 때에 한해 성립한다.
+    **회귀에 대한 귀결.** 정규방정식의 해(최소제곱해)는 $\mathbf{X}$의 계수와 무관하게 언제나 존재한다(연습문제 10). 그 해가 유일하여 $\hat{\boldsymbol{\beta}} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}$로 쓸 수 있을 필요충분조건은 $\mathbf{X}^\top\mathbf{X}$가 양정치인 것이며, 이는 설명변수 열들이 일차독립일 때에 한해 성립한다.
 
 !!! warning "「그람 행렬은 양정치다」는 틀린 말이다"
     정리 1 과 정리 2 의 차이를 뭉개면 안 된다. $\mathbf{X}^\top\mathbf{X}$는 **언제나** 양반정치이지만, 양정치인 것은 $\mathbf{X}$의 열이 일차독립일 때에 **한해서**다. 열이 하나라도 다른 열들의 선형결합이면 그 결합계수 $\mathbf{c} \ne \mathbf{0}$에 대해 $\mathbf{X}\mathbf{c} = \mathbf{0}$이므로 $\mathbf{c}^\top(\mathbf{X}^\top\mathbf{X})\mathbf{c} = 0$이고, $\mathbf{X}^\top\mathbf{X}$는 고윳값 0 을 갖는 **특이행렬**이 된다. $\det(\mathbf{X}^\top\mathbf{X}) = 0$이니 역행렬이 없고 정규방정식의 해가 유일하지 않다.
@@ -130,7 +130,7 @@ $$
 
 ### 조건수
 
-$\mathbf{X}^\top\mathbf{X}$의 **조건수**는
+$\lambda_{\min} > 0$일 때(곧 $\mathbf{X}$가 완전 열계수일 때) $\mathbf{X}^\top\mathbf{X}$의 **조건수**(condition number)는
 
 $$
 \kappa(\mathbf{X}^\top\mathbf{X}) = \frac{\lambda_{\max}}{\lambda_{\min}} = \frac{\sigma_{\max}^2}{\sigma_{\min}^2}

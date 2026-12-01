@@ -109,19 +109,25 @@ IV 추정의 논리는 두 단계로 이해할 수 있다.
 
 **2단계**: $Y$를 $\hat{X}$에 회귀한다. $\hat{X}$는 $U$에 의한 교란에서 자유로우므로 그 계수가 $X$가 $Y$에 미치는 인과효과를 추정한다.
 
-이 절차를 **2단계 최소제곱**(two-stage least squares, 2SLS)이라 하며 가장 흔한 IV 추정량이다.
+이 절차를 **2단계 최소제곱**(two-stage least squares, 2SLS)이라 하며 가장 흔한 IV 추정량이다. 도구가 하나이고 추가 공변량이 없으면 2SLS 는 다음 절의 공분산 비와 정확히 같다 — $\hat{X} = \hat{a} + \hat{\pi} Z$ 이므로 $Y$ 를 $\hat{X}$ 에 회귀한 기울기는 $\widehat{\operatorname{Cov}}(\hat X, Y)/\widehat{\operatorname{Var}}(\hat X) = \hat\pi\,\widehat{\operatorname{Cov}}(Z, Y)/\bigl(\hat\pi^2\,\widehat{\operatorname{Var}}(Z)\bigr)$ 이고, $\hat\pi = \widehat{\operatorname{Cov}}(Z, X)/\widehat{\operatorname{Var}}(Z)$ 를 넣으면 $\widehat{\operatorname{Cov}}(Z, Y)/\widehat{\operatorname{Cov}}(Z, X)$ 가 된다.
 
 ---
 
 ## 4. 단순 IV 추정량
 
-도구가 하나이고 추가 공변량이 없는 가장 단순한 경우, $X$가 $Y$에 미치는 인과효과 $\beta$의 IV 추정량은 **왈드 추정량**이다.
+도구가 하나이고 추가 공변량이 없는 가장 단순한 경우를 보자. 선형 모형 $Y = \alpha + \beta X + e$ 에서 오차 $e$ 는 $U$ 를 품으므로 $\operatorname{Cov}(X, e) \neq 0$ 이고, 그래서 최소제곱 기울기 $\operatorname{Cov}(X, Y)/\operatorname{Var}(X) = \beta + \operatorname{Cov}(X, e)/\operatorname{Var}(X)$ 는 $\beta$ 가 아니다. 반면 배제 제약과 독립성은 $\operatorname{Cov}(Z, e) = 0$ 을 주므로
 
 $$
-\hat{\beta}_{IV} = \frac{\text{Cov}(Z, Y)}{\text{Cov}(Z, X)}
+\operatorname{Cov}(Z, Y) = \beta\,\operatorname{Cov}(Z, X) + \operatorname{Cov}(Z, e) = \beta\,\operatorname{Cov}(Z, X)
 $$
 
-이 비는 $Z$가 $Y$에 미치는 총효과를 $Z$가 $X$에 미치는 효과로 나눈 것이며, 결과적으로 $X$ 단위당 $Y$의 효과를 준다.
+이고, 관련성 $\operatorname{Cov}(Z, X) \neq 0$ 이 있으면 양변을 나눌 수 있다. 모공분산을 표본공분산으로 바꾼 것이 IV 추정량이다.
+
+$$
+\hat{\beta}_{IV} = \frac{\widehat{\operatorname{Cov}}(Z, Y)}{\widehat{\operatorname{Cov}}(Z, X)}
+$$
+
+이 비는 $Z$가 $Y$에 미치는 총효과를 $Z$가 $X$에 미치는 효과로 나눈 것이며, 결과적으로 $X$ 단위당 $Y$의 효과를 준다. 큰수의 법칙으로 분자와 분모가 각각 모공분산에 확률수렴하므로, 분모의 극한이 $0$ 이 아닌 한 연속사상정리에 의해 $\hat{\beta}_{IV} \xrightarrow{p} \beta$ 다(일치성). $Z$ 가 이진이면 이 비는 두 집단 평균 차이의 비가 되고(연습문제 5), 그 꼴을 **왈드 추정량**(Wald estimator)이라 부른다. 이 쪽은 도구가 연속일 때도 이 비를 왈드 추정량이라 부른다.
 
 동등하게 표본상관으로 쓰면
 
@@ -147,9 +153,9 @@ $$
 
 Angrist와 Krueger(1991)는 교육 연수($X$)의 도구로 태어난 분기($Z$)를 썼다.
 
-- **관련성**: 의무교육법이 태어난 분기와 상호작용하여 교육 연수에 변동을 만든다.
+- **관련성**: 의무교육법의 중퇴 가능 연령과 입학 연령 규정이 맞물려, 태어난 분기에 따라 교육 연수가 달라진다.
 - **배제**: 태어난 분기가 임금에 직접 영향을 주지 않는다.
-- **독립성**: 태어난 분기는 본질적으로 무작위이다.
+- **독립성**: 태어난 분기는 능력과 무관하게 거의 무작위로 정해진다고 볼 만하다(반론은 연습문제 2 가 다룬다).
 
 ### 경제활동의 도구로서 강수량
 
@@ -168,7 +174,7 @@ IV 추정의 타당성은 세 가정에 결정적으로 의존한다.
 | 독립성($Z$가 $U$와 독립) | $Z$가 교란요인과 상관 | 편향된 IV 추정 |
 
 !!! warning "약한 도구"
-    도구가 처치와 약하게만 상관되어 있으면 IV 추정량의 분산이 크고 심각하게 편향될 수 있으며, 때로는 (교란된) 보통 최소제곱 추정량보다 나쁘다. 흔한 경험 법칙은 1단계 F 통계량이 10을 넘어야 한다는 것이다.
+    도구가 처치와 약하게만 상관되어 있으면 IV 추정량의 분산이 크고 심각하게 편향될 수 있으며, 때로는 (교란된) 보통 최소제곱 추정량보다 나쁘다. 흔한 경험칙은 1단계 F 통계량이 10을 넘어야 한다는 것이다.
 
 배제 제약은 자료로 직접 검정할 수 없으므로 대체로 가장 논쟁적인 가정이다. 실질적인 근거로 정당화해야 한다.
 
@@ -176,11 +182,11 @@ IV 추정의 타당성은 세 가정에 결정적으로 의존한다.
 
 모의실험으로 두 가지를 한꺼번에 확인해 보자. 참 인과효과를 $\beta = 1$로 두고, 관측되지 않는 교란요인 $U$가 $X$와 $Y$를 동시에 끌어올리도록 만들었다. 관측값은 1,000개, 반복은 3,000번이다.
 
-왼쪽은 도구가 충분히 강할 때($\pi = 1$)의 결과다. [OLS](../../glossary.md#ols) 추정값은 평균 $1.33$에 좁게 모여 있다. 좁다는 것이 위험한 부분이다. **표준오차가 작으니 신뢰구간도 좁고, 그 좁은 구간이 참값 $1$을 한 번도 담지 못한다.** 교란에서 오는 오차는 표본을 키워도 줄지 않으므로, 자료가 많을수록 틀린 값을 더 확신하게 된다. IV 추정값의 중앙값은 $1.00$으로 참값 위에 놓인다. $Z$가 이끈 $X$의 변동만 쓰기 때문이며, 그 대신 분포는 OLS보다 눈에 띄게 넓다. 편향을 없애는 대신 분산을 키운 셈이다.
+왼쪽은 도구가 충분히 강할 때($\pi = 1$)의 결과다. [OLS](../../glossary.md#ols) 추정값은 평균 $1.33$에 좁게 모여 있다. 좁다는 것이 위험한 부분이다. **표준오차가 작으니 신뢰구간도 좁고, 그 좁은 구간이 참값 $1$을 한 번도 담지 못한다.** 교란에서 오는 오차는 표본을 키워도 줄지 않으므로, 자료가 많을수록 틀린 값을 더 확신하게 된다. IV 추정값의 중앙값은 $1.00$으로 참값 위에 놓인다(도구가 하나인 IV 추정량은 유한 표본에서 평균이 존재하지 않는다고 알려져 있어 평균 대신 중앙값으로 잰다). $Z$가 이끈 $X$의 변동만 쓰기 때문이며, 그 대신 분포는 OLS보다 눈에 띄게 넓다. 편향을 없애는 대신 분산을 키운 셈이다.
 
-오른쪽은 그 트레이드오프(trade-off)가 항상 남는 장사는 아님을 보여준다. 가로축은 1단계 $F$ 통계량, 세로축은 참값에서 벗어난 거리의 중앙값이다. $F$가 커질수록 IV의 오차는 $0.30$($F \approx 6$), $0.20$($F \approx 12$), $0.10$($F \approx 46$)으로 꾸준히 줄지만, $F$가 작아지면 급격히 치솟아 $F \approx 3$ 부근에서 OLS의 $0.50$을 넘어선다. $F \approx 1.3$에서는 $0.92$로 교란된 OLS보다 두 배 가까이 나쁘다. 도구가 약하면 $\text{Cov}(Z, X)$가 0 근처에서 흔들리고, 그 값이 왈드 추정량의 분모에 들어가기 때문이다.
+오른쪽은 그 트레이드오프(trade-off)가 항상 남는 장사는 아님을 보여준다. 가로축은 1단계 $F$ 통계량, 세로축은 참값에서 벗어난 거리의 중앙값이다. $F$가 커질수록 IV의 오차는 $0.30$($F \approx 6$), $0.20$($F \approx 12$), $0.10$($F \approx 46$)으로 꾸준히 줄지만, $F$가 작아지면 급격히 치솟아 $F \approx 3$ 부근에서 OLS의 $0.50$을 넘어선다. OLS 의 오차가 왼쪽의 $0.33$ 이 아니라 $0.50$ 인 까닭은 도구가 약해지면 $X$ 의 변동에서 $U$ 가 차지하는 몫이 커지기 때문이다 — 연습문제 9 의 모형에서 도구의 세기를 $\pi$ 로 두면 $X = \pi Z + U + \nu$ 이고 OLS 의 편향은 $\operatorname{Cov}(X, U)/\operatorname{Var}(X) = 1/(\pi^2 + 2)$ 이므로, $\pi = 1$ 에서 $1/3$, $\pi \to 0$ 에서 $1/2$ 이다. $F \approx 1.3$에서는 $0.92$로 교란된 OLS보다 두 배 가까이 나쁘다. 도구가 약하면 $\operatorname{Cov}(Z, X)$가 0 근처에서 흔들리고, 그 값이 왈드 추정량의 분모에 들어가기 때문이다.
 
-그래서 IV 분석을 읽을 때 가장 먼저 확인할 숫자는 추정값도 $p$ 값도 아니고 **1단계 $F$ 통계량**이다. 경험 법칙인 $F > 10$은 위 그림에서 IV가 OLS보다 확실히 나은 영역에 안전하게 들어가기 위한 여유분이라고 보면 된다. 참고로 그림의 세로축은 점추정(point estimation)의 정확도만 잰 것이며, 신뢰구간의 포함확률은 그보다 훨씬 이른 지점에서 무너진다.
+그래서 IV 분석을 읽을 때 가장 먼저 확인할 숫자는 추정값도 $p$ 값도 아니고 **1단계 $F$ 통계량**이다. 경험칙인 $F > 10$은 위 그림에서 IV가 OLS보다 확실히 나은 영역에 안전하게 들어가기 위한 여유분이라고 보면 된다. 참고로 그림의 세로축은 점추정(point estimation)의 정확도만 잰 것이며, 신뢰구간의 포함확률은 그보다 훨씬 이른 지점에서 무너진다.
 
 ---
 
@@ -209,13 +215,13 @@ IV 방법은 (모든 교란요인의 측정을 요구하는) 관찰연구와 (�
 ??? success "풀이"
     도구 $Z$는 다음을 만족해야 한다.
 
-    1. **관련성:** $Z$가 $X$와 상관되어 있다(즉 $\text{Cov}(Z, X) \neq 0$). 도구가 실제로 처치변수에 영향을 주어야 한다.
+    1. **관련성:** $Z$가 $X$와 상관되어 있다(즉 $\operatorname{Cov}(Z, X) \neq 0$). 도구가 실제로 처치변수에 영향을 주어야 한다.
 
     2. **배제 제약:** $Z$가 직접적으로도, 다른 경로를 통해서도 아니라 오직 $X$를 통해서만 $Y$에 영향을 준다. 형식적으로 $Z \perp Y \mid X, U$이다($X$와 관측되지 않은 $U$를 조건으로 하면 $Z$가 $Y$에 아무 효과가 없다).
 
     별도로 자주 진술되는 추가 가정은 **독립성**이다: $Z \perp U$(도구가 관측되지 않은 교란요인과 상관되지 않음). "외생성" 조건이라고도 한다.
 
-    이 조건들이 함께 성립하면 IV 추정량 $\hat{\beta}_{IV} = \text{Cov}(Z, Y)/\text{Cov}(Z, X)$가 $X$가 $Y$에 미치는 인과효과를 일치추정한다.
+    이 조건들이 함께 성립하면 IV 추정량 $\hat{\beta}_{IV} = \operatorname{Cov}(Z, Y)/\operatorname{Cov}(Z, X)$가 $X$가 $Y$에 미치는 인과효과를 일치추정한다.
 
 <div class="drillbox" markdown>
 
@@ -243,7 +249,7 @@ IV 방법은 (모든 교란요인의 측정을 요구하는) 관찰연구와 (�
 </div>
 
 ??? success "풀이"
-    **약한 도구**는 내생변수 $X$와의 상관이 낮은 도구이다(관련성이 간신히 충족된다). ($X$를 $Z$에 회귀한) 1단계 F 통계량이 작다(경험 법칙으로 $F < 10$이면 약하다고 본다).
+    **약한 도구**는 내생변수 $X$와의 상관이 낮은 도구이다(관련성이 간신히 충족된다). ($X$를 $Z$에 회귀한) 1단계 F 통계량이 작다(경험칙으로 $F < 10$이면 약하다고 본다).
 
     약한 도구는 여러 문제를 일으킨다.
 
@@ -263,7 +269,7 @@ IV 방법은 (모든 교란요인의 측정을 요구하는) 관찰연구와 (�
 ??? success "풀이"
     이 DAG에서 OLS는 $Y$를 $X$에 회귀하여 $X$의 효과를 추정한다. 그러나 뒷문 경로 $X \leftarrow U \to Y$가 열려 있고 ($U$가 관측되지 않으므로) 막을 수 없다. OLS는 인과효과($X \to Y$)와 교란 편향($X \leftarrow U \to Y$)을 뒤섞는다.
 
-    IV 추정량은 대신 $Z$를 쓴다. $Z$에서 $Y$로 가는 경로는 $Z \to X \to Y$뿐이다. (외생성 가정에 의해) $Z$가 $U$와 독립이고 (배제 제약에 의해) $Z$가 $Y$에 직접 효과가 없으므로 $Z$에서 $Y$로 가는 뒷문 경로가 없다. 따라서 $\beta$가 인과효과일 때 $\text{Cov}(Z, Y) = \beta \cdot \text{Cov}(Z, X)$이고 $\beta = \text{Cov}(Z, Y)/\text{Cov}(Z, X)$가 된다.
+    IV 추정량은 대신 $Z$를 쓴다. $Z$에서 $Y$로 가는 경로는 $Z \to X \to Y$뿐이다. (외생성 가정에 의해) $Z$가 $U$와 독립이고 (배제 제약에 의해) $Z$가 $Y$에 직접 효과가 없으므로 $Z$에서 $Y$로 가는 뒷문 경로가 없다. 따라서 $\beta$가 인과효과일 때 $\operatorname{Cov}(Z, Y) = \beta \cdot \operatorname{Cov}(Z, X)$이고 $\beta = \operatorname{Cov}(Z, Y)/\operatorname{Cov}(Z, X)$가 된다.
 
     그래프로 보면 도구는 $Z$가 일으킨 $X$의 변동만 사용하여 교란에서 자유로운 외생적 변동을 "분리"해 낸다.
 
@@ -280,7 +286,7 @@ Card(1993)의 설정을 따라 $Z = 1$이면 대학 근처에 살고 $Z = 0$이�
 (가) 이진 변수 $Z$와 임의의 변수 $W$에 대해 $p = P(Z=1)$이라 할 때
 
 $$
-\text{Cov}(Z, W) = p(1-p)\bigl(E[W \mid Z=1] - E[W \mid Z=0]\bigr)
+\operatorname{Cov}(Z, W) = p(1-p)\bigl(E[W \mid Z=1] - E[W \mid Z=0]\bigr)
 $$
 
 임을 보여라.
@@ -295,13 +301,13 @@ $$
     **(가)** $Z$가 이진이므로 $E[ZW] = p \, E[W \mid Z=1]$이고 $E[Z] = p$, $E[W] = p \, E[W \mid Z=1] + (1-p) E[W \mid Z=0]$이다. 따라서
 
     $$
-    \text{Cov}(Z, W) = E[ZW] - E[Z]E[W] = p \, E[W \mid Z=1] - p\bigl(p \, E[W \mid Z=1] + (1-p) E[W \mid Z=0]\bigr)
+    \operatorname{Cov}(Z, W) = E[ZW] - E[Z]E[W] = p \, E[W \mid Z=1] - p\bigl(p \, E[W \mid Z=1] + (1-p) E[W \mid Z=0]\bigr)
     $$
 
     이고, $p \, E[W \mid Z=1]$에서 $p^2 E[W \mid Z=1]$을 빼면 $p(1-p) E[W \mid Z=1]$이므로
 
     $$
-    \text{Cov}(Z, W) = p(1-p)\bigl(E[W \mid Z=1] - E[W \mid Z=0]\bigr)
+    \operatorname{Cov}(Z, W) = p(1-p)\bigl(E[W \mid Z=1] - E[W \mid Z=0]\bigr)
     $$
 
     이다. $\square$
@@ -309,7 +315,7 @@ $$
     **(나)** (가)를 $W = Y$와 $W = X$에 각각 적용하면 분자와 분모에 같은 $p(1-p)$가 생겨 약분된다.
 
     $$
-    \hat{\beta}_{IV} = \frac{\text{Cov}(Z, Y)}{\text{Cov}(Z, X)} = \frac{p(1-p)(2.200 - 2.120)}{p(1-p)(13.60 - 12.80)} = \frac{0.080}{0.800} = 0.100
+    \hat{\beta}_{IV} = \frac{\operatorname{Cov}(Z, Y)}{\operatorname{Cov}(Z, X)} = \frac{p(1-p)(2.200 - 2.120)}{p(1-p)(13.60 - 12.80)} = \frac{0.080}{0.800} = 0.100
     $$
 
     $48\%$는 쓰이지 않는다. 이진 도구의 왈드 추정값은 두 집단의 **평균 차이의 비**일 뿐이어서 집단 크기와 무관하다. (물론 표준오차는 $p$에 의존한다. $p$가 $0$이나 $1$에 가까우면 한쪽 집단이 거의 비어 추정이 불안정해진다.)
@@ -327,21 +333,21 @@ $$
 
 (다) 표본상관으로 쓴 $\hat{\beta}_{IV} = (r_{ZY}/r_{ZX}) \cdot (S_Y/S_X)$에서 $r_{ZX} = 0.30$, $S_X = 2.5$년, $S_Y = 0.50$일 때 $r_{ZY}$를 구하라.
 
-(라) (가)에서 $a$를 아무리 작게 해도 추정값이 그대로인데, 1단계 계수 $\pi$가 작아지면(약한 도구) 추정이 망가진다. $\text{Cov}(Z,X)$가 작아지는 것은 두 경우 모두인데 무엇이 다른가?
+(라) (가)에서 $a$를 아무리 작게 해도 추정값이 그대로인데, 1단계 계수 $\pi$가 작아지면(약한 도구) 추정이 망가진다. $\operatorname{Cov}(Z,X)$가 작아지는 것은 두 경우 모두인데 무엇이 다른가?
 
 </div>
 
 ??? success "풀이"
-    **(가)** 공분산은 상수를 더해도 변하지 않고 상수배에 비례하므로 $\text{Cov}(aZ+b, Y) = a\,\text{Cov}(Z,Y)$, $\text{Cov}(aZ+b, X) = a\,\text{Cov}(Z,X)$이다. 비를 취하면
+    **(가)** 공분산은 상수를 더해도 변하지 않고 상수배에 비례하므로 $\operatorname{Cov}(aZ+b, Y) = a\,\operatorname{Cov}(Z,Y)$, $\operatorname{Cov}(aZ+b, X) = a\,\operatorname{Cov}(Z,X)$이다. 비를 취하면
 
     $$
-    \frac{a\,\text{Cov}(Z,Y)}{a\,\text{Cov}(Z,X)} = \frac{\text{Cov}(Z,Y)}{\text{Cov}(Z,X)} = \hat{\beta}_{IV}
+    \frac{a\,\operatorname{Cov}(Z,Y)}{a\,\operatorname{Cov}(Z,X)} = \frac{\operatorname{Cov}(Z,Y)}{\operatorname{Cov}(Z,X)} = \hat{\beta}_{IV}
     $$
 
     로 $a$와 $b$가 모두 사라진다. 한편 $X' = cX$, $Y' = eY$이면
 
     $$
-    \hat{\beta}'_{IV} = \frac{\text{Cov}(Z, eY)}{\text{Cov}(Z, cX)} = \frac{e}{c}\,\hat{\beta}_{IV}
+    \hat{\beta}'_{IV} = \frac{\operatorname{Cov}(Z, eY)}{\operatorname{Cov}(Z, cX)} = \frac{e}{c}\,\hat{\beta}_{IV}
     $$
 
     이다. 도구의 단위는 아무 흔적을 남기지 않고, $X$와 $Y$의 단위만 남는다. 당연한 일이다. $\beta$는 "$X$ 한 단위당 $Y$"이지 "$Z$ 한 단위당"이 아니다.
@@ -362,9 +368,9 @@ $$
 
     이다. 도구는 교육과 $r_{ZX} = 0.30$, 임금과 $r_{ZY} = 0.15$로 상관되어 있고, 그 비 $0.5$에 $S_Y/S_X = 0.2$를 곱한 것이 $0.1$이다.
 
-    **(라)** 다른 것은 **분자와 분모가 같이 줄어드는가**이다. $Z$를 $a$배 하면 $\text{Cov}(Z,X)$와 $\text{Cov}(Z,Y)$가 똑같이 $a$배 되어 비가 보존되고, 표본에서의 추정오차까지 같은 비율로 줄어든다. 즉 자료는 전혀 달라지지 않았고 척도만 바뀌었다.
+    **(라)** 다른 것은 **분자와 분모가 같이 줄어드는가**이다. $Z$를 $a$배 하면 $\operatorname{Cov}(Z,X)$와 $\operatorname{Cov}(Z,Y)$가 똑같이 $a$배 되어 비가 보존되고, 표본에서의 추정오차까지 같은 비율로 줄어든다. 즉 자료는 전혀 달라지지 않았고 척도만 바뀌었다.
 
-    반면 $\pi \to 0$은 척도가 아니라 **신호**가 사라지는 것이다. $\text{Cov}(Z,X)$의 참값이 $0$으로 가도 표본에서 그것을 재는 잡음의 크기는 그대로이므로, 분모는 $0$ 근처에서 부호까지 바뀌며 흔들린다. 그래서 $\hat{\beta}_{IV}$의 분포가 두꺼운 꼬리를 갖게 되고, 본문 그림 오른쪽에서 $F \approx 3$ 부근에서 IV의 오차가 교란된 OLS의 $0.50$을 넘어서는 일이 벌어진다. **상수배는 척도의 문제이고 약한 도구는 신호대잡음비의 문제다.**
+    반면 $\pi \to 0$은 척도가 아니라 **신호**가 사라지는 것이다. $\operatorname{Cov}(Z,X)$의 참값이 $0$으로 가도 표본에서 그것을 재는 잡음의 크기는 그대로이므로, 분모는 $0$ 근처에서 부호까지 바뀌며 흔들린다. 그래서 $\hat{\beta}_{IV}$의 분포가 두꺼운 꼬리를 갖게 되고, 본문 그림 오른쪽에서 $F \approx 3$ 부근에서 IV의 오차가 교란된 OLS의 $0.50$을 넘어서는 일이 벌어진다. **상수배는 척도의 문제이고 약한 도구는 신호대잡음비의 문제다.**
 
 <div class="drillbox" markdown>
 
@@ -462,31 +468,31 @@ $$
 
 이라 하자. 여기서 $\gamma \neq 0$은 $Z$가 $Y$에 주는 **직접효과**, 즉 배제 제약의 위반이다.
 
-(가) $\hat{\beta}_{IV} = \text{Cov}(Z,Y)/\text{Cov}(Z,X)$가 확률수렴하는 값을 $\beta$, $\gamma$, $\pi$로 나타내라.
+(가) $\hat{\beta}_{IV} = \operatorname{Cov}(Z,Y)/\operatorname{Cov}(Z,X)$가 확률수렴하는 값을 $\beta$, $\gamma$, $\pi$로 나타내라.
 
 (나) 연습문제 5의 설정에서 $\beta = 0.100$, $\pi = 0.8$(근처 거주가 교육을 $0.8$년 늘린다), 그리고 대학 근처에 사는 것이 교육과 무관하게 임금을 $\gamma = 0.02$만큼 올린다고 하자(도시의 노동시장 효과). 추정값은 얼마로 수렴하는가?
 
 (다) 같은 $\gamma = 0.02$에서 도구가 약해져 $\pi = 0.1$이 되면 어떻게 되는가?
 
-(라) (다)의 편향은 표본을 키우면 줄어드는가? 본문의 경험 법칙 $F > 10$이 이 편향을 막아 주는가?
+(라) (다)의 편향은 표본을 키우면 줄어드는가? 본문의 경험칙 $F > 10$이 이 편향을 막아 주는가?
 
 </div>
 
 ??? success "풀이"
-    **(가)** $Z$가 $U$, $\varepsilon$, $\nu$와 독립이므로 $\text{Cov}(Z,U) = \text{Cov}(Z,\varepsilon) = \text{Cov}(Z,\nu) = 0$이다. 따라서
+    **(가)** $Z$가 $U$, $\varepsilon$, $\nu$와 독립이므로 $\operatorname{Cov}(Z,U) = \operatorname{Cov}(Z,\varepsilon) = \operatorname{Cov}(Z,\nu) = 0$이다. 따라서
 
     $$
-    \text{Cov}(Z, Y) = \beta\,\text{Cov}(Z,X) + \gamma\,\text{Var}(Z) + \delta\,\text{Cov}(Z,U) = \beta\,\text{Cov}(Z,X) + \gamma\,\text{Var}(Z)
+    \operatorname{Cov}(Z, Y) = \beta\,\operatorname{Cov}(Z,X) + \gamma\,\operatorname{Var}(Z) + \delta\,\operatorname{Cov}(Z,U) = \beta\,\operatorname{Cov}(Z,X) + \gamma\,\operatorname{Var}(Z)
     $$
 
     $$
-    \text{Cov}(Z, X) = \pi\,\text{Var}(Z) + \eta\,\text{Cov}(Z,U) + \text{Cov}(Z,\nu) = \pi\,\text{Var}(Z)
+    \operatorname{Cov}(Z, X) = \pi\,\operatorname{Var}(Z) + \eta\,\operatorname{Cov}(Z,U) + \operatorname{Cov}(Z,\nu) = \pi\,\operatorname{Var}(Z)
     $$
 
     이고 비를 취하면
 
     $$
-    \hat{\beta}_{IV} \;\xrightarrow{\;p\;}\; \beta + \frac{\gamma\,\text{Var}(Z)}{\pi\,\text{Var}(Z)} = \beta + \frac{\gamma}{\pi}
+    \hat{\beta}_{IV} \;\xrightarrow{\;p\;}\; \beta + \frac{\gamma\,\operatorname{Var}(Z)}{\pi\,\operatorname{Var}(Z)} = \beta + \frac{\gamma}{\pi}
     $$
 
     이다. 교란의 세기 $\delta$, $\eta$는 식에 아예 나타나지 않는다. 도구는 교란은 막아 주지만 자기 자신의 직접효과는 막지 못한다.
@@ -505,7 +511,7 @@ $$
     \hat{\beta}_{IV} \to 0.100 + 0.2 = 0.300
     $$
 
-    이다. 참값의 세 배다. 직접효과는 그대로인데 편향이 여덟 배로 커졌다. 이유는 $\gamma$가 $\pi$로 나뉘기 때문이다. 분자에 들어온 오염 $\gamma\,\text{Var}(Z)$는 그대로인데, 그것을 작은 1단계 효과로 나누면서 확대된다.
+    이다. 참값의 세 배다. 직접효과는 그대로인데 편향이 여덟 배로 커졌다. 이유는 $\gamma$가 $\pi$로 나뉘기 때문이다. 분자에 들어온 오염 $\gamma\,\operatorname{Var}(Z)$는 그대로인데, 그것을 작은 1단계 효과로 나누면서 확대된다.
 
     **(라)** 줄지 않는다. $\gamma/\pi$는 **일치성의 실패**이지 분산이 아니다. 표본이 커지면 $\hat{\beta}_{IV}$는 $\beta$가 아니라 $\beta + \gamma/\pi$ 주위로 점점 좁게 모이므로, 자료가 많을수록 틀린 값을 더 확신하게 된다(본문 왼쪽 그림에서 OLS가 보였던 바로 그 모습이다).
 
@@ -526,24 +532,24 @@ $$
 
 (나) $\hat{\beta}_{IV}$가 수렴하는 값을 구하라.
 
-(다) OLS 기울기의 표준오차는 $\text{SE} = \sigma_e / \sqrt{n \, \text{Var}(X)}$이며 $\sigma_e^2$은 $Y$를 $X$에 회귀한 뒤 남는 분산이다. $\sigma_e^2$을 구하고, $n = 1000$에서 $\text{SE}$와 "$\beta = 1$에서 몇 $\text{SE}$ 떨어져 있는가"를 계산하라.
+(다) OLS 기울기의 표준오차는 $\text{SE} = \sigma_e / \sqrt{n \, \operatorname{Var}(X)}$이며 $\sigma_e^2$은 $Y$를 $X$에 회귀한 뒤 남는 분산이다. $\sigma_e^2$을 구하고, $n = 1000$에서 $\text{SE}$와 "$\beta = 1$에서 몇 $\text{SE}$ 떨어져 있는가"를 계산하라.
 
 (라) $95\%$ 신뢰구간($\text{추정값} \pm 1.96\,\text{SE}$)이 참값 $1$을 담을 수 있는 가장 큰 표본크기 $n$을 구하라.
 
 </div>
 
 ??? success "풀이"
-    먼저 필요한 모멘트를 모아 둔다. $\text{Var}(X) = \text{Var}(Z) + \text{Var}(U) + \text{Var}(\nu) = 3$, $\text{Cov}(X, U) = 1$, $\text{Cov}(Z, X) = 1$이다.
+    먼저 필요한 모멘트를 모아 둔다. $\operatorname{Var}(X) = \operatorname{Var}(Z) + \operatorname{Var}(U) + \operatorname{Var}(\nu) = 3$, $\operatorname{Cov}(X, U) = 1$, $\operatorname{Cov}(Z, X) = 1$이다.
 
-    **(가)** $Y = X + U + \varepsilon$이므로 $\text{Cov}(X,Y) = \text{Var}(X) + \text{Cov}(X,U) = 3 + 1 = 4$이고
+    **(가)** $Y = X + U + \varepsilon$이므로 $\operatorname{Cov}(X,Y) = \operatorname{Var}(X) + \operatorname{Cov}(X,U) = 3 + 1 = 4$이고
 
     $$
-    \hat{\beta}_{OLS} \;\xrightarrow{\;p\;}\; \frac{\text{Cov}(X,Y)}{\text{Var}(X)} = \frac{4}{3} = 1.333\ldots
+    \hat{\beta}_{OLS} \;\xrightarrow{\;p\;}\; \frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)} = \frac{4}{3} = 1.333\ldots
     $$
 
     본문이 보고한 평균 $1.33$과 일치한다. 편향 $1/3$은 뒷문 경로 $X \leftarrow U \to Y$에서 온다.
 
-    **(나)** $\text{Cov}(Z,Y) = \text{Cov}(Z, X) + \text{Cov}(Z,U) + \text{Cov}(Z,\varepsilon) = 1 + 0 + 0 = 1$이고 $\text{Cov}(Z,X) = 1$이므로
+    **(나)** $\operatorname{Cov}(Z,Y) = \operatorname{Cov}(Z, X) + \operatorname{Cov}(Z,U) + \operatorname{Cov}(Z,\varepsilon) = 1 + 0 + 0 = 1$이고 $\operatorname{Cov}(Z,X) = 1$이므로
 
     $$
     \hat{\beta}_{IV} \;\xrightarrow{\;p\;}\; \frac{1}{1} = 1 = \beta
@@ -551,10 +557,10 @@ $$
 
     로 참값이다. 본문의 IV 중앙값 $1.00$이 이 값이다.
 
-    **(다)** $\text{Var}(Y) = \text{Var}(X) + 2\,\text{Cov}(X,U) + \text{Var}(U) + \text{Var}(\varepsilon) = 3 + 2 + 1 + 1 = 7$이므로 기울기 $b = 4/3$에 대한 잔차분산은
+    **(다)** $\operatorname{Var}(Y) = \operatorname{Var}(X) + 2\,\operatorname{Cov}(X,U) + \operatorname{Var}(U) + \operatorname{Var}(\varepsilon) = 3 + 2 + 1 + 1 = 7$이므로 기울기 $b = 4/3$에 대한 잔차분산은
 
     $$
-    \sigma_e^2 = \text{Var}(Y) - b^2\,\text{Var}(X) = 7 - \frac{16}{9} \times 3 = 7 - \frac{16}{3} = \frac{5}{3}
+    \sigma_e^2 = \operatorname{Var}(Y) - b^2\,\operatorname{Var}(X) = 7 - \frac{16}{9} \times 3 = 7 - \frac{16}{3} = \frac{5}{3}
     $$
 
     이다. 따라서
@@ -577,7 +583,7 @@ $$
     1.96 \times \frac{1}{3}\sqrt{\frac{5}{n}} \ge \frac{1}{3} \;\Longleftrightarrow\; \sqrt{\frac{5}{n}} \ge \frac{1}{1.96} \;\Longleftrightarrow\; n \le 5 \times 1.96^2 = 19.2
     $$
 
-    이므로 $n \le 19$이다. 즉 관측값이 **20개만 되어도** 이 신뢰구간은 참값을 영구히 놓친다.
+    이므로 $n \le 19$이다. 즉 추정값이 극한값 $4/3$ 에 놓인다고 하면, 관측값이 **20개만 되어도** 이 신뢰구간은 참값에 닿지 못한다.
 
     교훈은 분명하다. 편향 $1/3$은 $n$에 전혀 의존하지 않는데 표준오차는 $1/\sqrt{n}$로 줄어들므로, 포함확률은 $n$이 커질수록 $0$으로 간다. **교란이 있으면 자료를 늘리는 것은 틀린 값에 대한 확신을 늘리는 일이다.** 표본크기로 고칠 수 있는 것은 분산뿐이다.
 
@@ -599,7 +605,7 @@ $$
 </div>
 
 ??? success "풀이"
-    **(가)** 정규방정식(normal equations)을 세운다. $\text{Cov}(U,X) = 1$, $\text{Cov}(U,Z) = 0$, $\text{Var}(X) = 3$, $\text{Cov}(X,Z) = 1$, $\text{Var}(Z) = 1$이므로
+    **(가)** 정규방정식(normal equations)을 세운다. $\operatorname{Cov}(U,X) = 1$, $\operatorname{Cov}(U,Z) = 0$, $\operatorname{Var}(X) = 3$, $\operatorname{Cov}(X,Z) = 1$, $\operatorname{Var}(Z) = 1$이므로
 
     $$
     3a + b = 1, \qquad a + b = 0
@@ -611,7 +617,7 @@ $$
     a = \frac{1}{2}, \qquad b = -\frac{1}{2}
     $$
 
-    이다. 검산하면 $\text{Cov}(U - aX - bZ,\, X) = 1 - \frac{1}{2}(3) + \frac{1}{2}(1) = 0$, $\text{Cov}(U - aX - bZ,\, Z) = 0 - \frac{1}{2}(1) + \frac{1}{2}(1) = 0$으로 맞는다.
+    이다. 검산하면 $\operatorname{Cov}(U - aX - bZ,\, X) = 1 - \frac{1}{2}(3) + \frac{1}{2}(1) = 0$, $\operatorname{Cov}(U - aX - bZ,\, Z) = 0 - \frac{1}{2}(1) + \frac{1}{2}(1) = 0$으로 맞는다.
 
     **(나)** $U$를 대입하면
 
@@ -629,7 +635,7 @@ $$
 
     **(다)** $X$는 경로 $Z \to X \leftarrow U$의 **충돌자**이다. 충돌자를 조건으로 두면 그 부모들 사이에 없던 연관이 생긴다. 직관은 이렇다. $X$가 같은 두 사람을 비교하는데 한 사람이 대학에서 더 멀리 살았다면($Z$가 작다면), 그 사람은 같은 교육 연수에 도달하기 위해 능력 $U$가 더 높았을 것이다. 그러므로 $X$를 고정하면 $Z$와 $U$ 사이에 **음의** 연관이 생긴다. $U$는 $Y$를 올리므로 이 음의 연관이 $Z$의 계수를 음수로 만든다. 실제로 $b = -1/2 < 0$이고 $Y$의 식에서 $U$의 계수(연습문제 8 의 표기로 $\delta$)가 $1 > 0$이어서 $\hat{\beta}_Z = \delta b = -0.5$다.
 
-    정리하면 $X$를 통제한 회귀에서 $Z$의 계수는 두 가지가 섞인 값이다. 배제 위반의 직접효과 $\gamma$(연습문제 8)와, 충돌자 조건화가 만든 가짜 연관. 계수가 $0$이 아니어도 둘 중 어느 쪽인지 자료만으로는 가를 수 없다. 그래서 배제 제약은 검정이 아니라 실질적 근거로 정당화해야 한다. $\square$
+    정리하면 $X$를 통제한 회귀에서 $Z$의 계수는 두 가지가 섞인 값이다. 배제 위반의 직접효과 $\gamma$(연습문제 8)와, 충돌자 조건화가 만든 가짜 연관. 계수가 $0$이 아니어도 둘 중 어느 쪽인지 자료만으로는 가를 수 없다. 그래서 배제 제약은 검정이 아니라 실질적 근거로 정당화해야 한다.
 
     **(라)** $Z$를 통제하지 않은 단순회귀(simple linear regression)는 $4/3 \approx 1.33$, $Z$를 통제한 회귀는 $3/2 = 1.5$이므로 **타당한 도구를 공변량으로 넣으면 OLS 편향이 오히려 커졌다**($0.33 \to 0.50$). 이유는 선명하다. $X$의 변동 중 $Z$가 만든 부분이 바로 교란에서 자유로운 "깨끗한" 부분인데, $Z$를 통제하면 그 깨끗한 변동을 빼 버리고 $U$가 만든 더러운 변동만 남겨 비교하게 된다. **도구는 통제변수가 아니다.** 통제하면 안 되고, 분자와 분모에 나누어 써야 한다.
 

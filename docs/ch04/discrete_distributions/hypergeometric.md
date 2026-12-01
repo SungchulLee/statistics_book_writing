@@ -279,7 +279,7 @@ $$
     $$
 
     $$
-    \text{Var}(X) = np(1-p)\frac{M-n}{M-1}
+    \operatorname{Var}(X) = np(1-p)\frac{M-n}{M-1}
     = 5 \cdot \frac15 \cdot \frac45 \cdot \frac{95}{99}
     = \frac45 \cdot \frac{95}{99}
     = \frac{76}{99}
@@ -298,7 +298,7 @@ $$
     이므로 PMF는 $n$과 $N$을 맞바꾸어도 **변하지 않는다.** 그렇다면 `stats.hypergeom(100, 20, 5)`와 `stats.hypergeom(100, 5, 20)`은 **같은 분포**를 준다. 평균도 $nN/M$이 두 문자에 대칭이라 같고, 분산도
 
     $$
-    \text{Var}(X) = \frac{nN(M-N)(M-n)}{M^2(M-1)}
+    \operatorname{Var}(X) = \frac{nN(M-N)(M-n)}{M^2(M-1)}
     $$
 
     로 적어 보면 $n$과 $N$에 대칭이라 같다. 곧 **뒤 두 인수를 맞바꾸는 실수는 결과를 바꾸지 않는다.**
@@ -403,7 +403,7 @@ $p = N/M$이라 두면 이렇게 된다.
 $$
 \begin{aligned}
 E[X] &= n\,\frac{N}{M} = np \\[4pt]
-\text{Var}(X) &= n\,\frac{N}{M}\left(1 - \frac{N}{M}\right)\frac{M - n}{M - 1} = np(1-p)\,\frac{M - n}{M - 1} \\[4pt]
+\operatorname{Var}(X) &= n\,\frac{N}{M}\left(1 - \frac{N}{M}\right)\frac{M - n}{M - 1} = np(1-p)\,\frac{M - n}{M - 1} \\[4pt]
 \text{SD}(X) &= \sqrt{np(1-p)}\;\sqrt{\frac{M - n}{M - 1}}
 \end{aligned}
 $$
@@ -445,10 +445,10 @@ $$
     **분산.** 독립이 아니므로 공분산 항을 빼놓을 수 없다.
 
     $$
-    \text{Var}(X) = \sum_{i=1}^n \text{Var}(I_i) + \sum_{i \ne j} \text{Cov}(I_i, I_j)
+    \operatorname{Var}(X) = \sum_{i=1}^n \operatorname{Var}(I_i) + \sum_{i \ne j} \operatorname{Cov}(I_i, I_j)
     $$
 
-    각 항을 계산한다. 먼저 $\text{Var}(I_i) = p(1-p)$이다. 다음으로 $i \ne j$이면
+    각 항을 계산한다. 먼저 $\operatorname{Var}(I_i) = p(1-p)$이다. 다음으로 $i \ne j$이면
 
     $$
     E[I_i I_j] = P(I_i = 1,\, I_j = 1) = \frac{N}{M}\cdot\frac{N-1}{M-1}
@@ -457,13 +457,13 @@ $$
     이므로
 
     $$
-    \text{Cov}(I_i, I_j) = \frac{N(N-1)}{M(M-1)} - \frac{N^2}{M^2} = -\frac{N(M-N)}{M^2(M-1)} = -\frac{p(1-p)}{M - 1}
+    \operatorname{Cov}(I_i, I_j) = \frac{N(N-1)}{M(M-1)} - \frac{N^2}{M^2} = -\frac{N(M-N)}{M^2(M-1)} = -\frac{p(1-p)}{M - 1}
     $$
 
     **공분산이 음수**라는 사실이 이 분포의 성격을 결정한다. 앞에서 성공을 뽑으면 항아리에 남은 성공이 줄어 뒤에서 뽑힐 확률이 내려간다. 순서쌍 $(i, j)$가 $n(n-1)$개이므로
 
     $$
-    \text{Var}(X) = np(1-p) - n(n-1)\frac{p(1-p)}{M-1} = np(1-p)\left(1 - \frac{n-1}{M-1}\right) = np(1-p)\,\frac{M-n}{M-1}
+    \operatorname{Var}(X) = np(1-p) - n(n-1)\frac{p(1-p)}{M-1} = np(1-p)\left(1 - \frac{n-1}{M-1}\right) = np(1-p)\,\frac{M-n}{M-1}
     $$
 
     $\square$
@@ -503,7 +503,7 @@ $$
 
     $$
     E[X] = np = 4, \qquad
-    \text{Var}(X) = npq \cdot \text{FPC} = 3.2 \times \frac{180}{199} = 2.8945
+    \operatorname{Var}(X) = npq \cdot \text{FPC} = 3.2 \times \frac{180}{199} = 2.8945
     $$
 
     이다. 표본평균의 표준오차는 곧바로 나온다($N_{\text{sim}} = 10^5$).
@@ -516,7 +516,7 @@ $$
     표본분산 쪽은 큰 $N_{\text{sim}}$에서
 
     $$
-    \text{Var}(S^2) \approx \frac{\mu_4 - \sigma^4}{N_{\text{sim}}}, \qquad
+    \operatorname{Var}(S^2) \approx \frac{\mu_4 - \sigma^4}{N_{\text{sim}}}, \qquad
     \mu_4 = E\big[(X - np)^4\big]
     $$
 
@@ -735,7 +735,7 @@ $$
 
 
 !!! warning "scipy의 인수 순서"
-    `scipy.stats.hypergeom(M, n, N)`에서 `M`은 모집단 크기, `n`은 성공 개수, `N`은 추출 개수다. 이 책의 표기 $\text{HG}(n, N, M)$과 **문자가 서로 반대로 대응**하므로, 아래 코드에서는 혼동을 막기 위해 `pop`, `succ`, `draw`라는 이름을 따로 두고 넘긴다.
+    `scipy.stats.hypergeom(M, n, N)`에서 `M`은 모집단 크기, `n`은 성공 개수, `N`은 추출 개수다. 이 책의 표기 $\text{HG}(n, N, M)$과 **문자가 서로 반대로 대응**하므로, 이 쪽의 코드에서는 혼동을 막기 위해 `pop`, `succ`, `draw`라는 이름을 따로 두고 넘긴다.
 
 <div class="exbox" markdown>
 
@@ -752,7 +752,7 @@ $$
     **(1) 해석적으로.** 평균은 세 경우 모두 $nN/M = np = 20 \times 0.2 = 4$로 **같다.** 달라지는 것은 분산뿐이고, 본문 정리 2에 따라 이항분포의 $npq = 20 \times 0.2 \times 0.8 = 3.2$에 유한모집단 수정계수가 곱해진다.
 
     $$
-    \text{Var}(X) = 3.2 \cdot \frac{M - 20}{M - 1}
+    \operatorname{Var}(X) = 3.2 \cdot \frac{M - 20}{M - 1}
     $$
 
     | $M$ | $n/M$ | $\text{FPC}$ | 분산 | 표준편차 |
@@ -864,7 +864,7 @@ $$
 \text{HG}(1, N, M) &= \text{Bernoulli}(N/M) \\[4pt]
 \text{HG}(n, N, M) &\;\xrightarrow[\;N/M \to p\;]{M \to \infty}\; B(n, p) \\[4pt]
 \text{HG}(n, N, M) &\;\approx\; B(n, N/M) \quad (n/M \le 0.05) \\[4pt]
-\text{HG}(n, N, M) &\;\approx\; \text{Poisson}(nN/M) \quad (M \text{이 크고 } N/M \text{이 작을 때})
+\text{HG}(n, N, M) &\;\approx\; \text{Poisson}(nN/M) \quad (n/M \text{과 } N/M \text{이 모두 작을 때})
 \end{aligned}
 $$
 
@@ -893,17 +893,17 @@ $$
     (c) $E[X] = np = 10 \times 0.1 = 1$. $\text{FPC} = (50-10)/49 = 40/49 = 0.8163$이므로
 
     $$
-    \text{Var}(X) = 10 (0.1)(0.9) \times \frac{40}{49} = 0.9 \times 0.8163 = 0.7347
+    \operatorname{Var}(X) = 10 (0.1)(0.9) \times \frac{40}{49} = 0.9 \times 0.8163 = 0.7347
     $$
 
-    (d) 이항근사는 $\text{Var} = 0.9$를 준다. 참값 0.7347보다 22.5% 크다. $n/M = 0.2$로 5% 규칙을 크게 넘기므로 근사를 쓰면 안 되는 경우다.
+    (d) 이항근사는 $\operatorname{Var} = 0.9$를 준다. 참값 0.7347보다 22.5% 크다. $n/M = 0.2$로 5% 규칙을 크게 넘기므로 근사를 쓰면 안 되는 경우다.
 
 ---
 
 <div class="drillbox" markdown>
 
 **연습문제 2.** <span class="diff med" title="중간"></span>
-지시함수 표현 $X = \sum_{i=1}^n I_i$를 써서 $E[X] = np$와 $\text{Var}(X) = np(1-p)\frac{M-n}{M-1}$를 증명하라. 특히 $P(I_3 = 1) = N/M$임을 설명하라.
+지시함수 표현 $X = \sum_{i=1}^n I_i$를 써서 $E[X] = np$와 $\operatorname{Var}(X) = np(1-p)\frac{M-n}{M-1}$를 증명하라. 특히 $P(I_3 = 1) = N/M$임을 설명하라.
 
 </div>
 
@@ -916,16 +916,16 @@ $$
     E[X] = \sum_{i=1}^n E[I_i] = n \cdot \frac{N}{M} = np
     $$
 
-    **분산.** 본문의 유도와 같다. $\text{Var}(I_i) = p(1-p)$이고
+    **분산.** 본문의 유도와 같다. $\operatorname{Var}(I_i) = p(1-p)$이고
 
     $$
-    \text{Cov}(I_i, I_j) = \frac{N(N-1)}{M(M-1)} - p^2 = -\frac{p(1-p)}{M-1} \quad (i \ne j)
+    \operatorname{Cov}(I_i, I_j) = \frac{N(N-1)}{M(M-1)} - p^2 = -\frac{p(1-p)}{M-1} \quad (i \ne j)
     $$
 
     이므로 순서쌍 $n(n-1)$개를 더하면
 
     $$
-    \text{Var}(X) = np(1-p) - \frac{n(n-1)p(1-p)}{M-1} = np(1-p)\frac{M-n}{M-1}
+    \operatorname{Var}(X) = np(1-p) - \frac{n(n-1)p(1-p)}{M-1} = np(1-p)\frac{M-n}{M-1}
     $$
 
     $\square$
@@ -1036,7 +1036,7 @@ $\text{HG}(n, N, M)$의 PMF가 $n$과 $N$을 맞바꾸어도 같음을 대수적
     P(K = k) = \frac{\dbinom{N}{k}\dbinom{M-N}{n-k}}{\dbinom{M}{n}}
     $$
 
-    이다. $p$ 값은 관측된 표보다 "더 극단적인" $k$들의 확률을 이 분포에서 더해 얻는다. 근사 없이 정확히 계산되므로 기대도수가 작아 카이제곱 검정을 못 쓰는 작은 표본에서 특히 쓸모 있다. `scipy.stats.fisher_exact`가 이 계산을 해 준다.
+    이다. $p$ 값은 관측된 표와 같거나 그보다 "더 극단적인" $k$들의 확률을 이 분포에서 더해 얻는다. 근사 없이 정확히 계산되므로 기대도수가 작아 카이제곱 검정을 못 쓰는 작은 표본에서 특히 쓸모 있다. `scipy.stats.fisher_exact`가 이 계산을 해 준다.
 
 ---
 
@@ -1108,15 +1108,29 @@ $M \to \infty$, $n \to \infty$, $N \to \infty$이면서 $nN/M \to \lambda$일 �
 </div>
 
 ??? success "풀이"
-    대칭성(연습문제 4)을 써서 $n$과 $N$의 역할을 바꾸면 "$N$개를 뽑는데 성공이 $n$개 있는" 문제가 된다. 표본크기 $N$을 잠시 붙들어 두면 $M \to \infty$이고 성공비율이 $n/M$인 상황이므로 정리 3의 이항극한이 그대로 적용되어
+    $k$ 를 고정한다. 하강계승 $[a]_j = a(a-1)\cdots(a-j+1)$ 로 적고 $n!/(n-k)! = [n]_k$, $[M]_n = [M]_k\,[M-k]_{n-k}$ 를 쓰면 PMF 가 두 인수로 갈린다.
 
     $$
-    \text{HG}(n, N, M) = \text{HG}(N, n, M) \;\longrightarrow\; B\!\left(N, \frac{n}{M}\right)
+    P(X = k) = \frac{1}{k!}\cdot\frac{[N]_k\,[n]_k}{[M]_k}\cdot\frac{[M-N]_{n-k}}{[M-k]_{n-k}}
     $$
 
-    이다. 이제 $N$을 키운다. 이 이항분포의 성공확률은 $n/M = (nN/M)/N \to \lambda/N$이라 $N \to \infty$에서 0으로 가는데 평균 $N \cdot (n/M) \to \lambda$는 유한하게 남으므로, 이항–포아송 극한([포아송분포](poisson.md) 정리 3)에 의해 $\text{Poisson}(\lambda)$로 간다. $\square$
+    먼저 $nN/M \to \lambda$ 이고 $N, n \to \infty$ 이므로 $n/M = (nN/M)/N \to 0$, $N/M \to 0$ 이다. **첫 인수.** $k$ 가 고정이므로 $[N]_k \sim N^k$, $[n]_k \sim n^k$, $[M]_k \sim M^k$ 이고 $[N]_k[n]_k/[M]_k \to \lambda^k$ 이다. **둘째 인수.** $n-k$ 개의 인수 $\frac{M-N-j}{M-k-j} = 1 - \frac{N-k}{M-k-j}$ ($0 \le j \le n-k-1$) 의 곱이고, 각 인수는 $1 - \frac{N-k}{M-n+1}$ 과 $1 - \frac{N-k}{M-k}$ 사이에 있다. 따라서 둘째 인수는
 
-    **$N$이 고정이면 포아송이 아니다.** 위 계산이 보여 주듯 $N$을 붙들어 둔 채로 얻는 극한은 $B(N, \lambda/N)$이고, 거기서 $N$을 키워야 비로소 포아송이 된다. 다만 $\lambda/N$이 충분히 작으면 $B(N, \lambda/N)$이 이미 $\text{Poisson}(\lambda)$와 거의 같아서, 아래 예처럼 $N$이 작아도 실용적으로는 포아송 근사를 쓴다.
+    $$
+    \left(1 - \frac{N-k}{M-n+1}\right)^{n-k} \;\le\; \frac{[M-N]_{n-k}}{[M-k]_{n-k}} \;\le\; \left(1 - \frac{N-k}{M-k}\right)^{n-k}
+    $$
+
+    로 끼인다. 양쪽 모두 $(n-k)\cdot\frac{N-k}{M-n+1} \to \lambda$, $(n-k)\cdot\frac{N-k}{M-k} \to \lambda$ 이고($n/M \to 0$ 이라 분모가 $M$ 과 같은 속도다) 괄호 안의 분수는 $0$ 으로 가므로, $(1 - x_m)^{y_m} \to e^{-\lambda}$ ($x_m \to 0$, $x_m y_m \to \lambda$) 에 의해 둘 다 $e^{-\lambda}$ 로 간다. 합치면
+
+    $$
+    P(X = k) \;\longrightarrow\; \frac{\lambda^k e^{-\lambda}}{k!}
+    $$
+
+    이다. $\square$
+
+    **직관.** 대칭성(연습문제 4)으로 $n$과 $N$의 역할을 바꾸면 "$N$개를 뽑는데 성공이 $n$개 있는" 문제가 된다. 표본크기 $N$을 붙들어 둔 채 $M \to \infty$, $n/M \to \lambda/N$ 으로 보내면 정리 3에 의해 $\text{HG}(N, n, M) \to B(N, \lambda/N)$ 이고, 거기서 $N$ 을 키우면 이항–포아송 극한([포아송분포](poisson.md) 정리 3)으로 $\text{Poisson}(\lambda)$ 에 닿는다. 극한을 차례로 취한 이 논법은 길잡이일 뿐이고, 세 수가 함께 커지는 위의 극한을 그 자체로 증명하지는 않는다.
+
+    **$N$이 고정이면 포아송이 아니다.** 위 직관이 보여 주듯 $N$을 붙들어 둔 채로 얻는 극한은 $B(N, \lambda/N)$이고, 거기서 $N$을 키워야 비로소 포아송이 된다. 다만 $\lambda/N$이 충분히 작으면 $B(N, \lambda/N)$이 이미 $\text{Poisson}(\lambda)$와 거의 같아서, 아래 예처럼 $N$이 작아도 실용적으로는 포아송 근사를 쓴다.
 
     **해당하는 상황.** 아주 큰 모집단에서 표본은 크게 뽑지만 표시된 개체는 몇 개 안 되는 경우다. 예를 들어 100만 개의 부품 중 결함품이 5개 있고 1만 개를 검사한다면 $\lambda = 10^4 \times 5 / 10^6 = 0.05$인 포아송분포로 근사된다. 검사에서 결함을 하나도 못 찾을 확률이 $e^{-0.05} = 0.951$이라는 계산이 곧바로 나온다.
 

@@ -14,13 +14,13 @@
 
 ### 정의 1. 카이제곱분포 { .dfn }
 
-$Z_1, Z_2, \dots, Z_d$가 독립인 표준정규 확률변수($Z_i \sim N(0,1)$)이면
+$Z_1, Z_2, \dots, Z_d$가 독립인 표준정규 확률변수($Z_i \sim N(0,1)$)일 때 제곱합 $Q$의 분포를 **자유도** $d$인 **카이제곱분포**(chi-squared distribution)라 하고 $\chi^2_d$로 적는다.
 
 $$
 Q = \sum_{i=1}^d Z_i^2 \sim \chi^2_d
 $$
 
-이다. 이 분포는 **자유도**가 $d$다. 벡터 표기로는 $\mathbf{z} \sim N(\mathbf{0}, \mathbf{I}_d)$이면 $\mathbf{z}^\top\mathbf{z} \sim \chi^2_d$이다.
+벡터 표기로는 $\mathbf{z} \sim N(\mathbf{0}, \mathbf{I}_d)$이면 $\mathbf{z}^\top\mathbf{z} \sim \chi^2_d$이다.
 
 </div>
 
@@ -435,7 +435,7 @@ $\mathbf{z} \sim N(\boldsymbol{\mu}, \boldsymbol{\Sigma})$이고 $\mathbf{A}$가
     A C = O 인가: False   corr(q_A, q_C) = 0.81566
     ```
 
-    $\mathbf{A}\mathbf{B} = \mathbf{O}$일 때 상관이 $0.002$로 사실상 0이고, 겹치는 $\mathbf{C}$에서는 $0.816$으로 강하게 상관된다.
+    $\mathbf{A}\mathbf{B} = \mathbf{O}$일 때 상관이 $0.002$로 사실상 0이고, 겹치는 $\mathbf{C}$에서는 $0.816$으로 강하게 상관된다(이론값은 공유하는 두 좌표가 주는 공분산 $\operatorname{Var}(Z_1^2 + Z_2^2) = 4$ 를 $\sqrt{4 \cdot 6}$ 으로 나눈 $0.8165$다). 다만 상관 $0$ 은 독립의 필요조건일 뿐이므로, 이 모의실험은 독립과 **어긋나지 않음**을 보일 뿐 독립을 증명하지는 않는다. 독립은 정리 3 이 준다.
 
     **왜 그런가.** 대각행렬 예에서는 직관이 명확하다. $\mathbf{A}\mathbf{B} = \mathbf{O}$은 두 이차형식이 **서로 다른 좌표만** 쓴다는 뜻이고, 정규분포에서 서로 다른 좌표는 독립이다. 일반적인 경우에도 두 행렬을 동시에 대각화하면 같은 구조가 드러난다.
 
@@ -566,7 +566,7 @@ $\mathbf{y} \sim N(\mathbf{X}\boldsymbol{\beta}, \sigma^2\mathbf{I}_n)$이라 �
 
     따라서 이 $H_0$ 아래에서 $F = (\mathrm{SSR}/p)/(\mathrm{SSE}/(n-p)) \sim F_{p, n-p}$이다.
 
-    **다만 이것은 통상의 "전체 F 검정"이 아니다.** 여기서 검정한 $H_0$은 절편까지 포함해 $\boldsymbol{\beta}$의 **모든** 성분이 0이라는 가설이다. 실무에서 회귀표에 찍히는 전체 F 검정은 절편은 남겨 두고 기울기만 0인지를 묻는 가설이므로, $\mathbf{H}$ 자리에 $\mathbf{H} - \tfrac{1}{n}\mathbf{J}$(절편만 있는 모형의 사영을 걷어낸 것)가 들어가 자유도가 $p$가 아니라 $p - 1$이 된다. 연습문제 4에서 그 쪽을 다룬다.
+    **다만 이것은 통상의 "전체 F 검정"이 아니다.** 여기서 검정한 $H_0$은 절편까지 포함해 $\boldsymbol{\beta}$의 **모든** 성분이 0이라는 가설이다. 실무에서 회귀표에 찍히는 전체 F 검정은 절편은 남겨 두고 기울기만 0인지를 묻는 가설이므로, $\mathbf{H}$ 자리에 $\mathbf{H} - \tfrac{1}{n}\mathbf{J}$(절편만 있는 모형의 사영을 걷어낸 것)가 들어가 자유도가 $p$가 아니라 $p - 1$이 된다. 그래서 이 문제의 $\mathbf{y}^\top\mathbf{H}\mathbf{y}$ 는 원점 기준의 회귀제곱합이고, 이 책이 $\text{SST} = \text{SSR} + \text{SSE}$ 에서 쓰는 중심화한 SSR $= \mathbf{y}^\top(\mathbf{H} - \tfrac{1}{n}\mathbf{J})\mathbf{y}$ 와는 $n\bar{y}^2$ 만큼 다르다. 연습문제 4에서 중심화한 쪽을 다룬다.
 
 ---
 
@@ -652,7 +652,7 @@ $\mathbf{z} \sim N(\mathbf{0}, \mathbf{I}_n)$이고 $\mathbf{A}$가 대칭이면
 <div class="drillbox" markdown>
 
 **연습문제 10.** <span class="diff hard" title="어려움"></span>
-공분산이 $\boldsymbol{\Sigma} \neq \sigma^2\mathbf{I}$인 일반적인 경우, 곧 $\mathbf{z} \sim N(\mathbf{0}, \boldsymbol{\Sigma})$일 때에는 $\mathbf{z}^\top\mathbf{A}\mathbf{z} \sim \chi^2_r$일 필요충분조건이 $\mathbf{A}\boldsymbol{\Sigma}$가 멱등인 것이다. 마할라노비스 이차형식으로 확인하라.
+공분산이 $\boldsymbol{\Sigma} \neq \sigma^2\mathbf{I}$인 일반적인 경우, 곧 $\boldsymbol{\Sigma}$가 양의 정부호이고 $\mathbf{z} \sim N(\mathbf{0}, \boldsymbol{\Sigma})$일 때에는, 대칭인 $\mathbf{A}$에 대해 $\mathbf{z}^\top\mathbf{A}\mathbf{z} \sim \chi^2_r$일 필요충분조건이 $\mathbf{A}\boldsymbol{\Sigma}$가 멱등이고 $\operatorname{rank}(\mathbf{A}\boldsymbol{\Sigma}) = r$인 것이다. 마할라노비스 이차형식으로 확인하라.
 
 </div>
 
@@ -684,7 +684,7 @@ $\mathbf{z} \sim N(\mathbf{0}, \mathbf{I}_n)$이고 $\mathbf{A}$가 대칭이면
 
     평균 $2$, 분산 $4$로 $\chi^2_2$와 맞는다.
 
-    **이것이 마할라노비스 거리의 근거다.** $(\mathbf{x}-\boldsymbol{\mu})^\top\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu}) \sim \chi^2_n$이므로, 이 값이 $\chi^2_n$의 상위 백분위수를 넘는 점을 다변량 이상치(outlier)로 판정할 수 있다. $\boldsymbol{\Sigma}^{-1}$로 가중하는 것은 백색화(whitening, $\boldsymbol{\Sigma}^{-1/2}$를 곱하는 것)와 같고, 백색화 뒤에는 표준정규가 되어 제곱합이 카이제곱이 된다.
+    **이것이 마할라노비스 거리의 근거다.** $\mathbf{x} \sim N(\boldsymbol{\mu}, \boldsymbol{\Sigma})$이면 $(\mathbf{x}-\boldsymbol{\mu})^\top\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu}) \sim \chi^2_n$이므로, 이 값이 $\chi^2_n$의 상위 백분위수를 넘는 점을 다변량 이상치(outlier)로 판정할 수 있다. $\boldsymbol{\Sigma}^{-1}$로 가중하는 것은 백색화(whitening, $\boldsymbol{\Sigma}^{-1/2}$를 곱하는 것)와 같고, 백색화 뒤에는 표준정규가 되어 제곱합이 카이제곱이 된다.
 
 ---
 

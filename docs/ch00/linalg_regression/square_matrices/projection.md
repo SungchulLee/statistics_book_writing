@@ -16,7 +16,7 @@ $$
 \mathbf{P}^2 = \mathbf{P}
 $$
 
-를 만족하면 **사영행렬**(또는 **사영자**)이라 한다. 즉 $\mathbf{P}$는 멱등이다.
+를 만족하면 **사영행렬**(projection matrix) 또는 **사영자**(projector)라 한다. 즉 $\mathbf{P}$는 멱등이다.
 
 </div>
 
@@ -389,7 +389,7 @@ $\operatorname{col}(\mathbf{I} - \mathbf{P}) = \ker(\mathbf{P})$이고 $\ker(\ma
     tr(P) = 1.0  tr(I-P) = 1.0
     ```
 
-    **회귀에서의 의미.** $\operatorname{rank}(\mathbf{H}) = p$이고 $\operatorname{rank}(\mathbf{I} - \mathbf{H}) = n - p$인데, 이 $n - p$가 바로 **잔차의 자유도**다. $s^2 = \lVert\mathbf{e}\rVert^2/(n-p)$에서 $n-p$로 나누는 이유가 여기에 있다.
+    **회귀에서의 의미.** $n \times p$ 설계행렬 $\mathbf{X}$가 완전 열계수를 가지면 $\operatorname{rank}(\mathbf{H}) = p$이고 $\operatorname{rank}(\mathbf{I} - \mathbf{H}) = n - p$인데, 이 $n - p$가 바로 **잔차의 자유도**다. $s^2 = \lVert\mathbf{e}\rVert^2/(n-p)$에서 $n-p$로 나누는 이유가 여기에 있다.
 
 ---
 
@@ -488,6 +488,8 @@ $\mathcal{V} = \operatorname{col}(\mathbf{V})$ 위로, $\mathcal{W}$ 방향을 �
 </div>
 
 ??? success "풀이"
+    **기호.** $r = \dim\mathcal{V}$라 하면 $\dim\mathcal{W}^\perp = n - \dim\mathcal{W} = r$이므로, $\mathbf{V}$와 $\mathbf{U}$를 각각 $\mathcal{V}$와 $\mathcal{W}^\perp$의 기저를 열로 갖는 $n \times r$ 행렬로 잡으면 $\mathbf{U}^\top\mathbf{V}$는 $r \times r$ 정사각행렬이다. 이것은 가역이다. $\mathbf{U}^\top\mathbf{V}\mathbf{a} = \mathbf{0}$이면 $\mathbf{V}\mathbf{a} \perp \mathcal{W}^\perp$, 곧 $\mathbf{V}\mathbf{a} \in \mathcal{V} \cap \mathcal{W} = \{\mathbf{0}\}$이고, $\mathbf{V}$의 열이 일차독립이므로 $\mathbf{a} = \mathbf{0}$이다.
+
     **멱등성.** 가운데에서 $\mathbf{U}^\top\mathbf{V}$와 그 역행렬이 상쇄된다.
 
     $$

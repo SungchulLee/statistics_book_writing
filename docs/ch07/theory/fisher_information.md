@@ -270,7 +270,7 @@ $$
 | $\text{Bernoulli}(p)$ | $p$ | $\dfrac{1}{p(1-p)}$ |
 | $N(\mu, \sigma^2)$ ($\sigma^2$ 알려짐) | $\mu$ | $\dfrac{1}{\sigma^2}$ |
 | $\text{Poisson}(\lambda)$ | $\lambda$ | $\dfrac{1}{\lambda}$ |
-| $\text{Exp}(\lambda)$ | $\lambda$ | $\dfrac{1}{\lambda^2}$ |
+| $\text{Exp}(\lambda)$ (비율 $\lambda$) | $\lambda$ | $\dfrac{1}{\lambda^2}$ |
 
 이 표의 각 항목은 위의 보기에서 보인 2계도함수 방법으로 확인할 수 있다.
 
@@ -332,7 +332,7 @@ _확인한 곳 — 해럴드 제프리스가 $1946$ 년 논문 「An invariant f
 
 피셔 정보량을 닫힌 형태로 계산할 수 없을 때는 다음 방법으로 수치적으로 추정할 수 있다.
 
-1. **점수 분산법**: $f(x; \theta)$에서 $X_1, \ldots, X_N$을 표본추출하고 각 점에서 점수를 계산한 뒤 $I(\theta) \approx \text{Var}(\{S_i\})$로 추정한다.
+1. **점수 분산법**: $f(x; \theta)$에서 $X_1, \ldots, X_N$을 표본추출하고 각 점에서 점수 $S_i = s(X_i;\theta)$ 를 계산한 뒤 그 표본분산으로 $I(\theta) \approx \widehat{\operatorname{Var}}(S_1, \ldots, S_N)$ 라 추정한다.
 2. **유한차분법**: 점수를 $S(\theta) \approx [\log f(X; \theta + \delta) - \log f(X; \theta - \delta)]/(2\delta)$로 근사한다.
 
 <div class="exbox" markdown>
@@ -467,7 +467,7 @@ _확인한 곳 — 해럴드 제프리스가 $1946$ 년 논문 「An invariant f
 
     남는 것은 표본이다. $S(\mu) \sim N(0, 1/\sigma^2)$이므로 표본분산의 상대 표준오차가 $\sqrt{2/N} = 0.447\%$인데 실제 불일치가 $0.742\%$, 곧 $1.7$ 표준오차다. 흔히 일어나는 요동이다. 자리를 더 얻으려면 $N$을 키우는 수밖에 없고, $\delta$를 줄이는 것은 아무 도움이 되지 않는다(오히려 자리 손실만 늘어난다).
 
-    왼쪽 그림이 위 코드가 계산한 점수값들의 분포다. 두 가지가 눈에 띈다. **중심이 0**이고($E[S] = 0$은 정칙 조건 아래에서 언제나 성립한다), 그 **산포가 곧 정보량**이다. 평균이 0이므로 분산과 2차 적률이 같아져 `np.var(score)` 한 줄로 $I(\theta)$가 나온다.
+    왼쪽 그림은 같은 모형 $N(5, 2^2)$ 에서 **따로 뽑은** 점수 $20$ 만 개의 분포다(그래서 그림의 분산 $0.2514$ 는 위 출력의 $0.251855$ 와 다르다 — 표본이 다른 두 돌림이다). 두 가지가 눈에 띈다. **중심이 0**이고($E[S] = 0$은 정칙 조건 아래에서 언제나 성립한다), 그 **산포가 곧 정보량**이다. 평균이 0이므로 분산과 2차 적률이 같아져 `np.var(score)` 한 줄로 $I(\theta)$가 나온다.
 
     오른쪽은 같은 방법을 네 분포에 적용해 해석값과 나란히 놓은 것이다. 베르누이의 막대가 유독 긴 것은 $p = 0.3$에서 $I(p) = 1/(p(1-p)) \approx 4.76$이기 때문인데, 성공확률이 0이나 1에 가까울수록 관측 하나가 주는 정보가 커진다는 뜻이다.
 
@@ -510,15 +510,22 @@ $$
 + \eta\, I(\boldsymbol\theta)^{-1} \nabla_{\boldsymbol\theta}\,\bar\ell(\boldsymbol\theta)
 $$
 
+여기서 $\bar\ell(\boldsymbol\theta) = \ell(\boldsymbol\theta)/n$ 은 평균 로그가능도이고 $\eta$ 는 보폭이다.
+
 까닭은 보통의 경사하강법(gradient descent)이 가진 흠에 있다. **기울기는 모수를 어떤 척도로 적었는지에
 끌려다닌다.** 같은 모형을 $p$ 로 적느냐 로그오즈 $\varphi = \log\frac{p}{1-p}$ 로
 적느냐에 따라 $\nabla\bar\ell$ 의 크기가 달라지고, 같은 보폭 $\eta$ 가 전혀 다른 걸음이
 된다. 그런데 두 적는 법은 **같은 모형**이다. 척도를 바꿨다고 학습 경로가 달라지는 것은
 모형의 성질이 아니라 좌표의 성질이다.
 
-$I(\boldsymbol\theta)$ 가 그 척도를 정확히 상쇄한다. 척도를 바꾸면 $\nabla\bar\ell$ 도
-$I$ 도 같은 야코비안으로 변환되므로 $I^{-1}\nabla\bar\ell$ 은 변환되는 **방식까지
-포함해** 같은 걸음이 된다. $100$ 번에 $30$ 번 성공한 자료로 두 척도를 나란히 돌려 보면
+$I(\boldsymbol\theta)$ 가 그 척도를 정확히 상쇄한다. $\boldsymbol\theta = h(\boldsymbol\phi)$ 로
+다시 적고 야코비안을 $J = \partial\boldsymbol\theta/\partial\boldsymbol\phi$ 라 하면 연쇄법칙으로
+$\nabla_{\boldsymbol\phi}\bar\ell = J^\top\nabla_{\boldsymbol\theta}\bar\ell$ 이고 (연습문제 5 의 다모수판)
+$I_{\boldsymbol\phi} = J^\top I_{\boldsymbol\theta} J$ 다. 그러므로
+$I_{\boldsymbol\phi}^{-1}\nabla_{\boldsymbol\phi}\bar\ell = J^{-1} I_{\boldsymbol\theta}^{-1}\nabla_{\boldsymbol\theta}\bar\ell$,
+곧 $\boldsymbol\phi$ 척도의 걸음을 $J$ 로 옮기면 $\boldsymbol\theta$ 척도의 걸음과 (1차까지) 같다. 보통 기울기
+$\nabla_{\boldsymbol\phi}\bar\ell = J^\top\nabla_{\boldsymbol\theta}\bar\ell$ 은 $J$ 로 옮겨도
+$JJ^\top\nabla_{\boldsymbol\theta}\bar\ell$ 이 되어 $JJ^\top$ 이 단위행렬이 아닌 한 같은 걸음이 아니다. $100$ 번에 $30$ 번 성공한 자료로 두 척도를 나란히 돌려 보면
 이렇다.
 
 ```python
@@ -619,9 +626,9 @@ Poisson$(\lambda)$: $f(x; \lambda) = \lambda^x e^{-\lambda}/x!$. (a) $I(\lambda)
 
     (b) CRLB = $\lambda/n$.
 
-    (c) $\mathrm{Var}(\bar X) = \lambda/n$ = CRLB이므로 효율적이다.
+    (c) $\operatorname{Var}(\bar X) = \lambda/n$ = CRLB이므로 효율적이다.
 
-    (d) $g(\lambda)$의 불편추정량에 대한 CRLB(연습문제 9 의 일반형): $\mathrm{Var}(\widehat{g}) \ge [g'(\lambda)]^2/(n I(\lambda)) = e^{-2\lambda} \cdot \lambda/n = \lambda e^{-2\lambda}/n$.
+    (d) $g(\lambda)$의 불편추정량에 대한 CRLB(연습문제 9 의 일반형): $\operatorname{Var}(\widehat{g}) \ge [g'(\lambda)]^2/(n I(\lambda)) = e^{-2\lambda} \cdot \lambda/n = \lambda e^{-2\lambda}/n$.
 
 <div class="drillbox" markdown>
 
@@ -657,7 +664,7 @@ Poisson$(\lambda)$: $f(x; \lambda) = \lambda^x e^{-\lambda}/x!$. (a) $I(\lambda)
 
     점수: $\partial \log L/\partial\theta = \sum_i \partial \log f(X_i; \theta)/\partial\theta$. 독립 확률변수의 합의 분산은 분산의 합이므로 이렇게 된다.
 
-    $\mathrm{Var}(\partial \log L/\partial\theta) = \sum_i \mathrm{Var}(\partial \log f(X_i; \theta)/\partial\theta) = n I(\theta)$.
+    $\operatorname{Var}(\partial \log L/\partial\theta) = \sum_i \operatorname{Var}(\partial \log f(X_i; \theta)/\partial\theta) = n I(\theta)$.
 
     따라서 $I_n(\theta) = n I(\theta)$이다. $\square$
 
@@ -666,7 +673,7 @@ Poisson$(\lambda)$: $f(x; \lambda) = \lambda^x e^{-\lambda}/x!$. (a) $I(\lambda)
 <div class="drillbox" markdown>
 
 **연습문제 5.** <span class="diff med" title="중간"></span>
-**정보량과 재모수화.** 미분가능한 $g$에 대해 $\eta = g(\theta)$일 때 $I(\eta) = I(\theta)/[g'(\theta)]^2$임을 보여라.
+**정보량과 재모수화.** 미분가능하고 $g'(\theta) \ne 0$ 인 일대일 함수 $g$에 대해 $\eta = g(\theta)$일 때 $I(\eta) = I(\theta)/[g'(\theta)]^2$임을 보여라.
 
 </div>
 
@@ -691,7 +698,7 @@ Poisson$(\lambda)$: $f(x; \lambda) = \lambda^x e^{-\lambda}/x!$. (a) $I(\lambda)
 
     **관측 정보량:** $J(\hat\theta) = -\partial^2 \log L/\partial\theta^2 \big|_{\hat\theta}$. *표본*의 MLE에서 평가하며 기댓값을 취하지 않는다.
 
-    **같아지는 때:** 점근적으로 $J(\hat\theta)/n \xrightarrow{p} I(\theta)$이다(큰수의 법칙과 $\hat\theta$ 의 일치성에서 나온다). 또 2계도함수가 자료에 의존하지 않는 모형 — 보기 2 의 정규분포 평균이 그렇다 — 에서는 모든 $n$ 에서 $J(\hat\theta) = nI(\theta)$ 로 정확히 같다.
+    **같아지는 때:** 점근적으로 $J(\hat\theta)/n \xrightarrow{p} I(\theta)$이다(큰수의 법칙과 $\hat\theta$ 의 일치성에서 나온다). 또 2계도함수가 자료에 의존하지 않는 모형에서는 모든 $n$ 에서 $J(\hat\theta) = nI(\hat\theta)$ 로 정확히 같다(연습문제 11 의 지수분포가 그렇다 — $J(\hat\lambda) = n/\hat\lambda^2$). 2계도함수가 $\theta$ 에도 의존하지 않는 보기 2 의 정규분포 평균에서는 더 나아가 $J(\hat\theta) = nI(\theta) = n/\sigma^2$ 이다.
 
     **차이는 이렇다.**
 
@@ -704,7 +711,7 @@ Poisson$(\lambda)$: $f(x; \lambda) = \lambda^x e^{-\lambda}/x!$. (a) $I(\lambda)
 <div class="drillbox" markdown>
 
 **연습문제 7.** <span class="diff med" title="중간"></span>
-모수가 여럿일 때 피셔 정보**행렬**의 역행렬 대각성분이 표준오차를 준다. 2×2인 경우에 $\operatorname{Var}(\hat\theta_1) \ge 1/I_{11}$이 아니라 $\ge (I^{-1})_{11}$인 이유를 설명하라.
+모수가 여럿일 때 피셔 정보**행렬**의 역행렬 대각성분의 제곱근이 표준오차를 준다. 2×2인 경우에 $\operatorname{Var}(\hat\theta_1) \ge 1/I_{11}$이 아니라 $\ge (I^{-1})_{11}$인 이유를 설명하라.
 
 </div>
 
@@ -850,10 +857,10 @@ $g(\theta)$를 추정할 때의 크라메르–라오 하한이 $\{g'(\theta)\}^
     $n$개 관측값에 대한 CRLB는 이렇게 된다.
 
     $$
-    \text{Var}(\hat{\lambda}) \geq \frac{1}{nI(\lambda)} = \frac{\lambda^2}{n}
+    \operatorname{Var}(\hat{\lambda}) \geq \frac{1}{nI(\lambda)} = \frac{\lambda^2}{n}
     $$
 
-    MLE는 $\hat{\lambda} = 1/\bar{X}$이다. 델타 방법에 의해 $n$이 크면 $\text{Var}(\hat{\lambda}) \approx \lambda^2/n$이므로 MLE가 점근적으로 이 한계를 달성한다.
+    MLE는 $\hat{\lambda} = 1/\bar{X}$이다. 델타 방법에 의해 $n$이 크면 $\operatorname{Var}(\hat{\lambda}) \approx \lambda^2/n$이므로 MLE가 점근적으로 이 한계를 달성한다.
 
 ---
 
@@ -1066,6 +1073,6 @@ $$
   두 번째 것이 실무에서 계산하기 쉽고, **로그가능도의 곡률**이라는 해석을 준다. 봉우리가 뾰족할수록 정보가 많다.
 - **가법적이다.** i.i.d. 관측 $n$ 개의 정보량은 $nI(\theta)$ 이며, 이것이 표준오차가 $1/\sqrt{nI(\theta)}$ 로 줄어드는 이유다.
 - **실무의 표준오차는 흔히 관측 정보량으로 계산한다.** 기댓값을 구하기 어려울 때 $\hat\theta$ 에서 평가한 $-\ell''(\hat\theta)$ 을 쓰며, 수치 최적화기가 돌려주는 헤세행렬이 바로 그것이다.
-- **다모수에서는 행렬이 된다.** 정보행렬의 역행렬이 점근 공분산행렬이며, 대각원소의 제곱근이 각 모수의 표준오차다. **비대각 원소가 0 이 아니면 모수들이 얽혀 있어** 하나를 정밀하게 추정하기가 더 어려워진다.
+- **다모수에서는 행렬이 된다.** 표본 전체의 정보행렬 $nI(\boldsymbol\theta)$ 의 역행렬이 MLE 의 근사 공분산행렬이며, 그 대각원소의 제곱근이 각 모수의 표준오차다. **비대각 원소가 0 이 아니면 모수들이 얽혀 있어** 하나를 정밀하게 추정하기가 더 어려워진다.
 
 다음 장 **[신뢰구간](../../ch08/index.md)**으로 넘어간다. 지금까지 점 하나로 답했다면, 이제 **불확실성의 범위를 함께 보고하는** 방법을 다룬다.

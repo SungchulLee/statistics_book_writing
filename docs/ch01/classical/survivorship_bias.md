@@ -273,7 +273,7 @@ _확인한 곳 — 문서는 [Internet Archive 의 DTIC 사본 AD-A091073](https
 
     다른 부위(엔진, 연료탱크, 조종석)에 피격당한 비행기는 돌아오지 못했다. 격추되었기 때문이다. 그 치명적인 부위들은 정확히 거기에 맞으면 치명적이기 때문에 생존기에서 총알 구멍이 **적게** 나타난다.
 
-    왈드는 귀환한 비행기에서 총알 구멍이 **적은** 부위에 장갑을 덧대야 한다고 올바르게 추론했다. 그 부위에 맞으면 비행기를 잃게 되기 때문이다. 구멍이 많은 부위를 보강하는 것은 이미 손상을 견딜 수 있는 부분을 보호하는 셈이다.
+    그러므로 장갑은 귀환한 비행기에서 총알 구멍이 **적은** 부위에 덧대야 한다. 그 부위에 맞으면 비행기를 잃게 되기 때문이다. 구멍이 많은 부위를 보강하는 것은 이미 손상을 견딜 수 있는 부분을 보호하는 셈이다. 다만 이 「장갑 처방」은 위 상자가 「전설」이라 부른 널리 퍼진 판본이고, 왈드의 각서가 실제로 남긴 것은 연습문제 9 의 추정 방법이다.
 
 ---
 
@@ -464,7 +464,7 @@ _확인한 곳 — 문서는 [Internet Archive 의 DTIC 사본 AD-A091073](https
     P(\text{생존} \mid N_1,\ldots,N_k) = \prod_r (1-q_r)^{N_r}
     $$
 
-    이다. 부위끼리 독립이므로 다른 부위의 인자는 약분되고, 포아송의 성질에 의해 — 피탄 수의 확률 $e^{-\lambda p_r}(\lambda p_r)^{n}/n!$ 에 생존 확률 $(1-q_r)^{N_r}$ 을 곱해 다시 $1$ 로 맞추면 평균이 $(1-q_r)$ 배로 줄어든 포아송분포(Poisson distribution)가 된다 — **생존기 중에서** 부위 $r$의 평균 피탄 수는
+    이다. 부위끼리 독립이므로 다른 부위의 인자는 약분되고, 포아송의 성질에 의해 — 피탄 수의 확률 $e^{-\lambda p_r}(\lambda p_r)^{n}/n!$ 에 생존 확률 $(1-q_r)^{n}$ 을 곱해 다시 $1$ 로 맞추면 평균이 $(1-q_r)$ 배로 줄어든 포아송분포(Poisson distribution)가 된다 — **생존기 중에서** 부위 $r$의 평균 피탄 수는
 
     $$
     \mathbb{E}[N_r \mid \text{생존}] = \lambda p_r (1 - q_r)
@@ -538,18 +538,18 @@ _확인한 곳 — 문서는 [Internet Archive 의 DTIC 사본 AD-A091073](https
     $\alpha = (c-\mu)/\sigma$라 두면 절단정규분포의 평균은
 
     $$
-    \mathbb{E}[X \mid X > c] = \mu + \sigma\,\frac{\phi(\alpha)}{1-\Phi(\alpha)}
+    \mathbb{E}[X \mid X > c] = \mu + \sigma\,\frac{\varphi(\alpha)}{1-\Phi(\alpha)}
     $$
 
-    이다. 여기서 $\phi$와 $\Phi$는 표준정규의 밀도와 분포함수이고, $\lambda(\alpha) = \phi(\alpha)/(1-\Phi(\alpha))$를 **역밀즈비**(inverse Mills ratio)라 한다.
+    이다. 여기서 $\varphi$와 $\Phi$는 표준정규의 밀도와 분포함수이고, $\lambda(\alpha) = \varphi(\alpha)/(1-\Phi(\alpha))$를 **역밀즈비**(inverse Mills ratio)라 한다.
 
     **유도.** $Z = (X-\mu)/\sigma$로 두면
 
     $$
-    \mathbb{E}[Z \mid Z > \alpha] = \frac{1}{1-\Phi(\alpha)}\int_\alpha^\infty z\,\phi(z)\,dz
+    \mathbb{E}[Z \mid Z > \alpha] = \frac{1}{1-\Phi(\alpha)}\int_\alpha^\infty z\,\varphi(z)\,dz
     $$
 
-    인데, $z\phi(z) = -\phi'(z)$이므로 적분이 $[-\phi(z)]_\alpha^\infty = \phi(\alpha)$가 된다. $X = \mu + \sigma Z$ 이고 $X > c$ 는 $Z > \alpha$ 와 같으므로 위 식이 나온다. $\square$
+    인데, $z\varphi(z) = -\varphi'(z)$이므로 적분이 $[-\varphi(z)]_\alpha^\infty = \varphi(\alpha)$가 된다. $X = \mu + \sigma Z$ 이고 $X > c$ 는 $Z > \alpha$ 와 같으므로 위 식이 나온다. $\square$
 
     ```python
     import numpy as np
@@ -603,4 +603,4 @@ _확인한 곳 — 문서는 [Internet Archive 의 DTIC 사본 AD-A091073](https
 
 **진단하는 법은 간단하다.** 표본에 들어오려면 무엇을 통과해야 했는지 묻고, 그 조건이 결과와 상관되는지 본다. 둘 다 그렇다면 추정값은 한쪽으로 기울어 있다.
 
-다음 절 **[출판 편향과 파일서랍 문제](publication_bias.md)**는 이 선택 기제가 연구 자체에 작용하는 경우를 다룬다. 개별 연구는 모두 흠이 없는데 그것들을 모은 문헌만 거짓말을 하는, 다루기 가장 까다로운 형태다.
+다음 쪽 **[출판 편향과 파일서랍 문제](publication_bias.md)**는 이 선택 기제가 연구 자체에 작용하는 경우를 다룬다. 개별 연구는 모두 흠이 없는데 그것들을 모은 문헌만 거짓말을 하는, 다루기 가장 까다로운 형태다.

@@ -104,7 +104,7 @@ $$
 
     **[MLE](../../glossary.md#mle) 가 불편성을 보장하지 않는다는 가장 흔한 예가 이것이다.** 가능도를 최대화하는 일과 기댓값을 맞히는 일은 서로 다른 요구이고, 정규분포의 분산에서 그 둘이 어긋난다. 어긋나는 양이 정확히 $\frac{n-1}{n}$ 배이며, 2장·5장에서 본 베셀 보정이 바로 그 불일치를 되돌리는 일이다.
 
-    **그래도 MLE 는 일치추정량(consistent estimator)이다.** $\frac{n-1}{n} \to 1$ 이므로 편향이 0 으로 가고 분산도 0 으로 가므로, [일치성](../../ch07/theory/consistency.md) 정리 1 에 따라 $\hat\sigma^2 \xrightarrow{P} \sigma^2$ 다. **유한표본에서 치우쳐 있을 뿐 큰 표본에서는 바로잡힌다.**
+    **그래도 MLE 는 일치추정량(consistent estimator)이다.** $\frac{n-1}{n} \to 1$ 이므로 편향이 0 으로 가고 분산도 0 으로 가므로, [일치성](../../ch07/theory/consistency.md) 정리 1 에 따라 $\hat\sigma^2 \xrightarrow{p} \sigma^2$ 다. **유한표본에서 치우쳐 있을 뿐 큰 표본에서는 바로잡힌다.**
 
 ![두 모수의 로그가능도 지형](./img/normal_loglik_surface.png)
 
@@ -267,7 +267,7 @@ _확인한 곳 — 위 $\psi$ 유도와 세 그림의 수는 모두 직접 계�
 | 성질 | 결과 |
 |----------|--------|
 | 편향 | $E[\hat{\mu}] = \mu$ (불편) |
-| 분산 | $\text{Var}(\hat{\mu}) = \sigma^2/n$ |
+| 분산 | $\operatorname{Var}(\hat{\mu}) = \sigma^2/n$ |
 | 분포 | 정확히 $\hat{\mu} \sim N(\mu, \sigma^2/n)$ |
 | 효율성 | CRLB 달성, MVUE |
 | 충분성 | ($\sigma^2$이 주어지면) $\mu$에 대해 충분 |
@@ -279,14 +279,14 @@ _확인한 곳 — 위 $\psi$ 유도와 세 그림의 수는 모두 직접 계�
 | 편향 | $E[\hat{\sigma}^2] = \frac{n-1}{n}\sigma^2$ (편향됨) |
 | 편향의 크기 | $\text{Bias} = -\sigma^2/n$ |
 | 분포 | $n\hat{\sigma}^2/\sigma^2 \sim \chi^2_{n-1}$ |
-| 분산 | $\text{Var}(\hat{\sigma}^2) = \frac{2(n-1)}{n^2}\sigma^4$ |
+| 분산 | $\operatorname{Var}(\hat{\sigma}^2) = \frac{2(n-1)}{n^2}\sigma^4$ |
 | 평균제곱오차 | $\frac{2n-1}{n^2}\sigma^4$ |
 | 일치성 | $\hat{\sigma}^2 \xrightarrow{p} \sigma^2$ |
 | 점근적 불편성 | $n \to \infty$일 때 $E[\hat{\sigma}^2] \to \sigma^2$ |
 
 ### 독립성
 
-$\hat{\mu}$과 $\hat{\sigma}^2$은 (Cochran 정리에 의해) **독립**이다. 정규분포에만 있는 특별한 성질이며 $t$ 분포를 유도하는 데 결정적이다.
+$\hat{\mu}$과 $\hat{\sigma}^2$은 (코크런 정리에 의해) **독립**이다. 정규분포에만 있는 특별한 성질이며 $t$ 분포를 유도하는 데 결정적이다.
 
 ---
 
@@ -374,9 +374,11 @@ $$I(\mu, \sigma^2) = \begin{pmatrix} n/\sigma^2 & 0 \\ 0 & n/(2\sigma^4) \end{pm
 
 ### 크라메르–라오 하한
 
-$$\text{Var}(\hat{\mu}) \geq \frac{\sigma^2}{n}, \quad \text{Var}(\hat{\sigma}^2) \geq \frac{2\sigma^4}{n}$$
+정칙 조건 아래에서 $\mu$ 의 불편추정량 $\tilde\mu$ 와 $\sigma^2$ 의 불편추정량 $\tilde\sigma^2$ 은 어느 것이든
 
-$\mu$의 MLE는 [CRLB](../../glossary.md#crlb)를 정확히 달성한다. $\sigma^2$의 MLE는 편향되어 있어 유한표본에서는 이 하한의 적용 대상이 *아니고*(분산 $2(n-1)\sigma^4/n^2$ 이 오히려 $2\sigma^4/n$ 보다 작다 — 보기 2), 점근적으로는 도달한다.
+$$\operatorname{Var}(\tilde{\mu}) \geq \frac{\sigma^2}{n}, \quad \operatorname{Var}(\tilde{\sigma}^2) \geq \frac{2\sigma^4}{n}$$
+
+을 만족한다. 우변은 정보행렬의 역행렬 $I^{-1}$ 의 대각 성분이다. $\mu$의 MLE는 [CRLB](../../glossary.md#crlb)를 정확히 달성한다. $\sigma^2$의 MLE는 편향되어 있어 유한표본에서는 이 하한의 적용 대상이 *아니고*(분산 $2(n-1)\sigma^4/n^2$ 이 오히려 $2\sigma^4/n$ 보다 작다 — 보기 2), 점근적으로는 도달한다.
 
 <div class="exbox" markdown>
 
@@ -494,12 +496,12 @@ $\mu$의 MLE는 [CRLB](../../glossary.md#crlb)를 정확히 달성한다. $\sigm
 
     **왼쪽 표가 특히 깔끔하다.** $\hat\mu$의 비가 다섯 줄 모두 $1$ 둘레에 있고, $n$에 따라 올라가거나 내려가는 기미가 없다. **$\bar X$는 $n = 10$에서도 이미 효율적**이며, "점근적으로 효율적"이라는 말조차 필요 없다.
 
-    **오른쪽 표는 $n$과 함께 올라간다.** $0.895 \to 0.956 \to 0.990 \to 0.989 \to 0.994$로 $1$에 다가가는데, 그것이 추정량이 좋아져서가 아니라 **편향이 줄어들어 하한이 적용될 자격에 가까워지기 때문**이다. $1 - 1/n$이라는 식이 그 사정을 그대로 담고 있다.
+    **오른쪽 표는 $n$과 함께 올라간다.** $0.895 \to 0.956 \to 0.990 \to 0.989 \to 0.994$로 $1$에 다가가는데($n = 50$ 과 $100$ 사이의 역전은 위 $z$ 열이 보이듯 몬테카를로 오차 안이다), 그것이 추정량이 좋아져서가 아니라 **편향이 줄어들어 하한이 적용될 자격에 가까워지기 때문**이다. $1 - 1/n$이라는 식이 그 사정을 그대로 담고 있다.
 
     **그러니 위의 "분산의 MLE는 점근적으로 도달한다"는 문장을 조심해 읽어야 한다.** 아래에서 올라와 닿는 것이고, 올라오는 동안의 "모자람"은 효율이 나빠서가 아니라 편향 덕이다. 유한한 $n$에서 비가 $1$보다 작다는 것을 **"하한보다 잘한다"로 읽으면 안 된다.**
 
 !!! info "효율성"
-    비 $\text{Var}/\text{CRLB}$는 $\hat{\mu}$에서 정확히 1이고(모든 표본크기에서 효율적이다), $\hat{\sigma}^2$에서는 $n \to \infty$일 때 1로 수렴한다(점근적으로 효율적이다).
+    비 $\operatorname{Var}/\text{CRLB}$는 $\hat{\mu}$에서 정확히 1이고(모든 표본크기에서 효율적이다), $\hat{\sigma}^2$에서는 $n \to \infty$일 때 1로 수렴한다(점근적으로 효율적이다).
 
 ---
 
@@ -516,7 +518,7 @@ $\hat{\sigma}_{\text{MLE}}$은 $\sigma$에 대해 편향되어 있음에 유의�
 
 ## 6. σ²의 MLE는 왜 편향되는가
 
-최대가능도추정은 바람직한 점근적 성질을 많이 갖는다 — 일치성, 정규성(normality), 효율성. 그러나
+최대가능도추정은 정칙 조건 아래에서 바람직한 점근적 성질을 많이 갖는다 — 일치성, 점근 정규성(asymptotic normality), 점근 효율성. 그러나
 유한표본에서 MLE 는 편향될 수 있고, 정규분포의 분산추정량이 그 **고전적인 예**다.
 $n-1$ 대신 $n$ 으로 나누면 참 분산을 체계적으로 과소추정한다. 이 예가 주는 교훈은
 둘이다 — **최대가능도 관점의 최적성이 불편성을 보장하지 않는다**는 것, 그리고
@@ -990,8 +992,8 @@ $N(5, 2^2)$에서 뽑은 $n = 5$짜리 표본 하나로 이 곡면을 실제로 
 | 모수 | 알려진 것 | 구간 | 추축량 |
 |---|---|---|---|
 | $\mu$ | $\sigma$ 를 앎 | $\bar X \pm z_{1-\alpha/2}\,\sigma/\sqrt n$ | $\dfrac{\bar X-\mu}{\sigma/\sqrt n} \sim N(0,1)$ |
-| $\mu$ | $\sigma$ 를 모름 | $\bar X \pm t_{n-1,\,1-\alpha/2}\,S/\sqrt n$ | $\dfrac{\bar X-\mu}{S/\sqrt n} \sim t_{n-1}$ |
-| $\sigma^2$ | $\mu$ 를 모름 | $\left(\dfrac{(n-1)S^2}{\chi^2_{n-1,\,1-\alpha/2}},\ \dfrac{(n-1)S^2}{\chi^2_{n-1,\,\alpha/2}}\right)$ | $\dfrac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}$ |
+| $\mu$ | $\sigma$ 를 모름 | $\bar X \pm t_{1-\alpha/2,\,n-1}\,S/\sqrt n$ | $\dfrac{\bar X-\mu}{S/\sqrt n} \sim t_{n-1}$ |
+| $\sigma^2$ | $\mu$ 를 모름 | $\left(\dfrac{(n-1)S^2}{\chi^2_{1-\alpha/2,\,n-1}},\ \dfrac{(n-1)S^2}{\chi^2_{\alpha/2,\,n-1}}\right)$ | $\dfrac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}$ |
 
 아래첨자의 $\alpha/2$, $1-\alpha/2$ 는 왼쪽 꼬리 확률이다($z_{1-\alpha/2}$ 와 같은 규약). 보기 5의 $\chi^2_{0.025,24} = 12.401$ 도 이 규약이다.
 
@@ -1270,7 +1272,7 @@ $$\text{VaR}_\alpha = -(\hat{\mu} + z_\alpha \hat{\sigma})$$
 
     **방향은 맞는다.** 비가 $1.233 \to 1.244 \to 1.020 \to 0.923$으로 둘째 줄부터 내려오고, $5\%$와 $10\%$ 사이에서 $1$을 지난다. (1)이 예측한 $0.0292$보다 꽤 오른쪽인데, $\alpha = 0.025$ 줄이 크게 어긋난 탓이다.
 
-    **크기는 두 줄이 어긋난다.** $\alpha = 0.01$에서 $1.233$ 대 이론 $1.122$, $\alpha = 0.025$에서 $1.244$ 대 $1.016$이다. 뒤의 것은 특히 크다. 자료를 열어 보면 까닭이 바로 나온다.
+    **크기는 두 줄이 어긋난다.** $\alpha = 0.01$에서 $1.233$ 대 (1)의 이론 $1.120$, $\alpha = 0.025$에서 $1.244$ 대 $1.016$이다. 뒤의 것은 특히 크다. 자료를 열어 보면 까닭이 바로 나온다.
 
     ```python
     # 이 표본의 왼쪽 꼬리를 들여다본다. 역사적 VaR 은 몇 개의 관측값에만 걸려 있다.
@@ -1454,12 +1456,12 @@ $\sigma^2$이 알려진 표본 $x_1, \ldots, x_n \sim N(\mu, \sigma^2)$에서 �
 </div>
 
 ??? success "풀이"
-    임의의 추정량 $\hat{\theta}$에 대해 $\text{MSE} = \text{Bias}^2 + \text{Var}$이다.
+    임의의 추정량 $\hat{\theta}$에 대해 $\text{MSE} = \text{Bias}^2 + \operatorname{Var}$이다.
 
     $\sum(X_i - \bar{X})^2/\sigma^2 \sim \chi^2_{n-1}$의 분산이 $2(n-1)$이므로 이렇게 된다.
 
     $$
-    \text{Var}(S^2) = \frac{\sigma^4}{(n-1)^2} \cdot 2(n-1) = \frac{2\sigma^4}{n-1}
+    \operatorname{Var}(S^2) = \frac{\sigma^4}{(n-1)^2} \cdot 2(n-1) = \frac{2\sigma^4}{n-1}
     $$
 
     $$
@@ -1469,7 +1471,7 @@ $\sigma^2$이 알려진 표본 $x_1, \ldots, x_n \sim N(\mu, \sigma^2)$에서 �
     MLE 의 경우는 이렇게 된다.
 
     $$
-    \text{Var}(\hat{\sigma}^2_{\text{MLE}}) = \frac{\sigma^4}{n^2} \cdot 2(n-1) = \frac{2(n-1)\sigma^4}{n^2}
+    \operatorname{Var}(\hat{\sigma}^2_{\text{MLE}}) = \frac{\sigma^4}{n^2} \cdot 2(n-1) = \frac{2(n-1)\sigma^4}{n^2}
     $$
 
     $$
@@ -1734,7 +1736,7 @@ $\sigma^2$을 모를 때 $\mu$의 프로파일 로그가능도를 구하고, 그
     \ell(\boldsymbol\beta,\sigma^2) = -\frac n2\ln(2\pi\sigma^2) - \frac{1}{2\sigma^2}\sum_i(y_i-\mathbf{x}_i^\top\boldsymbol\beta)^2
     $$
 
-    **$\boldsymbol\beta$의 MLE.** 잔차제곱합에 곱해진 $1/(2\sigma^2) > 0$ 이 $\boldsymbol\beta$와 무관한 양의 상수이므로, $\ell$을 최대화하는 것은 잔차제곱합을 **최소화**하는 것과 같다. 따라서
+    **$\boldsymbol\beta$의 MLE.** 잔차제곱합에 곱해진 $1/(2\sigma^2) > 0$ 이 $\boldsymbol\beta$와 무관한 양의 상수이므로, $\ell$을 최대화하는 것은 잔차제곱합을 **최소화**하는 것과 같다. 설계행렬 $X$($n\times p$)의 열이 일차독립이면($\operatorname{rank} X = p$) $X^\top X$ 가 가역이므로
 
     $$
     \hat{\boldsymbol\beta}_{\text{MLE}} = \arg\min\sum_i(y_i-\mathbf{x}_i^\top\boldsymbol\beta)^2 = (X^\top X)^{-1}X^\top\mathbf{y} = \hat{\boldsymbol\beta}_{\text{OLS}}
@@ -1756,7 +1758,7 @@ $\sigma^2$을 모를 때 $\mu$의 프로파일 로그가능도를 구하고, 그
 
     로 $p$개의 회귀계수(regression coefficient)를 추정하느라 잃은 자유도를 반영한다. $E[\text{SSE}] = (n-p)\sigma^2$이므로 이쪽이 **불편**이고 MLE는 아래로 편향되어 있다.
 
-    MLE가 편향되는 이유는 명확하다. 잔차 $\hat\varepsilon_i = y_i - \mathbf{x}_i^\top\hat{\boldsymbol\beta}$는 참 오차 $\varepsilon_i$보다 작다. $\hat{\boldsymbol\beta}$가 바로 그 제곱합을 최소로 하도록 골라졌기 때문이다. 그 "과적합(overfitting)"의 정도가 정확히 $p/n$만큼이고, $n-p$로 나누어 보정한다.
+    MLE가 편향되는 이유는 명확하다. 잔차 $\hat\varepsilon_i = y_i - \mathbf{x}_i^\top\hat{\boldsymbol\beta}$의 제곱합은 참 오차의 제곱합 $\sum_i\varepsilon_i^2$보다 언제나 작거나 같다. $\hat{\boldsymbol\beta}$가 바로 그 제곱합을 최소로 하도록 골라졌고 참 $\boldsymbol\beta$도 후보 가운데 하나이기 때문이다. 행렬로 적으면 $\text{SSE} = \boldsymbol\varepsilon^\top(I-H)\boldsymbol\varepsilon$ 이고 $H = X(X^\top X)^{-1}X^\top$ 가 계수 $p$ 인 사영이라 $E[\text{SSE}] = \sigma^2\operatorname{tr}(I-H) = (n-p)\sigma^2$ 이다. 그 "과적합(overfitting)"의 정도가 기댓값으로 정확히 $p/n$만큼이고, $n-p$로 나누어 보정한다.
 
     **실무적 함의.** $p$가 $n$에 비해 작으면 차이가 무시할 만하다. 그러나 $p$가 $n$에 가까우면($p/n = 0.3$ 같은 경우) MLE가 오차분산을 30%나 과소평가한다. 고차원 회귀에서 예측오차를 심하게 낙관적으로 보게 되는 한 원인이다.
 
@@ -2203,7 +2205,7 @@ $\mu=0$이라는 **제약을 두고** 분산을 추정하면 얼마나 이득인
 
     (b) $\mathrm{VaR}_{0.99}^{\text{10일}} = \sqrt{10} \cdot 0.0276 \approx 0.0873$ (8.73%). i.i.d.이고 추세가 0이라는 가정 아래에서 유효하다.
 
-    (c) 두꺼운 꼬리(초과첨도 3 > 0)는 참 99번째 백분위수 손실이 정규 예측보다 *크다*는 뜻이다. 정규 VaR는 실제 위험을 **과소평가**한다. 보수적인 실무에서는 위험관리에 $t$ 분포 기반 VaR나 경험적 분위수를 쓴다.
+    (c) 초과첨도 하나로 분위수가 정해지지는 않지만, 분산을 맞춘 $t_6$(초과첨도 $6/(\nu-4) = 3$)처럼 전형적인 두꺼운 꼬리에서는 참 $1\%$ 분위수가 정규보다 바깥에 있다 — 표준화한 $t_{0.01,\,6}/\sqrt{6/4} = -3.143/1.225 = -2.566$ 이 $z_{0.01} = -2.326$ 보다 작다. 곧 참 99번째 백분위수 손실이 정규 예측보다 *크고*, 정규 VaR는 실제 위험을 **과소평가**한다. 보기 6 이 보였듯 이것은 작은 $\alpha$ 에서의 이야기이고 $\alpha = 5$–$10\%$ 에서는 방향이 뒤집힐 수 있다. 보수적인 실무에서는 위험관리에 $t$ 분포 기반 VaR나 경험적 분위수를 쓴다.
 
 ---
 
@@ -2357,6 +2359,7 @@ $\mu=0$이라는 **제약을 두고** 분산을 추정하면 얼마나 이득인
 
     ```python
     # verify: noexec — 위와 같다. x 는 독자의 자료다.
+    # 출력 없음: 독자가 자기 자료(구현)를 끼우는 골격이다.
     print(stats.skew(x), stats.kurtosis(x))       # 둘 다 0에 가까워야 한다
     print(stats.jarque_bera(x))                    # 두 적률을 결합한 검정
     ```
@@ -2456,6 +2459,7 @@ $t$ 분포를 MLE로 적합할 때 자유도 $\nu$의 추정이 왜 어려운지
 
     ```python
     # verify: noexec — 위와 같다. theta·neg_loglik·score 가 독자의 것이다.
+    # 출력 없음: 독자가 자기 자료(구현)를 끼우는 골격이다.
     from scipy.optimize import approx_fprime
     num = approx_fprime(theta, neg_loglik, 1e-6)
     ana = score(theta)
@@ -2483,7 +2487,7 @@ $\hat\mu$와 $\hat\sigma^2_{\text{MLE}}$의 결합 점근분포를 구하고, �
 </div>
 
 ??? success "풀이"
-    **결합 점근분포.** MLE의 일반이론에 따라
+    **결합 점근분포.** 정규족은 모수공간 $\{(\mu,\sigma^2):\sigma^2>0\}$ 이 열린집합이고 지지집합이 모수에 의존하지 않는 지수족이라 정칙 조건을 만족하므로, MLE의 일반이론에 따라
 
     $$
     \sqrt n\begin{pmatrix}\hat\mu-\mu\\ \hat\sigma^2-\sigma^2\end{pmatrix} \xrightarrow{d} N\!\left(\mathbf{0},\ I_1^{-1}\right)

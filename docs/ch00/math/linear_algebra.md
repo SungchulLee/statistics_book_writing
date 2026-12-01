@@ -22,7 +22,7 @@
 
 ### 정의 2. 핵심 연산 { .dfn }
 
-$\mathbf{x}, \mathbf{y} \in \mathbb{R}^n$의 **내적**과 **노름**, 그리고 행렬 곱은 다음과 같다.
+$\mathbf{x}, \mathbf{y} \in \mathbb{R}^n$의 **내적**(inner product)과 **노름**(norm), 그리고 행렬 곱은 다음과 같다.
 
 $$
 \mathbf{x}^\top \mathbf{y} = \sum_{i=1}^n x_i y_i, \qquad \|\mathbf{x}\| = \sqrt{\mathbf{x}^\top \mathbf{x}} = \sqrt{\sum_{i=1}^n x_i^2}, \qquad [\mathbf{A}\mathbf{B}]_{ij} = \sum_{\ell} a_{i\ell} b_{\ell j}
@@ -30,7 +30,7 @@ $$
 
 내적은 따로 기호를 두지 않고 언제나 $\mathbf{x}^\top \mathbf{y}$로 쓰며, 노름은 따로 말하지 않는 한 유클리드 노름($L^2$ 노름)이다. 두 벡터가 **직교**한다는 것은 $\mathbf{x}^\top\mathbf{y} = 0$이라는 뜻이고, 이를 $\mathbf{x} \perp \mathbf{y}$로 쓴다.
 
-**외적** $\mathbf{x} \mathbf{y}^\top \in \mathbb{R}^{n \times m}$($\mathbf{x} \in \mathbb{R}^n$, $\mathbf{y} \in \mathbb{R}^m$)은 계수(rank)가 많아야 1이다. **대각합**은 $\operatorname{tr}(\mathbf{A}) = \sum_i a_{ii}$이다. **행렬식** $\det(\mathbf{A})$는 부호를 가진 부피 배율을 나타내며, $\mathbf{A}$가 가역일 때에 한해 0이 아니다.
+**외적**(outer product) $\mathbf{x} \mathbf{y}^\top \in \mathbb{R}^{n \times m}$($\mathbf{x} \in \mathbb{R}^n$, $\mathbf{y} \in \mathbb{R}^m$)은 계수(rank)가 많아야 1이다. **대각합**(trace)은 $\operatorname{tr}(\mathbf{A}) = \sum_i a_{ii}$이다. **행렬식**(determinant) $\det(\mathbf{A})$는 부호를 가진 부피 배율을 나타내며, $\mathbf{A}$가 가역일 때에 한해 0이 아니다.
 
 </div>
 
@@ -92,7 +92,7 @@ _확인한 곳 — 머리글의 쪽 번호 $5$, 절 제목 「Direct and Skew Pr
 
 ### 정의 4. 계수, 영공간, 네 가지 기본 부분공간 { .dfn }
 
-$\mathbf{A} \in \mathbb{R}^{m \times n}$의 **계수** $\operatorname{rank}(\mathbf{A})$ 는 선형독립인 열의 최대 개수, 곧 열공간의 차원이다. **영공간** $\ker(\mathbf{A}) = \{\mathbf{x} : \mathbf{A}\mathbf{x} = \mathbf{0}\}$ 과 함께 네 가지 기본 부분공간은
+$\mathbf{A} \in \mathbb{R}^{m \times n}$의 **계수**(rank) $\operatorname{rank}(\mathbf{A})$ 는 선형독립인 열의 최대 개수, 곧 열공간의 차원이다. **영공간**(null space) $\ker(\mathbf{A}) = \{\mathbf{x} : \mathbf{A}\mathbf{x} = \mathbf{0}\}$ 과 함께 네 가지 기본 부분공간은
 
 - $\operatorname{col}(\mathbf{A}) \subseteq \mathbb{R}^m$ (열공간)
 - $\ker(\mathbf{A}) \subseteq \mathbb{R}^n$ (우영공간)
@@ -180,7 +180,7 @@ $$
 
     다. 대각합과 기댓값이 둘 다 선형이라 자리를 바꿀 수 있다. $\square$
 
-    **마지막 항등식이 5장과 12장에서 반복해 쓰인다.** 잔차제곱합의 기댓값을 구할 때 $\mathbf{A}$ 자리에 사영행렬을 넣으면 $\operatorname{tr}$ 이 **자유도를 세어 주고**, 그것이 $s^2$ 의 비편향성과 $n-p$ 라는 분모의 근거다.
+    **마지막 항등식이 5장과 12장에서 반복해 쓰인다.** 잔차제곱합의 기댓값을 구할 때 $\mathbf{A}$ 자리에 사영행렬을 넣으면 $\operatorname{tr}$ 이 **자유도를 세어 주고**, 그것이 $s^2$ 의 불편성과 $n-p$ 라는 분모의 근거다.
 
 나머지 항등식은 전용 쪽에서 증명한다.
 
@@ -207,7 +207,7 @@ $$
 
 동치 조건과 촐레스키 분해는 [양정치행렬](../linalg_regression/square_matrices/positive_definite.md) 정리 1·2 에서 증명한다.
 
-**대칭**행렬 $\mathbf{A}$ 가 모든 $\mathbf{x}$에 대해 $\mathbf{x}^\top \mathbf{A} \mathbf{x} \ge 0$이면 **양반정치(positive semidefinite)** 라 하고($\mathbf{A} \succeq 0$), 이는 모든 고윳값이 $\ge 0$인 것과 동치다. **양정치(positive definite)** ($\mathbf{A} \succ 0$)는 모든 $\mathbf{x} \neq \mathbf{0}$ 에 대해 $\mathbf{x}^\top\mathbf{A}\mathbf{x} > 0$ 인 것이고, 고윳값이 모두 $> 0$ 인 것과 동치다. **대칭성이 빠지면 고윳값과의 동치가 깨진다** — $\bigl(\begin{smallmatrix}1 & -2\\ 2 & 1\end{smallmatrix}\bigr)$ 은 모든 $\mathbf x$ 에서 $x_1^2 + x_2^2 \ge 0$ 인데 고윳값이 $1 \pm 2i$ 다. 공분산행렬은 언제나 양반정치이며, 어떤 변수도 다른 변수들의 결정론적 선형결합에 상수를 더한 꼴이 아닐 때(상수인 변수도 없을 때) 양정치가 된다. 양정치성은 $(\mathbf{X}^\top \mathbf{X})^{-1}$이 존재하고 최소제곱해가 유일하게 정해지기 위해 필요한 바로 그 조건이다. 이차형식에 의한 특성화와 고윳값에 의한 특성화가 왜 동치인지는 A.3절 **양정치행렬**에서 증명한다.
+**대칭**행렬 $\mathbf{A}$ 가 모든 $\mathbf{x}$에 대해 $\mathbf{x}^\top \mathbf{A} \mathbf{x} \ge 0$이면 **양반정치(positive semidefinite)** 라 하고($\mathbf{A} \succeq 0$), 이는 모든 고윳값이 $\ge 0$인 것과 동치다. **양정치(positive definite)** ($\mathbf{A} \succ 0$)는 모든 $\mathbf{x} \neq \mathbf{0}$ 에 대해 $\mathbf{x}^\top\mathbf{A}\mathbf{x} > 0$ 인 것이고, 고윳값이 모두 $> 0$ 인 것과 동치다. **대칭성이 빠지면 고윳값과의 동치가 깨진다** — $\bigl(\begin{smallmatrix}1 & -2\\ 2 & 1\end{smallmatrix}\bigr)$ 은 모든 $\mathbf x$ 에서 $x_1^2 + x_2^2 \ge 0$ 인데 고윳값이 $1 \pm 2i$ 다. 공분산행렬은 언제나 양반정치이며, 어떤 변수도 다른 변수들의 결정론적 선형결합에 상수를 더한 꼴이 아닐 때(상수인 변수도 없을 때) 양정치가 된다. 회귀에서는 $\mathbf{X}^\top \mathbf{X}$ 의 양정치성이 $(\mathbf{X}^\top \mathbf{X})^{-1}$이 존재하고 최소제곱해가 유일하게 정해지기 위해 필요한 바로 그 조건이다. $\mathbf{v}^\top\mathbf{X}^\top\mathbf{X}\mathbf{v} = \|\mathbf{X}\mathbf{v}\|^2$ 이므로 $\mathbf{X}^\top\mathbf{X} \succeq 0$ 은 언제나 성립하고, $\mathbf{X}^\top\mathbf{X} \succ 0$ 은 $\mathbf{X}\mathbf{v} = \mathbf{0} \Rightarrow \mathbf{v} = \mathbf{0}$, 곧 $\operatorname{rank}(\mathbf{X}) = p$(완전 열계수)와 동치다. 이차형식에 의한 특성화와 고윳값에 의한 특성화가 왜 동치인지는 A.3절 **양정치행렬**에서 증명한다.
 
 ---
 
@@ -221,7 +221,7 @@ $$
 \mathbf{H} = \mathbf{X}(\mathbf{X}^\top \mathbf{X})^{-1} \mathbf{X}^\top
 $$
 
-은 $\mathbf{y} \in \mathbb{R}^n$을 $\mathbf{X}$의 열공간 위로 직교사영한다. 이 행렬을 규정하는 성질은 다음과 같다.
+은 $\mathbf{X}$ 의 열이 선형독립일 때(곧 $\operatorname{rank}(\mathbf{X}) = p$ 일 때) 정의되며, $\mathbf{y} \in \mathbb{R}^n$을 $\mathbf{X}$의 열공간 위로 직교사영한다. 이 행렬을 규정하는 성질은 다음과 같다.
 
 - **대칭성**: $\mathbf{H}^\top = \mathbf{H}$.
 - **멱등성**: $\mathbf{H}^2 = \mathbf{H}$.
@@ -234,7 +234,7 @@ $$
 
 ## 6. 최소제곱을 위한 행렬 미적분
 
-$\|\mathbf{y} - \mathbf{X}\boldsymbol{\beta}\|^2 = (\mathbf{y} - \mathbf{X}\boldsymbol{\beta})^\top(\mathbf{y} - \mathbf{X}\boldsymbol{\beta})$을 최소화하기 위해 기울기를 0으로 두면 정규방정식(normal equations) $\mathbf{X}^\top \mathbf{X} \boldsymbol{\beta} = \mathbf{X}^\top \mathbf{y}$를 얻고, 따라서
+$\|\mathbf{y} - \mathbf{X}\boldsymbol{\beta}\|^2 = (\mathbf{y} - \mathbf{X}\boldsymbol{\beta})^\top(\mathbf{y} - \mathbf{X}\boldsymbol{\beta})$을 최소화하기 위해 기울기를 0으로 두면 정규방정식(normal equations) $\mathbf{X}^\top \mathbf{X} \boldsymbol{\beta} = \mathbf{X}^\top \mathbf{y}$를 얻고, $\mathbf{X}$ 가 완전 열계수이면($\operatorname{rank}(\mathbf{X}) = p$) $\mathbf{X}^\top\mathbf{X}$ 가 가역이므로
 
 $$
 \hat{\boldsymbol{\beta}} = (\mathbf{X}^\top \mathbf{X})^{-1} \mathbf{X}^\top \mathbf{y}
@@ -400,6 +400,8 @@ $\mathbf{X} \in \mathbb{R}^{n \times p}$가 완전 열계수를 갖는다고 하
 </div>
 
 ??? success "풀이"
+    **역행렬의 존재.** $\mathbf{X}^\top\mathbf{X}\mathbf{v} = \mathbf{0}$ 이면 $0 = \mathbf{v}^\top\mathbf{X}^\top\mathbf{X}\mathbf{v} = \|\mathbf{X}\mathbf{v}\|^2$ 이라 $\mathbf{X}\mathbf{v} = \mathbf{0}$ 이고, 열이 선형독립이므로 $\mathbf{v} = \mathbf{0}$ 이다. 그래서 $p \times p$ 행렬 $\mathbf{X}^\top\mathbf{X}$ 는 가역이다.
+
     **대칭성:** $(\mathbf{X}^\top \mathbf{X})^{-1}$은 대칭이므로(대칭행렬의 역행렬)
 
     $$
@@ -534,11 +536,11 @@ $$
     행공간 ⟂ 영공간: True
     ```
 
-    세 번째 특잇값이 정확히 $0$이라는 것이 계수 결손의 신호다. 영공간 기저 $\propto (1, 1, -1)$은 "첫째 열 더하기 둘째 열 빼기 셋째 열 = 0"이라는 종속관계를 그대로 읽어 준다.
+    세 번째 특잇값이 (반올림 오차 안에서) $0$이라는 것이 계수 결손의 신호다. 영공간 기저 $\propto (1, 1, -1)$은 "첫째 열 더하기 둘째 열 빼기 셋째 열 = 0"이라는 종속관계를 그대로 읽어 준다.
 
     **회귀를 돌리면.** $\mathbf{X}^\top\mathbf{X}$가 특이행렬이라 $\hat{\boldsymbol{\beta}}$이 유일하지 않다(연습문제 6). $\boldsymbol{\beta}^*$가 해이면 임의의 $c$에 대해 $\boldsymbol{\beta}^* + c(1,1,-1)^\top$도 해이며, 이 해들이 모두 **똑같은 적합값**을 준다. `np.linalg.lstsq`는 오류를 내지 않고 최소 노름 해 하나를 조용히 돌려주므로 더 위험하다. 계수의 부호나 크기를 해석하려 들면 아무 의미 없는 수를 해석하게 된다.
 
-    실무에서 이 상황은 완전한 다중공선성으로 나타난다. 가장 흔한 원인은 범주형 변수를 원–핫 인코딩하면서 기준 범주를 빼지 않은 것이다(더미변수 함정).
+    실무에서 이 상황은 완전한 다중공선성으로 나타난다. 가장 흔한 원인은 범주형 변수를 원–핫 인코딩하면서 기준범주를 빼지 않은 것이다(더미변수 함정).
 
 <div class="drillbox" markdown>
 
@@ -564,7 +566,7 @@ $\operatorname{Cov}(\mathbf{A}\mathbf{X}) = \mathbf{A}\,\operatorname{Cov}(\math
     \mathbf{c}^\top\boldsymbol{\Sigma}\mathbf{c} = \operatorname{Var}(\mathbf{c}^\top\mathbf{X}) \ge 0
     $$
 
-    이고, 이것이 모든 $\mathbf{c}$에 대해 성립한다. 즉 **공분산행렬의 양반정치성은 "분산은 음수가 될 수 없다"를 행렬로 옮겨 적은 것일 뿐이다.** 등호는 $\mathbf{c}^\top\mathbf{X}$가 상수일 때, 곧 변수들 사이에 완전한 선형관계가 있을 때만 성립한다. $\square$
+    이고, 이것이 모든 $\mathbf{c}$에 대해 성립한다. 즉 **공분산행렬의 양반정치성은 "분산은 음수가 될 수 없다"를 행렬로 옮겨 적은 것일 뿐이다.** $\mathbf{c} \ne \mathbf{0}$ 에서 등호는 $\mathbf{c}^\top\mathbf{X}$가 (거의 확실히) 상수일 때, 곧 변수들 사이에 완전한 선형관계가 있을 때만 성립한다. $\square$
 
     ```python
     import numpy as np
@@ -598,7 +600,7 @@ $\operatorname{Cov}(\mathbf{A}\mathbf{X}) = \mathbf{A}\,\operatorname{Cov}(\math
 
     동일가중 포트폴리오의 표준편차 $0.1758$은 개별 표준편차의 평균 $0.3$보다 훨씬 작다. **이것이 분산투자다.** 비대각 성분이 작거나 음수라서 포트폴리오 표준편차 $\sqrt{\mathbf{w}^\top\boldsymbol{\Sigma}\mathbf{w}}$가 개별 표준편차의 가중평균보다 작아지는 것이다. 상관이 모두 $1$이면 둘이 같아진다.
 
-    최소분산 포트폴리오는 여기서 더 나아가 $0.1563$까지 낮추는데, 변동성이 가장 낮은 첫 자산에 가장 큰 비중($0.57$)을 준다. 공매도 없이 비중을 모두 양수로 두는 한, 상관이 완전하다면($\rho = 1$) 비대각 성분이 커져 이런 이득이 사라진다(공매도를 허용하면 $\boldsymbol{\Sigma}$가 특이해져 분산을 $0$까지 낮추는 조합이 생기지만, 그것은 분산투자가 아니라 헤지다). 위기 때 상관이 $1$로 몰리면서 분산투자 효과가 증발하는 현상이 바로 이 계산에 들어 있다.
+    최소분산 포트폴리오는 여기서 더 나아가 $0.1563$까지 낮추는데, 변동성이 가장 낮은 첫 자산에 가장 큰 비중($0.57$)을 준다. 공매도 없이 비중을 모두 양수로 두는 한, 상관이 완전하다면($\rho = 1$) 비대각 성분이 커져 이런 이득이 사라진다($\rho = 1$ 이면 $\boldsymbol{\Sigma}$ 가 특이해지므로 공매도를 허용하면 분산을 $0$까지 낮추는 조합이 생기지만, 그것은 분산투자가 아니라 헤지다). 위기 때 상관이 $1$로 몰리면서 분산투자 효과가 증발하는 현상이 바로 이 계산에 들어 있다.
 
 <div class="drillbox" markdown>
 
@@ -684,7 +686,7 @@ $$
 y_i - \mathbf{x}_i^\top\hat{\boldsymbol{\beta}}_{(i)} = \frac{e_i}{1 - h_{ii}}
 $$
 
-임이 알려져 있다. 여기서 $e_i$는 통상 잔차이고 $h_{ii}$는 지렛값(leverage)이다. 이 공식을 수치로 확인하고, $h_{ii}$가 $1$에 가까우면 어떤 일이 벌어지는지 설명하라.
+임이 알려져 있다(셔먼–모리슨–우드버리 공식으로 유도한다. 12.9절 [모형선택을 위한 교차검증](../../ch12/model_selection/cross_validation.md) 쪽 §3). 여기서 $e_i$는 통상 잔차이고 $h_{ii}$는 지렛값(leverage)이다. 이 공식을 수치로 확인하고, $h_{ii}$가 $1$에 가까우면 어떤 일이 벌어지는지 설명하라.
 
 </div>
 
@@ -728,7 +730,7 @@ $$
 
     **$h_{ii} \to 1$일 때.** 분모가 $0$으로 가면서 예측오차가 폭발한다. 뜻은 이렇다. 관측 $i$가 설명변수의 공간에서 워낙 외따로 떨어져 있어 그 점을 빼면 **그 위치를 짚어 줄 다른 관측이 없다.** 실제로 $h_{ii} = 1$이면 회귀선이 그 점을 정확히 통과해 $e_i = 0$이 되고, 모형은 그 점에 대해 아무것도 검증하지 못한다.
 
-    이 때문에 $h_{ii} > 2p/n$인 관측을 높은 지렛점으로 보아 따로 살핀다. 쿡의 거리도 $e_i$와 $h_{ii}$를 같은 방식으로 결합해 만든다.
+    이 때문에 $h_{ii} > 2p/n$인 관측을 높은 지렛점으로 보아 따로 살핀다. 쿡 거리도 $e_i$와 $h_{ii}$를 같은 방식으로 결합해 만든다.
 
     위 출력에서 PRESS가 [SSE](../../glossary.md#sse)의 두 배 가까이($1.8$배) 된다는 점도 눈여겨보라. 같은 자료로 적합하고 같은 자료로 평가하면 성능이 낙관적으로 나온다는 사실이 한 줄로 드러난다.
 
@@ -742,7 +744,7 @@ $$
 - **네 가지 기본 부분공간과 계수–퇴화차수 정리.** 자유도가 어디서 오는지를 세는 장치다. 잔차가 $p$ 개의 제약을 받아 자유도가 $n-p$ 로 줄어든다는 사실이 여기서 나온다.
 - **스펙트럼 정리.** 대칭행렬은 $\mathbf{Q}\boldsymbol\Lambda\mathbf{Q}^\top$ 로 분해된다. 공분산행렬, $\mathbf{X}^\top\mathbf{X}$, 모자 행렬이 모두 대칭이므로 이 정리가 주성분분석·다변량 정규·이차형식의 카이제곱분포를 한꺼번에 떠받친다.
 - **양(반)정치성.** 공분산행렬은 언제나 $\succeq 0$ 이고, $\mathbf{X}^\top\mathbf{X} \succ 0$ 인 것이 곧 $(\mathbf{X}^\top\mathbf{X})^{-1}$ 이 존재해 최소제곱해가 유일해지는 조건이다.
-- **모자 행렬 $\mathbf{H}=\mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top$.** 대칭이고 멱등이다. 오차가 정규분포를 따르면 이 두 성질과 $\mathbf{I}-\mathbf{H}$ 의 계수 $n-p$ 만으로 잔차제곱합의 분포($\sigma^2\chi^2_{n-p}$)가 정해진다.
+- **모자 행렬 $\mathbf{H}=\mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top$.** 대칭이고 멱등이다. 오차가 서로 독립이고 $N(0, \sigma^2)$ 을 따르면 이 두 성질과 $\mathbf{I}-\mathbf{H}$ 의 계수 $n-p$ 만으로 잔차제곱합의 분포($\sigma^2\chi^2_{n-p}$)가 정해진다.
 
 **두 항등식이 특히 자주 쓰인다.** $\operatorname{Cov}(\mathbf{A}\mathbf{X}) = \mathbf{A}\,\operatorname{Cov}(\mathbf{X})\,\mathbf{A}^\top$ 가 선형변환의 분산을 주고, $\mathbb{E}[\mathbf{X}^\top\mathbf{A}\mathbf{X}] = \operatorname{tr}(\mathbf{A}\,\operatorname{Cov}(\mathbf{X})) + \boldsymbol\mu^\top\mathbf{A}\boldsymbol\mu$ 가 이차형식의 기댓값을 준다. 뒤에서 $\mathbb{E}[\text{SSE}]$ 를 계산할 때 쓰는 것이 두 번째 식이다.
 

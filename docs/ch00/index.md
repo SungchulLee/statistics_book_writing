@@ -35,9 +35,9 @@
 
 ### A.4 선형대수와 통계
 
-- **[카이제곱분포와 이차형식](linalg_regression/linalg_statistics/chi_squared_quadratic.md)** — 정규벡터의 이차형식은 카이제곱분포(chi-squared distribution)를 낳는다.
-- **[표집분포 (단순 최소제곱)](linalg_regression/linalg_statistics/sampling_dist_simple_ols.md)** — 기울기와 절편(intercept) 추정량의 정확한 분포.
-- **[표집분포 (일반 최소제곱)](linalg_regression/linalg_statistics/sampling_dist_general_ols.md)** — 행렬 표기로 쓴 최소제곱추정량의 정확한 분포.
+- **[카이제곱분포와 이차형식](linalg_regression/linalg_statistics/chi_squared_quadratic.md)** — 표준정규벡터 $\mathbf{z}$ 의 이차형식 $\mathbf{z}^\top\mathbf{A}\mathbf{z}$ 는 대칭행렬 $\mathbf{A}$ 가 멱등일 때(그리고 그때에만) 카이제곱분포(chi-squared distribution)를 따른다.
+- **[표집분포 (단순 최소제곱)](linalg_regression/linalg_statistics/sampling_dist_simple_ols.md)** — 정규오차 아래에서 기울기와 절편(intercept) 추정량의 정확한 분포.
+- **[표집분포 (일반 최소제곱)](linalg_regression/linalg_statistics/sampling_dist_general_ols.md)** — 정규오차 아래에서 행렬 표기로 쓴 최소제곱추정량의 정확한 분포.
 
 ---
 
@@ -57,4 +57,4 @@
 3. 선형대수 표기와 설계행렬 형식은 다변량 통계와 회귀의 언어이다.
 4. 파이썬, NumPy, pandas, Matplotlib은 이 책 전반에서 쓰는 계산 도구 모음을 이룬다.
 5. 특수한 행렬(멱등, 대칭, 양정치, 사영)은 회귀와 가설검정에서 직접적인 통계적 해석을 갖는다.
-6. 정규벡터의 이차형식이 카이제곱분포를 따른다는 사실이 행렬대수와 추론에 쓰이는 표집분포(sampling distribution)를 잇는다.
+6. 표준정규벡터의 이차형식이 그 행렬이 대칭 멱등일 때 카이제곱분포를 따른다는 사실이 행렬대수와 추론에 쓰이는 표집분포(sampling distribution)를 잇는다.

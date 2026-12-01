@@ -18,7 +18,7 @@
 
 ### 정리 1. 상관계수의 범위와 등호 조건 { .thm }
 
-[앞 쪽](variance_covariance.md) 정의 2 의 상관계수
+$0 < \sigma_X^2, \sigma_Y^2 < \infty$ 일 때 [앞 쪽](variance_covariance.md) 정의 2 의 상관계수
 
 $$
 \rho(X, Y) = \frac{\operatorname{Cov}(X, Y)}{\sigma_X \, \sigma_Y}
@@ -169,7 +169,7 @@ $$
 
     이므로 $\sigma_\varepsilon = 0.33903$ 이다. 지금의 $0.5$ 에서 잡음을 $32\%$ 줄이면 상관계수가 $0.814$ 에서 $0.900$ 으로 오른다.
 
-    **변동.** 표본상관계수의 대표본 표준오차는 $(1-\rho^2)/\sqrt n$ 이다(이변량 정규분포에서 $n$ 이 클 때 성립하는 근사식으로, 여기서는 결과만 빌려 쓴다). 그러므로 $\rho = 0.81373$, $n = 10^4$ 에서
+    **변동.** 표본상관계수의 대표본 표준오차는 $(1-\rho^2)/\sqrt n$ 이다. 정확히는 이변량 정규분포에서 뽑은 독립 표본에 대해 $\sqrt n\,(r - \rho) \xrightarrow{d} N\bigl(0, (1-\rho^2)^2\bigr)$ 이라는 점근 결과이고(표본적률에 다변량 중심극한정리를 쓴 뒤 델타 방법으로 옮긴다. 증명은 생략한다), 여기서는 그 결과만 빌려 쓴다. $X$ 와 $\varepsilon$ 이 독립인 정규이므로 $(X, Y)$ 는 이변량 정규다. 그러므로 $\rho = 0.81373$, $n = 10^4$ 에서
 
     $$
     \operatorname{SE}(r) = \frac{1 - 0.6622}{100} = 0.00338
@@ -992,7 +992,7 @@ $$
 <div class="drillbox" markdown>
 
 **연습문제 1.** <span class="diff easy" title="쉬움"></span>
-$X$와 $Y$의 결합분포(joint distribution)가 $P(X=0,Y=0) = 0.2$, $P(X=0,Y=1) = 0.1$, $P(X=1,Y=0) = 0.3$, $P(X=1,Y=1) = 0.4$로 주어진다. $\text{Cov}(X,Y)$와 $\rho(X,Y)$를 계산하라.
+$X$와 $Y$의 결합분포(joint distribution)가 $P(X=0,Y=0) = 0.2$, $P(X=0,Y=1) = 0.1$, $P(X=1,Y=0) = 0.3$, $P(X=1,Y=1) = 0.4$로 주어진다. $\operatorname{Cov}(X,Y)$와 $\rho(X,Y)$를 계산하라.
 
 </div>
 
@@ -1008,17 +1008,17 @@ $X$와 $Y$의 결합분포(joint distribution)가 $P(X=0,Y=0) = 0.2$, $P(X=0,Y=1
     $$
 
     $$
-    \text{Cov}(X,Y) = E[XY] - E[X]E[Y] = 0.4 - 0.7 \times 0.5 = 0.4 - 0.35 = 0.05
+    \operatorname{Cov}(X,Y) = E[XY] - E[X]E[Y] = 0.4 - 0.7 \times 0.5 = 0.4 - 0.35 = 0.05
     $$
 
     상관계수를 구하려면 분산이 필요하다.
 
     $$
-    \text{Var}(X) = E[X^2] - (E[X])^2 = 0.7 - 0.49 = 0.21
+    \operatorname{Var}(X) = E[X^2] - (E[X])^2 = 0.7 - 0.49 = 0.21
     $$
 
     $$
-    \text{Var}(Y) = E[Y^2] - (E[Y])^2 = 0.5 - 0.25 = 0.25
+    \operatorname{Var}(Y) = E[Y^2] - (E[Y])^2 = 0.5 - 0.25 = 0.25
     $$
 
     $$
@@ -1060,7 +1060,7 @@ $\operatorname{Cov}(aX+b,\ cY+d) = ac\operatorname{Cov}(X,Y)$이고 $a,c > 0$이
 <div class="drillbox" markdown>
 
 **연습문제 3.** <span class="diff med" title="중간"></span>
-분산의 정의와 기댓값의 선형성을 사용하여 $\text{Var}(aX + bY) = a^2\text{Var}(X) + b^2\text{Var}(Y) + 2ab\,\text{Cov}(X,Y)$를 증명하라.
+분산의 정의와 기댓값의 선형성을 사용하여 $\operatorname{Var}(aX + bY) = a^2\operatorname{Var}(X) + b^2\operatorname{Var}(Y) + 2ab\,\operatorname{Cov}(X,Y)$를 증명하라.
 
 </div>
 
@@ -1068,7 +1068,7 @@ $\operatorname{Cov}(aX+b,\ cY+d) = ac\operatorname{Cov}(X,Y)$이고 $a,c > 0$이
     $\mu_X = E[X]$, $\mu_Y = E[Y]$라 하자. 그러면 $E[aX + bY] = a\mu_X + b\mu_Y$이다. 정의에 의해 이렇게 된다.
 
     $$
-    \text{Var}(aX + bY) = E\!\left[(aX + bY - a\mu_X - b\mu_Y)^2\right] = E\!\left[(a(X - \mu_X) + b(Y - \mu_Y))^2\right]
+    \operatorname{Var}(aX + bY) = E\!\left[(aX + bY - a\mu_X - b\mu_Y)^2\right] = E\!\left[(a(X - \mu_X) + b(Y - \mu_Y))^2\right]
     $$
 
     제곱을 전개하면 이렇게 된다.
@@ -1084,7 +1084,7 @@ $\operatorname{Cov}(aX+b,\ cY+d) = ac\operatorname{Cov}(X,Y)$이고 $a,c > 0$이
     $$
 
     $$
-    = a^2\text{Var}(X) + 2ab\,\text{Cov}(X,Y) + b^2\text{Var}(Y)
+    = a^2\operatorname{Var}(X) + 2ab\,\operatorname{Cov}(X,Y) + b^2\operatorname{Var}(Y)
     $$
 
 
@@ -1093,7 +1093,7 @@ $\operatorname{Cov}(aX+b,\ cY+d) = ac\operatorname{Cov}(X,Y)$이고 $a,c > 0$이
 <div class="drillbox" markdown>
 
 **연습문제 4.** <span class="diff med" title="중간"></span>
-$X \sim \text{Uniform}(-1,1)$이고 $Y = X^2$이라 하자. $\text{Cov}(X,Y) = 0$이지만 $X$와 $Y$가 독립이 아님을 보여라.
+$X \sim \text{Uniform}(-1,1)$이고 $Y = X^2$이라 하자. $\operatorname{Cov}(X,Y) = 0$이지만 $X$와 $Y$가 독립이 아님을 보여라.
 
 </div>
 
@@ -1101,7 +1101,7 @@ $X \sim \text{Uniform}(-1,1)$이고 $Y = X^2$이라 하자. $\text{Cov}(X,Y) = 0
     Uniform$(-1,1)$ 분포의 대칭성에 의해 $E[X] = 0$이다. 간편식을 사용하면 이렇게 된다.
 
     $$
-    \text{Cov}(X,Y) = E[XY] - E[X]E[Y] = E[X \cdot X^2] - 0 \cdot E[Y] = E[X^3]
+    \operatorname{Cov}(X,Y) = E[XY] - E[X]E[Y] = E[X \cdot X^2] - 0 \cdot E[Y] = E[X^3]
     $$
 
     $g(x) = x^3$은 기함수이고 $X$는 0을 중심으로 대칭인 분포를 가지므로 이렇게 된다.
@@ -1110,14 +1110,14 @@ $X \sim \text{Uniform}(-1,1)$이고 $Y = X^2$이라 하자. $\text{Cov}(X,Y) = 0
     E[X^3] = \int_{-1}^{1} x^3 \cdot \frac{1}{2}\,dx = \frac{1}{2}\left[\frac{x^4}{4}\right]_{-1}^{1} = \frac{1}{2}\left(\frac{1}{4} - \frac{1}{4}\right) = 0
     $$
 
-    따라서 $\text{Cov}(X,Y) = 0$이다. 그러나 $Y$가 $X$의 결정론적 함수이므로 $X$와 $Y$는 분명히 **독립이 아니다**. $X$를 알면 $Y = X^2$이 완전히 결정된다. 이는 상관계수가 0이라고 해서 독립인 것은 아님을 보여 준다.
+    따라서 $\operatorname{Cov}(X,Y) = 0$이다. 그러나 $Y$가 $X$의 결정론적 함수이므로 $X$와 $Y$는 분명히 **독립이 아니다**. $X$를 알면 $Y = X^2$이 완전히 결정된다. 이는 상관계수가 0이라고 해서 독립인 것은 아님을 보여 준다.
 
 ---
 
 <div class="drillbox" markdown>
 
 **연습문제 5.** <span class="diff med" title="중간"></span>
-어떤 포트폴리오가 수익률 $R_1$과 $R_2$인 두 자산으로 이루어져 있고 비중은 각각 $w$와 $1-w$이다. $R_p = wR_1 + (1-w)R_2$일 때 포트폴리오 분산 $\text{Var}(R_p)$를 유도하고, $\text{Var}(R_1) = \sigma_1^2$, $\text{Var}(R_2) = \sigma_2^2$, $\text{Cov}(R_1, R_2) = \sigma_{12}$일 때 포트폴리오 분산을 최소화하는 비중 $w^*$를 구하라.
+어떤 포트폴리오가 수익률 $R_1$과 $R_2$인 두 자산으로 이루어져 있고 비중은 각각 $w$와 $1-w$이다. $R_p = wR_1 + (1-w)R_2$일 때 포트폴리오 분산 $\operatorname{Var}(R_p)$를 유도하고, $\operatorname{Var}(R_1) = \sigma_1^2$, $\operatorname{Var}(R_2) = \sigma_2^2$, $\operatorname{Cov}(R_1, R_2) = \sigma_{12}$일 때 포트폴리오 분산을 최소화하는 비중 $w^*$를 구하라.
 
 </div>
 
@@ -1125,13 +1125,13 @@ $X \sim \text{Uniform}(-1,1)$이고 $Y = X^2$이라 하자. $\text{Cov}(X,Y) = 0
     선형결합의 분산 공식을 사용하면 이렇게 된다.
 
     $$
-    \text{Var}(R_p) = w^2 \sigma_1^2 + (1-w)^2 \sigma_2^2 + 2w(1-w)\sigma_{12}
+    \operatorname{Var}(R_p) = w^2 \sigma_1^2 + (1-w)^2 \sigma_2^2 + 2w(1-w)\sigma_{12}
     $$
 
     최소화하기 위해 $w$에 대해 미분하고 0으로 둔다.
 
     $$
-    \frac{d}{dw}\text{Var}(R_p) = 2w\sigma_1^2 - 2(1-w)\sigma_2^2 + 2(1-2w)\sigma_{12} = 0
+    \frac{d}{dw}\operatorname{Var}(R_p) = 2w\sigma_1^2 - 2(1-w)\sigma_2^2 + 2(1-2w)\sigma_{12} = 0
     $$
 
     $$
@@ -1145,6 +1145,8 @@ $X \sim \text{Uniform}(-1,1)$이고 $Y = X^2$이라 하자. $\text{Cov}(X,Y) = 0
     $$
     w^* = \frac{\sigma_2^2 - \sigma_{12}}{\sigma_1^2 + \sigma_2^2 - 2\sigma_{12}}
     $$
+
+    분모 $\sigma_1^2 + \sigma_2^2 - 2\sigma_{12} = \operatorname{Var}(R_1 - R_2)$ 는 $w^2$ 의 계수이고 $R_1 - R_2$ 가 상수가 아니면 양수이므로, 이 임계점은 최대가 아니라 최소다.
 
     이것이 **최소분산 포트폴리오 비중**이다. $\sigma_{12} < 0$(음의 상관)일 때 분산투자가 특히 효과적이며, 최소분산 포트폴리오의 위험은 어느 개별 자산보다도 크지 않고(한 자산에 모두 거는 것도 고를 수 있는 비중이기 때문이다), 상관이 음이면 둘 다보다 낮다.
 
@@ -1232,7 +1234,7 @@ $X \sim \text{Uniform}(0,1)$이고 $Y = X^5$일 때 피어슨 상관계수와 �
 
     **상관이 인과가 아닌 경로.**
 
-    1. **교란(confounding).** 제3의 변수 $Z$가 $X$와 $Y$를 모두 일으킨다. 위의 기온이 그렇다. 관측연구에서 가장 흔한 경우이며, $Z$를 측정하지 못하면 통제할 수도 없다.
+    1. **교란(confounding).** 제3의 변수 $Z$가 $X$와 $Y$를 모두 일으킨다. 위의 기온이 그렇다. 관찰연구에서 가장 흔한 경우이며, $Z$를 측정하지 못하면 통제할 수도 없다.
     2. **역인과.** $Y$가 $X$를 일으키는데 반대로 읽는다. "병원에 오래 입원한 환자일수록 예후가 나쁘다"에서 입원이 예후를 나쁘게 한 것이 아니라 상태가 나쁜 환자가 오래 입원한 것이다.
     3. **선택 편향(충돌부에 대한 조건화).** $X$와 $Y$가 모두 영향을 주는 변수를 기준으로 표본을 골랐을 때 없던 상관이 생긴다. 대학 합격자만 보면 내신과 수능 점수가 음의 상관을 보이는 현상(벅슨의 역설)이 그렇다. 둘 다 낮은 학생은 애초에 표본에 없기 때문이다.
 
@@ -1258,7 +1260,7 @@ $X \sim \text{Uniform}(0,1)$이고 $Y = X^5$일 때 피어슨 상관계수와 �
     \det\begin{pmatrix}1&0.9&0.9\\0.9&1&r\\0.9&r&1\end{pmatrix} = 1 + 2(0.9)(0.9)r - 0.81 - 0.81 - r^2 = -r^2 + 1.62r - 0.62
     $$
 
-    양반정치이려면 이 값이 0 이상이어야 한다. $r^2 - 1.62r + 0.62 \le 0$을 풀면
+    양반정치이려면 이 값이 0 이상이어야 한다. 거꾸로 대칭행렬은 **모든 주소행렬식**(principal minor)이 0 이상이면 양반정치인데, 나머지 주소행렬식은 대각원소 $1$ 과 $2\times2$ 의 $1 - 0.81$, $1 - r^2$ 이라 $|r| \le 1$ 에서 언제나 0 이상이다. 그러므로 이 행렬식 조건 하나가 필요충분조건이다. $r^2 - 1.62r + 0.62 \le 0$을 풀면
 
     $$
     r = \frac{1.62 \pm \sqrt{1.62^2 - 4(0.62)}}{2} = \frac{1.62 \pm 0.38}{2} = 0.62 \ \text{또는}\ 1

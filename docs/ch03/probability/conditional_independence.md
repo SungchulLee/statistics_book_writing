@@ -74,7 +74,7 @@ $$
 
 **보기 1.** <span class="diff easy" title="쉬움"></span> 같은 시험을 치르는 두 학생. 학생 $A$와 $B$가 같은 시험을 친다. $C$ = "시험이 쉬웠다"라 하자.
 
-시험 난이도를 알고 나면 $A$의 합격 여부는 $B$에 대해 거의 아무것도 말해 주지 않는다. 둘의 실력은 별개이기 때문이다. 그러나 난이도를 **모르는** 상태라면 $A$가 합격했다는 소식은 시험이 쉬웠을 가능성을 높이고, 따라서 $B$의 합격 가능성도 높인다.
+둘의 실력이 별개라고 가정하면, 시험 난이도를 알고 난 뒤에는 $A$의 합격 여부가 $B$에 대해 아무것도 말해 주지 않는다. 그러나 난이도를 **모르는** 상태라면 $A$가 합격했다는 소식은 시험이 쉬웠을 가능성을 높이고, 따라서 $B$의 합격 가능성도 높인다.
 
 </div>
 
@@ -267,6 +267,8 @@ A \not\perp\!\!\!\perp B
 A \perp\!\!\!\perp B \mid C
 $$
 
+이다. 여기서 $C$ 는 사건이 아니라 숨은 변수이므로, $A \perp\!\!\!\perp B \mid C$ 는 **모든 값 $c$ 에 대해** 사건 $\{C = c\}$ 를 조건으로 한 정의 1 의 조건부 독립이 성립한다는 뜻이다.
+
 </div>
 
 ??? proof "증명"
@@ -409,7 +411,7 @@ _확인한 곳 — 사진의 쪽 번호 $132$, 러닝헤드, 절 제목 「On th
     Conditionally independent: True
     ```
 
-이 구조가 통계 모형의 표준 골격이다. **"모수 $\theta$가 주어지면 관측들은 i.i.d.이다"** 라는 문장이 바로 $X_i \perp\!\!\!\perp X_j \mid \theta$를 말하고 있다. $\theta$를 모르는 우리에게 관측들은 종속으로 보이며, 그 종속성이 바로 자료가 $\theta$에 대해 알려 주는 정보다.
+이 구조가 통계 모형의 표준 골격이다. **"모수 $\theta$가 주어지면 관측들은 i.i.d.이다"** 라는 문장은 특히 모든 $i \neq j$ 에 대해 $X_i \perp\!\!\!\perp X_j \mid \theta$를 담고 있다. $\theta$를 모르는 우리에게 관측들은 종속으로 보이며, 그 종속성이 바로 자료가 $\theta$에 대해 알려 주는 정보다.
 
 **네 가지 조합이 모두 가능하다.**
 
@@ -427,14 +429,14 @@ _확인한 곳 — 사진의 쪽 번호 $132$, 러닝헤드, 절 제목 「On th
 <div class="drillbox" markdown>
 
 **연습문제 1.** <span class="diff med" title="중간"></span>
-구름 $C$, 비 $R$, 우산 $U$에 대해 $P(C) = 0.4$, $P(R \mid C) = 0.6$, $P(R \mid C^c) = 0.1$, $P(U \mid R) = 0.9$, $P(U \mid R^c) = 0.2$이고 $U \perp\!\!\!\perp C \mid R$을 가정한다. (a) $C$와 $U$는 독립인가? (b) 가정을 $P(U \mid R, C) = P(U \mid R)$ 꼴로 읽을 때, 곱 꼴 $P(C \cap U \mid R) = P(C \mid R)\,P(U \mid R)$ 이 따라 나옴을 보여라.
+구름 $C$, 비 $R$, 우산 $U$에 대해 $P(C) = 0.4$, $P(R \mid C) = 0.6$, $P(R \mid C^c) = 0.1$, $P(U \mid R) = 0.9$, $P(U \mid R^c) = 0.2$이고 $U \perp\!\!\!\perp C \mid R$과 $U \perp\!\!\!\perp C \mid R^c$를 가정한다. (a) $C$와 $U$는 독립인가? (b) 가정을 $P(U \mid R, C) = P(U \mid R)$ 꼴로 읽을 때, 곱 꼴 $P(C \cap U \mid R) = P(C \mid R)\,P(U \mid R)$ 이 따라 나옴을 보여라.
 
 </div>
 
 ??? success "풀이"
     (a) $P(R) = 0.6 \cdot 0.4 + 0.1 \cdot 0.6 = 0.30$이고 $P(U) = 0.9 \cdot 0.3 + 0.2 \cdot 0.7 = 0.41$이다.
 
-    $P(U \mid C) = P(U \mid R) P(R \mid C) + P(U \mid R^c) P(R^c \mid C) = 0.9 \cdot 0.6 + 0.2 \cdot 0.4 = 0.62$이다.
+    $C$ 위에서 전확률의 법칙을 쓰고, 두 가정 $P(U \mid R \cap C) = P(U \mid R)$, $P(U \mid R^c \cap C) = P(U \mid R^c)$(정리 1)를 넣으면 $P(U \mid C) = P(U \mid R) P(R \mid C) + P(U \mid R^c) P(R^c \mid C) = 0.9 \cdot 0.6 + 0.2 \cdot 0.4 = 0.62$이다.
 
     $0.62 \ne 0.41$이므로 $C$와 $U$는 조건 없이는 독립이 **아니다**.
 
@@ -517,7 +519,7 @@ _확인한 곳 — 사진의 쪽 번호 $132$, 러닝헤드, 절 제목 「On th
 <div class="drillbox" markdown>
 
 **연습문제 5.** <span class="diff med" title="중간"></span>
-**사슬 구조.** 세 변수 $X, Y, Z$가 "사슬" $X \to Z \to Y$을 이룬다. 분해 $P(X, Y, Z) = P(X) P(Z \mid X) P(Y \mid Z)$로부터 $X \perp\!\!\!\perp Y \mid Z$를 확인하라.
+**사슬 구조.** 세 변수 $X, Y, Z$가 "사슬" $X \to Z \to Y$를 이룬다. 분해 $P(X, Y, Z) = P(X) P(Z \mid X) P(Y \mid Z)$로부터 $X \perp\!\!\!\perp Y \mid Z$를 확인하라.
 
 </div>
 
@@ -537,7 +539,7 @@ _확인한 곳 — 사진의 쪽 번호 $132$, 러닝헤드, 절 제목 「On th
 <div class="drillbox" markdown>
 
 **연습문제 6.** <span class="diff med" title="중간"></span>
-**"해명" 효과.** 결과 $E$에 대해 두 원인 $A, B$가 있는 베이즈 망에서 $A$와 $B$의 사전확률이 독립이라 하자. $E$를 관측한 뒤 $A$가 일어났음을 알게 되면 $B$도 일어났을 사후확률이 *줄어든다*. $P(A) = P(B) = 0.1$, $P(E \mid A, B) = 1$, $P(E \mid A, B^c) = 0.8$, $P(E \mid A^c, B) = 0.8$, $P(E \mid A^c, B^c) = 0$으로 보여라.
+**"해명" 효과.** 결과 $E$에 대해 두 원인 $A, B$가 있는 베이즈 망에서 $A$와 $B$가 ($E$를 관측하기 전에는) 독립이라 하자. $E$를 관측한 뒤 $A$가 일어났음을 알게 되면 $B$도 일어났을 사후확률이 *줄어든다*. $P(A) = P(B) = 0.1$, $P(E \mid A, B) = 1$, $P(E \mid A, B^c) = 0.8$, $P(E \mid A^c, B) = 0.8$, $P(E \mid A^c, B^c) = 0$으로 보여라.
 
 </div>
 
@@ -777,7 +779,7 @@ _확인한 곳 — 사진의 쪽 번호 $132$, 러닝헤드, 절 제목 「On th
 </div>
 
 ??? success "풀이"
-    확률변수열 $X_1, X_2, \ldots$가 **교환가능**하다는 것은, 임의의 유한 부분열의 결합분포가 **순서를 바꾸어도 같다**는 뜻이다.
+    확률변수열 $X_1, X_2, \ldots$가 **교환가능**하다는 것은, 임의의 유한 부분열의 결합분포가 **순서를 바꾸어도 같다**는 뜻이다. 곧 모든 $n$, $\{1, \ldots, n\}$ 의 모든 순열 $\pi$, 모든 $a_1, \ldots, a_n$ 에 대해
 
     $$
     P(X_1 = a_1, \ldots, X_n = a_n) = P(X_{\pi(1)} = a_1, \ldots, X_{\pi(n)} = a_n)

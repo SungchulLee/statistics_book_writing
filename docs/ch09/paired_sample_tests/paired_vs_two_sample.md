@@ -170,10 +170,10 @@ $66$ 권 $1$ 호 $48$–$65$ 쪽, $2022$ — 그 논문의 표가 부샤르 외 
     대응 검정은 차이 $d_i = x_{1i} - x_{2i}$로 작업하며, 그 분산은 이렇게 된다.
 
     $$
-    \text{Var}(D) = \sigma_1^2 + \sigma_2^2 - 2\rho\sigma_1\sigma_2
+    \operatorname{Var}(D) = \sigma_1^2 + \sigma_2^2 - 2\rho\sigma_1\sigma_2
     $$
 
-    $\rho > 0$이면 항 $-2\rho\sigma_1\sigma_2$가 $\text{Var}(D)$를 독립표본(independent samples) 분산 $\sigma_1^2 + \sigma_2^2$보다 작게 만든다. 차이의 분산이 작으면 표준오차가 작아지고, 같은 참 효과에 대해 검정통계량이 커지므로 검정력이 높아진다. 짝 내 상관이 클수록 대응 검정의 검정력 이점이 커진다.
+    $\rho > 0$이면 항 $-2\rho\sigma_1\sigma_2$가 $\operatorname{Var}(D)$를 독립표본(independent samples) 분산 $\sigma_1^2 + \sigma_2^2$보다 작게 만든다. 차이의 분산이 작으면 표준오차가 작아지고, 같은 참 효과에 대해 검정통계량이 커지므로 검정력이 높아진다. 짝 내 상관이 클수록 대응 검정의 검정력 이점이 커진다.
 
 <div class="drillbox" markdown>
 

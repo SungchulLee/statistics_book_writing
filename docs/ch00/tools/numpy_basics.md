@@ -439,7 +439,7 @@ _확인한 곳 — `bfloat16` 의 `b` 가 **brain** 이라는 것, 「기계학�
 
 **(1)** `&` 대신 `and`를 쓰면 무슨 일이 생기는가? 괄호를 빼고 `a > 2 & a < 6`이라 쓰면 어떤가?
 
-**(2)** `mask.sum()`과 `mask.mean()`은 각각 무엇을 세는가? `a[mask]`는 뷰인가 복사본인가?
+**(2)** `mask = a > 3`이라 둘 때 `mask.sum()`과 `mask.mean()`은 각각 무엇을 세는가? `a[mask]`는 뷰인가 복사본인가?
 
 </div>
 
@@ -764,7 +764,7 @@ NumPy는 명시적 반복문 없이 원소별 산술을 수행하며, 이는 순
 
     이고, 상수로 나누어도 $0$은 $0$이다. 그러나 **$\bar x$ 자체가 반올림된 수**이고 뺄셈과 나눗셈이 또 반올림되므로, 실제로 남는 것은 $0$이 아니라 $10^{-17}$ 급의 찌꺼기다. 이 자료에서는 다섯 열의 열평균이 $-7.44 \times 10^{-17}$부터 $0$까지이고 절댓값이 가장 큰 것이 $7.44 \times 10^{-17}$이다.
 
-    이 크기는 우연이 아니다. 표준화한 값들이 $1$ 근처이므로 그 근처의 배정도 간격이 $2^{-52} \approx 2.2 \times 10^{-16}$이고, $100$개를 더하는 동안 쌓인 오차가 그 삼분의 일쯤에서 멈춘 것이다. **이보다 더 $0$에 가깝게 만들 수는 없다.** 그러므로 `X_std.mean(axis=0) == 0`으로 물으면 안 되고 `np.allclose(..., 0)`으로 물어야 한다.
+    이 크기는 우연이 아니다. 표준화한 값들은 크기가 $1$ 안팎이고 부분합은 많아야 $10$ 안팎이므로, 덧셈 한 번의 반올림이 그 크기의 배정도 간격($2^{-52} \approx 2.2 \times 10^{-16}$ 에 크기를 곱한 것)만큼이다. $100$번을 더하는 동안 이것이 몇 개 쌓여 합에 $10^{-15}$ 급의 오차가 남고, 평균은 그 합을 $100$으로 나눈 것이라 $10^{-17}$ 급이 된다. 둘째 열처럼 반올림이 우연히 상쇄되어 정확히 $0$이 나오는 일도 있지만 **그것을 기대할 수는 없다.** 그러므로 `X_std.mean(axis=0) == 0`으로 물으면 안 되고 `np.allclose(..., 0)`으로 물어야 한다.
 
     **(2) `-0.`은 음의 영이다.** IEEE 754 부동소수점은 부호 비트를 따로 두므로 $+0$과 $-0$을 구별해 담는다. `round(8)`이 $-3.77 \times 10^{-17}$을 소수 여덟째 자리로 반올림하면 크기는 $0$이 되지만 **부호 비트는 남아** `-0.`으로 찍힌다. 곧 **반올림되기 전의 값이 음수였다는 흔적**이다.
 
@@ -956,7 +956,7 @@ NumPy는 명시적 반복문 없이 원소별 산술을 수행하며, 이는 순
     마지막 결과도 손으로 확인된다. 첫 행 $1, 2, 3$의 평균이 $2$라 $-1, 0, 1$이 되고 둘째 행 $4, 5, 6$의 평균이 $5$라 역시 $-1, 0, 1$이 된다. **두 행이 같아지는 것은 두 행이 평행이동 관계이기 때문**이며, 행별 중심화가 지우는 것이 바로 그 평행이동이다.
 
 !!! warning "기본값은 `ddof=0`"
-    NumPy의 `var`와 `std`는 기본값이 `ddof=0`이다($n$으로 나누는 모분산). 베셀 보정을 적용한 표본분산(sample variance)은 `ddof=1`로 $n - 1$로 나눈다. pandas의 기본값은 `ddof=1`이다. 한 분석 안에서 둘을 섞어 쓰면 분모가 $n$과 $n - 1$로 갈려, 오류 없이 값만 조금 어긋나는 알아채기 어려운 버그가 된다.
+    NumPy의 `var`와 `std`는 기본값이 `ddof=0`이다($n$으로 나눈다. 정규모형에서 $\sigma^2$의 최대가능도추정값이다). 베셀 보정을 적용한 표본분산(sample variance)은 `ddof=1`로 $n - 1$로 나눈다. pandas의 기본값은 `ddof=1`이다. 한 분석 안에서 둘을 섞어 쓰면 분모가 $n$과 $n - 1$로 갈려, 오류 없이 값만 조금 어긋나는 알아채기 어려운 버그가 된다.
 
 ---
 
@@ -1006,7 +1006,7 @@ NumPy는 명시적 반복문 없이 원소별 산술을 수행하며, 이는 순
 
     **(2) 정확히 $-2$가 아니다.** `np.linalg.det`는 $2 \times 2$라고 해서 $ad - bc$를 그대로 쓰지 않는다. 크기에 관계없이 같은 길로 가도록 **LU 분해를 한 뒤 대각원소를 곱한다.** 그 과정에 나눗셈이 들어가 반올림이 생기므로 결과가 $-2.0000000000000004$가 되고 `== -2`는 거짓이다.
 
-    어긋나는 폭은 $4.44 \times 10^{-16}$으로 $-2$ 근처의 배정도 간격($2^{-51} \approx 4.44 \times 10^{-16}$)과 **정확히 같다** — 딱 $1$ ulp 다. **이보다 더 잘하기를 기대할 수 없다.** 행렬식을 특이성 판정에 쓰지 말고(작은 값이 $0$인지 반올림인지 알 수 없다) `np.linalg.matrix_rank`나 조건수를 쓰라는 규칙이 여기서 나온다.
+    어긋나는 폭은 $4.44 \times 10^{-16}$으로 $-2$ 근처의 배정도 간격($2^{-51} \approx 4.44 \times 10^{-16}$)과 **정확히 같다** — 딱 $1$ ulp 다. $-2$ 자체는 배정도로 정확히 적히므로 $ad - bc$ 로 셈했다면 오차가 없었겠지만, 나눗셈이 낀 계산에서 $0$ 이 아닌 오차로는 이것이 가장 작다. 행렬식을 특이성 판정에 쓰지 말고(작은 값이 $0$인지 반올림인지 알 수 없다) `np.linalg.matrix_rank`나 조건수를 쓰라는 규칙이 여기서 나온다.
 
     ```python
     A = np.array([[1, 2],
@@ -1072,13 +1072,13 @@ NumPy는 명시적 반복문 없이 원소별 산술을 수행하며, 이는 순
     \hat{\boldsymbol\beta} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y} = \boldsymbol\beta + (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\boldsymbol\varepsilon
     $$
 
-    이고, 둘째 항이 잡음이 남긴 변동이다. 기댓값은 $\boldsymbol\beta$지만 한 번의 표본에서는 $0$이 아니다. 그 변동의 크기는
+    이고, 둘째 항이 잡음이 남긴 변동이다. $\mathbf{X}$를 고정하고(조건부로 보고) 잡음이 $\mathbb{E}[\boldsymbol\varepsilon] = \mathbf{0}$, $\operatorname{Cov}(\boldsymbol\varepsilon) = \sigma^2\mathbf{I}$를 만족하면 둘째 항의 기댓값이 $\mathbf{0}$이라 $\mathbb{E}[\hat{\boldsymbol\beta}] = \boldsymbol\beta$지만, 한 번의 표본에서 둘째 항은 $\mathbf{0}$이 아니다. 그 변동의 크기는
 
     $$
     \operatorname{Cov}(\hat{\boldsymbol\beta}) = \sigma^2 (\mathbf{X}^\top\mathbf{X})^{-1}
     $$
 
-    이 정해 주고, 각 성분의 표준오차는 이 행렬의 대각원소에 제곱근을 씌운 값이다. $\mathbf{X}$의 열이 표준정규라 $\mathbf{X}^\top\mathbf{X} \approx n\mathbf{I}$이므로 대략
+    이 정해 주고, 각 성분의 표준오차는 이 행렬의 대각원소에 제곱근을 씌운 값이다. $\mathbf{X}$의 첫 열은 $1$이고 나머지 열은 서로 독립인 표준정규라 큰수의 법칙으로 $\mathbf{X}^\top\mathbf{X}/n \to \mathbf{I}$, 곧 $\mathbf{X}^\top\mathbf{X} \approx n\mathbf{I}$이므로 대략
 
     $$
     \mathrm{SE} \approx \frac{\sigma}{\sqrt n} = \frac{0.5}{\sqrt{50}} = 0.071
@@ -1285,12 +1285,12 @@ $\mathbf{X}^\top\mathbf{X}$, $\mathbf{X}^\top\mathbf{y}$, $\hat{\boldsymbol\beta
 <div class="drillbox" markdown>
 
 **연습문제 3.** <span class="diff easy" title="쉬움"></span>
-기본값인 `np.var(x)`는 $n$으로 나누고 `np.var(x, ddof=1)`은 $n - 1$로 나눈다. `x`가 i.i.d. 표본일 때 $\mathrm{Var}(X)$의 불편추정량(unbiased estimator)은 어느 쪽인가? $N(0, 1)$에서 크기 $n = 5$인 표본을 $10^4$번 뽑아 반복에 걸친 `var(ddof=0)`과 `var(ddof=1)`의 평균을 비교하여 편향을 실증적으로 보여라.
+기본값인 `np.var(x)`는 $n$으로 나누고 `np.var(x, ddof=1)`은 $n - 1$로 나눈다. `x`가 i.i.d. 표본일 때 $\operatorname{Var}(X)$의 불편추정량(unbiased estimator)은 어느 쪽인가? $N(0, 1)$에서 크기 $n = 5$인 표본을 $10^4$번 뽑아 반복에 걸친 `var(ddof=0)`과 `var(ddof=1)`의 평균을 비교하여 편향을 실증적으로 보여라.
 
 </div>
 
 ??? success "풀이"
-    `ddof=1`이 불편이다. $n - 1$로 나누면 $\mathbb{E}[S^2] = \sigma^2$이다. `ddof=0`은 기댓값이 $\frac{n-1}{n}\sigma^2$이어서 $\sigma^2$을 과소추정한다.
+    `ddof=1`이 불편이다. $n - 1$로 나눈 값을 $S^2$이라 하면 $\sigma^2 = \operatorname{Var}(X) < \infty$일 때 $\mathbb{E}[S^2] = \sigma^2$이다. `ddof=0`은 기댓값이 $\frac{n-1}{n}\sigma^2$이어서 $\sigma^2$을 과소추정한다.
 
     ```python
     rng = np.random.default_rng(0)
@@ -1578,7 +1578,7 @@ $$
 <div class="drillbox" markdown>
 
 **연습문제 10.** <span class="diff hard" title="어려움"></span>
-`np.einsum`을 이용해 중간 행렬 전체를 만들지 않고 (a) 마할라노비스 거리와 (b) 모자 행렬의 대각 성분 $h_{ii}$를 계산하라. 왜 이것이 중요한가?
+`np.einsum`을 이용해 중간 행렬 전체를 만들지 않고 (a) 관측마다의 마할라노비스 거리의 제곱 $d_i^2 = (\mathbf{x}_i-\bar{\mathbf{x}})^\top\mathbf{S}^{-1}(\mathbf{x}_i-\bar{\mathbf{x}})$와 (b) 모자 행렬의 대각 성분 $h_{ii}$를 계산하라. 왜 이것이 중요한가?
 
 </div>
 
@@ -1592,7 +1592,7 @@ $$
     n, p = 100, 4
     X = rng.normal(size=(n, p))
 
-    # (a) 마할라노비스 거리
+    # (a) 마할라노비스 거리의 제곱
     mu, S = X.mean(0), np.cov(X.T)
     Si = np.linalg.inv(S)
     d_einsum = np.einsum('ij,jk,ik->i', X - mu, Si, X - mu)
@@ -1615,13 +1615,13 @@ $$
 
     **첨자 표기를 읽는 법.** `'ij,jk,ik->i'`는 $\sum_j \sum_k A_{ij} B_{jk} A_{ik}$를 뜻한다. 출력에 $i$만 남았으므로 관측마다 스칼라 하나가 나온다. $i$가 첫째와 셋째 인자에 함께 나타나면서 출력에도 있다는 것이 "각 행을 자기 자신과만 짝지어라"라는 지시이며, 이것이 비대각 성분을 아예 계산하지 않게 해 준다.
 
-    마할라노비스 거리의 평균이 $p$에 가까운 것은 우연이 아니다. 표본평균 $\bar{\mathbf{x}}$와 표본공분산 $\mathbf{S}$로 표준화했으므로 대각합의 순환성에서
+    마할라노비스 거리의 제곱의 평균이 $p$에 가까운 것은 우연이 아니다. 표본평균 $\bar{\mathbf{x}}$와 표본공분산 $\mathbf{S}$로 표준화했으므로 대각합의 순환성에서
 
     $$
     \sum_{i=1}^{n} (\mathbf{x}_i-\bar{\mathbf{x}})^\top\mathbf{S}^{-1}(\mathbf{x}_i-\bar{\mathbf{x}}) = \operatorname{tr}\!\Big(\mathbf{S}^{-1}\sum_{i=1}^{n}(\mathbf{x}_i-\bar{\mathbf{x}})(\mathbf{x}_i-\bar{\mathbf{x}})^\top\Big) = \operatorname{tr}\big(\mathbf{S}^{-1}(n-1)\mathbf{S}\big) = (n-1)p
     $$
 
-    이고, 평균은 **정확히** $(n-1)p/n = 0.99 \times 4 = 3.96$이다. 출력의 $3.9600$이 바로 그 값이다. 지렛값(leverage)의 합이 정확히 $p$인 것과 같은 종류의 항등식이다.
+    이고, 평균은 **정확히** $(n-1)p/n = 0.99 \times 4 = 3.96$이다. 출력의 $3.9600$이 바로 그 값이다. 지렛값(leverage)의 합이 정확히 $p$인 것과 같은 종류의 항등식이다 — $\mathbf{X}$가 열 완전계수이면 $\sum_i h_{ii} = \operatorname{tr}\big(\mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\big) = \operatorname{tr}\big((\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{X}\big) = \operatorname{tr}\mathbf{I}_p = p$이다.
 
     **왜 중요한가: 메모리다.** $n = 5000$이면 모자 행렬은
 
@@ -1631,7 +1631,7 @@ $$
 
     인데 정작 필요한 대각 성분은 $40$ KB다. $n = 10^5$이면 $80$ GB가 되어 아예 불가능하다. `einsum`은 대각 성분만 직접 계산하므로 메모리가 $O(n)$이다.
 
-    회귀 진단에서 $h_{ii}$는 늘 필요한 값이므로($\mathrm{Var}(e_i) = \sigma^2(1-h_{ii})$, 쿡의 거리, 하나 빼기 잔차) 큰 자료에서 이 계산법을 아는 것이 실제로 도움이 된다.
+    회귀 진단에서 $h_{ii}$는 늘 필요한 값이므로($\operatorname{Var}(e_i) = \sigma^2(1-h_{ii})$, 쿡 거리, 하나 빼기 잔차) 큰 자료에서 이 계산법을 아는 것이 실제로 도움이 된다.
 
 ---
 

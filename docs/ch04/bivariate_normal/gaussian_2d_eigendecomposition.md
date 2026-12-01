@@ -87,7 +87,7 @@ $$
     c\cos\theta + b\sin\theta = \lambda_1\sin\theta
     $$
 
-    이다. 첫 식을 $\cos\theta$ 로, 둘째 식을 $\sin\theta$ 로 나누면 $\lambda_1 - a = c\tan\theta$ 와 $\lambda_1 - b = c\cot\theta$ 를 얻고, 두 식을 빼면 $\lambda_1$ 이 사라져
+    이다. $c = 0$ 이면 $\boldsymbol\Sigma$ 가 대각이라 고유벡터가 좌표축이고($\theta \in \{0^\circ, 90^\circ\}$) $\tan 2\theta = 0$ 이 자명하게 성립하므로, $c \ne 0$ 이라 하자. 그러면 $\boldsymbol\Sigma\mathbf{e}_1 = (a, c)^\top$ 와 $\boldsymbol\Sigma\mathbf{e}_2 = (c, b)^\top$ 가 각각 $\mathbf{e}_1$, $\mathbf{e}_2$ 와 평행하지 않으므로 고유벡터가 좌표축 방향이 아니고, $\cos\theta \ne 0$, $\sin\theta \ne 0$ 이다. 첫 식을 $\cos\theta$ 로, 둘째 식을 $\sin\theta$ 로 나누면 $\lambda_1 - a = c\tan\theta$ 와 $\lambda_1 - b = c\cot\theta$ 를 얻고, 두 식을 빼면 $\lambda_1$ 이 사라져
 
     $$
     b - a = c(\tan\theta - \cot\theta)
@@ -111,7 +111,7 @@ $$
 
 ??? success "풀이"
 
-    **(1) 해석적으로.** $\boldsymbol\Sigma = \begin{pmatrix}a & c\\ c& b\end{pmatrix}$라 두면 특성방정식이
+    **(1) 해석적으로.** $\boldsymbol\Sigma = \begin{pmatrix}a & c\\ c& b\end{pmatrix}$(곧 $a = \sigma_{11}$, $b = \sigma_{22}$, $c = \sigma_{12}$)라 두면 특성방정식이
 
     $$
     (a-\lambda)(b-\lambda) - c^2 = 0
@@ -422,14 +422,14 @@ $\text{tr}(\boldsymbol{\Sigma}) = \lambda_1 + \lambda_2$이고 $|\boldsymbol{\Si
 </div>
 
 ??? success "풀이"
-    $\boldsymbol{\Sigma} = \mathbf{U}\mathbf{D}\mathbf{U}^\top$이므로 이렇게 된다.
+    $\boldsymbol{\Sigma} = \mathbf{U}\mathbf{D}\mathbf{U}^\top$이고 $\mathbf{U}^\top\mathbf{U} = I$ 이므로, 대각합의 순환성 $\text{tr}(\mathbf{A}\mathbf{B}) = \text{tr}(\mathbf{B}\mathbf{A})$ 와 $|\mathbf{U}||\mathbf{U}^\top| = |\mathbf{U}^\top\mathbf{U}| = 1$ 을 쓰면 이렇게 된다.
 
     $$
-    \text{tr}(\boldsymbol{\Sigma}) = \text{tr}(\mathbf{U}\mathbf{D}\mathbf{U}^\top) = \text{tr}(\mathbf{D}) = \lambda_1 + \lambda_2
+    \text{tr}(\boldsymbol{\Sigma}) = \text{tr}(\mathbf{U}\mathbf{D}\mathbf{U}^\top) = \text{tr}(\mathbf{D}\mathbf{U}^\top\mathbf{U}) = \text{tr}(\mathbf{D}) = \lambda_1 + \lambda_2
     $$
 
     $$
-    |\boldsymbol{\Sigma}| = |\mathbf{U}||\mathbf{D}||\mathbf{U}^\top| = \lambda_1\lambda_2
+    |\boldsymbol{\Sigma}| = |\mathbf{U}||\mathbf{D}||\mathbf{U}^\top| = |\mathbf{D}| = \lambda_1\lambda_2
     $$
 
     주어진 행렬에 대해 $\text{tr} = 0.5 + 0.5 = 1.0$이고 $\lambda_1 + \lambda_2 = 0.8 + 0.2 = 1.0$이다. 또한 $|\boldsymbol{\Sigma}| = 0.25 - 0.09 = 0.16$이고 $\lambda_1\lambda_2 = 0.8 \times 0.2 = 0.16$이다. 두 항등식 모두 성립한다.
@@ -450,7 +450,7 @@ $\text{tr}(\boldsymbol{\Sigma}) = \lambda_1 + \lambda_2$이고 $|\boldsymbol{\Si
     d_M^2 = \mathbf{z}^\top \mathbf{D}^{-1} \mathbf{z} = \frac{z_1^2}{\lambda_1} + \frac{z_2^2}{\lambda_2}
     $$
 
-    이는 각 성분을 $\sqrt{\lambda_i}$로 나눈 유클리드 거리의 제곱이다. 마할라노비스 거리는 각 주방향을 그 표준편차로 "표준화"하므로 척도와 상관에 불변이 된다.
+    이는 각 성분을 $\sqrt{\lambda_i}$로 나눈 유클리드 거리의 제곱이다. 마할라노비스 거리는 각 주방향을 그 표준편차로 표준화하므로 좌표를 바꾸어도 값이 변하지 않는다. 가역행렬 $\mathbf{A}$ 로 $\mathbf{x}' = \mathbf{A}\mathbf{x} + \mathbf{b}$ 라 하면 $\boldsymbol\mu' = \mathbf{A}\boldsymbol\mu + \mathbf{b}$, $\boldsymbol\Sigma' = \mathbf{A}\boldsymbol\Sigma\mathbf{A}^\top$ 이므로 $(\mathbf{x}'-\boldsymbol\mu')^\top\boldsymbol\Sigma'^{-1}(\mathbf{x}'-\boldsymbol\mu') = (\mathbf{x}-\boldsymbol\mu)^\top\mathbf{A}^\top\mathbf{A}^{-\top}\boldsymbol\Sigma^{-1}\mathbf{A}^{-1}\mathbf{A}(\mathbf{x}-\boldsymbol\mu) = d_M^2$ 이다. 단위를 바꾸는 척도조정($\mathbf{A}$ 가 대각)과 회전이 모두 여기에 든다.
 
 ---
 
@@ -475,13 +475,13 @@ $\boldsymbol\Sigma^{1/2} = \mathbf{U}\mathbf{D}^{1/2}\mathbf{U}^\top$로 두면 
     | | $\boldsymbol\Sigma^{1/2}$ (고유분해) | $L$ (촐레스키) |
     |---|---|---|
     | 모양 | 대칭 | 하삼각 |
-    | 계산량 | $O(d^3)$, 상수가 큼 | $O(d^3/3)$, 빠름 |
+    | 계산량 | $O(d^3)$, 상수가 큼(반복 알고리즘) | 약 $d^3/3$ 번의 연산, 빠름 |
     | 유일성 | 양정치 제곱근으로 유일 | 대각이 양수인 것으로 유일 |
     | 기하 | 회전 없이 각 주축 방향으로만 늘림 | 늘리면서 회전도 섞임 |
 
     **난수 생성에는 촐레스키가 낫다.** 더 빠르고 어느 쪽을 쓰든 분포는 같기 때문이다.
 
-    **백색화(whitening)에는 대칭 제곱근이 쓸모 있다.** $\mathbf{Z} = \boldsymbol\Sigma^{-1/2}(\mathbf{X}-\boldsymbol\mu)$는 성분이 독립인 표준정규가 되는데, 대칭 제곱근을 쓰면 변환된 좌표가 원래 좌표와 **최대한 가깝게** 유지된다(모든 백색화 변환 중 $E\|\mathbf{Z}-\mathbf{X}\|^2$을 최소로 한다). 해석 가능성을 지키고 싶을 때 이 성질이 중요하며, ZCA 백색화라 불린다.
+    **백색화(whitening)에는 대칭 제곱근이 쓸모 있다.** $\mathbf{Z} = \boldsymbol\Sigma^{-1/2}(\mathbf{X}-\boldsymbol\mu)$는 성분이 독립인 표준정규가 되는데, 대칭 제곱근을 쓰면 변환된 좌표가 원래 좌표와 **최대한 가깝게** 유지된다(모든 백색화 변환 중 $E\|\mathbf{Z}-(\mathbf{X}-\boldsymbol\mu)\|^2$을 최소로 한다). 해석 가능성을 지키고 싶을 때 이 성질이 중요하며, ZCA 백색화라 불린다.
 
 ---
 
@@ -607,7 +607,7 @@ $\boldsymbol\Sigma$의 조건수(condition number)를 $\kappa = \lambda_1/\lambd
 
     **$\kappa$가 클 때의 어려움.**
 
-    - **역행렬의 불안정.** $\boldsymbol\Sigma^{-1}$의 고윳값이 $1/\lambda_i$이므로 작은 $\lambda_2$가 큰 값으로 뒤집힌다. 자료의 미세한 변화가 $\boldsymbol\Sigma^{-1}$을 크게 흔들고, 마할라노비스 거리나 회귀계수(regression coefficient)가 함께 요동친다. 수치적으로도 유효숫자를 $\log_{10}\kappa$ 자리만큼 잃는다.
+    - **역행렬의 불안정.** $\boldsymbol\Sigma^{-1}$의 고윳값이 $1/\lambda_i$이므로 작은 $\lambda_2$가 큰 값으로 뒤집힌다. 자료의 미세한 변화가 $\boldsymbol\Sigma^{-1}$을 크게 흔들고, 마할라노비스 거리나 회귀계수(regression coefficient)가 함께 요동친다. 수치적으로도 유효숫자를 최대 $\log_{10}\kappa$ 자리까지 잃을 수 있다.
     - **추정의 불안정.** 표본 공분산의 가장 작은 고윳값은 참값보다 작게, 가장 큰 것은 크게 추정되는 편향이 있다. 그래서 표본에서 계산한 $\kappa$는 참 $\kappa$보다 과장되며, 차원 $d$가 표본 크기 $n$에 가까울수록 심해진다.
     - **해석의 불안정.** $\lambda_1$과 $\lambda_2$가 가까우면(즉 $\kappa \approx 1$이면) 반대 문제가 생긴다. 고유벡터의 방향이 거의 임의가 되어 표본마다 크게 달라진다. 주성분의 방향을 해석할 때는 고윳값이 충분히 갈라져 있는지 먼저 확인해야 한다.
 
@@ -626,7 +626,7 @@ $\boldsymbol\Sigma$의 조건수(condition number)를 $\kappa = \lambda_1/\lambd
     **판정 기준.** $\mathbf{X} \sim N_d(\boldsymbol\mu, \boldsymbol\Sigma)$이면 $d_M^2 \sim \chi^2_d$이므로, 유의수준 $\alpha$에서
 
     $$
-    d_M^2(\mathbf{x}_i) > \chi^2_{d,\,1-\alpha}
+    d_M^2(\mathbf{x}_i) > \chi^2_{1-\alpha,\,d}
     $$
 
     인 관측값을 이상치 후보로 삼는다. $d=2$, $\alpha=0.01$이면 임계값이 $9.21$이다. 다중비교(multiple comparisons)를 고려해 $\alpha/n$을 쓰기도 한다.
@@ -653,8 +653,8 @@ $\boldsymbol\Sigma$의 조건수(condition number)를 $\kappa = \lambda_1/\lambd
 - **고유벡터가 축의 방향**이고, **$\sqrt{\lambda_i}$ 가 그 방향의 표준편차**다. 타원의 긴 축은 가장 큰 고윳값 쪽을 향한다.
 - **좌표축은 임의의 선택이다.** 고유분해는 자료 자체가 정하는 자연스러운 축을 찾아 주며, 그 축에서는 두 성분이 무상관이 된다.
 - **$\sqrt{\det\boldsymbol\Sigma}=\sqrt{\lambda_1\lambda_2}$ 가 타원의 넓이에 비례**하고($\pi c\sqrt{\lambda_1\lambda_2}$), $\lambda_2/\lambda_1$ 이 납작한 정도를 말한다. 상관이 강할수록 작은 고윳값이 0 에 가까워진다.
-- **이것이 주성분분석 그 자체다.** 2차원에서 눈으로 확인한 것이 고차원에서 차원축소가 되며, 3장에서 본 고차원 표본공분산의 고윳값 산포 문제도 같은 언어로 설명된다.
-- 스펙트럼 정리가 이 분해를 보장한다는 점은 부록 A에서 확인했다. 공분산행렬이 대칭이므로 언제나 가능하다.
+- **이것이 주성분분석 그 자체다.** 2차원에서 눈으로 확인한 것이 고차원에서 차원축소가 되며, 3.4절 [분산과 공분산](../../ch03/rv/variance_covariance.md) 연습문제 9 에서 본 고차원 표본공분산의 고윳값 산포 문제도 같은 언어로 설명된다.
+- 스펙트럼 정리가 이 분해를 보장한다는 점은 부록 A [대칭행렬](../../ch00/linalg_regression/square_matrices/symmetric.md)에서 확인했다. 공분산행렬이 대칭이므로 언제나 가능하다.
 
 **이것으로 4장이 끝난다.** 이산분포에서 시작해 연속분포를 거쳐 이변량 정규분포까지 왔고, 각 분포가 어떤 상황에서 나오는지를 보았다. 마지막 절에서는 3장의 일반 틀을 이 한 분포에 적용해, 무상관이 곧 독립이 되고 조건부분포가 다시 정규가 되는 특수한 사정을 확인했다.
 

@@ -46,7 +46,7 @@ $k$차 **표본 중심적률**은 다음과 같다.
 
 $$m_k = \frac{1}{n}\sum_{i=1}^n (X_i - \bar{X})^k$$
 
-큰수의 법칙에 의해 $n \to \infty$일 때 $m_k' \xrightarrow{P} \mu_k'$이다.
+$X_1, \ldots, X_n$ 이 독립이고 동일분포이며 $E|X|^k < \infty$ 이면, 큰수의 법칙에 의해 $n \to \infty$일 때 $m_k' \xrightarrow{p} \mu_k'$이다.
 
 </div>
 
@@ -119,7 +119,7 @@ $$
 
 적률법 추정량은 온건한 정칙 조건 아래에서 **일치한다** — 표본크기가 커지면 참값으로 확률수렴한다는 뜻이다. 7.1절 [일치성과 점근정규성](../../ch07/theory/consistency.md) ★ 가 이것을 일반 추정량에 대해 형식적으로 다룬다. 논증은 두 단계로 진행된다.
 
-1. 큰수의 법칙에 의해 각 표본 적률이 대응하는 모집단 적률로 확률수렴한다: $M_k' \xrightarrow{p} \mu_k'(\theta_0)$.
+1. $E|X|^p < \infty$ 이면 큰수의 법칙에 의해 각 표본 적률이 대응하는 모집단 적률로 확률수렴한다: $M_k' \xrightarrow{p} \mu_k'(\theta_0)$.
 
 2. 적률에서 모수로 가는 사상 $h: (\mu_1', \ldots, \mu_p') \mapsto (\theta_1, \ldots, \theta_p)$가 참 적률값에서 연속이면 **연속사상정리**(continuous mapping theorem, 확률수렴하는 열에 연속함수를 씌워도 수렴이 그대로 옮겨 간다는 정리)에 의해 이렇게 된다.
 
@@ -131,7 +131,7 @@ $$
 
 ### 점근정규성
 
-추가적인 매끄러움 조건 아래에서 적률법 추정량은 점근적으로 정규이다. 다변량 중심극한정리(central limit theorem)에 의해 이렇게 된다.
+두 조건을 더하면 적률법 추정량은 점근적으로 정규이다 — $E[X^{2p}] < \infty$(그래야 $(X, X^2, \ldots, X^p)$ 의 공분산행렬이 유한하다)와 $h$ 가 참 적률값에서 미분가능하다는 것이다. 첫째 조건 아래 다변량 중심극한정리(central limit theorem)에 의해 이렇게 된다.
 
 $$
 \sqrt{n}\begin{pmatrix} M_1' - \mu_1' \\ \vdots \\ M_p' - \mu_p' \end{pmatrix} \xrightarrow{d} N(\mathbf{0}, \boldsymbol{\Sigma})
@@ -158,7 +158,7 @@ $$\sqrt{n}(\hat{\theta}_{\text{MoM}} - \theta_0) \xrightarrow{d} N(0, V)$$
 
 단순함에도 불구하고 적률법에는 실무자가 알아 두어야 할 한계가 몇 가지 있다.
 
-- **반드시 효율적이지는 않다.** 적률법 추정량은 일반적으로 크라메르–라오 하한(Cramér–Rao lower bound, 불편추정량의 분산이 그 아래로 내려갈 수 없는 바닥)을 달성하지 못한다. 특히 분포의 모양이 처음 몇 개의 적률보다 고차 적률로 결정될 때 MLE보다 분산이 상당히 클 수 있다.
+- **반드시 효율적이지는 않다.** 적률법 추정량은 일반적으로 크라메르–라오 하한(Cramér–Rao lower bound, 정칙 조건 아래에서 불편추정량의 분산이 그 아래로 내려갈 수 없는 바닥)을 달성하지 못한다. 특히 분포의 모양이 처음 몇 개의 적률보다 고차 적률로 결정될 때 MLE보다 분산이 상당히 클 수 있다.
 
 - **허용되지 않는 추정값을 낼 수 있다.** 적률법은 모수 제약을 강제하지 않고 대수방정식을 풀기 때문에 모수공간 밖의 추정값을 낼 수 있다. 예를 들어 표본이 작거나 이례적일 때 어떤 분포에서는 음의 분산 추정값이 나올 수 있다.
 
@@ -169,14 +169,14 @@ $$\sqrt{n}(\hat{\theta}_{\text{MoM}} - \theta_0) \xrightarrow{d} N(0, V)$$
 
 ![표본 적률이 모집단 적률로 수렴한다](./img/sample_moments_converge.png)
 
-여섯 개의 표본 경로를 $n$을 늘려 가며 그린 것이다. $n$이 작을 때는 제멋대로지만 결국 붉은 선으로 모여든다. **적률법이 옳은 답에 다가가는 이유가 이 그림 하나**이며, 그래서 적률법의 일치성은 가능도나 분포의 모양이 아니라 큰수의 법칙에만 기댄다.
+여섯 개의 표본 경로를 $n$을 늘려 가며 그린 것이다. $n$이 작을 때는 제멋대로지만 결국 붉은 선으로 모여든다. **적률법이 옳은 답에 다가가는 이유가 이 그림 하나**이며, 그래서 적률법의 일치성은 가능도나 분포의 모양이 아니라 큰수의 법칙(과 $h$ 의 연속성)에만 기댄다.
 
 오른쪽 칸도 함께 보아 두자. 2차 적률은 1차 적률보다 **훨씬 늦게** 자리를 잡는다. 제곱이 큰 값을 더 크게 키워 꼬리의 영향을 받기 때문이며, 고차 적률을 쓰는 추정량일수록 표본이 많이 필요한 이유가 이것이다. 적률법이 MLE보다 덜 효율적인 경우가 많은 까닭도 여기에 닿아 있다.
 
 
 ### 효율성
 
-적률법 추정량은 일반적으로 MLE보다 **덜 효율적**이다. 점근 상대효율은 다음과 같다.
+적률법 추정량은 일반적으로 MLE보다 **덜 효율적**이다. 정칙 조건 아래에서 MLE 의 점근분산은 하한 $1/I(\theta)$ 를 달성하므로 점근 상대효율은 다음과 같다.
 
 $$\text{ARE}(\hat{\theta}_{\text{MoM}}, \hat{\theta}_{\text{MLE}}) = \frac{\text{Var}_{\text{asymp}}(\hat{\theta}_{\text{MLE}})}{\text{Var}_{\text{asymp}}(\hat{\theta}_{\text{MoM}})} \leq 1$$
 
@@ -263,7 +263,7 @@ _확인한 곳 — K. Pearson, "Contributions to the Mathematical Theory of Evol
 
 적률법과 GMM은 계량금융에서 폭넓게 쓰인다.
 
-- **자산가격결정**: GMM은 자산가격결정 모형(CAPM, Fama-French)을 추정하고 검정하는 표준 방법이다. $m_t$가 확률적 할인요인일 때 오일러 방정식 조건 $E[m_t R_t - 1] = 0$이 적률 조건을 제공한다.
+- **자산가격결정**: GMM은 자산가격결정 모형(CAPM, 파마–프렌치(Fama–French))을 추정하고 검정하는 표준 방법이다. $m_t$가 확률적 할인요인일 때 오일러 방정식 조건 $E[m_t R_t - 1] = 0$이 적률 조건을 제공한다.
 - **[GARCH](../../glossary.md#garch) 추정**: 유사최대가능도(quasi-maximum likelihood)가 표준이지만, 적률법은 무조건분산과 제곱수익률의 자기상관을 맞추어 $(\omega, \alpha, \beta)$의 닫힌 형태 초기 추정값을 준다.
 - **분포 적합**: 수익률 자료에 꼬리가 두꺼운 분포(스튜던트-$t$, 안정분포)를 맞출 때, 가능도가 복잡하거나 평가가 느리면 적률법이 빠른 추정값을 준다.
 - **수익률곡선 모형화**: 수익률 수준이나 변화의 적률을 사용한 아핀 기간구조 모형의 GMM 추정.
@@ -404,7 +404,7 @@ $E[X] = \alpha/\beta$이고 $\text{Var}(X) = \alpha/\beta^2$인 $\text{Gamma}(\a
 
     표본 적률을 모집단 적률과 같다고 두면 $\bar{X} = \alpha/\beta$이고 $\overline{X^2} = \alpha(\alpha+1)/\beta^2$이다.
 
-    첫 방정식에서 $\beta = \alpha/\bar{X}$이다. 두 방정식을 빼면 $1/n$로 나눈 표본분산(sample variance) $M_2 = \overline{X^2} - \bar{X}^2 = \alpha/\beta^2$이다. $\beta = \alpha/\bar{X}$를 대입하면 이렇게 된다.
+    첫 방정식에서 $\beta = \alpha/\bar{X}$이다. 둘째 방정식에서 첫 방정식의 제곱을 빼면 $1/n$로 나눈 표본분산(sample variance) $M_2 = \overline{X^2} - \bar{X}^2 = \alpha/\beta^2$이다. $\beta = \alpha/\bar{X}$를 대입하면 이렇게 된다.
 
     $$
     M_2 = \frac{\alpha}{\alpha^2/\bar{X}^2} = \frac{\bar{X}^2}{\alpha} \implies \hat{\alpha}_{\text{MOM}} = \frac{\bar{X}^2}{M_2}
@@ -430,7 +430,13 @@ $E[X] = \alpha/\beta$이고 $\text{Var}(X) = \alpha/\beta^2$인 $\text{Gamma}(\a
 
     **MLE:** $k = \sum X_i$일 때 로그가능도는 $\ell(p) = k\log p + (n-k)\log(1-p)$이다. $\ell'(p) = 0$으로 두면 $\hat{p}_{\text{MLE}} = k/n = \bar{X}$이다.
 
-    이는 우연이 아니다. 단일모수 지수족에서 MLE는 언제나 **충분통계량**($\sum X_i$ 처럼 자료에서 모수에 대한 정보를 남김없이 담은 요약 — 7.1절 [충분성과 최소충분성](../../ch07/theory/sufficiency.md) ★)의 함수이고, 1차 적률에 기반한 적률법 추정량도 $\sum X_i$의 함수이다. 적률방정식과 점수방정식의 해가 같으면 두 추정량이 일치한다.
+    이는 우연이 아니다. 단일모수 지수족 $f(x;\theta) = h(x)\exp\{\eta(\theta)T(x) - A(\theta)\}$ 에서($\eta$ 가 미분가능하고 $\eta'(\theta) \ne 0$) 점수방정식은
+
+    $$
+    \frac{1}{n}\sum_{i=1}^n T(X_i) = E_\theta[T(X)]
+    $$
+
+    꼴이 된다($A'(\theta) = \eta'(\theta)\,E_\theta[T(X)]$ 를 썼다). 곧 MLE 는 **충분통계량**($\sum T(X_i)$ — 자료에서 모수에 대한 정보를 남김없이 담은 요약, 7.1절 [충분성과 최소충분성](../../ch07/theory/sufficiency.md) ★)의 1차 적률을 맞추는 적률법 추정량이다. 베르누이는 $T(x) = x$ 이므로 $X$ 의 1차 적률을 맞추는 적률법과 같아진다.
 
 ---
 
@@ -503,12 +509,12 @@ $E[X] = \alpha/\beta$이고 $\text{Var}(X) = \alpha/\beta^2$인 $\text{Gamma}(\a
     \sqrt n\begin{pmatrix}m_1-\mu_1\\ \vdots\\ m_p-\mu_p\end{pmatrix} \xrightarrow{d} N_p(\mathbf{0}, \Sigma), \qquad \Sigma_{jk} = \mu_{j+k}-\mu_j\mu_k
     $$
 
-    이다. **적률들이 서로 상관되어 있다.** 예컨대 $\operatorname{Cov}(m_1,m_2) = \mu_3-\mu_1\mu_2$로, 3차 적률이 들어온다.
+    이다. **적률들이 서로 상관되어 있다.** 예컨대 $n\operatorname{Cov}(m_1,m_2) = \mu_3-\mu_1\mu_2$로, 3차 적률이 들어온다.
 
     **함의.**
 
     - **적률법의 점근분산을 구하려면 이 결합 공분산이 필요하다.** 각 적률을 따로 다루면 틀린 답이 나온다. 델타 방법의 다변량 판을 써야 한다.
-    - **고차 적률일수록 분산이 폭발한다.** $\operatorname{Var}(m_4) = \mu_8-\mu_4^2$인데 평균이 $0$인 정규분포에서 $\mu_8 = 105\sigma^8$이라 $\operatorname{Var}(m_4) = 96\sigma^8$이다. $\operatorname{Var}(m_1)=\sigma^2$과 견주면 자릿수가 다르다.
+    - **고차 적률일수록 분산이 폭발한다.** $n\operatorname{Var}(m_4) = \mu_8-\mu_4^2$인데 평균이 $0$인 정규분포에서 $\mu_8 = 105\sigma^8$, $\mu_4 = 3\sigma^4$이라 $n\operatorname{Var}(m_4) = 96\sigma^8$이다. $n\operatorname{Var}(m_1)=\sigma^2$과 견주면 자릿수가 다르다.
     - **적률이 존재해야 한다는 조건이 이중이다.** $k$차 적률을 추정하려면 $2k$차 적률이 유한해야 하고, 이것이 꼬리가 두꺼운 분포에서 적률법을 막는다.
 
     **중심적률.** 실무에서는 $m_k' = \frac1n\sum(X_i-\bar X)^k$를 더 자주 쓴다. $\bar X$가 확률변수라 계산이 복잡해지지만, 델타 방법으로 처리할 수 있고 결과의 구조는 비슷하다.
@@ -770,7 +776,7 @@ $E[X] = \alpha/\beta$이고 $\text{Var}(X) = \alpha/\beta^2$인 $\text{Gamma}(\a
     \text{ARE}(\hat\theta_{\text{MoM}},\hat\theta_{\text{MLE}}) = \frac{1/\{nI(\theta)\}}{\operatorname{Var}_{\text{asym}}(\hat\theta_{\text{MoM}})} \le 1
     $$
 
-    이며, 등호는 적률법이 충분통계량의 함수일 때만 성립한다. 감마분포에서 $\alpha$를 추정하면 [ARE](../../glossary.md#are)가 $\alpha$에 따라 달라져 $\alpha = 1$에서 $0.388$, $\alpha = 10$에서 $0.880$이다([적률법과 최대가능도의 비교](moments_vs_mle.md)의 표). 같은 정밀도를 얻으려면 표본이 $\alpha = 1$에서 $2.58$배, $\alpha = 10$에서 $1.14$배 들고, $\alpha$가 작을수록 격차가 커진다.
+    이며, 등호는 적률법 추정량이 MLE 와 점근적으로 같을 때 성립한다. 지수족에서 충분통계량 $T$ 의 1차 적률을 맞출 때가 그 대표다(연습문제 3). 감마분포에서 $\alpha$를 추정하면 [ARE](../../glossary.md#are)가 $\alpha$에 따라 달라져 $\alpha = 1$에서 $0.388$, $\alpha = 10$에서 $0.880$이다([적률법과 최대가능도의 비교](moments_vs_mle.md)의 표). 같은 정밀도를 얻으려면 표본이 $\alpha = 1$에서 $2.58$배, $\alpha = 10$에서 $1.14$배 들고, $\alpha$가 작을수록 격차가 커진다.
 
 ---
 
@@ -788,7 +794,7 @@ $E[X] = \alpha/\beta$이고 $\text{Var}(X) = \alpha/\beta^2$인 $\text{Gamma}(\a
     \hat\alpha = \bar x\left\{\frac{\bar x(1-\bar x)}{s^2}-1\right\}, \qquad \hat\beta = (1-\bar x)\left\{\frac{\bar x(1-\bar x)}{s^2}-1\right\}
     $$
 
-    이다. $s^2 > \bar x(1-\bar x)$이면 괄호가 음수가 되어 **$\hat\alpha, \hat\beta$가 음수**로 나온다. 베타분포의 분산이 $\bar x(1-\bar x)$를 넘을 수 없는데 표본분산이 그보다 크게 나온 경우다. $n$이 작으면 충분히 일어난다.
+    이다. $s^2 > \bar x(1-\bar x)$이면 괄호가 음수가 되어 **$\hat\alpha, \hat\beta$가 음수**로 나온다. 베타분포의 분산 $\mu(1-\mu)/(\alpha+\beta+1)$ 은 $\mu(1-\mu)$ 를 넘을 수 없는데 표본분산이 그보다 크게 나온 경우다. 다만 관측값이 $[0,1]$ 안에 있으면 $x_i^2 \le x_i$ 이므로 $1/n$ 로 나눈 $M_2 = \overline{x^2} - \bar x^2 \le \bar x - \bar x^2$ 가 언제나 성립한다. 그래서 이 일은 $n-1$ 로 나눈 $s^2 = \tfrac{n}{n-1}M_2$ 를 쓸 때, 관측값이 $0$ 과 $1$ 근처에 몰린 작은 표본($\alpha, \beta < 1$ 인 U 자 꼴)에서 일어난다.
 
     **예 2 — 음이항분포.** 산포모수 추정에서 $s^2 < \bar x$(과소산포)이면 $\hat k$가 음수가 된다. 음이항은 과대산포만 표현할 수 있기 때문이다.
 
@@ -945,9 +951,9 @@ $E[X] = \alpha/\beta$이고 $\text{Var}(X) = \alpha/\beta^2$인 $\text{Gamma}(\a
 
 적률법은 가장 오래되고 가장 단순한 추정 전략이다. **표본 적률을 모집단 적률과 맞추고 푼다.**
 
-- **근거는 큰수의 법칙이다.** $\frac1n\sum X_i^k \to \mathbb{E}[X^k]$ 이므로, 이론적 적률을 표본 적률과 같다고 놓은 방정식의 해는 참값으로 수렴한다. **일치성이 거의 공짜로 따라온다.**
+- **근거는 큰수의 법칙이다.** $E|X|^k < \infty$ 이면 $\frac1n\sum X_i^k \xrightarrow{p} E[X^k]$ 이므로, 적률에서 모수로 가는 사상이 연속인 한 이론적 적률을 표본 적률과 같다고 놓은 방정식의 해는 참값으로 수렴한다. **일치성이 거의 공짜로 따라온다.**
 - **모수가 $p$ 개면 방정식도 $p$ 개다.** 대개 처음 $p$ 개의 적률을 쓴다.
-- **원적률과 중심적률을 구별하라.** $\mu_k'=\mathbb{E}[X^k]$ 와 $\mu_k=\mathbb{E}[(X-\mu)^k]$ 는 다르며, 어느 쪽을 맞추느냐에 따라 대수가 달라진다.
+- **원적률과 중심적률을 구별하라.** $\mu_k'=E[X^k]$ 와 $\mu_k=E[(X-\mu)^k]$ 는 다르며, 어느 쪽을 맞추느냐에 따라 대수가 달라진다.
 - **장점은 계산이다.** 닫힌 형태가 나오는 경우가 많아 반복 최적화가 필요 없고, 분포 전체를 지정하지 않아도 된다.
 - **대가는 효율성이다.** 적률 몇 개만 쓰므로 가능도가 담은 정보를 다 쓰지 못한다. 일반적으로 최대가능도보다 분산이 크다.
 - **적률이 존재해야 쓸 수 있다.** 코시분포처럼 평균조차 없는 분포에서는 출발점이 없다.

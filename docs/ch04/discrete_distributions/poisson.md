@@ -256,7 +256,7 @@ $$
 
     이다. $\lambda^{\lambda}$와 $e^{-\lambda}$가 깨끗이 약분되고 스털링의 $\sqrt{2\pi\lambda}$만 남는다. **봉우리 높이는 $\lambda^{-1/2}$로 줄어든다.** $\lambda$를 $1 \to 4 \to 10$으로 키우면 높이는 대략 $1 \to 1/2 \to 1/\sqrt{10}$ 배가 된다.
 
-    이 식은 $N(\lambda, \lambda)$ 밀도의 봉우리 높이 $1/\sqrt{2\pi\lambda}$와 **똑같다.** $\lambda$가 커질 때 포아송이 정규분포에 가까워진다는 것이 봉우리 한 점에서 미리 비친 셈이다. 다만 스털링은 큰 $\lambda$에서만 정확하므로 $\lambda = 1$에서는 불일치가 꽤 클 것이다.
+    이 식은 $N(\lambda, \lambda)$ 밀도의 봉우리 높이 $1/\sqrt{2\pi\lambda}$와 **똑같다.** $\lambda$가 커질 때 포아송이 정규분포에 가까워진다는 것이 봉우리 한 점에서 미리 비친 셈이다. 다만 스털링은 큰 $\lambda$에서만 정확하므로 $\lambda = 1$에서는 오차가 꽤 클 것이다.
 
     **(2) 수치적으로.** 먼저 쪽의 그림을 그린다.
 
@@ -330,7 +330,7 @@ $$
     $$
 
     $$
-    P(X \leq 2) = \sum_{k=0}^{2} \frac{e^{-3} \cdot 3^k}{k!} = e^{-3}(1 + 3 + 4.5) = 0.0498 \cdot 8.5 = 0.4232
+    P(X \leq 2) = \sum_{k=0}^{2} \frac{e^{-3} \cdot 3^k}{k!} = e^{-3}(1 + 3 + 4.5) = 8.5\,e^{-3} = 0.4232
     $$
 
 ---
@@ -391,7 +391,7 @@ $$
 
 ??? success "풀이"
 
-    **(1) 해석적으로.** 평균 쪽은 쉽다. $\text{Var}(X) = \lambda$이므로
+    **(1) 해석적으로.** 평균 쪽은 쉽다. $\operatorname{Var}(X) = \lambda$이므로
 
     $$
     \text{SE}(\bar X) = \frac{\text{SD}(X)}{\sqrt n} = \sqrt{\frac{\lambda}{n}}
@@ -401,7 +401,7 @@ $$
     이다. 분산 쪽은 표본분산의 분산을 알아야 하고, 큰 $n$에서 그것은
 
     $$
-    \text{Var}(S^2) \approx \frac{\mu_4 - \sigma^4}{n}, \qquad
+    \operatorname{Var}(S^2) \approx \frac{\mu_4 - \sigma^4}{n}, \qquad
     \mu_4 = E\big[(X-\lambda)^4\big]
     $$
 
@@ -422,7 +422,7 @@ $$
     이다. 따라서 $\sigma^4 = \lambda^2$를 빼면
 
     $$
-    \text{Var}(S^2) \approx \frac{3\lambda^2 + \lambda - \lambda^2}{n} = \frac{2\lambda^2 + \lambda}{n},
+    \operatorname{Var}(S^2) \approx \frac{3\lambda^2 + \lambda - \lambda^2}{n} = \frac{2\lambda^2 + \lambda}{n},
     \qquad
     \text{SE}(S^2) = \sqrt{\frac{2\lambda^2 + \lambda}{n}}
     $$
@@ -532,7 +532,7 @@ $$
 
     $n \to \infty$일 때 $\frac{n!}{(n-k)! \, n^k} \to 1$, $\left(1 - \frac{\lambda}{n}\right)^n \to e^{-\lambda}$, $\left(1 - \frac{\lambda}{n}\right)^{-k} \to 1$이다.
 
-    **경험 법칙:** $n \geq 20$이고 $p \leq 0.05$일 때(더 보수적으로는 $n \geq 100$이고 $np \leq 10$일 때) 포아송 근사를 사용한다.
+    **경험칙:** $n \geq 20$이고 $p \leq 0.05$일 때(더 보수적으로는 $n \geq 100$이고 $np \leq 10$일 때) 포아송 근사를 사용한다.
 
 <div class="storybox" markdown>
 
@@ -750,7 +750,7 @@ $$
 
     다. $\square$
 
-    **포아송 과정의 구간을 이어 붙이는 것**이 이 정리의 뜻이다. 두 시간 구간에서 센 사건 수를 더하면 이어 붙인 구간에서 센 것과 같다. 비율 $\lambda$ 가 더해지는 까닭은 구간의 길이가 더해지기 때문이다.
+    **포아송 과정의 구간을 이어 붙이는 것**이 이 정리의 뜻이다. 두 시간 구간에서 센 사건 수를 더하면 이어 붙인 구간에서 센 것과 같다. 비율 $\lambda$ 인 과정에서 길이 $t_1$, $t_2$ 인 두 구간의 모수는 $\lambda t_1$, $\lambda t_2$ 이므로, 모수가 더해지는 까닭은 구간의 길이가 더해지기 때문이다.
 
 ---
 
@@ -973,7 +973,7 @@ $$
 
     따라서 $P(T_1 > t) = e^{-\lambda t}$이고, 이는 $\mathrm{Exp}(\lambda)$의 생존함수(survival function)이다. 그러므로 $T_1 \sim \mathrm{Exp}(\lambda)$이다.
 
-    포아송 과정은 겹치지 않는 구간의 사건 수가 서로 독립이고(독립증분) 그 분포가 구간의 길이에만 달려 있으므로(정상증분), $k$번째 사건과 $k+1$번째 사건 사이의 시간도 과거와 독립적으로 같은 분포를 따른다. 모든 도착 간 시간은 i.i.d. $\mathrm{Exp}(\lambda)$이다. $\square$
+    포아송 과정은 겹치지 않는 구간의 사건 수가 서로 독립이고(독립증분) 그 분포가 구간의 길이에만 달려 있으므로(정상증분), $k$번째 사건과 $k+1$번째 사건 사이의 시간도 과거와 독립적으로 같은 분포를 따른다. 이 걸음은 고정된 시각이 아니라 **확률적인 시각** $T_k$($k$번째 사건의 시각)에서 과정을 다시 시작하는 것이라 강마르코프 성질(strong Markov property)이 필요하며, 그 엄밀한 증명은 생략한다. 그래서 모든 도착 간 시간은 i.i.d. $\mathrm{Exp}(\lambda)$이다. $\square$
 
     이 연결 덕분에 포아송 과정은 "완전히 무작위한" 사건 발생, 즉 과거의 기억 없이 일정한 비율로 도착하는 사건에 대한 표준 모형이 된다.
 
@@ -989,11 +989,15 @@ $$
 ??? success "풀이"
     $N_1(t), N_2(t)$를 독립인 포아송 과정이라 하자. 합쳐진 계수는 $N(t) = N_1(t) + N_2(t)$이다.
 
-    주변분포: 포아송 합 성질에 의해 $N(t) = N_1(t) + N_2(t) \sim \mathrm{Poisson}(\lambda_1 t) + \mathrm{Poisson}(\lambda_2 t) \sim \mathrm{Poisson}((\lambda_1 + \lambda_2) t)$이다.
+    포아송 과정의 정의(시작값 $0$, 독립증분, 길이 $t$ 인 구간의 증분이 $\mathrm{Poisson}(\lambda t)$)를 하나씩 확인한다. $N(0) = N_1(0) + N_2(0) = 0$ 이다.
 
-    합쳐진 도착 간 시간은 비율 $\lambda_1 + \lambda_2$인 지수분포를 따르며(독립인 두 지수 확률변수의 최솟값은 비율의 합을 갖는 지수분포이다), 도착들 사이에서 독립성(independence)이 유지된다.
+    **증분의 분포.** $N(s+t) - N(s) = \{N_1(s+t) - N_1(s)\} + \{N_2(s+t) - N_2(s)\}$ 이고 두 괄호는 독립인 $\mathrm{Poisson}(\lambda_1 t)$, $\mathrm{Poisson}(\lambda_2 t)$ 이므로 정리 4 에 의해 $\mathrm{Poisson}((\lambda_1 + \lambda_2) t)$ 를 따른다.
 
-    이 성질들을 종합하면 $N$은 비율 $\lambda_1 + \lambda_2$인 포아송 과정이다. $\square$
+    **독립증분.** 겹치지 않는 구간 $I_1, \ldots, I_m$ 에서 $N$ 의 증분은 $N_1$ 의 증분과 $N_2$ 의 증분의 합이다. $N_1$ 의 증분 $m$ 개는 서로 독립이고 $N_2$ 의 증분 $m$ 개도 그렇고 두 과정은 서로 독립이므로 이 $2m$ 개가 모두 독립이고, 그 함수인 $N$ 의 증분 $m$ 개도 독립이다.
+
+    따라서 $N$은 비율 $\lambda_1 + \lambda_2$인 포아송 과정이다. $\square$
+
+    도착 간 시간으로 보아도 같다. 첫 도착까지의 시간은 두 과정의 첫 도착 시간의 최솟값이고, 독립인 $\mathrm{Exp}(\lambda_1)$ 과 $\mathrm{Exp}(\lambda_2)$ 의 최솟값은 $P(\min > t) = e^{-\lambda_1 t}e^{-\lambda_2 t}$ 이므로 $\mathrm{Exp}(\lambda_1 + \lambda_2)$ 다.
 
     **응용:** 어떤 상점의 고객 도착이 두 유형(온라인과 방문)으로 나뉘고 각각이 포아송이면, 전체 도착은 두 비율을 합한 포아송 과정을 이룬다. 이는 여러 포아송 원천을 하나의 모형으로 합치는 것을 정당화한다.
 
@@ -1002,7 +1006,7 @@ $$
 <div class="drillbox" markdown>
 
 **연습문제 6.** <span class="diff med" title="중간"></span>
-포아송분포에서 **분산이 평균과 같음**을 보여라. $X \sim \mathrm{Poisson}(\lambda)$에 대해 PMF로부터 직접 $\mathbb{E}[X], \mathbb{E}[X^2]$를 계산하라.
+포아송분포에서 **분산이 평균과 같음**을 보여라. $X \sim \mathrm{Poisson}(\lambda)$에 대해 PMF로부터 직접 $E[X], E[X^2]$를 계산하라.
 
 </div>
 
@@ -1010,16 +1014,16 @@ $$
     **평균은 이렇게 된다.**
 
     $$
-    \mathbb{E}[X] = \sum_{k=0}^\infty k \frac{e^{-\lambda} \lambda^k}{k!} = e^{-\lambda} \lambda \sum_{k=1}^\infty \frac{\lambda^{k-1}}{(k-1)!} = \lambda
+    E[X] = \sum_{k=0}^\infty k \frac{e^{-\lambda} \lambda^k}{k!} = e^{-\lambda} \lambda \sum_{k=1}^\infty \frac{\lambda^{k-1}}{(k-1)!} = \lambda
     $$
 
     여기서 $\sum_{j=0}^\infty \lambda^j/j! = e^\lambda$를 사용했다.
 
-    **2차 계승적률** $\mathbb{E}[X(X-1)] = \sum k(k-1) P(X=k) = e^{-\lambda} \lambda^2 \sum_{k=2}^\infty \lambda^{k-2}/(k-2)! = \lambda^2$.
+    **2차 계승적률** $E[X(X-1)] = \sum k(k-1) P(X=k) = e^{-\lambda} \lambda^2 \sum_{k=2}^\infty \lambda^{k-2}/(k-2)! = \lambda^2$.
 
-    따라서 $\mathbb{E}[X^2] = \mathbb{E}[X(X-1)] + \mathbb{E}[X] = \lambda^2 + \lambda$이다.
+    따라서 $E[X^2] = E[X(X-1)] + E[X] = \lambda^2 + \lambda$이다.
 
-    **분산:** $\mathrm{Var}(X) = \mathbb{E}[X^2] - (\mathbb{E}[X])^2 = \lambda^2 + \lambda - \lambda^2 = \lambda$. $\square$
+    **분산:** $\operatorname{Var}(X) = E[X^2] - (E[X])^2 = \lambda^2 + \lambda - \lambda^2 = \lambda$. $\square$
 
     **구별되는 특징:** 평균 = 분산은 포아송분포의 표식이다. 실제 계수 자료에서 분산이 평균보다 크게 나타나면(**과대산포**) 포아송 모형은 부적절하며, 보통 음이항 모형을 대신 사용한다.
 
@@ -1033,9 +1037,9 @@ $$
 </div>
 
 ??? success "풀이"
-    $H_0$ 아래에서 $X_i$는 i.i.d. $\mathrm{Poisson}(\lambda)$이고 $\mathrm{Var}(X) = \lambda = \mathbb{E}[X]$이므로, **산포비** $D = s^2/\bar X$는 1에 가까워야 한다.
+    $H_0$ 아래에서 $X_i$는 i.i.d. $\mathrm{Poisson}(\lambda)$이고 $\operatorname{Var}(X) = \lambda = E[X]$이므로, **산포비** $D = s^2/\bar X$는 1에 가까워야 한다($s^2$ 은 $n-1$ 로 나눈 표본분산).
 
-    검정통계량(test statistic): $(n - 1) D = (n - 1) s^2 / \bar X$. $H_0$ 아래에서 이는 근사적으로 $\chi^2_{n-1}$을 따른다(**포아송 산포 검정**이며, 표본평균이 비율에 근사한다는 가정 아래 유도된다).
+    검정통계량(test statistic): $(n - 1) D = \sum_{i=1}^n (X_i - \bar X)^2 / \bar X$. $H_0$ 아래에서 이는 근사적으로 $\chi^2_{n-1}$을 따른다(**포아송 산포 검정**). 근거는 이렇다. 합 $T = \sum X_i$ 가 주어지면 $(X_1, \ldots, X_n)$ 은 $\lambda$ 와 무관하게 다항분포 $\text{Multinomial}(T;\ 1/n, \ldots, 1/n)$ 을 따르고(연습문제 12 의 조건부 분포를 $n$ 개로 넓힌 것), 칸마다 기대도수가 $T/n = \bar X$ 이므로 $(n-1)D$ 는 그 다항분포에 대한 피어슨 카이제곱 통계량과 **정확히 같다.** 따라서 기대도수 $\bar X$ 가 너무 작지 않으면 $\chi^2_{n-1}$ 근사가 선다.
 
     **판정 규칙:** $(n - 1)D$가 $\chi^2_{n-1}$의 $\alpha/2$ 분위수(quantile)와 $1 - \alpha/2$ 분위수 밖에 있으면 포아송 가정을 기각한다. 구체적으로 이렇게 된다.
 
@@ -1091,7 +1095,7 @@ $$
     관측값 $x$에 대한 정확 구간은 다음과 같다.
 
     $$
-    \lambda_{\text{하한}} = \frac{\chi^2_{2x,\,0.025}}{2}, \qquad \lambda_{\text{상한}} = \frac{\chi^2_{2(x+1),\,0.975}}{2}
+    \lambda_{\text{하한}} = \frac{\chi^2_{0.025,\,2x}}{2}, \qquad \lambda_{\text{상한}} = \frac{\chi^2_{0.975,\,2(x+1)}}{2}
     $$
 
     $x = 12$이므로 자유도가 각각 24와 26이고

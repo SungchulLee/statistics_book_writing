@@ -19,7 +19,7 @@
   <figcaption markdown>표본 **하나**를 네 가지 눈으로 본 것이다. 같은 $1000$ 개인데 첫 그림에서는 봉우리가 조금 높을 뿐이고, 둘째 그림은 바깥 점 $42$ 개를 보여 주지만 그것이 많은 것인지 알려 주지 않으며, 셋째 그림에 와서야 양 끝이 또렷이 휘고, 넷째의 검정은 $p$ 를 자릿수로 적는다. **벗어났다는 것을 무엇으로 알아보는가**가 이 장의 앞쪽 물음이고, 이 네 칸이 그 차례다. 뒤쪽 물음 — 알고 난 뒤 자를 어디까지 바꿔 끼우는가 — 은 장의 후반이 맡는다.</figcaption>
 </figure>
 
-_확인한 곳 — 14.7절 [금융 수익률의 정규성](applications/financial_returns.md)의 상자와 그 출처 줄. 확률은 직접 계산한 값이다_
+_확인한 곳 — 14.7절 [금융 수익률의 정규성](applications/financial_returns.md)의 상자와 그 출처 줄. 정규분포 아래의 확률은 직접 계산한 값이고, 「$110$ 년에 한 번」은 그 상자가 $t_3$ 분포로 모의실험한 값이다_
 </div>
 
 $t$ 검정, 분산분석(analysis of variance), 선형회귀(linear regression), 신뢰구간 등 많은 통계 방법은 자료(또는 잔차)가 정규분포를 따른다고 가정한다. 이런 방법을 적용하기 전에 정규성(normality) 가정이 타당한지 확인할 도구가 필요하다. 이 장은 시각적 진단과 기술통계에서 형식적 가설검정에 이르기까지 정규성을 평가하는 완결된 도구 모음과, 정규성 가정이 무너진 자료를 다루는 전략을 제공한다.
@@ -52,8 +52,8 @@ $t$ 검정, 분산분석(analysis of variance), 선형회귀(linear regression),
 - **[왜도와 첨도 (표집변동)](descriptive_statistics/skewness_kurtosis.md)** — 표본왜도(비대칭)와 첨도(kurtosis, 꼬리의 두꺼움)를 정의하고 정규성 아래에서 기대되는 값(각각 0과 3)을 설명한다.
 - **[왜도 검정](descriptive_statistics/skewtest.md)** — 표본왜도 $g_1$ 에 다고스티노–피어슨 변환을 씌워 비대칭을 검정한다. 단순 표준화만으로는 부족한 까닭을 함께 본다.
 - **[첨도 검정](descriptive_statistics/kurtosistest.md)** — 표본 초과첨도 $g_2$ 에 같은 일을 한다. $g_2$ 의 귀무분포가 아래로 막혀 있어 대칭이 아니라는 것이 핵심이다.
-- **[다고스티노의 $K^2$ 검정](descriptive_statistics/dagostino.md)** — 왜도와 첨도의 $z$ 점수를 자유도 2인 하나의 카이제곱 검정통계량(test statistic)으로 결합하여 전반적 정규성을 평가한다.
-- **[자크–베라 검정](descriptive_statistics/jarque_bera.md)** — 계량경제학에서 널리 쓰이는 검정으로, 왜도와 초과첨도를 통계량 $JB = \frac{n}{6}(S^2 + \frac{(K-3)^2}{4})$으로 결합하며 귀무가설(null hypothesis) 아래에서 $\chi^2_2$ 분포를 따른다.
+- **[다고스티노의 $K^2$ 검정](descriptive_statistics/dagostino.md)** — 왜도와 첨도의 $z$ 점수를 제곱해 더한 하나의 검정통계량(test statistic)으로 전반적 정규성을 평가한다. 이 통계량은 귀무가설 아래에서 **점근적으로** 자유도 2인 카이제곱분포를 따른다.
+- **[자크–베라 검정](descriptive_statistics/jarque_bera.md)** — 계량경제학에서 널리 쓰이는 검정으로, 왜도와 초과첨도를 통계량 $JB = \frac{n}{6}(S^2 + \frac{(K-3)^2}{4})$($S$ 는 표본왜도, $K$ 는 표본첨도)으로 결합하며 귀무가설(null hypothesis) 아래에서 **점근적으로** $\chi^2_2$ 분포를 따른다(작은 $n$ 에서는 이 근사가 나쁘다).
 
 ### 14.4 형식적 정규성 검정
 

@@ -2,9 +2,9 @@
 
 ## 1. 들어가며 — 백스물한 해가 필요하다
 
-기대수익률이 연 $6\%$, 무위험이자율이 연 $3\%$, 변동성이 연 $20\%$ 인 주식을 생각해 보자. 이 주식이 무위험자산보다 낫다는 것을 $95\%$ 확신하며 말하려면 자료가 **$121$ 년** 필요하고, $80\%$ 로 낮춰도 $32$ 년이 든다. 표본평균(sample mean)은 어떤 $n$ 에서도 편향이 없고 $n$ 을 키우면 참값으로 수렴하기까지 하는데, 폭이 $\sigma/\sqrt n$ 으로만 줄기 때문이다 — 표준오차를 $0.20$ 에서 $0.05$ 로 깎는 데 $n$ 이 $25$ 에서 $400$ 으로 늘어야 한다. 자기상관이 섞이면 더 나빠서 $\rho = 0.95$ 에서는 관측값 $100$ 개가 독립인 $3.2$ 개만큼의 정보에 지나지 않는다. 편향도 없고 틀림없이 수렴하는 추정량이 왜 이렇게 쓰기 어려운가.
+기대수익률이 연 $6\%$, 무위험이자율이 연 $3\%$, 변동성이 연 $20\%$ 인 주식을 생각해 보자. 관측된 평균 초과수익이 양수로 나올 확률, 곧 이 주식이 무위험자산보다 낫다는 것이 자료에 드러날 확률을 $95\%$ 로 올리려면 자료가 **$121$ 년** 필요하고, $80\%$ 로 낮춰도 $32$ 년이 든다. 표본평균(sample mean)은 어떤 $n$ 에서도 편향이 없고 $n$ 을 키우면 참값으로 수렴하기까지 하는데, 폭이 $\sigma/\sqrt n$ 으로만 줄기 때문이다 — 표준오차를 $0.20$ 에서 $0.05$ 로 깎는 데 $n$ 이 $25$ 에서 $400$ 으로 늘어야 한다. 자기상관이 섞이면 더 나빠서 $\rho = 0.95$ 에서는 관측값 $100$ 개가 독립인 $3.2$ 개만큼의 정보에 지나지 않는다. 편향도 없고 틀림없이 수렴하는 추정량이 왜 이렇게 쓰기 어려운가.
 
-어떤 추정량에 대해서든 근본적인 질문은 두 가지다. (1) 참 모수를 체계적으로 과대 또는 과소추정하는가? (**편향**) (2) 표본크기가 커질 때 참값으로 수렴하는가? (**일치성**) 표본평균 $\bar{X}$에 대한 답은 안심할 만큼 단순하다 — 매우 온건한 조건 아래에서 불편이고 일치한다 — 그러나 그 정확한 진술과 함의는 꼼꼼히 살펴볼 가치가 있다. 두 성질을 **일반 추정량**에 대해 형식적으로 다루는 것은 7.1절 [일치성과 점근정규성](../../ch07/theory/consistency.md) ★ 다.
+어떤 추정량에 대해서든 근본적인 질문은 두 가지다. (1) 참 모수를 체계적으로 과대 또는 과소추정하는가? (**편향**) (2) 표본크기가 커질 때 참값으로 수렴하는가? (**일치성**) 표본평균 $\bar{X}$에 대한 답은 안심할 만큼 단순하다 — 매우 온건한 조건 아래에서 불편이고 일치한다 — 그러나 그 정확한 진술과 함의는 꼼꼼히 살펴볼 가치가 있다. 두 성질을 **일반 추정량**에 대해 형식적으로 다루는 것은 ★ 표시가 붙은 7장의 7.1절 [일치성과 점근정규성](../../ch07/theory/consistency.md)이다.
 
 ---
 
@@ -167,15 +167,15 @@ $$\lim_{n \to \infty} P\left(|\bar{X}_n - \mu| > \epsilon\right) = 0$$
 
 ### Chebyshev 부등식을 통한 증명
 
-$\bar{X}$의 알려진 분산과 함께 체비쇼프 부등식을 쓰면 이렇게 된다.
+$X_1, \ldots, X_n$ 이 서로 무상관이고(독립이면 충분하다) 모두 평균 $\mu$, 분산 $\sigma^2$ 을 가지면 $\operatorname{Var}(\bar X) = \sigma^2/n$ 이다. 이 분산과 함께 체비쇼프 부등식을 쓰면 이렇게 된다.
 
-$$P(|\bar{X} - \mu| > \epsilon) \leq \frac{\text{Var}(\bar{X})}{\epsilon^2} = \frac{\sigma^2}{n\epsilon^2} \to 0$$
+$$P(|\bar{X} - \mu| > \epsilon) \leq \frac{\operatorname{Var}(\bar{X})}{\epsilon^2} = \frac{\sigma^2}{n\epsilon^2} \to 0$$
 
-여기에는 $\sigma^2 < \infty$(유한한 분산)만 필요하다.
+분포에 대해서는 $\sigma^2 < \infty$(유한한 분산)만 필요하다. 무상관이라는 조건은 $\operatorname{Var}(\bar X)$ 를 $\sigma^2/n$ 으로 만드는 데 쓰였다.
 
 ### 큰수의 약법칙(WLLN)을 통한 증명
 
-$\bar{X}$의 일치성은 바로 **약한 큰수의 법칙**(weak law of large numbers, WLLN)의 진술이다: $X_1, X_2, \ldots$가 i.i.d.이고 $E[X_i] = \mu$, $\text{Var}(X_i) = \sigma^2 < \infty$이면,
+$\bar{X}$의 일치성은 바로 **약한 큰수의 법칙**(weak law of large numbers, WLLN)의 진술이다: $X_1, X_2, \ldots$가 i.i.d.이고 $E[X_i] = \mu$, $\operatorname{Var}(X_i) = \sigma^2 < \infty$이면,
 
 $$\bar{X}_n \xrightarrow{p} \mu$$
 
@@ -183,7 +183,7 @@ $$\bar{X}_n \xrightarrow{p} \mu$$
 
 ### 거의 확실한 수렴 (강한 일치성)
 
-같은 조건 아래에서 **강한 큰수의 법칙**(strong law of large numbers, SLLN)은 더 강한 결과를 준다.
+같은 조건(i.i.d. 이고 $E[|X|] < \infty$) 아래에서 **강한 큰수의 법칙**(strong law of large numbers, SLLN)은 더 강한 결과를 준다.
 
 $$P\left(\lim_{n \to \infty} \bar{X}_n = \mu\right) = 1$$
 
@@ -211,7 +211,7 @@ $$\text{SE}(\bar{X}_n) = \frac{\sigma}{\sqrt{n}} = O(1/\sqrt{n})$$
 
 ![모든 표본크기에서 편향이 0이고 표준오차는 1/루트n로 줄어든다](./img/unbiased_all_n_rate.png)
 
-왼쪽은 평균이 1인 지수분포(exponential distribution) $\text{Exp}(1)$ 에서 크기 $n$ 인 표본을 20만 번 뽑아 $\bar{X}$ 의 표집분포(sampling distribution)를 그린 것이다. 모집단의 오른쪽 꼬리가 길므로(왜도 $2$) $n = 2$ 일 때 $\bar{X}$ 의 분포도 오른쪽 꼬리가 길다 — $\bar X$ 가 $\text{Gamma}(2, 2)$ 를 따르므로 봉우리는 $0.5$ 에 있고 절반이 넘는 표본에서 $\bar{X} < 1$ 이 나온다. 그런데도 20만 번의 평균은 $1.0018$ 이다. $n = 10$ 에서는 $0.9998$, $n = 50$ 에서는 $0.9999$ 이다. **모양이 어떻게 생겼든 무게중심은 붉은 선 위에 있다**는 것이 $E[\bar{X}] = \mu$ 가 말하는 전부이다. 정규성(normality)도, 큰 $n$ 도, 대칭성도 쓰이지 않았다.
+왼쪽은 평균이 1인 지수분포(exponential distribution) $\text{Exp}(1)$ 에서 크기 $n$ 인 표본을 20만 번 뽑아 $\bar{X}$ 의 표집분포(sampling distribution)를 그린 것이다. 모집단의 오른쪽 꼬리가 길므로(왜도 $2$) $n = 2$ 일 때 $\bar{X}$ 의 분포도 오른쪽 꼬리가 길다 — $\bar X$ 가 모양 $2$, 비율 $2$ 인 $\text{Gamma}(2, 2)$ 를 따르므로 봉우리는 $0.5$ 에 있고 절반이 넘는 표본에서 $\bar{X} < 1$ 이 나온다. 그런데도 20만 번의 평균은 $1.0018$ 이다. $n = 10$ 에서는 $0.9998$, $n = 50$ 에서는 $0.9999$ 이다. **모양이 어떻게 생겼든 무게중심은 붉은 선 위에 있다**는 것이 $E[\bar{X}] = \mu$ 가 말하는 전부이다. 정규성(normality)도, 큰 $n$ 도, 대칭성도 쓰이지 않았다.
 
 동시에 이 그림은 불편성이 무엇을 보장하지 *않는지*도 보여 준다. $n = 2$ 의 주황색 곡선에서 한 번 뽑은 $\bar{X}$ 는 $0.3$ 일 수도 $2.5$ 일 수도 있다. 편향이 0이라는 말은 **여러 번 반복했을 때의 평균**에 대한 것이지 **이번 한 번**에 대한 것이 아니다. 이번 한 번을 통제하는 것은 오른쪽 그림의 폭이다.
 
@@ -221,7 +221,7 @@ $$\text{SE}(\bar{X}_n) = \frac{\sigma}{\sqrt{n}} = O(1/\sqrt{n})$$
 
 $\text{MSE}(\hat{\theta}_n) \to 0$이면 추정량이 **평균제곱오차 일치**라고 한다. $\bar{X}$에 대해서는 다음과 같다.
 
-$$\text{MSE}(\bar{X}_n) = \underbrace{[\text{Bias}(\bar{X}_n)]^2}_{= 0} + \underbrace{\text{Var}(\bar{X}_n)}_{= \sigma^2/n \to 0} \to 0$$
+$$\text{MSE}(\bar{X}_n) = \underbrace{[\text{Bias}(\bar{X}_n)]^2}_{= 0} + \underbrace{\operatorname{Var}(\bar{X}_n)}_{= \sigma^2/n \to 0} \to 0$$
 
 평균제곱오차 일치성은 확률수렴 의미의 일치성을 함의한다. 마르코프 부등식을 $(\hat\theta_n - \theta)^2$ 에 쓰면 $P(|\hat\theta_n - \theta| > \epsilon) \le \text{MSE}(\hat\theta_n)/\epsilon^2 \to 0$ 이기 때문이다.
 
@@ -232,9 +232,9 @@ $$\text{MSE}(\bar{X}_n) = \underbrace{[\text{Bias}(\bar{X}_n)]^2}_{= 0} + \under
 ### X-bar가 일치하는 경우
 표본평균은 i.i.d. 가정을 여러 방식으로 완화해도 일치한다.
 
-1. **독립이지만 동일 분포가 아닌 경우**: 모든 $i$에 대해 $E[X_i] = \mu$이고 $\frac{1}{n^2}\sum_{i=1}^n \text{Var}(X_i) \to 0$이면 $\bar{X}_n \xrightarrow{p} \mu$이다.
+1. **독립이지만 동일 분포가 아닌 경우**: 모든 $i$에 대해 $E[X_i] = \mu$이고 $\frac{1}{n^2}\sum_{i=1}^n \operatorname{Var}(X_i) \to 0$이면 $\bar{X}_n \xrightarrow{p} \mu$이다.
 
-2. **종속 관측값**: 정상 에르고딕 과정에서는 에르고딕 정리에 의해 $\bar{X}_n \to \mu$가 거의 확실하게 성립한다. 에르고딕(ergodic)이란 한 경로를 오래 따라간 시간 평균이 모평균과 같아지는 성질이다(연습문제 16).
+2. **종속 관측값**: $E|X_1| < \infty$ 인 정상 에르고딕 과정에서는 에르고딕 정리에 의해 $\bar{X}_n \to \mu$가 거의 확실하게 성립한다. 에르고딕(ergodic)이란 한 경로를 오래 따라간 시간 평균이 모평균과 같아지는 성질이다(연습문제 16).
 
 3. **약종속 시계열**: 자기상관이 충분히 빨리 감쇠하면(예: $\sum_{k=0}^\infty |\rho_k| < \infty$) $\bar{X}_n$은 일치한다.
 
@@ -255,8 +255,8 @@ $$\text{MSE}(\bar{X}_n) = \underbrace{[\text{Bias}(\bar{X}_n)]^2}_{= 0} + \under
 
 **AI로 보는 통계학 2.** 줄 수는 억인데 서로 다른 것은 백만일 때
 
-위 조건 1 은 독립을 전제로 $\frac{1}{n^2}\sum_i \mathrm{Var}(X_i) \to 0$ 을 요구한다.
-그 바탕에 있는 것은 $\mathrm{Var}(\bar X)=\frac{1}{n^2}\sum_i\sum_j \mathrm{Cov}(X_i,X_j) \to 0$ 이고,
+위 조건 1 은 독립을 전제로 $\frac{1}{n^2}\sum_i \operatorname{Var}(X_i) \to 0$ 을 요구한다.
+그 바탕에 있는 것은 $\operatorname{Var}(\bar X)=\frac{1}{n^2}\sum_i\sum_j \operatorname{Cov}(X_i,X_j) \to 0$ 이고,
 독립이면 교차항이 사라져 조건 1 이 된다. 분산이 유계이면 저절로 성립하므로 보통은 지나치는
 줄인데, **오늘의 자료가 바로 이 줄에서 걸린다.**
 웹에서 긁어 모은 자료는 같은 것이 여러 번 들어 있다 — 같은 글이 여러 사이트에,
@@ -306,7 +306,7 @@ $1{,}000$ 개이기 때문이다. 그런데 $\sigma/\sqrt n$ 을 그대로 쓰�
 적게 되어 **열 배 좁은** 구간을 보고하게 된다. 좁게 믿는 배수는 이론으로 정확히 $\sqrt{kk}$ 이고($\sqrt{10} = 3.16$, $\sqrt{100} = 10$), 출력이 그대로 따라간다.
 
 곧 일치성은 **줄 수가 아니라 서로 다른 것의 개수**를 따라간다. 복제된 줄끼리는
-공분산이 분산과 같아서 위 이중합의 교차항이 사라지지 않고, $\mathrm{Var}(\bar X)$ 는
+공분산이 분산과 같아서 위 이중합의 교차항이 사라지지 않고, $\operatorname{Var}(\bar X)$ 는
 서로 다른 관측 mm 개의 평균이 갖는 분산 $\sigma^2/\text{mm}$ 에 머문다. 줄을 아무리 늘려도
 $0$ 으로 가지 않는 것이다. 「자료가 억 줄이다」가 「표본이 억이다」를 뜻하지 않는 까닭이고,
 요즘 자료를 만들 때 **중복 제거**가 첫 손질인 까닭이기도 하다.
@@ -325,7 +325,7 @@ $0$ 으로 가지 않는 것이다. 「자료가 억 줄이다」가 「표본�
 
 ## 5. 점근분포
 
-일치성을 넘어, 중심극한정리(central limit theorem)는 점근분포를 준다.
+일치성을 넘어, 중심극한정리(central limit theorem)는 점근분포를 준다. $X_1, X_2, \ldots$ 가 i.i.d. 이고 $0 < \sigma^2 < \infty$ 이면
 
 $$\sqrt{n}(\bar{X}_n - \mu) \xrightarrow{d} N(0, \sigma^2)$$
 
@@ -334,6 +334,8 @@ $$\sqrt{n}(\bar{X}_n - \mu) \xrightarrow{d} N(0, \sigma^2)$$
 $$\bar{X} \pm z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}} \quad (\sigma \text{를 아는 경우})$$
 
 $$\bar{X} \pm t_{1-\alpha/2,\,n-1} \frac{S}{\sqrt{n}} \quad (\sigma \text{를 모르는 경우})$$
+
+두 구간 모두 모집단이 정규이면 포함확률이 정확히 $1-\alpha$ 이다. 정규가 아니면 첫째는 중심극한정리로, 둘째는 $S \xrightarrow{p} \sigma$ 와 슬러츠키 정리로 $n \to \infty$ 에서 포함확률이 $1-\alpha$ 로 수렴할 뿐이다.
 
 ---
 
@@ -355,15 +357,15 @@ $$\bar{X} \pm t_{1-\alpha/2,\,n-1} \frac{S}{\sqrt{n}} \quad (\sigma \text{를 �
 | 불편성 | $E[\bar{X}] = \mu$ | $E[X_i] = \mu$ |
 | 일치성 (WLLN) | $\bar{X}_n \xrightarrow{p} \mu$ | i.i.d., $E[\lvert X \rvert] < \infty$ |
 | 강한 일치성 (SLLN) | $\bar{X}_n \to \mu$ a.s. | i.i.d., $E[\lvert X \rvert] < \infty$ |
-| 평균제곱오차 속도 | $O(1/n)$ | $\text{Var}(X) < \infty$ |
-| 표준오차 속도 | $O(1/\sqrt{n})$ | $\text{Var}(X) < \infty$ |
-| 중심극한정리 | $\sqrt{n}(\bar{X}-\mu)/\sigma \to N(0,1)$ | i.i.d., $\text{Var}(X) < \infty$ |
+| 평균제곱오차 속도 | $O(1/n)$ | $\operatorname{Var}(X) < \infty$ |
+| 표준오차 속도 | $O(1/\sqrt{n})$ | $\operatorname{Var}(X) < \infty$ |
+| 중심극한정리 | $\sqrt{n}(\bar{X}-\mu)/\sigma \xrightarrow{d} N(0,1)$ | i.i.d., $\operatorname{Var}(X) < \infty$ |
 
 ## 8. 수렴을 눈으로 보기
 
 절 $3$~$5$ 가 세운 것 — 강한 큰수의 법칙, 일치성의 조건, 그리고 점근정규성 — 을
-경로와 히스토그램으로 확인한다. 코시에서 무너지는 자리와 자기상관이 표준오차에
-하는 일까지 함께 본다.
+경로와 수치로 확인한다. 자기상관이 표준오차에 하는 일과 그 느린 수렴이 금융에서
+뜻하는 것까지 함께 보고, 코시에서 무너지는 자리는 그것을 다루는 쪽으로 넘긴다(아래 쪽지).
 
 <div class="exbox" markdown>
 
@@ -548,7 +550,7 @@ $$\bar{X} \pm t_{1-\alpha/2,\,n-1} \frac{S}{\sqrt{n}} \quad (\sigma \text{를 �
       모집단에서 종이 나오는 것을, [(지수분포)](../applications/xbar_exponential.md)는
       합이 감마라 정확한 답을 아는 것을, [(베르누이분포)](../applications/xbar_bernoulli.md)는
       정규에서 벗어나는 방식이 왜도가 아니라 **이산성**이라는 것을 보인다 — 연속성
-      보정을 넣으면 불일치가 $0.04$ 대에서 $0.00027$ 까지 줄어든다.
+      수정을 넣으면 불일치가 $0.04$ 대에서 $0.00027$ 까지 줄어든다.
     - **큰수의 법칙(law of large numbers)이 깨지는 자리** — 5.14절
       [코시분포에서 큰수의 법칙의 실패](../non_normal/cauchy_lln_failure.md)가
       누적평균의 궤적부터 특성함수를 쓴 증명까지 한 쪽으로 다룬다. 평균 대신
@@ -666,7 +668,7 @@ $$\bar{X} \pm t_{1-\alpha/2,\,n-1} \frac{S}{\sqrt{n}} \quad (\sigma \text{를 �
 
     $\rho$가 $0.5$ 이하인 줄에서는 두 이론값이 거의 겹치므로 어느 것을 써도 좋다. **차이가 벌어지는 것은 $\rho$가 $1$에 다가갈 때이고, 하필 그때가 보정이 가장 필요한 때다.** $n = 100$에서 극한식은 분산 팽창을 $24\%$ 과대평가했다. 표준오차로 바꾸면 $\sqrt{39/31.445} = 1.11$배이니 신뢰구간을 $11\%$ 넓게 잡는 셈이고, 방향이 보수적이라는 점은 다행이다.
 
-    유효표본크기로 옮겨 적으면 체감이 분명하다. $n_{\text{eff}} = n/R_n$이므로 $\rho = 0.95$에서 $100/31.445 = 3.2$다. **100개를 모았지만 독립인 관측값 3개와 같은 정보밖에 없다.** 반대로 $\rho = -0.5$에서는 $100/0.3378 = 296$으로 오히려 세 배쯤 이득을 본다. 음의 자기상관은 이웃한 값이 서로를 되돌려 놓아 평균을 **안정시킨다.**
+    유효 표본크기로 옮겨 적으면 체감이 분명하다. $n_{\text{eff}} = n/R_n$이므로 $\rho = 0.95$에서 $100/31.445 = 3.2$다. **100개를 모았지만 독립인 관측값 3개와 같은 정보밖에 없다.** 반대로 $\rho = -0.5$에서는 $100/0.3378 = 296$으로 오히려 세 배쯤 이득을 본다. 음의 자기상관은 이웃한 값이 서로를 되돌려 놓아 평균을 **안정시킨다.**
 
 !!! danger "금융 시계열"
     금융 수익률은 변동성에 양의 자기상관을 보이는 경우가 많고(변동성 군집), 수익률 자체에도 약한 자기상관이 있을 때가 있다. 위 보기에서 $\operatorname{Var}(\bar X)$ 를 키운 것은 뒤의 것, 곧 **수익률 자체의** 양의 자기상관이다. 이것을 무시하면 표본평균의 불확실성을 낮춰 잡게 되어 신뢰구간이 너무 좁아지고 가설검정이 너무 관대해진다.
@@ -763,7 +765,7 @@ $$\bar{X} \pm t_{1-\alpha/2,\,n-1} \frac{S}{\sqrt{n}} \quad (\sigma \text{를 �
 - **일치성**은 표본평균이 결국 $\mu$에 가까워짐을 보장하지만 수렴 속도 $1/\sqrt{n}$은 느리다.
 - **중심극한정리**는 표집분포의 모양(근사적으로 정규)을 주어, 모집단이 정규가 아니어도 추론을 가능하게 한다.
 - 코시분포(연습문제 20)는 **큰수의 법칙과 중심극한정리에 유한한 적률이 필요하다**는 것을 극명하게 상기시킨다. 평균이 유한하지 않으면 표본평균은 쓸모가 없다.
-- **자기상관**은 실제 자료에서 흔하며 유효표본크기를 크게 부풀리거나 줄일 수 있다.
+- **자기상관**은 실제 자료에서 흔하며 유효 표본크기를 크게 부풀리거나 줄일 수 있다.
 - 금융에서는 기대수익률의 **신호 대 잡음 비**가 워낙 나빠서 실력과 운을 구분하려면 수십 년치 자료가 필요하다.
 
 ---
@@ -785,16 +787,16 @@ $X_1, \ldots, X_n$이 $\mathbb{E}[X_i] = \mu$를 만족한다. $\bar X$가 불�
 <div class="drillbox" markdown>
 
 **연습문제 2.** <span class="diff med" title="중간"></span>
-상관된 자료: $X_i$가 공통 평균 $\mu$, 분산 $\sigma^2$, 쌍별 상관계수 $\rho$를 갖는다. (a) $\mathrm{Var}(\bar X)$를 유도하라. (b) $\bar X$는 일치하는가? (c) 헤지펀드 20개로 이루어진 펀드, 변동성 15%, $\rho = 0.4$일 때 표준오차를 구하라.
+상관된 자료: $X_i$가 공통 평균 $\mu$, 분산 $\sigma^2$, 쌍별 상관계수 $\rho$를 갖는다. (a) $\operatorname{Var}(\bar X)$를 유도하라. (b) $\bar X$는 일치하는가? (c) 헤지펀드 20개로 이루어진 펀드, 변동성 15%, $\rho = 0.4$일 때 표준오차를 구하라.
 
 </div>
 
 ??? success "풀이"
-    (a) $\mathrm{Var}(\bar X) = (1/n^2)[n\sigma^2 + n(n-1)\rho\sigma^2] = \sigma^2[1 + (n-1)\rho]/n$.
+    (a) $\operatorname{Var}(\bar X) = (1/n^2)[n\sigma^2 + n(n-1)\rho\sigma^2] = \sigma^2[1 + (n-1)\rho]/n$.
 
-    (b) $n \to \infty$일 때 $\mathrm{Var}(\bar X) \to \rho\sigma^2$(양의 극한). $\rho = 0$이 아닌 한 $\bar X$는 **일치하지 않는다**. 양의 상관은 줄일 수 없는 분산의 바닥을 만든다.
+    (b) $n \to \infty$일 때 $\operatorname{Var}(\bar X) \to \rho\sigma^2$(양의 극한). $\rho = 0$이 아닌 한 $\bar X$는 **일치하지 않는다**. 양의 상관은 줄일 수 없는 분산의 바닥을 만든다.
 
-    (c) $\mathrm{Var}(\bar X) = 0.15^2 \cdot 8.6/20 = 0.00968$. $\mathrm{SE} \approx 0.098$ (9.8%). 유효 독립 표본크기가 $20/8.6 \approx 2.3$ 이다. 상관이 높아 펀드 20개에서 얻는 이득이 거의 없다.
+    (c) $\operatorname{Var}(\bar X) = 0.15^2 \cdot 8.6/20 = 0.00968$. $\mathrm{SE} \approx 0.098$ (9.8%). 유효 독립 표본크기가 $20/8.6 \approx 2.3$ 이다. 상관이 높아 펀드 20개에서 얻는 이득이 거의 없다.
 
 <div class="drillbox" markdown>
 
@@ -806,11 +808,11 @@ $X_1, \ldots, X_n$이 $\mathbb{E}[X_i] = \mu$를 만족한다. $\bar X$가 불�
 ??? success "풀이"
     **일치성:** $n \to \infty$일 때 어떤 수렴 방식으로 $\hat\theta_n \to \theta$.
 
-    **약일치성**(확률수렴): $\bar X \xrightarrow{P} \mu$. **WLLN**에서 따라 나온다: 평균이 유한한 i.i.d. 자료에서 $P(|\bar X - \mu| > \varepsilon) \to 0$.
+    **약일치성**(확률수렴): $\bar X \xrightarrow{p} \mu$. **WLLN**에서 따라 나온다: 평균이 유한한 i.i.d. 자료에서 $P(|\bar X - \mu| > \varepsilon) \to 0$.
 
     **강한 일치성**(거의 확실하게): 확률 1로 $\bar X \to \mu$. **SLLN**에서 따라 나온다.
 
-    증명 개요(체비쇼프 부등식을 통한 WLLN): 분산 $\sigma^2$이 유한하면 $P(|\bar X - \mu| > \varepsilon) \le \mathrm{Var}(\bar X)/\varepsilon^2 = \sigma^2/(n\varepsilon^2) \to 0$.
+    증명 개요(체비쇼프 부등식을 통한 WLLN): 분산 $\sigma^2$이 유한하면 $P(|\bar X - \mu| > \varepsilon) \le \operatorname{Var}(\bar X)/\varepsilon^2 = \sigma^2/(n\varepsilon^2) \to 0$.
 
 <div class="drillbox" markdown>
 
@@ -822,7 +824,7 @@ $X_1, \ldots, X_n$이 $\mathbb{E}[X_i] = \mu$를 만족한다. $\bar X$가 불�
 ??? success "풀이"
     정규분포처럼 대칭인 분포에서는 모평균 = 모중앙값이고 둘 다 $\mu$이다. 표본중앙값은 (표집분포의 대칭성에 의해) $\mu$에 대해 불편이다.
 
-    표본중앙값의 점근분산은 $\pi\sigma^2/(2n)$이고 평균은 $\sigma^2/n$이다. 비는 $\pi/2 \approx 1.57$이다.
+    밀도 $f$ 가 중앙값 $m$ 에서 연속이고 $f(m) > 0$ 이면 표본중앙값의 점근분산은 $1/\{4n f(m)^2\}$ 이다. 정규분포에서는 $f(\mu) = 1/(\sigma\sqrt{2\pi})$ 이므로 이것이 $2\pi\sigma^2/(4n) = \pi\sigma^2/(2n)$ 이고, 표본평균의 분산은 $\sigma^2/n$이다. 비는 $\pi/2 \approx 1.57$이다.
 
     [MSE](../../glossary.md#mse)(중앙값) $>$ MSE(평균), 인자는 $\pi/2$ — 로버스트성의 대가이다.
 
@@ -831,37 +833,39 @@ $X_1, \ldots, X_n$이 $\mathbb{E}[X_i] = \mu$를 만족한다. $\bar X$가 불�
 <div class="drillbox" markdown>
 
 **연습문제 5.** <span class="diff med" title="중간"></span>
-**유한모집단 표본추출의 효과.** 크기 $N$, 평균 $\mu$인 유한모집단에서 비복원으로 $X_i$를 뽑는다. $\mathrm{Var}(\bar X)$를 유도하라.
+**유한모집단 표본추출의 효과.** 크기 $N$, 평균 $\mu$인 유한모집단에서 비복원으로 $X_i$를 뽑는다. $\operatorname{Var}(\bar X)$를 유도하라.
 
 </div>
 
 ??? success "풀이"
-    $\mathrm{Var}(\bar X) = (\sigma^2/n) \cdot (N - n)/(N - 1)$.
+    $\operatorname{Var}(\bar X) = (\sigma^2/n) \cdot (N - n)/(N - 1)$.
 
-    유도: 서로 다른 두 추출의 공분산은 $-\sigma^2/(N-1)$이다(비복원 추출). 모든 쌍과 개별 분산을 더하고 $n^2$으로 나눈다.
+    여기서 $\sigma^2 = \frac1N\sum_{k=1}^N (x_k - \mu)^2$ 은 $N$ 으로 나눈 모집단분산이다.
+
+    유도: 서로 다른 두 추출의 공분산을 $c$ 라 하자. 대칭성으로 모든 쌍에서 같다. $N$ 개를 모두 뽑으면 합이 상수이므로 $0 = \operatorname{Var}\left(\sum_{k=1}^N X_k\right) = N\sigma^2 + N(N-1)c$ 이고, $c = -\sigma^2/(N-1)$ 이다. 그러면 $\operatorname{Var}(\bar X) = \frac{1}{n^2}\{n\sigma^2 + n(n-1)c\} = \frac{\sigma^2}{n}\left(1 - \frac{n-1}{N-1}\right)$ 이 위 식이다.
 
     인자 $(N-n)/(N-1)$이 **유한모집단 수정([FPC](../../glossary.md#fpc))**이다.
 
-    - $n = N$ (전수조사): FPC = 0, $\mathrm{Var}(\bar X) = 0$. 모두를 측정했다.
-    - $n \ll N$: FPC $\approx 1$, $\mathrm{Var}(\bar X) \approx \sigma^2/n$. 표준 공식.
+    - $n = N$ (전수조사): FPC = 0, $\operatorname{Var}(\bar X) = 0$. 모두를 측정했다.
+    - $n \ll N$: FPC $\approx 1$, $\operatorname{Var}(\bar X) \approx \sigma^2/n$. 표준 공식.
 
     $n/N < 5\%$이면 흔히 무시한다. 감사, 재검표, 소규모 모집단 조사에서는 중요하다.
 
 <div class="drillbox" markdown>
 
 **연습문제 6.** <span class="diff med" title="중간"></span>
-**적률법 추정량의 편향.** $[1, \infty)$ 위의 Pareto$(\alpha)$에서 $\mathbb{E}[X] = \alpha/(\alpha - 1)$이다. 적률법: $\hat\alpha = \bar X/(\bar X - 1)$. 불편인가? 일치하는가?
+**적률법 추정량의 편향.** $[1, \infty)$ 위의 Pareto$(\alpha)$($\alpha > 1$)에서 $\mathbb{E}[X] = \alpha/(\alpha - 1)$이다. 적률법: $\hat\alpha = \bar X/(\bar X - 1)$. 불편인가? 일치하는가?
 
 </div>
 
 ??? success "풀이"
-    **일치성:** 큰수의 법칙에 의해 $\bar X \to \mu = \alpha/(\alpha - 1)$. 따라서 $\hat\alpha \to \mu/(\mu - 1) = \alpha$. 일치한다.
+    **일치성:** 큰수의 법칙에 의해 $\bar X \to \mu = \alpha/(\alpha - 1)$. $g(x) = x/(x-1)$ 이 $\mu > 1$ 에서 연속이므로 연속사상정리에 의해 $\hat\alpha = g(\bar X) \to g(\mu) = \alpha$. 일치한다.
 
     **불편성:** $\mathbb{E}[\hat\alpha] = \mathbb{E}[\bar X/(\bar X - 1)]$. ($g(x) = x/(x-1)$이 $x > 1$에서 볼록이므로) 옌센 부등식에 의해 $\mathbb{E}[g(\bar X)] > g(\mathbb{E}[\bar X]) = \alpha$이다. 따라서 **적률법 추정량은 위쪽으로 편향**되어 있다.
 
     큰 $n$에서는 $\bar X \to \mu$이고 옌센 간격 $\to 0$이므로 편향 $\to 0$이다. 점근적으로는 불편이지만 유한표본에서는 편향되어 있다.
 
-    대부분의 적률법 추정량이 이 양상을 보인다: (큰수의 법칙에 의해) 일치하지만 유한표본에서는 편향된다. 편향은 $O(1/n)$으로, 표준편차의 $O(1/\sqrt n)$보다 빨리 사라진다.
+    대부분의 적률법 추정량이 이 양상을 보인다: (큰수의 법칙에 의해) 일치하지만 유한표본에서는 편향된다. 분산이 유한하면(여기서는 $\alpha > 2$) 델타 방법의 2차 전개로 편향이 $\tfrac12 g''(\mu)\,\sigma^2/n = O(1/n)$ 이 되어, 표준편차의 $O(1/\sqrt n)$보다 빨리 사라진다.
 
 <div class="drillbox" markdown>
 
@@ -884,6 +888,8 @@ $X_1, \ldots, X_n$이 $\mathbb{E}[X_i] = \mu$를 만족한다. $\bar X$가 불�
     $$
     E[\widehat{\text{SR}}_{\max}] \approx \frac{\sqrt{2\ln K}}{\sqrt T}
     $$
+
+    이다.
 
     **수치.** $K=100$개 전략을 $T=10$년 자료로 시험했다면
 
@@ -1076,9 +1082,9 @@ $X_1, \ldots, X_n$이 $\mathbb{E}[X_i] = \mu$를 만족한다. $\bar X$가 불�
 </div>
 
 ??? success "풀이"
-    **WLLN:** $E[X_i] = \mu$이고 $\text{Var}(X_i) = \sigma^2 < \infty$인 i.i.d. $X_1, X_2, \ldots$에 대해 이렇게 된다.
+    **WLLN:** $E[X_i] = \mu$이고 $\operatorname{Var}(X_i) = \sigma^2 < \infty$인 i.i.d. $X_1, X_2, \ldots$에 대해 이렇게 된다.
 
-    $$\bar{X}_n \xrightarrow{P} \mu \quad \text{(확률수렴)}$$
+    $$\bar{X}_n \xrightarrow{p} \mu \quad \text{(확률수렴)}$$
 
     즉 모든 $\epsilon > 0$에 대해 $n \to \infty$일 때 $P(|\bar{X}_n - \mu| > \epsilon) \to 0$이다.
 
@@ -1101,19 +1107,19 @@ $|\rho| < 1$이고 $\epsilon_t \sim N(0, \sigma_\epsilon^2)$인 AR(1) 과정 $X_
 </div>
 
 ??? success "풀이"
-    정상 분산은 $\gamma_0 = \text{Var}(X_t) = \sigma_\epsilon^2/(1-\rho^2)$이다. 시차 $h$에서의 자기공분산은 $\gamma_h = \gamma_0 \rho^{|h|}$이다.
+    정상 분산은 $\gamma_0 = \operatorname{Var}(X_t) = \sigma_\epsilon^2/(1-\rho^2)$이다. 시차 $h$에서의 자기공분산은 $\gamma_h = \gamma_0 \rho^{|h|}$이다.
 
-    $$\text{Var}(\bar{X}_n) = \frac{1}{n^2}\sum_{i=1}^n\sum_{j=1}^n \text{Cov}(X_i, X_j) = \frac{1}{n^2}\sum_{i=1}^n\sum_{j=1}^n \gamma_0 \rho^{|i-j|}$$
+    $$\operatorname{Var}(\bar{X}_n) = \frac{1}{n^2}\sum_{i=1}^n\sum_{j=1}^n \operatorname{Cov}(X_i, X_j) = \frac{1}{n^2}\sum_{i=1}^n\sum_{j=1}^n \gamma_0 \rho^{|i-j|}$$
 
     $$= \frac{\gamma_0}{n^2}\left(n + 2\sum_{h=1}^{n-1}(n-h)\rho^h\right)$$
 
     큰 $n$에서 $\sum_{h=1}^{n-1}(n-h)\rho^h \approx n\sum_{h=1}^{\infty}\rho^h = \frac{n\rho}{1-\rho}$이다. 따라서 이렇게 된다.
 
-    $$\text{Var}(\bar{X}_n) \approx \frac{\gamma_0}{n}\left(1 + \frac{2\rho}{1-\rho}\right) = \frac{\gamma_0}{n}\cdot\frac{1+\rho}{1-\rho}$$
+    $$\operatorname{Var}(\bar{X}_n) \approx \frac{\gamma_0}{n}\left(1 + \frac{2\rho}{1-\rho}\right) = \frac{\gamma_0}{n}\cdot\frac{1+\rho}{1-\rho}$$
 
-    $\gamma_0 = \sigma^2$이므로 $\text{Var}(\bar{X}_n) \approx \frac{\sigma^2}{n}\cdot\frac{1+\rho}{1-\rho}$를 얻는다.
+    $\gamma_0 = \sigma^2$이므로 $\operatorname{Var}(\bar{X}_n) \approx \frac{\sigma^2}{n}\cdot\frac{1+\rho}{1-\rho}$를 얻는다.
 
-    $\rho = 0.8$이면 팽창인자가 $1.8/0.2 = 9$이므로 유효표본크기는 $n/9$에 불과하다.
+    $\rho = 0.8$이면 팽창인자가 $1.8/0.2 = 9$이므로 유효 표본크기는 $n/9$에 불과하다.
 
 ---
 
@@ -1126,7 +1132,7 @@ $|\rho| < 1$이고 $\epsilon_t \sim N(0, \sigma_\epsilon^2)$인 AR(1) 과정 $X_
 </div>
 
 ??? success "풀이"
-    중심극한정리는 $\text{Var}(X) < \infty$를 요구한다. 코시분포는 분산이 유한하지 않으므로(사실 평균도 유한하지 않다) 중심극한정리가 적용되지 않는다.
+    중심극한정리는 $\operatorname{Var}(X) < \infty$를 요구한다. 코시분포는 분산이 유한하지 않으므로(사실 평균도 유한하지 않다) 중심극한정리가 적용되지 않는다.
 
     그러나 다른 극한정리는 적용된다. (안정분포에 대한) **일반화 중심극한정리**에 의해, i.i.d. 코시 변수의 정규화된 부분합은 코시분포로 수렴한다. 사실 이 결과는 정확하다: 모든 유한한 $n$에서 $\bar{X}_n$이 관측값 하나와 같은 코시분포를 갖는다.
 
@@ -1143,7 +1149,7 @@ $|\rho| < 1$이고 $\epsilon_t \sim N(0, \sigma_\epsilon^2)$인 AR(1) 과정 $X_
 </div>
 
 ??? success "풀이"
-    **정리.** $E|X-\mu|^3 = \rho < \infty$이면 모든 $x$에서
+    **정리.** $X_1, \ldots, X_n$ 이 i.i.d. 이고 $\sigma^2 > 0$, $E|X-\mu|^3 = \rho < \infty$이면 모든 $x$에서
 
     $$
     \left|P\!\left(\frac{\bar X_n-\mu}{\sigma/\sqrt n}\le x\right)-\Phi(x)\right| \le \frac{C\rho}{\sigma^3\sqrt n}

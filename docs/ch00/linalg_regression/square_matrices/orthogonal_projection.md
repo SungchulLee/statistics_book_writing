@@ -2,7 +2,7 @@
 
 ## 개요
 
-세 번 잰 값 $(1,\, 3,\, 4)$ 를 두 설명벡터 $(1,\, 1,\, 1)$ 과 $(0,\, 1,\, 2)$ 의 섞음으로 설명하려 하면, 잰 값이 두 벡터가 만드는 평면 위에 있지 않아 정확히 맞힐 수 없다. 할 수 있는 최선은 그 평면에서 가장 가까운 점을 고르는 것이고, 그 점은 **수선의 발**이므로 남는 벡터가 두 설명벡터에 모두 수직이어야 한다. 그 수직조건 두 개가 그대로 최소제곱법(least squares)의 정규방정식(normal equations)이고, 거기에 **미분은 한 번도 나오지 않는다.**
+세 번 잰 값 $(1,\, 3,\, 4)$ 를 두 설명벡터 $(1,\, 1,\, 1)$ 과 $(0,\, 1,\, 2)$ 의 선형결합으로 설명하려 하면, 잰 값이 두 벡터가 만드는 평면 위에 있지 않아 정확히 맞힐 수 없다. 할 수 있는 최선은 그 평면에서 가장 가까운 점을 고르는 것이고, 그 점은 **수선의 발**이므로 남는 벡터가 두 설명벡터에 모두 수직이어야 한다. 그 수직조건 두 개가 그대로 최소제곱법(least squares)의 정규방정식(normal equations)이고, 거기에 **미분은 한 번도 나오지 않는다.**
 
 직교사영행렬은 모든 벡터를 어떤 부분공간 안에서 가장 가까운 점으로 보내며, 여기서 "가깝다"는 유클리드 거리로 잰다. 이것이 통상 최소제곱의 기하학적 내용이다. 적합값 벡터 $\hat{\mathbf{y}}$는 반응벡터 $\mathbf{y}$를 설계행렬 $\mathbf{X}$의 열공간 위로 직교사영한 것이고, 잔차벡터 $\mathbf{e} = \mathbf{y} - \hat{\mathbf{y}}$는 그 열공간에 수직이다. 직교사영은 멱등이면서 대칭인 것으로 특징지어지며, 그 명시적 공식 $\mathbf{H} = \mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top$이 회귀의 모자 행렬이다. 이 공식은 $\mathbf{X}$의 **열이 선형독립일 때**에만 뜻을 갖는다. 그때에만 $\mathbf{X}^\top\mathbf{X}$가 가역이기 때문이다. 그래서 정리 2 는 이 조건을 가정으로 둔다.
 
@@ -10,7 +10,7 @@
 
 ### 정의 1. 직교사영행렬 { .dfn }
 
-정사각행렬 $\mathbf{P} \in \mathbb{R}^{n \times n}$이 멱등이면서 대칭이면 **직교사영행렬**이라 한다.
+정사각행렬 $\mathbf{P} \in \mathbb{R}^{n \times n}$이 멱등이면서 대칭이면 **직교사영행렬**(orthogonal projection matrix)이라 한다.
 
 $$
 \mathbf{P}^2 = \mathbf{P} \quad \text{그리고} \quad \mathbf{P}^\top = \mathbf{P}
@@ -68,7 +68,7 @@ $$
 
 이제 평면 안에서 다른 점 $\mathbf{v}$를 골라 보자. 그림에서 $\mathbf{v}$까지 그은 회색 점선의 길이는 $3.084$로 $2.500$보다 길다. 그럴 수밖에 없다. $\mathbf{y} - \mathbf{v}$를 평면에 수직인 $\mathbf{e}$와 평면 안에 놓인 $\hat{\mathbf{y}} - \mathbf{v}$로 쪼개면 다시 직각삼각형이 되어 $\lVert\mathbf{y}-\mathbf{v}\rVert^2 = \lVert\mathbf{e}\rVert^2 + \lVert\hat{\mathbf{y}}-\mathbf{v}\rVert^2$이고, 오른쪽 둘째 항은 결코 음수가 될 수 없다. 위 증명이 한 일이 바로 이것이다.
 
-오른쪽 그림은 그 식을 $\mathbf{v}$의 위치에 대한 함수로 그린 것이다. 부분공간 안에서 $\hat{\mathbf{y}}$로부터 멀어진 거리를 가로축에 놓으면 거리의 제곱은 꼭짓점이 $\mathbf{v} = \hat{\mathbf{y}}$인 포물선이 되고, 바닥 높이가 $\lVert\mathbf{e}\rVert^2 = 6.25$다. 잔차제곱합은 아무리 잘 해도 이 아래로 내려가지 않으며, 그 바닥에 닿는 점은 단 하나다. 최소제곱해가 존재하고 유일하다는 말의 기하가 이 포물선이다.
+오른쪽 그림은 그 식을 $\mathbf{v}$의 위치에 대한 함수로 그린 것이다. 부분공간 안에서 $\hat{\mathbf{y}}$로부터 멀어진 거리를 가로축에 놓으면 거리의 제곱은 꼭짓점이 $\mathbf{v} = \hat{\mathbf{y}}$인 포물선이 되고, 바닥 높이가 $\lVert\mathbf{e}\rVert^2 = 6.25$다. 잔차제곱합은 아무리 잘 해도 이 아래로 내려가지 않으며, 그 바닥에 닿는 점은 단 하나다. 적합값 $\hat{\mathbf{y}}$ 이 존재하고 유일하다는 말의 기하가 이 포물선이다(계수 $\hat{\boldsymbol\beta}$ 까지 유일하려면 $\mathbf{X}$ 의 열이 선형독립이어야 한다 — 정리 2 의 가정).
 
 ---
 
@@ -168,7 +168,7 @@ s, t      = 1.1667 1.5
 
 ### 고윳값
 
-직교사영의 고윳값은 (멱등성에서 물려받아) 0과 1뿐이며,
+직교사영의 고윳값은 (멱등성에서 물려받아) 0과 1뿐이다. $\mathbf{P}_{\mathbf{X}}$ 는 대칭이라 직교대각화되므로 계수는 1 인 고윳값의 개수이고, 대각합도 고윳값의 합이니 같은 개수다. 치역이 $\operatorname{col}(\mathbf{X})$ 이고 그 차원이 $p$ 이므로
 
 $$
 \operatorname{tr}(\mathbf{P}_{\mathbf{X}}) = \operatorname{rank}(\mathbf{P}_{\mathbf{X}}) = p
@@ -192,7 +192,7 @@ $$
 \mathbf{P}_{\mathbf{X}}\mathbf{M} = \mathbf{M}\mathbf{P}_{\mathbf{X}} = \mathbf{0}
 $$
 
-이다.
+이다. 대수로는 한 줄이다: $\mathbf{P}_{\mathbf{X}}\mathbf{M} = \mathbf{P}_{\mathbf{X}} - \mathbf{P}_{\mathbf{X}}^2 = \mathbf{0}$이고, 전치하면 $\mathbf{M}\mathbf{P}_{\mathbf{X}} = \mathbf{0}$이다.
 
 ### 열공간의 특성화
 
@@ -415,7 +415,7 @@ $\hat{\mathbf{y}} = \mathbf{H}\mathbf{y}$, $\mathbf{e} = (\mathbf{I} - \mathbf{H
 <div class="drillbox" markdown>
 
 **연습문제 5.** <span class="diff med" title="중간"></span>
-모자 행렬의 대각 성분 $h_{ii}$를 **지렛대**라 한다. $0 \le h_{ii} \le 1$이고 $\sum_i h_{ii} = p$임을 보여라. $h_{ii} = 1$이면 무엇을 뜻하는가?
+모자 행렬의 대각 성분 $h_{ii}$를 **지렛값**(leverage)이라 한다. $0 \le h_{ii} \le 1$이고 $\sum_i h_{ii} = p$임을 보여라. $h_{ii} = 1$이면 무엇을 뜻하는가?
 
 </div>
 
@@ -452,7 +452,7 @@ $\hat{\mathbf{y}} = \mathbf{H}\mathbf{y}$, $\mathbf{e} = (\mathbf{I} - \mathbf{H
     평균 = 0.0750  (= p/n = 0.0750)
     ```
 
-    지렛대의 평균이 $p/n$이므로 **$2p/n$을 넘는 점을 주의해서 보라**는 실무 규칙이 여기서 나온다. [2.3절 이상치와 지렛대점](../../../ch02/shape/outliers.md)의 논의와 이어진다.
+    지렛값의 평균이 $p/n$이므로 **$2p/n$을 넘는 점을 주의해서 보라**는 실무 규칙이 여기서 나온다. [2.3절 이상치와 지렛대점](../../../ch02/shape/outliers.md)의 논의와 이어진다.
 
 ---
 
@@ -464,7 +464,7 @@ $\mathbf{M}_1 = \mathbf{I} - \mathbf{H}_1$을 $\mathbf{X}_1$에 대한 잔차생
 </div>
 
 ??? success "풀이"
-    이것이 **Frisch–Waugh–Lovell 정리**다. 다중회귀(multiple regression)의 한 계수는 "다른 변수들의 영향을 걷어낸 뒤"의 단순회귀 계수와 같다. 아래 코드에서는 $\mathbf{X}_1$을 절편과 `x2` 두 열로 잡았으므로, 문제의 $\mathbf{x}_2$ 자리에 들어가는 변수가 `x3`이다.
+    이것이 **프리시–워–러벨(Frisch–Waugh–Lovell, FWL) 정리**다. 다중회귀(multiple regression)의 한 계수는 "다른 변수들의 영향을 걷어낸 뒤"의 단순회귀 계수와 같다. 아래 코드에서는 $\mathbf{X}_1$을 절편과 `x2` 두 열로 잡았으므로, 문제의 $\mathbf{x}_2$ 자리에 들어가는 변수가 `x3`이다.
 
     ```python
     import numpy as np
@@ -615,7 +615,7 @@ $\operatorname{col}(\mathbf{X}_1) \subseteq \operatorname{col}(\mathbf{X}_2)$이
     (\mathbf{H}_2 - \mathbf{H}_1)^2 = \mathbf{H}_2 - \mathbf{H}_2\mathbf{H}_1 - \mathbf{H}_1\mathbf{H}_2 + \mathbf{H}_1 = \mathbf{H}_2 - \mathbf{H}_1
     $$
 
-    게다가 $(\mathbf{H}_2 - \mathbf{H}_1)(\mathbf{I} - \mathbf{H}_2) = \mathbf{O}$이므로 두 사영이 직교한다. 그래서 큰 모형과 작은 모형의 제곱합(sum of squares) 차이 $\lVert(\mathbf{H}_2 - \mathbf{H}_1)\mathbf{y}\rVert^2$과 잔차제곱합 $\lVert(\mathbf{I}-\mathbf{H}_2)\mathbf{y}\rVert^2$을 (정규성(normality) 아래에서) $\sigma^2$로 나누면 서로 독립이고, 뒤의 것은 언제나, 앞의 것은 작은 모형이 참일 때 카이제곱을 따른다. 그래서 그 귀무가설(null hypothesis) 아래에서 각각을 자유도로 나눈 비가 $F$ 분포를 따른다. **내포모형 F 검정의 기하가 바로 이것이다.**
+    게다가 $(\mathbf{H}_2 - \mathbf{H}_1)(\mathbf{I} - \mathbf{H}_2) = \mathbf{O}$이므로 두 사영이 직교한다. 그래서 큰 모형과 작은 모형의 제곱합(sum of squares) 차이 $\lVert(\mathbf{H}_2 - \mathbf{H}_1)\mathbf{y}\rVert^2$과 잔차제곱합 $\lVert(\mathbf{I}-\mathbf{H}_2)\mathbf{y}\rVert^2$을 (정규성(normality) 아래에서) $\sigma^2$로 나누면 서로 독립이고, 뒤의 것은 언제나 $\chi^2_{n-p_2}$, 앞의 것은 작은 모형이 참일 때 $\chi^2_{p_2-p_1}$을 따른다($p_i = \operatorname{rank}(\mathbf{H}_i)$이고, 자유도는 두 사영의 대각합 $\operatorname{tr}(\mathbf{H}_2-\mathbf{H}_1) = p_2 - p_1$, $\operatorname{tr}(\mathbf{I}-\mathbf{H}_2) = n - p_2$다). 그래서 그 귀무가설(null hypothesis) 아래에서 각각을 자유도로 나눈 비가 $F_{p_2-p_1,\,n-p_2}$ 분포를 따른다. **내포모형 F 검정의 기하가 바로 이것이다.**
 
 ---
 

@@ -168,10 +168,10 @@ $$
     s^2 = \frac{\text{SSE}}{n - p}
     $$
 
-    이다. **왜 분모가 $n-p$인지**는 카이제곱을 거치지 않고도 보인다. $\mathbb{E}[\mathbf{z}^\top\mathbf{M}\mathbf{z}] = \operatorname{tr}(\mathbf{M})$이므로
+    이다. **왜 분모가 $n-p$인지**는 카이제곱을 거치지 않고도 보인다. $E[\mathbf{z}^\top\mathbf{M}\mathbf{z}] = \operatorname{tr}(\mathbf{M})$이므로
 
     $$
-    \mathbb{E}[\text{SSE}] = \sigma^2\operatorname{tr}(\mathbf{M}) = \sigma^2(n - p)
+    E[\text{SSE}] = \sigma^2\operatorname{tr}(\mathbf{M}) = \sigma^2(n - p)
     $$
 
     이고, 나누는 수는 잔차의 개수 $n$이 아니라 **잔차가 놓인 부분공간의 차원** $n-p$다. 잔차 $\mathbf{e} = \mathbf{M}\mathbf{y}$가 $\mathbf{X}$의 $p$개 열에 모두 직교하도록 묶여 있어 자유롭게 움직일 수 있는 방향이 $n-p$개뿐이기 때문이다. [5.1절](../../../ch05/foundations/statistics_as_rv.md)의 $E[S^2] = \sigma^2$이 $\mathbf{X} = \mathbf{1}$, $p = 1$인 경우이고, 그때 $n - p = n - 1$로 정확히 일치한다.
@@ -242,7 +242,7 @@ $$
 
 ## 9. 여러 계수를 검정하는 F 통계량
 
-계수의 부분집합이 동시에 0인지 검정하려면, 계수 $q$인 $q \times p$ 행렬 $\mathbf{C}$에 대해 $H_0: \mathbf{C}\boldsymbol{\beta} = \mathbf{0}$을 검정하는 것을 생각한다.
+계수의 부분집합이 동시에 0인지 검정하려면, 계수(rank)가 $q$인 $q \times p$ 행렬 $\mathbf{C}$에 대해 $H_0: \mathbf{C}\boldsymbol{\beta} = \mathbf{0}$을 검정하는 것을 생각한다.
 
 <div class="thmbox" markdown>
 
@@ -284,7 +284,7 @@ $$
 F = \frac{\text{SSR}/(p - 1)}{\text{SSE}/(n - p)} = \frac{\text{MSR}}{\text{MSE}}
 $$
 
-여기서 $\text{SSR} = \hat{\mathbf{y}}^\top\hat{\mathbf{y}} - n\bar{Y}^2$이 회귀제곱합이다. $H_0$ 아래에서 $F \sim F_{p-1,\,n-p}$이다.
+여기서 $\text{SSR} = \hat{\mathbf{y}}^\top\hat{\mathbf{y}} - n\bar{Y}^2$이 회귀제곱합(regression sum of squares, SSR)이고, MSR과 MSE는 두 제곱합을 각자의 자유도로 나눈 평균제곱이다. $H_0$ 아래에서 $F \sim F_{p-1,\,n-p}$이다.
 
 사영의 언어로는 $\text{SSR} = \lVert(\mathbf{H} - \tfrac{1}{n}\mathbf{J})\mathbf{y}\rVert^2$이다. 절편만 있는 모형의 사영 $\tfrac{1}{n}\mathbf{J}$를 $\mathbf{H}$에서 걷어낸 것이 계수 $p-1$인 직교사영이기 때문에 자유도가 $p$가 아니라 $p-1$이다.
 
@@ -320,7 +320,7 @@ $$
 
     이다. $\mathbf{D}\mathbf{D}^\top \succeq 0$이므로 양반정치 순서에서 $\operatorname{Var}(\tilde{\boldsymbol{\beta}}) \succeq \operatorname{Var}(\hat{\boldsymbol{\beta}})$이고, 등호는 $\mathbf{D} = \mathbf{O}$, 곧 $\tilde{\boldsymbol{\beta}} = \hat{\boldsymbol{\beta}}$일 때만 성립한다. 연습문제 9에서 같은 계산을 다시 밟는다. $\square$
 
-    **가정에서 무엇이 빠졌는지 보라.** 정규성은 쓰지 않았고 $E[\boldsymbol{\varepsilon}] = \mathbf{0}$과 $\operatorname{Var}(\boldsymbol{\varepsilon}) = \sigma^2\mathbf{I}$만 썼다. 반면 등분산 $\sigma^2\mathbf{I}$는 반드시 쓴다. 이것이 깨지면 최소제곱은 여전히 불편이지만 더 이상 최량이 아니다(연습문제 10).
+    **가정에서 무엇이 빠졌는지 보라.** 정규성은 쓰지 않았고 $E[\boldsymbol{\varepsilon}] = \mathbf{0}$과 $\operatorname{Var}(\boldsymbol{\varepsilon}) = \sigma^2\mathbf{I}$만 썼다. 반면 $\operatorname{Var}(\boldsymbol{\varepsilon}) = \sigma^2\mathbf{I}$, 곧 오차가 등분산이면서 서로 무상관이라는 가정은 반드시 쓴다. 이것이 깨지면 최소제곱은 여전히 불편이지만 더 이상 최량이 아니다(연습문제 10).
 
 ---
 
@@ -352,8 +352,8 @@ $p \le n$ 이어야 한다. 자유도 $n - p$ 도 같은 울타리 안에 있다
 $2019$ 년 벨킨·수·마·만달이 그 역설을 한 곡선으로 정리했다. 글의 초록에 이렇게 적혀
 있다.
 
-> **「이 '이중 강하' 곡선은 **보간의 지점을 넘어 모형 용량을 키우는 것이 성능을
-> 향상시킨다**는 것을 보임으로써 교과서의 U 자 편향–분산 곡선을 품는다.」**
+> 「이 '이중 강하' 곡선은 **보간의 지점을 넘어 모형 용량을 키우는 것이 성능을
+> 향상시킨다**는 것을 보임으로써 교과서의 U 자 편향–분산 곡선을 품는다.」
 
 그들은 $p = n$ 인 자리를 **보간 임계점**이라 부르고, 그 왼쪽이 고전적 영역, 오른쪽이
 현대적 영역이라 적는다. 다만 **오른쪽이 늘 이기는 것은 아니다** — 18.1절
@@ -463,7 +463,7 @@ $\mathbf{M} = \mathbf{I} - \mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^
     \text{SSE}_R - \text{SSE}_U = \mathbf{y}^\top(\mathbf{I} - \mathbf{H}_R)\mathbf{y} - \mathbf{y}^\top(\mathbf{I} - \mathbf{H}_U)\mathbf{y} = \mathbf{y}^\top(\mathbf{H}_U - \mathbf{H}_R)\mathbf{y}
     $$
 
-    이므로 분자와 분모가 서로 직교하는 두 사영의 이차형식이고, 크레이그 정리로 독립인 두 카이제곱의 비가 된다. 곧 위 식은 정리 5를 제곱합(sum of squares)의 차이로 다시 쓴 것일 뿐이다.
+    이므로 분자와 분모가 서로 직교하는 두 사영의 이차형식이고, 크레이그 정리([카이제곱분포와 이차형식](./chi_squared_quadratic.md) 쪽 정리 3)로 독립인 두 카이제곱의 비가 된다. 곧 위 식은 정리 5를 제곱합(sum of squares)의 차이로 다시 쓴 것일 뿐이다.
 
 ---
 
@@ -702,7 +702,7 @@ $\hat{\boldsymbol{\beta}} \sim N(\boldsymbol{\beta}, \sigma^2(\mathbf{X}^\top\ma
 
     등호는 $\mathbf{D} = \mathbf{O}$, 곧 $\tilde{\boldsymbol{\beta}} = \hat{\boldsymbol{\beta}}$일 때만 성립한다.
 
-    **가정에 주의하라.** 이 증명은 정규성을 쓰지 않지만 $\operatorname{Var}(\boldsymbol{\varepsilon}) = \sigma^2\mathbf{I}$는 반드시 쓴다. 등분산이 깨지면 최소제곱은 여전히 불편이지만 더 이상 최량이 아니다(연습문제 10).
+    **가정에 주의하라.** 이 증명은 정규성을 쓰지 않지만 $\operatorname{Var}(\boldsymbol{\varepsilon}) = \sigma^2\mathbf{I}$는 반드시 쓴다. 등분산이나 무상관이 깨지면 최소제곱은 여전히 불편이지만 더 이상 최량이 아니다(연습문제 10).
 
 ---
 
@@ -716,7 +716,7 @@ $\operatorname{Var}(\boldsymbol{\varepsilon}) = \sigma^2\mathbf{V}$($\mathbf{V} 
 ??? success "풀이"
     **불편성은 유지된다.** $E[\hat{\boldsymbol{\beta}}] = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{X}\boldsymbol{\beta} = \boldsymbol{\beta}$는 오차의 공분산 구조와 무관하다.
 
-    **효율은 잃는다.** 분산이 $\sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{V}\mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}$이 되어 GLS의 $\sigma^2(\mathbf{X}^\top\mathbf{V}^{-1}\mathbf{X})^{-1}$보다 크다.
+    **효율은 잃는다.** 분산이 $\sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{V}\mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}$이 되어 GLS의 $\sigma^2(\mathbf{X}^\top\mathbf{V}^{-1}\mathbf{X})^{-1}$보다 양반정치 순서에서 작지 않다. 까닭은 가우스–마르코프 정리 하나다. $\mathbf{V}^{-1/2}$를 곱한 모형 $\mathbf{V}^{-1/2}\mathbf{y} = \mathbf{V}^{-1/2}\mathbf{X}\boldsymbol{\beta} + \mathbf{V}^{-1/2}\boldsymbol{\varepsilon}$은 오차 공분산이 $\sigma^2\mathbf{I}$이므로 정리 6의 가정을 만족하고, 그 모형의 최소제곱추정량이 바로 $\hat{\boldsymbol{\beta}}_{\text{GLS}}$다. 보통최소제곱 추정량도 $\mathbf{y}$의 선형불편추정량이므로 정리 6에 의해 분산이 GLS보다 작을 수 없고, 두 추정량이 같은 특수한 경우가 아니면 대개 엄밀히 크다.
 
     ```python
     import numpy as np

@@ -29,7 +29,7 @@ $$\bar{X} = \frac{1}{n}\sum_{i=1}^n X_i$$
 | 기댓값 | $E[\bar X] = \mu$ — 모집단 모양과 $n$ 에 무관하다 | 5.12절 [표본평균의 편향과 일치성](bias_consistency.md) 정리 |
 | 분산 | $\operatorname{Var}(\bar X) = \sigma^2/n$, $\operatorname{SE} = \sigma/\sqrt n$ | 5.4절 [평균의 표집분포](../applications/sample_mean.md) 정리 1 |
 | 평균제곱오차 | 불편이므로 $\operatorname{MSE}(\bar X) = \sigma^2/n$ | 5.11절 [편향–분산 분해와 평균제곱오차](../estimators/bias_variance.md) 보기 1 |
-| 분포 | 정규모집단이면 정확히 $N(\mu, \sigma^2/n)$, 일반 모집단이면 중심극한정리로 근사 | 5.4절의 네 쪽이 모집단마다 따로 본다 |
+| 분포 | 정규모집단이면 정확히 $N(\mu, \sigma^2/n)$, 분산이 유한한 i.i.d. 모집단이면 중심극한정리로 $n \to \infty$ 에서 근사 | 5.4절의 네 쪽이 모집단마다 따로 본다 |
 
 표준오차를 절반으로 줄이려면 표본을 **네 배**로 늘려야 한다는 것이 둘째 줄의 따름이고, 절 $8$ 의 보기 $4$ 가 그 $1/\sqrt n$ 을 $n = 5$ 에서 $5000$ 까지 재어 본다.
 
@@ -37,11 +37,11 @@ $$\bar{X} = \frac{1}{n}\sum_{i=1}^n X_i$$
 
 ## 3. 최적성
 
-표본평균이 **왜** 기본값인지는 두 갈래로 답할 수 있다. 하나는 정보의 한계에 닿는다는 것이고(정규모집단에서 $\bar X$ 는 최소분산불편추정량이며 충분통계량이다 — 7장 [효율성과 크라메르–라오 하한](../../ch07/theory/efficiency_crlb.md)이 다룬다), 다른 하나는 **선형이라는 틀 안에서는 분포를 묻지 않고도** 최선이라는 것이다. 뒤쪽을 여기서 본다.
+표본평균이 **왜** 기본값인지는 두 갈래로 답할 수 있다. 하나는 정보의 한계에 닿는다는 것이고(정규모집단에서 $\bar X$ 는 $\mu$ 의 최소분산불편추정량이고, $\sigma^2$ 를 알 때는 그 자체로 충분통계량이다. $\sigma^2$ 를 모르면 $(\bar X, S^2)$ 가 충분통계량이다 — 7장 [효율성과 크라메르–라오 하한](../../ch07/theory/efficiency_crlb.md)이 다룬다), 다른 하나는 **선형이라는 틀 안에서는 분포를 묻지 않고도** 최선이라는 것이다. 뒤쪽을 여기서 본다.
 
 ### Gauss-Markov 정리
 
-선형회귀(linear regression) 맥락 $Y = X\beta + \epsilon$에서 [OLS](../../glossary.md#ols) 추정량(설계행렬 $X$ 가 $\mathbf{1}$ 한 열뿐인 특수한 경우로 $\bar{X}$를 포함한다)은 **최량선형불편추정량(BLUE)**이다. 오차의 평균이 $0$ 이고 분산이 같으며 서로 무상관이기만 하면, 오차의 분포와 무관하게 모든 선형 불편추정량 중에서 분산이 가장 작다.
+선형회귀(linear regression) 맥락 $Y = X\beta + \epsilon$에서 [OLS](../../glossary.md#ols) 추정량(설계행렬 $X$ 가 $\mathbf{1}$ 한 열뿐인 특수한 경우로 $\bar{X}$를 포함한다)은 **최량선형불편추정량**(best linear unbiased estimator, BLUE)이다. 설계행렬이 완전 열계수이고 오차의 평균이 $0$ 이며 분산이 같고 서로 무상관이기만 하면, 오차의 분포와 무관하게 모든 선형 불편추정량 중에서 분산이 (행렬 순서의 뜻으로) 가장 작다. 일반 꼴의 증명은 [표집분포 (일반 최소제곱)](../../ch00/linalg_regression/linalg_statistics/sampling_dist_general_ols.md) 정리 6 에 있다.
 
 이 정리가 정확히 무엇을 골라내는지 보려면 경쟁자들을 한자리에 놓아 보면 된다. 선형추정량 $\hat{\mu} = \sum_i w_i X_i$ 는 $\sum_i w_i = 1$ 이기만 하면 **모두** 불편이고, 그 분산은 i.i.d. 아래에서
 
@@ -55,7 +55,7 @@ $$\operatorname{Var}(\hat{\mu}) = \sigma^2 \sum_{i=1}^n w_i^2$$
 
 오른쪽은 같은 이야기를 $n = 2$ 로 줄여 본 것이다. $\hat{\mu} = wX_1 + (1-w)X_2$ 의 분산은 $\sigma^2[w^2 + (1-w)^2]$ 으로 $w = 1/2$ 에서 바닥을 친다. 골짜기가 바닥 근처에서 평평하다는 점도 읽어 둘 만하다. $w = 0.8$ 로 꽤 치우쳐도 분산은 $1.36$ 배에 그치지만, $w = 1$ 로 관측값 하나를 완전히 버리면 $2.00$ 배가 된다. **약간의 불균형은 싸고, 관측값을 버리는 것은 비싸다.** 가중평균이 유용해지는 경우는 관측값들의 정밀도가 실제로 다를 때뿐이며, 그때의 최적 가중치는 뒤에 나오는 역분산 가중이다.
 
-정규 자료에서 $\bar X$ 가 대안들을 얼마나 앞서는지를 수로 줄 세우는 일은 5.12절 [표본평균의 효율성](efficiency.md)이 맡는다 — 중앙값이 $2/\pi \approx 0.637$, $10\%$ 절사평균이 $0.95$ 쯤이고, 꼬리가 두꺼워지면 그 서열이 뒤집힌다.
+정규 자료에서 $\bar X$ 가 대안들을 얼마나 앞서는지를 수로 줄 세우는 일은 5.12절 [표본평균의 효율성](efficiency.md)이 맡는다 — 점근 상대효율로 중앙값이 $2/\pi \approx 0.637$, $10\%$ 절사평균이 $0.943$ 이고, 꼬리가 두꺼워지면 그 서열이 뒤집힌다.
 
 ---
 
@@ -65,13 +65,13 @@ $$\operatorname{Var}(\hat{\mu}) = \sigma^2 \sum_{i=1}^n w_i^2$$
 
 관측값이 상관되어 있으면(시계열에서 흔하다) 분산 공식이 달라진다.
 
-$$\text{Var}(\bar{X}) = \frac{1}{n^2}\sum_{i=1}^n\sum_{j=1}^n \text{Cov}(X_i, X_j)$$
+$$\operatorname{Var}(\bar{X}) = \frac{1}{n^2}\sum_{i=1}^n\sum_{j=1}^n \operatorname{Cov}(X_i, X_j)$$
 
-자기상관이 $\rho_k = \text{Corr}(X_t, X_{t+k})$인 정상 자료에 대해 이렇게 된다.
+자기상관이 $\rho_k = \operatorname{Corr}(X_t, X_{t+k})$인 정상 자료에 대해 이렇게 된다.
 
-$$\text{Var}(\bar{X}) = \frac{\sigma^2}{n}\left(1 + 2\sum_{k=1}^{n-1}\left(1 - \frac{k}{n}\right)\rho_k\right)$$
+$$\operatorname{Var}(\bar{X}) = \frac{\sigma^2}{n}\left(1 + 2\sum_{k=1}^{n-1}\left(1 - \frac{k}{n}\right)\rho_k\right)$$
 
-자기상관이 양수이면 $\text{Var}(\bar{X}) > \sigma^2/n$이다 — 유효표본크기가 $n$보다 작다. 그 비가 실제로 얼마가 되는지는 5.12절 [표본평균의 편향과 일치성](bias_consistency.md) 보기 $2$ 가 [AR](../../glossary.md#ar)(1) 에서 재어 본다.
+자기상관이 모두 양수이면 $\operatorname{Var}(\bar{X}) > \sigma^2/n$이다 — 유효 표본크기가 $n$보다 작다. 그 비가 실제로 얼마가 되는지는 5.12절 [표본평균의 편향과 일치성](bias_consistency.md) 보기 $2$ 가 [AR](../../glossary.md#ar)(1) 에서 재어 본다.
 
 ### 가중평균
 
@@ -79,9 +79,9 @@ $$\text{Var}(\bar{X}) = \frac{\sigma^2}{n}\left(1 + 2\sum_{k=1}^{n-1}\left(1 - \
 
 $$\bar{X}_w = \frac{\sum_{i=1}^n w_i X_i}{\sum_{i=1}^n w_i}$$
 
-$\text{Var}(X_i) = \sigma_i^2$이고 관측값이 독립이면 최적 가중치는 $w_i = 1/\sigma_i^2$(역분산 가중)이고, 이때
+$\operatorname{Var}(X_i) = \sigma_i^2$이고 관측값이 독립이면 최적 가중치는 $w_i = 1/\sigma_i^2$(역분산 가중)이고, 이때
 
-$$\text{Var}(\bar{X}_w) = \frac{1}{\sum_{i=1}^n 1/\sigma_i^2}$$
+$$\operatorname{Var}(\bar{X}_w) = \frac{1}{\sum_{i=1}^n 1/\sigma_i^2}$$
 
 ---
 
@@ -102,7 +102,7 @@ $\bar X$ 가 언제나 최선인 것은 아니고, 무너지는 네 자리에는
 
 - **기대수익률 추정**: 과거 수익률의 표본평균이 기대수익률의 표준적인 추정량이지만, 악명 높을 만큼 부정확하다. 연간 수익률 변동성이 20%이고 자료가 50년치라는 전형적인 설정에서 $\text{SE}(\bar{X}) \approx 20\%/\sqrt{50} \approx 2.8\%$인데, 이는 전형적인 위험프리미엄에 비해 크다.
 
-- **샤프비율**(Sharpe ratio): $\hat{SR} = \bar{X}/S$는 $\bar{X}$의 부정확성을 그대로 물려받는다. 분자의 추정오차가 지배한다.
+- **샤프비율**(Sharpe ratio): $\widehat{\text{SR}} = \bar{X}/S$는 $\bar{X}$의 부정확성을 그대로 물려받는다. 분자의 추정오차가 지배한다.
 
 - **시계열 종속성**: 금융 수익률은 변동성 군집을 비롯한 여러 형태의 종속성을 보이므로, 표준적인 $\sigma/\sqrt{n}$ 공식은 불확실성을 과소평가한다.
 
@@ -114,7 +114,7 @@ $\bar X$ 가 언제나 최선인 것은 아니고, 무너지는 네 자리에는
 
 위 첫 줄의 「기대수익률 추정」에는 표준오차 말고 또 하나의 함정이 있다. 정의 1 의 표본평균은
 **더해서 재는** 평균인데, 투자자에게 실제로 남는 것은 **곱해서 쌓인** 것이다. 두 평균의
-관계는 한 줄로 적힌다 — $\dfrac{x+y}{2}\ge\sqrt{xy}$ 이고 등호는 $x=y$ 일 때뿐이다. 두
+관계는 한 줄로 적힌다 — $x, y \ge 0$ 이면 $\dfrac{x+y}{2}\ge\sqrt{xy}$ 이고 등호는 $x=y$ 일 때뿐이다. 두
 평균이 **언제나 같은 쪽으로만** 벌어지고, 벌어진 양이 곧 $x$ 와 $y$ 가 **얼마나 다른가**라는
 뜻이다.
 
@@ -134,7 +134,7 @@ for x, y in pairs:
     print(f"   {x:.2f}, {y:.2f}       {am:.4f}          {gm:.4f}      {am-gm:.4f}        {after:.4f}")
 ```
 
-실행하면 다음이 나온다.
+출력:
 
 ```text
   두 배율 x, y    산술평균 (x+y)/2   기하평균 √(xy)   차     20 번 반복한 뒤
@@ -153,6 +153,8 @@ for n in (10, 20, 50, 100):
     print(f"    {n:3d} 번: {0.9 ** (n // 2):.6f}", end="")   # (1.5*0.6)^(n/2) = 0.9^(n/2)
 print()
 ```
+
+출력:
 
 ```text
      10 번: 0.590490     20 번: 0.348678     50 번: 0.071790    100 번: 0.005154
@@ -184,11 +186,11 @@ print()
 |----------|---------|
 | 표본평균 | $\bar{X} = \frac{1}{n}\sum X_i$ |
 | $E[\bar{X}]$ | $\mu$ (불편) |
-| $\text{Var}(\bar{X})$ | $\sigma^2/n$ |
+| $\operatorname{Var}(\bar{X})$ | $\sigma^2/n$ |
 | 표준오차 | $\sigma/\sqrt{n}$ |
 | 정규일 때 정확한 분포 | $\bar{X} \sim N(\mu, \sigma^2/n)$ |
-| 중심극한정리 | $\sqrt{n}(\bar{X} - \mu)/\sigma \to N(0,1)$ |
-| 크라메르–라오 하한 | $\sigma^2/n$ (정규모집단에서 달성됨) |
+| 중심극한정리 | $\sqrt{n}(\bar{X} - \mu)/\sigma \xrightarrow{d} N(0,1)$ (i.i.d., $\sigma^2 < \infty$) |
+| 크라메르–라오 하한 | 정규모집단에서 $\mu$ 의 하한이 $\sigma^2/n$ 이고 $\bar X$ 가 달성한다 |
 
 ## 8. 성질을 수로 확인하기
 
@@ -291,7 +293,7 @@ $\operatorname{Var}(\bar X) = \sigma^2/n$, 그리고 $1/\sqrt n$ 수렴 — 을 
     **그러므로 (2)의 답은 "확인되었다"이다.** 다만 확인의 뜻이 "편향이 0 으로 나왔다"가 아니라 **"편향이 몬테카를로(Monte Carlo) 잡음과 구별되지 않는다"**임을 분명히 해야 한다. 반복이 유한한 모의실험은 그 이상을 말해 줄 수 없다.
 
 !!! tip "핵심"
-    모든 편향이 (몬테카를로 잡음 범위 안에서) 무시할 만큼 작아, 시험한 모든 분포에서 $E[\bar{X}] = \mu$임이 확인된다.
+    여섯 분포의 모의 편향이 모두 몬테카를로 잡음과 구별되지 않는다(가장 먼 베르누이가 $z = 2.58$ 이고, 여섯 가운데 최댓값으로는 $p \approx 0.058$ 이다). 모의실험은 $E[\bar{X}] = \mu$ 를 증명하지 못하지만 그 등식과 어긋나는 증거도 내놓지 않는다.
 
 <div class="storybox" markdown>
 
@@ -524,7 +526,7 @@ _확인한 곳 — 길로비치·발론·트버스키의 $1985$ 년 뜨거운 �
         # 다섯 관측값의 표준편차. 마지막 하나가 가장 정밀하고 넷째가 가장 엉성하다.
         sigmas = np.array([1.0, 2.0, 5.0, 10.0, 0.5])
 
-        # 분산의 역수를 가중값으로 쓰면 합의 분산이 가장 작아진다.
+        # 분산의 역수를 가중치로 쓰면 합의 분산이 가장 작아진다.
         # 합이 1 이 되도록 고르면 가중평균이 여전히 불편추정량으로 남는다.
         optimal_weights = 1 / sigmas**2
         optimal_weights /= optimal_weights.sum()
@@ -663,7 +665,7 @@ _확인한 곳 — 길로비치·발론·트버스키의 $1985$ 년 뜨거운 �
 
     그림에서는 파란 점들과 붉은 점선이 거의 겹쳐 하나처럼 보인다. **겹치는 것 자체가 결과**이지만, 그래서 중첩의 품질을 눈으로는 가늠할 수 없다. 위의 "비" 열과 적합 기울기가 그 몫을 한다. **그림은 모양을, 수는 정밀도를 말한다.**
 
-    기울기가 $-1/2$라는 사실의 쓴맛도 함께 적어 두자. 열 점 사이에서 $n$이 $1000$배 커지는 동안 표준오차는 $1.34$에서 $0.0426$으로 $31.5$배 줄었을 뿐이다. $\sqrt{1000} = 31.6$과 맞는 수이고, **자료를 천 배 모아야 오차가 서른 배 줄어든다**는 뜻이다. 5.12절 [표본평균의 편향과 일치성](bias_consistency.md)이 첫머리에 드는 "초과수익을 확인하려면 121년"이 바로 이 기울기의 값이다.
+    기울기가 $-1/2$라는 사실의 쓴맛도 함께 적어 두자. 열 점 사이에서 $n$이 $1000$배 커지는 동안 표준오차는 $1.34$에서 $0.0426$으로 $31.5$배 줄었을 뿐이다. $\sqrt{1000} = 31.6$과 맞는 수이고, **자료를 천 배 모아야 오차가 서른 배 줄어든다**는 뜻이다. 5.12절 [표본평균의 편향과 일치성](bias_consistency.md)이 첫머리에 드는 "초과수익을 확인하려면 121년"이 바로 이 기울기가 치르게 하는 대가다.
 
 ### 읽는 법 — 불편성은 분포와 무관하다
 
@@ -680,7 +682,7 @@ _확인한 곳 — 길로비치·발론·트버스키의 $1985$ 년 뜨거운 �
 <div class="drillbox" markdown>
 
 **연습문제 1.** <span class="diff easy" title="쉬움"></span>
-어떤 전략의 연평균 수익률이 5%, 변동성이 18%이다. (a) 10년 자료에서의 표준오차. (b) 95% 신뢰구간이 0을 배제하기까지 필요한 햇수. (c) 월별 자료를 쓰면 도움이 되는가?
+어떤 전략의 연평균 수익률이 5%, 변동성이 18%이다(연 수익률은 독립이라 하자). (a) 10년 자료로 낸 표본평균의 표준오차를 구하라. (b) 95% 신뢰구간이 0을 배제하려면 몇 년의 자료가 필요한가? (c) 월별 자료를 쓰면 도움이 되는가?
 
 </div>
 
@@ -701,7 +703,7 @@ _확인한 곳 — 길로비치·발론·트버스키의 $1985$ 년 뜨거운 �
 ??? success "풀이"
     (불편성을 위해) $\sum w_i = 1$인 선형 불편추정량 $\hat\mu = \sum w_i X_i$를 생각하자.
 
-    $\mathrm{Var}(\hat\mu) = \sum w_i^2 \sigma^2 = \sigma^2 \sum w_i^2$이고, 제약은 $\sum w_i = 1$이다.
+    $\operatorname{Var}(\hat\mu) = \sum w_i^2 \sigma^2 = \sigma^2 \sum w_i^2$이고, 제약은 $\sum w_i = 1$이다.
 
     코시–슈바르츠 부등식으로 $1 = \left(\sum_i 1\cdot w_i\right)^2 \le n\sum_i w_i^2$ 이므로 $\sum w_i^2 \ge 1/n$ 이고, 등호는 $(w_1, \ldots, w_n)$ 이 $(1, \ldots, 1)$ 에 비례할 때, 곧 $w_i = 1/n$(균등 가중)일 때만 성립한다. 따라서 $\bar X = (1/n)\sum X_i$는 선형 불편추정량 중 분산이 최소이다.
 
@@ -739,39 +741,45 @@ _확인한 곳 — 길로비치·발론·트버스키의 $1985$ 년 뜨거운 �
 
     $n - 1$로 나누면 $\mathbb{E}[S^2] = \sigma^2$. 불편이다.
 
-    **기하적 관점(자유도):** 관측값 $X_i$는 제약이 없지만($n$ 자유도) 잔차 $X_i - \bar X$는 $\sum(X_i - \bar X) = 0$을 만족한다 — 선형 제약 하나. 따라서 유효 자유도는 $n - 1$이다. 분산추정은 유효 자유도로 나눈다.
+    **기하적 관점(자유도):** $P = \frac1n\mathbf{1}\mathbf{1}^\top$ 로 두면 잔차 벡터가 $\mathbf{e} = (I-P)\mathbf{X}$ 이다. $I-P$ 는 $\mathbf{1}$ 의 직교여공간으로의 사영이라 대칭·멱등이고 계수가 $n-1$ 이다. $(I-P)\mathbf{1} = \mathbf{0}$ 이므로 $\mathbf{e} = (I-P)(\mathbf{X}-\mu\mathbf{1})$ 이고, $\operatorname{Var}(\mathbf{X}) = \sigma^2 I$ 를 쓰면
 
-    $\mu$가 알려져 있으면(예: 중심화된 자료) $\sum X_i^2/n$을 쓴다 — 소모된 자유도가 없으므로 수정도 없다.
+    $$E\Big[\sum_i (X_i-\bar X)^2\Big] = E[\mathbf{e}^\top\mathbf{e}] = \sigma^2\operatorname{tr}(I-P) = (n-1)\sigma^2$$
+
+    이다. 잔차는 선형 제약 $\sum_i(X_i - \bar X) = 0$ 때문에 $n-1$ 차원 부분공간에 갇히고, 그 차원이 곧 자유도다. 분산추정은 이 자유도로 나눈다.
+
+    $\mu$가 알려져 있으면 $\sum_i (X_i-\mu)^2/n$을 쓴다($\mu = 0$ 으로 중심화된 자료라면 $\sum X_i^2/n$) — 소모된 자유도가 없으므로 수정도 없다.
 
 <div class="drillbox" markdown>
 
 **연습문제 5.** <span class="diff med" title="중간"></span>
-**종속 자료의 표본평균.** $X_1, \ldots, X_n$이 AR(1)이다: $X_t = \rho X_{t-1} + \varepsilon_t$. $\rho$, $n$, $\sigma^2_\varepsilon$으로 $\mathrm{Var}(\bar X)$를 유도하라.
+**종속 자료의 표본평균.** $X_1, \ldots, X_n$이 정상 AR(1)이다: $X_t = \rho X_{t-1} + \varepsilon_t$, $|\rho| < 1$, $\varepsilon_t$ 는 평균 $0$·분산 $\sigma^2_\varepsilon$ 인 무상관 잡음. $\rho$, $n$, $\sigma^2_\varepsilon$으로 $\operatorname{Var}(\bar X)$를 유도하라.
 
 </div>
 
 ??? success "풀이"
-    정상 AR(1)에서 $X_t = \sum_{k=0}^\infty \rho^k \varepsilon_{t-k}$이고, $\mathrm{Var}(X_t) = \sigma^2_\varepsilon/(1 - \rho^2)$, $\mathrm{Cov}(X_s, X_t) = \rho^{|s-t|} \sigma^2_\varepsilon/(1-\rho^2)$이다.
+    정상 AR(1)에서 $X_t = \sum_{k=0}^\infty \rho^k \varepsilon_{t-k}$이고, $\operatorname{Var}(X_t) = \sigma^2_\varepsilon/(1 - \rho^2)$, $\operatorname{Cov}(X_s, X_t) = \rho^{|s-t|} \sigma^2_\varepsilon/(1-\rho^2)$이다.
 
-    $\mathrm{Var}(\bar X) = (1/n^2)\sum_{s, t} \mathrm{Cov}(X_s, X_t)$. 계산을 정리하면 이렇게 된다.
+    $\operatorname{Var}(\bar X) = (1/n^2)\sum_{s, t} \operatorname{Cov}(X_s, X_t)$이다. 공분산은 시차 $k = |s-t|$ 에만 달려 있고 시차가 $k \ge 1$ 인 순서쌍이 $2(n-k)$ 개이므로, $\sigma^2_X = \sigma^2_\varepsilon/(1-\rho^2)$ 로 두고 등비급수를 정리하면
 
-    $\mathrm{Var}(\bar X) \approx \frac{\sigma^2_X}{n} \cdot \frac{1 + \rho}{1 - \rho}$ (큰 $n$에 대해, $\sigma^2_X = \sigma^2_\varepsilon/(1-\rho^2)$).
+    $$\operatorname{Var}(\bar X) = \frac{\sigma^2_X}{n}\left[1 + 2\sum_{k=1}^{n-1}\Big(1-\frac kn\Big)\rho^k\right] = \frac{\sigma^2_X}{n}\left[\frac{1+\rho}{1-\rho} - \frac{2\rho(1-\rho^n)}{n(1-\rho)^2}\right]$$
+
+    이다. 괄호의 둘째 항이 $O(1/n)$ 이므로 큰 $n$ 에서 $\operatorname{Var}(\bar X) \approx \frac{\sigma^2_X}{n} \cdot \frac{1 + \rho}{1 - \rho}$ 이다.
 
     **팽창인자** $(1+\rho)/(1-\rho)$는 $\rho > 0$이면 1보다 크다. $\rho = 0.5$이면 인자가 3 — 독립 관측값 $n/3$개를 쓰는 것과 같다.
 
-    **함의:** 종속 자료는 명목 표본크기가 같은 i.i.d. 자료보다 정보량이 적다. AR(1)의 **유효표본크기**는 $n_{\text{eff}} = n(1-\rho)/(1+\rho)$이다.
+    **함의:** 종속 자료는 명목 표본크기가 같은 i.i.d. 자료보다 정보량이 적다. AR(1)의 **유효 표본크기**는 $n_{\text{eff}} = n(1-\rho)/(1+\rho)$이다.
 
     이는 시계열 분석에서 결정적이다: 자기상관된 자료에 대해 $\mathrm{SE} = \sigma/\sqrt n$을 소박하게 계산하면 불확실성을 과소평가한다.
 
 <div class="drillbox" markdown>
 
 **연습문제 6.** <span class="diff med" title="중간"></span>
-**가중 표본평균.** 관측값의 분산이 서로 다를 때($\mathrm{Var}(X_i) = \sigma_i^2$), $w_i \propto 1/\sigma_i^2$인 역분산 가중평균 $\hat\mu = \sum w_i X_i$가 분산을 최소화한다. 최적 $w_i$를 유도하라.
+**가중 표본평균.** 독립인 관측값의 분산이 서로 다를 때($\operatorname{Var}(X_i) = \sigma_i^2$), $w_i \propto 1/\sigma_i^2$인 역분산 가중평균 $\hat\mu = \sum w_i X_i$가 분산을 최소화한다. 최적 $w_i$를 유도하라.
 
 </div>
 
 ??? success "풀이"
-    제약: 불편성을 위해 $\sum w_i = 1$. 분산: $\mathrm{Var}(\hat\mu) = \sum w_i^2 \sigma_i^2$.
+    제약: 불편성을 위해 $\sum w_i = 1$. 분산: $\operatorname{Var}(\hat\mu) = \sum w_i^2 \sigma_i^2$.
 
     $\sum w_i = 1$ 아래에서 $\sum w_i^2 \sigma_i^2$을 최소화한다. 라그랑주 함수: $L = \sum w_i^2 \sigma_i^2 - \lambda(\sum w_i - 1)$.
 
@@ -779,7 +787,7 @@ _확인한 곳 — 길로비치·발론·트버스키의 $1985$ 년 뜨거운 �
 
     정규화하면 $\lambda = 2/\sum(1/\sigma_i^2)$이므로 $w_i^* = (1/\sigma_i^2)/\sum_j(1/\sigma_j^2)$이다.
 
-    **역분산 가중.** 최적 추정량의 분산: $\mathrm{Var}(\hat\mu^*) = 1/\sum(1/\sigma_i^2)$.
+    **역분산 가중.** 최적 추정량의 분산: $\operatorname{Var}(\hat\mu^*) = 1/\sum(1/\sigma_i^2)$.
 
     메타분석(정밀도가 다른 연구들의 결합), 칼만 필터링(센서 측정값의 결합), 가중최소제곱 회귀에서 쓰인다.
 
@@ -956,14 +964,14 @@ _확인한 곳 — 길로비치·발론·트버스키의 $1985$ 년 뜨거운 �
 <div class="drillbox" markdown>
 
 **연습문제 12.** <span class="diff med" title="중간"></span>
-i.i.d. 관측값에 대해 $\text{Var}(\bar{X}) = \sigma^2/n$임을 보여라. 그다음 표준오차를 절반으로 줄이려면 왜 표본크기를 네 배로 해야 하는지 설명하라.
+i.i.d. 관측값에 대해 $\operatorname{Var}(\bar{X}) = \sigma^2/n$임을 보여라. 그다음 표준오차를 절반으로 줄이려면 왜 표본크기를 네 배로 해야 하는지 설명하라.
 
 </div>
 
 ??? success "풀이"
-    $\text{Var}(X_i) = \sigma^2$인 i.i.d. $X_1, \ldots, X_n$에 대해 이렇게 된다.
+    $\operatorname{Var}(X_i) = \sigma^2$인 i.i.d. $X_1, \ldots, X_n$에 대해 이렇게 된다.
 
-    $$\text{Var}(\bar{X}) = \text{Var}\left(\frac{1}{n}\sum_{i=1}^n X_i\right) = \frac{1}{n^2}\sum_{i=1}^n \text{Var}(X_i) = \frac{1}{n^2}\cdot n\sigma^2 = \frac{\sigma^2}{n}$$
+    $$\operatorname{Var}(\bar{X}) = \operatorname{Var}\left(\frac{1}{n}\sum_{i=1}^n X_i\right) = \frac{1}{n^2}\sum_{i=1}^n \operatorname{Var}(X_i) = \frac{1}{n^2}\cdot n\sigma^2 = \frac{\sigma^2}{n}$$
 
     두 번째 단계는 독립성을 쓴다(합의 분산이 분산의 합이 된다). 표준오차는 $\text{SE} = \sigma/\sqrt{n}$이다. 이를 절반으로 줄이려면 이렇게 된다.
 
@@ -987,11 +995,11 @@ i.i.d. 관측값에 대해 $\text{Var}(\bar{X}) = \sigma^2/n$임을 보여라. �
 
     가중평균의 분산은 이렇게 된다.
 
-    $$\text{Var}(\bar{X}_w) = \sum_{i=1}^5 w_i^2 \sigma_i^2 = \frac{1}{W^2}\sum_{i=1}^5 \frac{\sigma_i^2}{\sigma_i^4} = \frac{1}{W^2}\sum_{i=1}^5 \frac{1}{\sigma_i^2} = \frac{W}{W^2} = \frac{1}{W} = \frac{1}{5.3} \approx 0.1887$$
+    $$\operatorname{Var}(\bar{X}_w) = \sum_{i=1}^5 w_i^2 \sigma_i^2 = \frac{1}{W^2}\sum_{i=1}^5 \frac{\sigma_i^2}{\sigma_i^4} = \frac{1}{W^2}\sum_{i=1}^5 \frac{1}{\sigma_i^2} = \frac{W}{W^2} = \frac{1}{W} = \frac{1}{5.3} \approx 0.1887$$
 
     가중하지 않은 평균의 분산은 이렇게 된다.
 
-    $$\text{Var}(\bar{X}) = \frac{1}{25}\sum_{i=1}^5 \sigma_i^2 = \frac{1 + 4 + 25 + 100 + 0.25}{25} = \frac{130.25}{25} = 5.21$$
+    $$\operatorname{Var}(\bar{X}) = \frac{1}{25}\sum_{i=1}^5 \sigma_i^2 = \frac{1 + 4 + 25 + 100 + 0.25}{25} = \frac{130.25}{25} = 5.21$$
 
     역분산 가중평균의 분산이 약 $5.21/0.189 \approx 27.6$배 작다.
 
@@ -1006,15 +1014,15 @@ i.i.d. 관측값에 대해 $\text{Var}(\bar{X}) = \sigma^2/n$임을 보여라. �
 ??? success "풀이"
     $X_i \sim N(\mu, \sigma^2)$에서 표본평균의 분산은 $\sigma^2/n$이다. 표본중앙값 $\tilde{X}$의 점근분산은 이렇게 된다.
 
-    $$\text{Var}(\tilde{X}) \approx \frac{1}{4n[f(\mu)]^2}$$
+    $$\operatorname{Var}(\tilde{X}) \approx \frac{1}{4n[f(\mu)]^2}$$
 
     여기서 $f$는 모집단 밀도이다. 정규분포에서 $f(\mu) = \frac{1}{\sigma\sqrt{2\pi}}$이므로 이렇게 된다.
 
-    $$\text{Var}(\tilde{X}) \approx \frac{1}{4n \cdot \frac{1}{2\pi\sigma^2}} = \frac{2\pi\sigma^2}{4n} = \frac{\pi\sigma^2}{2n}$$
+    $$\operatorname{Var}(\tilde{X}) \approx \frac{1}{4n \cdot \frac{1}{2\pi\sigma^2}} = \frac{2\pi\sigma^2}{4n} = \frac{\pi\sigma^2}{2n}$$
 
     점근 상대효율은 이렇게 된다.
 
-    $$\text{ARE}(\tilde{X}, \bar{X}) = \frac{\text{Var}(\bar{X})}{\text{Var}(\tilde{X})} = \frac{\sigma^2/n}{\pi\sigma^2/(2n)} = \frac{2}{\pi} \approx 0.637$$
+    $$\text{ARE}(\tilde{X}, \bar{X}) = \frac{\operatorname{Var}(\bar{X})}{\operatorname{Var}(\tilde{X})} = \frac{\sigma^2/n}{\pi\sigma^2/(2n)} = \frac{2}{\pi} \approx 0.637$$
 
     모집단이 실제로 정규일 때 중앙값은 평균에 비해 자료의 약 36%를 "낭비"한다는 뜻이다.
 
@@ -1029,7 +1037,7 @@ $X_1 \sim N(\mu, 1)$과 $X_2 \sim N(\mu, 9)$를 독립적으로 관측한다고 
 ??? success "풀이"
     $b = 1 - a$로 두면 분산은 이렇게 된다.
 
-    $$\text{Var}(\hat{\mu}) = a^2 \cdot 1 + (1-a)^2 \cdot 9 = a^2 + 9(1-a)^2$$
+    $$\operatorname{Var}(\hat{\mu}) = a^2 \cdot 1 + (1-a)^2 \cdot 9 = a^2 + 9(1-a)^2$$
 
     미분하여 0으로 놓으면 이렇게 된다.
 
@@ -1039,9 +1047,9 @@ $X_1 \sim N(\mu, 1)$과 $X_2 \sim N(\mu, 9)$를 독립적으로 관측한다고 
 
     최소 분산은 이렇게 된다.
 
-    $$\text{Var}(\hat{\mu}) = \left(\frac{9}{10}\right)^2 + 9\left(\frac{1}{10}\right)^2 = \frac{81}{100} + \frac{9}{100} = \frac{90}{100} = \frac{9}{10}$$
+    $$\operatorname{Var}(\hat{\mu}) = \left(\frac{9}{10}\right)^2 + 9\left(\frac{1}{10}\right)^2 = \frac{81}{100} + \frac{9}{100} = \frac{90}{100} = \frac{9}{10}$$
 
-    가중하지 않은 평균과 비교하면 $\text{Var}\!\left(\frac{X_1+X_2}{2}\right) = \frac{1+9}{4} = 2.5$로 훨씬 크다.
+    가중하지 않은 평균과 비교하면 $\operatorname{Var}\!\left(\frac{X_1+X_2}{2}\right) = \frac{1+9}{4} = 2.5$로 훨씬 크다.
 
 
 <div class="drillbox" markdown>
@@ -1264,11 +1272,11 @@ $\bar X$와 표본중앙값 $\tilde X$의 **상관**을 구하라(정규모집�
 표본평균은 이 책에서 가장 많이 등장하는 추정량이며, 그 성질은 놀랄 만큼 적은 가정에서 나온다.
 
 - **$\mathbb{E}[\bar X]=\mu$ 에는 독립성도 동일분포도 필요 없다.** 기댓값의 선형성만 쓰므로 각 $X_i$ 의 평균이 $\mu$ 이기만 하면 된다.
-- **$\mathrm{Var}(\bar X)=\sigma^2/n$ 에는 독립성이 필요하다.** 여기서 비로소 공분산 항이 사라져야 하며, 상관이 있으면 이 공식이 깨진다.
+- **$\operatorname{Var}(\bar X)=\sigma^2/n$ 에는 독립성이 필요하다.** 여기서 비로소 공분산 항이 사라져야 하며, 상관이 있으면 이 공식이 깨진다.
 - **$\bar X$ 는 통계량이므로 확률변수다.** 표본마다 값이 달라지고, 그 값들의 분포가 5.4절에서 본 표집분포다.
 - **선형성이 이 모든 편리함의 원천이다.** 합의 기댓값이 기댓값의 합이라는 3장의 성질 하나로 불편성이 나오고, 표본평균을 다루기 쉬운 통계량으로 만든다.
 
-가정을 더 얹으면 더 많은 것을 말할 수 있다. **정규모집단에서는 고전적인 기준들에서 최적이다** — 불편이고, 불편추정량 가운데 분산이 최소이며, 충분하고, 효율적이다. 정규성을 버리고 분산이 유한하다는 것만 남겨도 일치성과 근사정규성은 남는다.
+가정을 더 얹으면 더 많은 것을 말할 수 있다. **정규모집단에서는 고전적인 기준들에서 최적이다** — 불편이고, 불편추정량 가운데 분산이 최소이며, ($\sigma^2$ 를 알 때) 충분하고, 크라메르–라오 하한에 닿는다는 뜻에서 효율적이다. 정규성을 버리고 분산이 유한하다는 것만 남겨도 일치성과 근사정규성은 남는다.
 
 **그래서 약점이 어디인지도 분명하다.** 이상치와 두꺼운 꼬리에 민감하고, 수렴이 $1/\sqrt{n}$ 이라 표준오차를 절반으로 줄이려면 표본을 네 배로 키워야 한다. 정밀도가 귀한 자리에서는 그 느림이 곧 비용이며, 그래서 절사평균 같은 대안을 알고 골라 쓰는 일이 이 절 뒤쪽과 5.14절의 몫이 된다.
 
