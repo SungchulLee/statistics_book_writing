@@ -125,21 +125,28 @@ C = 3
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.7))
 
-# --- 왼쪽: 훈련 정확도 vs 검정 정확도 ------------------------------------
+# --- 왼쪽: 훈련 정확도 vs 시험 정확도 ------------------------------------
 ax1.fill_between([-0.4, 4.4], best - se, min(best + se, 1.0),
                  color=GREEN_F, alpha=0.55, zorder=0)
-ax1.text(4.32, best + se - 0.008, f"최고 검정 정확도 ±1 표준오차 ({se:.3f})",
-         ha="right", va="top", fontsize=9, color=GREEN)
+# 띠의 이름표는 왼쪽에 둔다 — 오른쪽 끝은 훈련 곡선이 띠를 가로지른다.
+ax1.text(-0.35, best + se - 0.008, f"최고 시험 정확도 ±1 표준오차 ({se:.3f})",
+         ha="left", va="top", fontsize=9, color=GREEN)
 
 ax1.plot(xi, train, "o-", color=ORANGE, lw=2.2, ms=7, label="훈련 정확도")
-ax1.plot(xi, test, "s-", color=BLUE, lw=2.2, ms=7, label="검정 정확도")
+ax1.plot(xi, test, "s-", color=BLUE, lw=2.2, ms=7, label="시험 정확도")
 
 for x, (a, b) in enumerate(zip(train, test)):
-    ax1.text(x, a + 0.022, f"{a:.3f}", ha="center", va="bottom", fontsize=8.8,
-             color=ORANGE, zorder=5,
-             bbox=dict(facecolor="white", edgecolor="none", pad=0.8, alpha=0.9))
-    ax1.text(x, b - 0.026, f"{b:.3f}", ha="center", va="top", fontsize=8.8,
-             color=BLUE)
+    # 마지막 두 점은 곡선이 이름표 자리를 지나가므로 옆으로 비켜 적는다.
+    if x == 4:
+        ax1.text(x + 0.09, a, f"{a:.3f}", ha="left", va="center", fontsize=8.8,
+                 color=ORANGE, zorder=5)
+    else:
+        ax1.text(x, a + 0.022, f"{a:.3f}", ha="center", va="bottom",
+                 fontsize=8.8, color=ORANGE, zorder=5,
+                 bbox=dict(facecolor="white", edgecolor="none", pad=0.8,
+                           alpha=0.9))
+    ax1.text(x - (0.18 if x == 3 else 0.0), b - 0.026, f"{b:.3f}",
+             ha="center", va="top", fontsize=8.8, color=BLUE)
 
 ax1.annotate("완전 암기(과적합)", xy=(0.05, 1.0), xytext=(0.5, 1.048),
              fontsize=9.5, color=INK, va="center", ha="left",
@@ -152,9 +159,9 @@ ax1.set_xticks(xi)
 ax1.set_xticklabels(lam_lab)
 ax1.set_xlim(-0.4, 4.4)
 ax1.set_ylim(0.44, 1.08)
-ax1.set_xlabel("정칙화 강도 (람다)", fontsize=10.5)
+ax1.set_xlabel("정칙화 강도 $\\lambda$", fontsize=10.5)
 ax1.set_ylabel("정확도", fontsize=10.5)
-ax1.set_title("훈련 정확도는 단조 감소, 검정 정확도는 봉우리를 그린다",
+ax1.set_title("훈련 정확도는 단조 감소, 시험 정확도는 봉우리를 그린다",
               fontsize=11.5, color=INK, pad=10)
 ax1.legend(loc="lower left", fontsize=10, framealpha=0.95)
 
@@ -178,7 +185,7 @@ ax2.set_xticks(xi)
 ax2.set_xticklabels(lam_lab)
 ax2.set_xlim(-0.6, 4.6)
 ax2.set_ylim(0, 1.12)
-ax2.set_xlabel("정칙화 강도 (람다)", fontsize=10.5)
+ax2.set_xlabel("정칙화 강도 $\\lambda$", fontsize=10.5)
 ax2.set_ylabel("최대 예측확률의 평균", fontsize=10.5)
 ax2.set_title("같은 정확도라도 확신의 수준은 전혀 다르다", fontsize=11.5,
               color=INK, pad=10)
@@ -299,7 +306,7 @@ ax1.set_xlim(XLO, XHI)
 ax1.set_ylim(YLO, YHI)
 ax1.set_xlabel("표준화한 꽃잎 길이", fontsize=10.5)
 ax1.set_ylabel("표준화한 꽃잎 너비", fontsize=10.5)
-ax1.set_title(f"결정경계는 곧은 직선이다 (검정 정확도 {test_acc:.3f})",
+ax1.set_title(f"결정경계는 곧은 직선이다 (시험 정확도 {test_acc:.3f})",
               fontsize=11.5, color=INK, pad=10)
 ax1.legend(loc="lower right", fontsize=9.5, framealpha=0.95)
 
@@ -319,11 +326,12 @@ ax2.text(XLO + 0.12, 1 / 3 + 0.015, "1/3", ha="left", va="bottom", fontsize=9,
 a, bb = cuts[(0, 1)], cuts[(1, 2)]
 pv1 = softmax(np.array([[a, cut_y]]) @ W + b)[0]
 pv2 = softmax(np.array([[bb, cut_y]]) @ W + b)[0]
-ax2.annotate(f"교차점 {pv1[0]:.3f}", xy=(a, pv1[0]), xytext=(a - 0.25, 0.80),
-             fontsize=9.5, color=INK, ha="right", va="center",
+# 두 이름표를 곡선이 지나지 않는 위쪽 가운데(주황 봉우리 위)로 올린다.
+ax2.annotate(f"교차점 {pv1[0]:.3f}", xy=(a, pv1[0]), xytext=(a + 0.1, 1.0),
+             fontsize=9, color=INK, ha="left", va="center",
              arrowprops=dict(arrowstyle="->", color=INK, lw=1.0))
-ax2.annotate(f"교차점 {pv2[1]:.3f}", xy=(bb, pv2[1]), xytext=(bb + 0.28, 0.80),
-             fontsize=9.5, color=INK, ha="left", va="center",
+ax2.annotate(f"교차점 {pv2[1]:.3f}", xy=(bb, pv2[1]), xytext=(bb - 0.1, 1.0),
+             fontsize=9, color=INK, ha="right", va="center",
              arrowprops=dict(arrowstyle="->", color=INK, lw=1.0))
 
 ax2.set_xlim(XLO, XHI)
@@ -344,7 +352,7 @@ fig.savefig(OUT + "softmax_decision_regions.png", dpi=170, facecolor="white",
             bbox_inches="tight")
 plt.close(fig)
 
-print("2특성 최종 훈련손실 =", f"{final_loss:.4f}", " 검정 정확도 =",
+print("2특성 최종 훈련손실 =", f"{final_loss:.4f}", " 시험 정확도 =",
       f"{test_acc:.4f}")
 print("삼중점 =", np.round(triple, 3), " 확률 =", np.round(p_triple, 4))
 print("절단선 교차 x =", {k: round(v, 3) for k, v in cuts.items()})

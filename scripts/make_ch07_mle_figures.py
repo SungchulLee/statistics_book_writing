@@ -125,7 +125,7 @@ def gaussian_loglik_surface():
         ax.plot([val], [pv], "o", color=c, markersize=8.5, zorder=7)
         print(f"    {name}: sigma^2={val:.3f}  loglik={pv:.4f}")
 
-    # 두 라벨을 각자의 파선 바깥쪽으로 밀어 서로 부딪히지 않게 한다.
+    # 두 레이블을 각자의 파선 바깥쪽으로 밀어 서로 부딪히지 않게 한다.
     ax.text(s2_mle - 0.12, lo - 0.12, f"$\\hat\\sigma^2 = {s2_mle:.2f}$",
             fontsize=11.5, color=RED, ha="right", va="top")
     ax.text(s2_unb + 0.12, lo - 0.12, f"$S^2 = {s2_unb:.2f}$", fontsize=11.5,
@@ -203,7 +203,7 @@ def mle_bias_shrinks():
                 fontsize=12, color=RED, ha="left", va="center",
                 arrowprops=dict(arrowstyle="->", color=RED, linewidth=1.3))
 
-    # 라벨은 화살표 위, 포물선 안쪽의 빈 자리에 둔다. 화살표 오른쪽에 두면
+    # 레이블은 화살표 위, 포물선 안쪽의 빈 자리에 둔다. 화살표 오른쪽에 두면
     # 내려오는 곡선이 글자를 가로지른다.
     ax.add_patch(FancyArrowPatch((-1.13, g_at_xbar), (-1.13, g_at_mu),
                                  arrowstyle="<|-|>", mutation_scale=12,
@@ -249,7 +249,7 @@ def mle_bias_shrinks():
     ax.text(1.04, top, r"참값 $\sigma^2 = 1$", fontsize=11.5, color=RED,
             ha="left", va="top")
 
-    # 두 평균이 붉은 세로선 양쪽에 바싹 붙으므로 라벨을 바깥쪽으로 민다.
+    # 두 평균이 붉은 세로선 양쪽에 바싹 붙으므로 레이블을 바깥쪽으로 민다.
     for vals, c, dy, ha, dx in [(mle, ORANGE, 0.30, "right", -0.045),
                                 (unb, BLUE, 0.46, "left", 0.105)]:
         m = vals.mean()

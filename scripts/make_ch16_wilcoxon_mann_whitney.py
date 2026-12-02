@@ -129,8 +129,9 @@ for lab, c, m in (("동점 없음", "#2ca02c", "o"), ("동점 있음", "#d62728"
     ax2.plot(v[:, 0], v[:, 1] - v[:, 0], m, color=c, ms=3.5, alpha=0.45,
              label=lab)
 ax2.axhline(0, color="#555555", lw=1.4)
-ax2.set_xlabel("`ranksums` 의 $p$ 값")
-ax2.set_ylabel("`mannwhitneyu` 기본값 $-$ `ranksums`")
+# 그림 글자에서 역따옴표는 그대로 찍히므로 함수 이름을 맨글자로 적는다
+ax2.set_xlabel("ranksums 의 $p$ 값")
+ax2.set_ylabel("mannwhitneyu 기본값 $-$ ranksums")
 ax2.set_xlim(0, 1)
 ax2.set_title("② 같은 검정, 다른 기본값", fontsize=12)
 ax2.legend(loc="upper right", fontsize=10.5, markerscale=2.5)
@@ -139,10 +140,13 @@ ax2.grid(alpha=0.25)
 ax3.loglog(NS, TP, "o-", color=C_X, lw=2.8, ms=7, label="쌍 세기 $O(n^2)$")
 ax3.loglog(NS, TR, "s-", color=C_Y, lw=2.8, ms=7,
            label="정렬 + 순위합 $O(n\\log n)$")
-ax3.annotate(f"$n = {NS[-1]}$ 에서\n${TP[-1] / TR[-1]:.0f}$ 배 차이",
-             xy=(NS[-1] * 0.98, np.sqrt(TP[-1] * TR[-1])),
-             xytext=(900, 12.0), textcoords="data", fontsize=10.5,
-             ha="center", arrowprops=dict(arrowstyle="->", lw=1.1))
+# 두 점 사이를 양쪽 화살표로 잇고 글자는 그 왼쪽에 둔다 — 한쪽 화살표로
+# 두 곡선 사이 허공을 가리키면 무엇과 무엇의 차이인지 읽히지 않는다
+ax3.annotate("", xy=(NS[-1], TR[-1] * 1.15), xytext=(NS[-1], TP[-1] / 1.15),
+             arrowprops=dict(arrowstyle="<->", lw=1.3, color="#333333"))
+ax3.text(NS[-1] * 0.86, np.sqrt(TP[-1] * TR[-1]) / 2.5,
+         f"$n = {NS[-1]}$ 에서\n${TP[-1] / TR[-1]:.0f}$ 배 차이",
+         fontsize=10.5, ha="right", va="center")
 ax3.set_xticks(NS)
 ax3.set_xticklabels([f"${v}$" for v in NS], fontsize=9.5)
 ax3.set_yticks([0.03, 0.1, 1, 10, 100])

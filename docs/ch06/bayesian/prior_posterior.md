@@ -30,7 +30,7 @@ $$
 
 <figure markdown>
   ![찢긴 조각을 맞붙인 얇은 종이에 프랑스어 손글씨가 적혀 있고 뒷면 글씨가 비쳐 보인다](./img/cd__bordereau1894.png){ width=330 align=right }
-  <figcaption markdown>$1894$ 년 $9$ 월 파리의 독일 대사관에서 나온 서명 없는 쪽지 **「명세서」**(*bordereau*). 찢긴 것을 맞붙인 자국과 뒷면 글씨가 비쳐 보인다. 다섯 항목 가운데 「$\dots$ à Madagascar」 와 「$($14 mars 1894.$)$」 를 읽을 수 있다. 베르티용이 「우연의 일치」를 센 것이 이 필적이다. *(프랑스 국방사료원 소장, Wikimedia Commons, PD-old-70)*</figcaption>
+  <figcaption markdown>$1894$ 년 $9$ 월 파리의 독일 대사관에서 나온 서명 없는 쪽지 **「명세서」**(*bordereau*). 찢긴 것을 맞붙인 자국과 뒷면 글씨가 비쳐 보인다. 다섯 항목 가운데 「… à Madagascar」 와 「(14 mars 1894.)」 를 읽을 수 있다. 베르티용이 「우연의 일치」를 센 것이 이 필적이다. *(프랑스 국방사료원 소장, Wikimedia Commons, PD-old-70)*</figcaption>
 </figure>
 
 사전분포를 고르는 일이 비판을 받는다면, 아예 **고를 수 없을 때**는 어떻게 되는가. 이

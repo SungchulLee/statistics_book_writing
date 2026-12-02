@@ -86,7 +86,7 @@ def fig_paths():
     fig, axes = plt.subplots(1, 2, figsize=(11.4, 4.4), sharey=True)
 
     for ax, P, title in ((axes[0], P2, "L2 (능형): 모두 줄지만 아무도 사라지지 않는다"),
-                         (axes[1], P1, "L1 (라쏘): 하나씩 정확히 $0$ 이 된다")):
+                         (axes[1], P1, "L1 (라쏘): 벌점이 강하면 정확히 $0$ 이 된다")):
         for j in range(P.shape[1]):
             if j in TRUE_IDX:
                 col = {0: BLUE, 2: ORANGE, 6: GREEN}[j]
@@ -119,7 +119,7 @@ def fig_paths():
             ax.plot([lam_in], [0], "v", color={0: BLUE, 2: ORANGE, 6: GREEN}[j],
                     ms=8, zorder=5)
             print("  x%d enters lasso path at lambda = %.4f" % (j + 1, lam_in))
-    ax.annotate("여기서부터 변수가\n하나씩 들어온다", xy=(0.15, 0.06),
+    ax.annotate("여기서부터 변수가\n들어오기 시작한다", xy=(0.15, 0.06),
                 xytext=(1.6, 0.62), color=INK, fontsize=9.3, ha="center",
                 arrowprops=dict(arrowstyle="->", color=INK, lw=1.0))
 

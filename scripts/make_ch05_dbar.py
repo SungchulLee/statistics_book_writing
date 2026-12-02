@@ -73,7 +73,7 @@ def fig_shape_width():
             zorder=0, label=f"t({N-1}) 밀도")
     ax.set_xlim(-5, 5)
     ax.set_yticks([])
-    ax.set_xlabel("t = (차의 평균) / (S_D/√n)", fontsize=11.5)
+    ax.set_xlabel("t = (차의 평균) / ($S_D/\\sqrt{n}$)", fontsize=11.5)
     ax.set_title("상관을 바꿔도 모양은 그대로다", fontsize=12.8, color=INK, pad=8)
     ax.legend(fontsize=10.4, framealpha=0.93)
     ax.spines[["top", "right", "left"]].set_visible(False)
@@ -90,15 +90,20 @@ def fig_shape_width():
     theory = 2 * tc * c4 * np.sqrt(2 * (1 - GRID)) / np.sqrt(N)
 
     ax.plot(GRID, theory, lw=3.0, color=RED, alpha=0.55, zorder=0,
-            label="2 t c4 sqrt(2(1-ρ)/n) — 정확한 기댓값")
+            label="$2\\,t\\,c_4\\sqrt{2(1-\\rho)/n}$ — 정확한 기댓값")
     ax.scatter(GRID, widths, s=38, color=TEAL, zorder=4, label="모의에서 잰 평균 폭")
+    # 격자(25 칸)에는 ±0.9 가 없다(가장 가까운 칸이 ±0.871). 그래서 꼬리표는
+    # 격자의 모의값이 아니라 그 ρ 에서의 정확한 기댓값 곡선 위에 단다.
     for rho in SHOW:
-        j = int(np.argmin(np.abs(GRID - rho)))
-        w = widths[j]
-        right = rho > 0.5                       # 오른쪽 끝은 글자가 눈금 밖으로 나간다
-        ax.annotate(f"ρ = {rho:+.1f}\n폭 {w:.2f}", xy=(GRID[j], w),
-                    xytext=(GRID[j] + (-0.07 if right else 0.07), w + 0.30),
-                    ha="right" if right else "left", fontsize=10.2, color=INK,
+        w = 2 * tc * c4 * np.sqrt(2 * (1 - rho)) / np.sqrt(N)
+        ax.scatter([rho], [w], s=90, facecolor="none", edgecolor=INK, lw=1.4,
+                   zorder=5)
+        if rho > 0.5:                           # 오른쪽 끝은 곡선 아래 빈 자리로
+            xyt, ha = (0.60, 0.30), "right"
+        else:
+            xyt, ha = (rho + 0.07, w + 0.30), "left"
+        ax.annotate(f"ρ = {rho:+.1f}\n기댓값 {w:.2f}", xy=(rho, w),
+                    xytext=xyt, ha=ha, fontsize=10.2, color=INK,
                     arrowprops=dict(arrowstyle="->", color=MUTED, lw=1.2))
 
     ax.set_xlabel("짝 안의 상관 ρ", fontsize=11.5)

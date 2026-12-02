@@ -482,10 +482,11 @@ def fig_lognormal_center():
     ys = np.arange(4)
     ax2.barh(ys, vals, 0.55, color=cols, alpha=0.85)
     for y, v in zip(ys, vals):
-        ax2.text(v + 0.012, y, f"{v:.4f}", va="center", fontsize=10.5,
-                 color=INK)
+        # 막대가 점선보다 짧으면 수를 점선 너머에 둔다 — 안 그러면 점선이 수를 가른다
+        ax2.text(max(v, 0.05) + 0.012, y, f"{v:.4f}", va="center",
+                 fontsize=10.5, color=INK)
     ax2.axvline(0.05, color=INK, lw=1.4, ls=(0, (5, 3)))
-    ax2.text(0.05, -0.44, "명목 0.05", fontsize=10, color=INK, ha="center")
+    ax2.text(0.062, -0.44, "명목 0.05", fontsize=10, color=INK, ha="left")
     ax2.set_yticks(ys)
     ax2.set_yticklabels(names, fontsize=10.5, color=INK)
     ax2.invert_yaxis()

@@ -2,7 +2,7 @@ r"""척도를 잘못 잡으면 생기는 일 — 순서척도에 산술을, 명�
 
 ① 두 집단의 $5$ 점 척도 응답. 「매우 그렇다」를 몇 점으로 칠 것인가.
 ② 그 점수 하나로 두 집단의 순위가 뒤집힌다.
-③ 명목변수를 정수로 바꾸면, **라벨을 붙인 순서**가 설명력을 정한다.
+③ 명목변수를 정수로 바꾸면, **레이블을 붙인 순서**가 설명력을 정한다.
 
 만드는 파일: docs/ch02/data_types/img/scale_types.png
 """
@@ -115,7 +115,7 @@ ax3.axvline(r2s.max(), color="#d62728", lw=1.6, ls="--", label=f"가장 운 좋�
 ax3.axvline(r2s.min(), color="#1f77b4", lw=1.6, ls="--", label=f"가장 나쁜 순서  ${r2s.min():.3f}$")
 ax3.set_xlabel("$R^2$   (범주 $6$ 개에 정수를 붙이는 $720$ 가지)")
 ax3.set_ylabel("순서의 수")
-ax3.set_title("③ 라벨을 붙인 순서가 설명력을 정한다", fontsize=12)
+ax3.set_title("③ 레이블을 붙인 순서가 설명력을 정한다", fontsize=12)
 ax3.legend(loc="upper center", fontsize=9.5)
 ax3.grid(alpha=0.25, axis="y")
 
@@ -136,6 +136,6 @@ print(f"  곧 「그렇다 → 매우 그렇다」 간격이 다른 간격의 {f
 print("\n③ 명목척도에 순서")
 print(f"  참 효과: {list(EFFECT)}")
 print(f"  원-핫 R^2            = {R2_OH:.4f}")
-print(f"  정수 라벨 R^2 — 최솟값 {r2s.min():.4f}, 중앙값 {np.median(r2s):.4f}, 최댓값 {r2s.max():.4f}")
+print(f"  정수 레이블 R^2 — 최솟값 {r2s.min():.4f}, 중앙값 {np.median(r2s):.4f}, 최댓값 {r2s.max():.4f}")
 print(f"  720 가지 가운데 원-핫의 90% 를 넘는 순서: {np.mean(r2s > 0.9 * R2_OH) * 100:.1f}%")
 print(f"  알파벳 순(0,1,2,3,4,5)으로 붙이면: {r2_label(g, y, range(K)):.4f}")

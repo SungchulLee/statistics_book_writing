@@ -126,7 +126,7 @@ def fig_two_questions():
             ax.text(24.3, yy, "%d 개 관측이 빠지고\n어떤 값은 여러 번 나온다"
                     % len(miss), fontsize=9, color=ORANGE, va="center")
         elif kind == "perm":
-            ax.text(24.3, yy, "값은 그대로, 라벨만 섞인다", fontsize=9,
+            ax.text(24.3, yy, "값은 그대로, 레이블만 섞인다", fontsize=9,
                     color=BLUE, va="center")
         else:
             ax.text(24.3, yy, "파랑 = 집단 X,  주황 = 집단 Y", fontsize=9,

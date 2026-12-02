@@ -189,7 +189,7 @@ ax2.set_xlabel("주성분 방향 $j$ (산포가 큰 쪽부터)")
 ax2.set_ylabel("축소 인자")
 ax2.set_xlim(0.5, 10.5)
 ax2.set_title("② 어느 방향을 얼마나 줄이는가", fontsize=12)
-ax2.legend(loc="upper right", fontsize=10.5)
+ax2.legend(loc="center right", fontsize=10.5)
 ax2.grid(alpha=0.25)
 
 for k, c, mk in zip((2, 4, 6), ("#1f77b4", "#2ca02c", "#9467bd"),
@@ -197,7 +197,7 @@ for k, c, mk in zip((2, 4, 6), ("#1f77b4", "#2ca02c", "#9467bd"),
     ax3.plot(jj, F_PLS[k], mk + "-", color=c, lw=2.6, ms=8,
              label=f"PLS ($K = {k}$)")
 ax3.axhline(1.0, color="#333333", lw=2.4, ls="--")
-ax3.text(3.4, 2.45, "$1$ — 줄이지도 늘리지도 않음", fontsize=10.5,
+ax3.text(6.15, 0.9, "$1$ — 줄이지도 늘리지도 않음", fontsize=10.5, va="top",
          color="#333333")
 _jpk = int(np.nanargmax(F_PLS[6]))
 ax3.annotate(f"${np.nanmax(F_PLS[6]):.2f}$ 배로 **늘린다**".replace("**", ""),

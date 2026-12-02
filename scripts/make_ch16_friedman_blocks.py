@@ -13,7 +13,7 @@ r"""16.5절 「그림으로 보는 통계학」 — 스물다섯 살의 프리�
 k = 4 처리, b = 12 블록, 처리 간격 0.45, 오차 sd 1 로 두고 블록 사이의
 들쭉날쭉함 tau 를 키우며 검정력을 재면
 
-    tau     프리드먼   반복측정 ANOVA   크러스컬-월리스   일원 ANOVA
+    tau     프리드먼   반복측정 ANOVA   크러스컬–월리스   일원 ANOVA
     0.0      0.660        0.793           0.774          0.805
     1.0      0.673        0.806           0.350          0.382
     2.0      0.656        0.799           0.038          0.034
@@ -145,7 +145,7 @@ def main():
         ax.plot(TAUS, rows[:, j], lw=3.2, color=col, ls=ls, marker=mk, ms=7,
                 label=lab)
     ax.axhline(ALPHA, color=GREY, lw=2.0, ls=":")
-    ax.text(0.12, ALPHA + 0.022, "찍기 수준 $0.05$", fontsize=10.6,
+    ax.text(0.12, ALPHA + 0.022, "명목 수준 $0.05$", fontsize=10.6,
             color=GREY, ha="left")
     ax.axvline(TAUSHOW, color=GREY, lw=1.6, ls=":")
     ax.annotate("같은 자료인데\n여기서 이만큼 갈린다",

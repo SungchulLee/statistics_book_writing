@@ -337,7 +337,8 @@ def fig_credible_vs_ci():
     ax1.text(19.5, 0.10,
              f"신용구간 ({cred[0]:.3f}, {cred[1]:.3f})\n"
              f"신뢰구간 ({freq[0]:.3f}, {freq[1]:.3f})\n"
-             f"소수 셋째 자리까지 같다",
+             f"아래 끝은 소수 셋째 자리까지,\n"
+             f"위 끝은 둘째 자리까지 같다",
              fontsize=10.5, color=INK, va="top")
     ax1.set_xlim(2, 32)
     ax1.set_ylim(0, 0.165)

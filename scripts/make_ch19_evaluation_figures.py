@@ -96,10 +96,10 @@ def fig_confusion_two_ways():
     specs = [
         ("행으로 나눈다: 실제 범주가 분모",
          M / M.sum(axis=1, keepdims=True),
-         [["특이도", "위양성률"], ["위음성률", "재현율"]], BLUE),
+         [["특이도", "거짓 양성률"], ["거짓 음성률", "재현율"]], BLUE),
         ("열로 나눈다: 예측 범주가 분모",
          M / M.sum(axis=0, keepdims=True),
-         [["음성예측도", "허위경보율"], ["누락률", "정밀도"]], ORANGE),
+         [["음성예측도", "거짓 발견율"], ["거짓 누락률", "정밀도"]], ORANGE),
     ]
 
     for ax, (title, R, names, col) in zip(axes, specs):
@@ -185,14 +185,14 @@ def fig_metrics_vs_threshold():
     ax.plot(taus, f1, color=PURPLE, lw=2.3, label="$F_1$")
     ax.plot(taus, acc, color=INK, lw=2.6, label="정확도")
     ax.axvline(0.5, color=MUTED, lw=1.2, ls=":")
-    ax.text(0.515, 0.03, r"$\tau=0.5$", color=MUTED, fontsize=9.5)
+    ax.text(0.515, 0.03, r"$c=0.5$", color=MUTED, fontsize=9.5)
     ax.axhline(1 - y_te.mean(), color=RED, lw=1.2, ls=":")
     ax.text(0.02, 1.035,
             "빨간 점선: 전부 음성이라 답해도 정확도 $%.3f$" % (1 - y_te.mean()),
             color=RED, fontsize=9.3)
     ax.set_xlim(0, 1)
     ax.set_ylim(-0.03, 1.32)
-    ax.set_xlabel(r"절단값 $\tau$", color=INK, fontsize=10)
+    ax.set_xlabel(r"절단값 $c$", color=INK, fontsize=10)
     ax.set_ylabel("지표값", color=INK, fontsize=10)
     ax.set_title("지표 다섯 개는 하나의 절단값 스윕에서 나온다",
                  color=INK, fontsize=11)
@@ -214,9 +214,9 @@ def fig_metrics_vs_threshold():
     vb = [acc[ibest], prec[ibest], rec[ibest], spec[ibest], f1[ibest]]
     xs = np.arange(5)
     ax.bar(xs - width / 2, v5, width, color=BLUE_F, edgecolor=BLUE,
-           label=r"$\tau=0.5$")
+           label=r"$c=0.5$")
     ax.bar(xs + width / 2, vb, width, color=ORANGE_F, edgecolor=ORANGE,
-           label=r"$\tau=%.2f$ ($F_1$ 최대)" % taus[ibest])
+           label=r"$c=%.2f$ ($F_1$ 최대)" % taus[ibest])
     for k in range(5):
         ax.text(xs[k] - width / 2, v5[k] + 0.02, "%.3f" % v5[k], ha="center",
                 color=BLUE, fontsize=9)
@@ -288,7 +288,7 @@ def fig_auc_as_ranking():
             color=ORANGE, fontsize=11.5, ha="left")
     ax.set_xlim(-0.02, 1.02)
     ax.set_ylim(-0.02, 1.04)
-    ax.set_xlabel("거짓양성률 FPR", color=INK, fontsize=10)
+    ax.set_xlabel("거짓 양성률 FPR", color=INK, fontsize=10)
     ax.set_ylabel("참양성률 TPR", color=INK, fontsize=10)
     ax.set_title("같은 수를 두 가지 방법으로 센 것", color=INK, fontsize=11)
     tidy(ax)
@@ -396,8 +396,8 @@ def fig_cost_threshold():
     fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.4))
 
     ax = axes[0]
-    specs = [(50, 1000, RED, "놓친 연체 1,000달러 · 허위경보 50달러"),
-             (200, 400, BLUE, "놓친 연체 400달러 · 허위경보 200달러"),
+    specs = [(50, 1000, RED, "놓친 연체 1,000달러 · 오경보 50달러"),
+             (200, 400, BLUE, "놓친 연체 400달러 · 오경보 200달러"),
              (500, 500, GREEN, "두 오류가 같은 비용")]
     for c_fp, c_fn, col, lab in specs:
         c = cost(c_fp, c_fn)
@@ -492,7 +492,7 @@ def fig_calibration_same_auc():
     ax.set_ylabel(r"구간 관측 비율 $\bar y_g$", color=INK, fontsize=10)
     ax.set_title("신뢰도 그림: 대각선에서 얼마나 벗어나는가",
                  color=INK, fontsize=11)
-    ax.text(0.06, 0.72, "대각선 아래 = 과대예측\n(모형이 지나치게 확신함)",
+    ax.text(0.06, 0.72, "대각선 아래 = 과대예측\n(예측확률이 실제 비율보다 높음)",
             color=ORANGE, fontsize=9.3)
     ax.legend(loc="upper left", fontsize=9, frameon=False)
     tidy(ax)
@@ -516,7 +516,7 @@ def fig_calibration_same_auc():
     ax.set_ylim(0, 1.05)
     ax.set_title("순위는 한 글자도 안 바뀌고 확률만 망가졌다",
                  color=INK, fontsize=11)
-    ax.text(0.5, 0.62, "단조변환이라 AUC 는\n소수점 여섯 자리까지 같다",
+    ax.text(1.0, 0.45, "단조변환이라 AUC 는\n소수점 여섯 자리까지 같다",
             ha="center", color=INK, fontsize=9.5)
     ax.legend(loc="upper right", fontsize=9, frameon=False)
     tidy(ax)
@@ -554,7 +554,7 @@ def fig_imbalance_auc_brier():
             label="가중 적용  AUC $=%.4f$" % aucw)
     ax.set_xlim(-0.02, 1.02)
     ax.set_ylim(-0.02, 1.04)
-    ax.set_xlabel("거짓양성률 FPR", color=INK, fontsize=10)
+    ax.set_xlabel("거짓 양성률 FPR", color=INK, fontsize=10)
     ax.set_ylabel("참양성률 TPR", color=INK, fontsize=10)
     ax.set_title("두 곡선이 사실상 포개진다", color=INK, fontsize=11)
     ax.text(0.30, 0.30, "가중을 줘도\n순위는 달라지지 않는다", color=INK,

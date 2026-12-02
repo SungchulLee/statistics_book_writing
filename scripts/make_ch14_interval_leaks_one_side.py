@@ -46,8 +46,10 @@ for i, (name, lo, hi, cov, u, o, c) in enumerate(res):
     ax1.hlines(yy, lo, hi, color=c, lw=7, alpha=0.8)
     ax1.plot([lo, lo], [0, yy], ":", color=c, lw=1.2, alpha=0.6)
     ax1.plot([hi, hi], [0, yy], ":", color=c, lw=1.2, alpha=0.6)
-    ax1.text((lo + hi) / 2, yy, f"{name}   폭 {hi - lo:.2f}", ha="center",
-             va="bottom", fontsize=10.5, color=c, fontweight="bold")
+    # 이름표는 막대 위로 띄우고 흰 바탕을 깐다 — 막대와 히스토그램에 겹치지 않게
+    ax1.text((lo + hi) / 2, yy + ax1.get_ylim()[1] * 0.025, f"{name}   폭 {hi - lo:.2f}",
+             ha="center", va="bottom", fontsize=10.5, color=c, fontweight="bold",
+             bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.5))
     ax1.text(lo, yy, f"{lo:+.2f} ", ha="right", va="center", fontsize=9.5, color=c)
     ax1.text(hi, yy, f" {hi:+.2f}", ha="left", va="center", fontsize=9.5, color=c)
 
@@ -66,9 +68,12 @@ for yy, (name, lo, hi, cov, u, o, c) in zip(yb, res):
              label="아래로 샘" if yy == yb[0] else None)
     ax2.barh(yy - h / 2, o, h, color="tab:orange", alpha=0.85,
              label="위로 샘" if yy == yb[0] else None)
-    ax2.text(u + 0.001, yy + h / 2, f"{u:.4f}" + ("  (한 번도 안 샜다)" if u == 0 else ""),
+    # 2.5% 점선 바로 왼쪽에서 끝나는 막대는 수를 점선 오른쪽에 적는다
+    xu = (max(u, 0.025) if u > 0.018 else u) + 0.001
+    xo = (max(o, 0.025) if o > 0.018 else o) + 0.001
+    ax2.text(xu, yy + h / 2, f"{u:.4f}" + ("  (한 번도 안 샜다)" if u == 0 else ""),
              va="center", ha="left", fontsize=10.5)
-    ax2.text(o + 0.001, yy - h / 2, f"{o:.4f}", va="center", ha="left", fontsize=10.5)
+    ax2.text(xo, yy - h / 2, f"{o:.4f}", va="center", ha="left", fontsize=10.5)
     # 막대 위에 적는다 — 막대 안에 넣으면 주황과 겹친다
     ax2.text(0.0005, yy + h + 0.13, f"전체 포함률 {cov:.4f}", va="bottom", ha="left",
              fontsize=10.5, color=c, fontweight="bold")

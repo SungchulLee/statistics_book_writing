@@ -93,9 +93,13 @@ def main():
         if n_eq[v] <= 2000:
             ax.plot([n_eq[v]], [base], "o", ms=10, color=col, mec="white", mew=1.4,
                     zorder=5)
+            # VIF = 1 의 이름표를 점 위에 두면 회색 곡선이 그 자리를 지나간다.
+            # 점 바로 아래(곡선의 왼쪽 아래 빈자리)로 내린다.
+            xt = ((110, 0.03) if v == 1 else
+                  (n_eq[v], base * (1.55 if v == 10 else 1.3)))
             ax.annotate(f"$n = {n_eq[v]:.0f}$", xy=(n_eq[v], base),
-                        xytext=(n_eq[v], base * (1.55 if v == 10 else 1.3)),
-                        ha="center", fontsize=10.4, color=col,
+                        xytext=xt, ha="center",
+                        fontsize=10.4, color=col,
                         arrowprops=dict(arrowstyle="->", color=col, lw=1.2))
     ax.set_xlim(0, 2050)
     ax.set_ylim(0, 0.42)

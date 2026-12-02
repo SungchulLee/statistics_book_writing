@@ -147,7 +147,7 @@ for lam in LAM:
 sk2, ku2, pw2 = map(np.array, (sk2, ku2, pw2))
 lam_sk = LAM[int(np.argmin(np.abs(sk2)))]
 lam_ku = LAM[int(np.argmin(np.abs(ku2)))]
-lam_bc = stats.boxcox_normmax(x2)
+lam_bc = stats.boxcox_normmax(x2, method="mle")   # 쪽의 stats.boxcox 와 같은 최대가능도 (기본 pearsonr 은 -0.412)
 j_bc = int(np.argmin(np.abs(LAM - lam_bc)))
 print("\n[transformations] 쪽의 보기 1 과 같은 자료로 지수를 훑는다")
 print(f"  원자료(+1 하기 전): 왜도 {stats.skew(x2 - 1):+.4f} · "
@@ -171,12 +171,12 @@ ax1.axvline(lam_ku, color="tab:red", lw=2.0, ls=":")
 ax1.plot([lam_sk], [0], "o", ms=14, mfc="white", mec="tab:blue", mew=3)
 ax1.plot([lam_ku], [0], "o", ms=14, mfc="white", mec="tab:red", mew=3)
 ax1.axvline(lam_bc, color="0.25", lw=2.4)
-ax1.text(lam_bc + 0.02, 7.0, f"Box-Cox 가 고르는 지수 {lam_bc:+.3f}",
+ax1.text(lam_bc + 0.02, 7.0, f"박스–콕스가 고르는 지수 {lam_bc:+.3f}",
          ha="left", va="top", fontsize=11.3, color="0.2",
          fontweight="bold", rotation=90)
 ax1.set_xlim(LAM[0], LAM[-1])
 ax1.set_ylim(-3.2, 7.2)
-ax1.set_xlabel("Box-Cox 의 거듭제곱 지수", fontsize=11.5)
+ax1.set_xlabel("박스–콕스의 거듭제곱 지수", fontsize=11.5)
 ax1.set_ylabel("변환한 자료의 적률", fontsize=11.5)
 ax1.set_title("두 적률이 같은 자리에서 0 이 되지 않는다", fontsize=13)
 ax1.legend(fontsize=11.5, loc="lower right")
@@ -188,9 +188,9 @@ ax1.annotate(f"왜도를 0 으로 맞추면({lam_sk:+.2f})\n"
              fontsize=11.3, color="tab:red", fontweight="bold", ha="right",
              arrowprops=dict(arrowstyle="->", color="tab:red", lw=1.9))
 j_ku = int(np.argmin(np.abs(ku2)))
-ax1.annotate(f"첨도를 0 으로 맞추면({lam_ku:+.2f})\n"
+ax1.annotate(f"초과첨도를 0 으로\n맞추면({lam_ku:+.2f})\n"
              f"왜도가 {sk2[j_ku]:+.2f} 로 남는다",
-             xy=(lam_ku, sk2[j_ku]), xytext=(lam_ku + 0.06, 5.4),
+             xy=(lam_ku, sk2[j_ku]), xytext=(lam_ku + 0.06, 4.9),
              fontsize=11.3, color="tab:blue", fontweight="bold", ha="left",
              arrowprops=dict(arrowstyle="->", color="tab:blue", lw=1.9))
 
@@ -207,12 +207,12 @@ ax2.set_yticks([1e-16, 1e-12, 1e-8, 1e-4, 0.05, 1],
                ["1e-16", "1e-12", "1e-8", "1e-4", "0.05", "1"])
 ax2.set_ylim(1e-20, 4)
 ax2.set_xlim(LAM[0], LAM[-1])
-ax2.set_xlabel("Box-Cox 의 거듭제곱 지수", fontsize=11.5)
+ax2.set_xlabel("박스–콕스의 거듭제곱 지수", fontsize=11.5)
 ax2.set_ylabel("샤피로–윌크 p 값 (로그 척도)", fontsize=11.5)
 ax2.set_title("어느 지수에서도 정규성을 통과하지 못한다",
               fontsize=12.5)
 ax2.grid(alpha=0.25, which="both")
-ax2.annotate(f"Box-Cox 가 고른 지수 {LAM[int(np.argmax(pw2))]:+.2f} 이\n"
+ax2.annotate(f"박스–콕스가 고른 지수 {LAM[int(np.argmax(pw2))]:+.2f} 이\n"
              f"가장 높은 자리다 — 그래도 p = {pw2.max():.2g}",
              xy=(LAM[int(np.argmax(pw2))], pw2.max()),
              xytext=(0.78, 2e-6), fontsize=11.3,

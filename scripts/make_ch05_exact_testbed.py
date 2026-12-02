@@ -110,7 +110,9 @@ ax1.legend(loc="lower right", fontsize=10.5)
 ax1.grid(alpha=0.25)
 
 gap = [0.95 - c for c in CB]
-ax2.loglog(NS, gap, "s-", color=C_B, lw=2.6, ms=9, label="$0.95 -$ 포함률")
+# 모자란 몫이 0 이하인 자리(n = 500, 1000)는 로그 축에 올릴 수 없다 — 빼고 그린다
+pos = [(n, g) for n, g in zip(NS, gap) if g > 0]
+ax2.loglog([n for n, _ in pos], [g for _, g in pos], "s-", color=C_B, lw=2.6, ms=9, label="$0.95 -$ 포함률")
 ax2.loglog(NS, [0.8 / np.sqrt(n) for n in NS], "--", color="#333333", lw=1.8,
            label="$\\propto 1/\\sqrt{n}$")
 ax2.set_xlabel("표본크기 $n$")
@@ -120,7 +122,7 @@ ax2.set_xticklabels(["$10$", "$10^{2}$", "$10^{3}$"])
 ax2.set_yticks([0.01, 0.1])
 ax2.set_yticklabels(["$0.01$", "$0.1$"])
 ax2.minorticks_off()
-ax2.set_title("② 천천히 줄어든다", fontsize=12)
+ax2.set_title("② 모자란 몫은 $1/\\sqrt{n}$ 보다 빨리 준다", fontsize=12)
 ax2.legend(loc="lower left", fontsize=10.5)
 ax2.grid(alpha=0.25)
 

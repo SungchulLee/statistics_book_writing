@@ -3,7 +3,8 @@ r"""12장 인과 여섯 쪽의 개념 그림을 생성한다.
 만드는 파일:
   ch13/causation/img/potential_outcomes_gap.png        잠재결과의 절반은 영원히 비어 있다
   ch13/causation/img/four_structures_same_r.png        같은 r, 네 가지 인과 구조
-  ch13/causation/img/simpson_and_partial.png           합치면 뒤집히고, 통제하면 사라진다
+  ch13/correlation/img/simpson_and_partial.png         합치면 뒤집히고, 통제하면 사라진다
+                                                       (부분상관 쪽 partial.md 가 쓴다 — OUT_PARTIAL)
   ch13/causation/img/three_structures_conditioning.png 사슬·갈래·충돌자와 조건화
   ch13/causation/img/randomization_ate_bias.png        무작위화는 못 본 변수까지 맞춘다
                                                        (1.3절의 randomization_balance.png 와 다른 그림)
@@ -35,12 +36,14 @@ MUTED = "#90A4AE"
 RED = "#D32F2F"
 
 OUT = "docs/ch13/causation/img/"
+# simpson_and_partial 은 부분상관 쪽(ch13/correlation/partial.md)이 쓴다
+OUT_PARTIAL = "docs/ch13/correlation/img/"
 os.makedirs(OUT, exist_ok=True)
 
 
 # === 공통 도우미 ===
-def save(fig, name):
-    path = OUT + name
+def save(fig, name, out=None):
+    path = (out or OUT) + name
     fig.savefig(path, dpi=170, facecolor="white", bbox_inches="tight")
     plt.close(fig)
     print(f"saved {path}")
@@ -322,7 +325,7 @@ def fig_simpson_and_partial():
     ax.set_ylabel("Y 의 잔차", fontsize=10.5, color=INK)
     ax.set_title("Z 를 통제한 뒤", fontsize=12.5, color=INK, pad=8)
 
-    save(fig, "simpson_and_partial.png")
+    save(fig, "simpson_and_partial.png", OUT_PARTIAL)
     print(f"  합친 기울기={m_all:.3f}, 합친 r={r_all:.4f}")
     print(f"  r_xy={r_xy:.4f}, 부분상관={r_part:.4f}, 잔차상관={r_res:.4f}")
 
@@ -600,7 +603,7 @@ def fig_iv_vs_ols():
     ax.set_xticks(ticks)
     ax.set_xticklabels([str(t) for t in ticks], fontsize=9.5, color=INK)
     ax.axvline(10, color=GREEN, lw=1.4, ls="--")
-    ax.text(11, max(rmse_iv) * 0.72, "경험 법칙\nF = 10", fontsize=10,
+    ax.text(11, max(rmse_iv) * 0.72, "경험칙\nF = 10", fontsize=10,
             color=GREEN, va="center")
     ax.set_xlabel("1단계 F 통계량 (평균)", fontsize=10.5, color=INK)
     ax.set_ylabel("중앙절대오차", fontsize=10.5, color=INK)

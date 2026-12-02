@@ -63,7 +63,7 @@ X_without = np.column_stack([np.ones(N), sev])
 
 
 def fit_logit(X, y, steps=60):
-    """뉴턴-랩슨으로 로지스틱 회귀를 적합한다."""
+    """뉴턴–랩슨으로 로지스틱 회귀를 적합한다."""
     b = np.zeros(X.shape[1])
     for _ in range(steps):
         p = sigmoid(X @ b)

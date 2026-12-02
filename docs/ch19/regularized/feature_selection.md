@@ -366,6 +366,9 @@ $\lambda$는 아니라는 뜻이다.** 잡음변수를 조금 섞어 넣는 편�
     pi_hat = (selected / B).max(axis=0)          # max over the path
     for thr in (0.6, 0.8, 0.9):
         print(thr, np.where(pi_hat >= thr)[0])
+    print("참 신호의 선택 확률:", np.round(pi_hat[:5], 2))
+    print("잡음 상위 다섯     :", np.round(np.sort(pi_hat[5:])[::-1][:5], 2))
+    print("부분표본당 평균 선택 개수:", np.round(selected.sum(axis=1) / B, 1))
     ```
 
     출력:
@@ -374,6 +377,9 @@ $\lambda$는 아니라는 뜻이다.** 잡음변수를 조금 섞어 넣는 편�
     0.6 [ 0  1  2  3  4 11 13 19 20 39]
     0.8 [0 1 2 3 4]
     0.9 [0 1 2 3 4]
+    참 신호의 선택 확률: [1. 1. 1. 1. 1.]
+    잡음 상위 다섯     : [0.72 0.65 0.63 0.62 0.61]
+    부분표본당 평균 선택 개수: [13.7 10.4  7.5  5.8  4.5  2.9  1.4  0.6  0.   0. ]
     ```
 
     **결과.** 참 신호 5개의 선택 확률은 모두 정확히 $1.00$이고, 잡음변수 45개 중 가장 높은
@@ -385,9 +391,47 @@ $\lambda$는 아니라는 뜻이다.** 잡음변수를 조금 섞어 넣는 편�
     | 0.8 | $x_1 \ldots x_5$ | 5 | **0** |
     | 0.9 | $x_1 \ldots x_5$ | 5 | **0** |
 
-    **단일 라쏘 적합과의 비교:** 같은 자료에 `LogisticRegressionCV`로 $\lambda$를 고르고 한 번
-    적합하면 18개 변수가 선택된다(참양성 5개, 거짓 양성 13개). 안정성 선택은
-    $\pi_{\text{thr}} = 0.8$에서 거짓 양성을 13개에서 0개로 줄이면서 참 신호는 모두 지킨다.
+    **단일 라쏘 적합과의 비교:** 같은 자료에 `LogisticRegressionCV`(기본값: $C$ 격자 10개, 5겹)로
+    $\lambda$를 고르고 한 번 적합하면 36개 변수가 선택된다(참양성 5개, 거짓 양성 31개). 안정성 선택은
+    $\pi_{\text{thr}} = 0.8$에서 거짓 양성을 31개에서 0개로 줄이면서 참 신호는 모두 지킨다.
+    아래 블록이 그 단일 적합과, 경고 상자가 말하는 넓힌 격자의 결과를 함께 찍는다.
+
+    ```python
+    from sklearn.linear_model import LogisticRegressionCV
+
+    # 단일 라쏘: LogisticRegressionCV 의 기본값(C 격자 10개, 5겹)으로 lambda 를 고르고 한 번 적합한다
+    cv_fit = LogisticRegressionCV(penalty='l1', solver='liblinear',
+                                  max_iter=5000).fit(X, y)
+    nz = np.abs(cv_fit.coef_[0]) > 1e-8
+    print(f"단일 라쏘: 선택 {nz.sum()}개 (참양성 {nz[:5].sum()}, 거짓 양성 {nz[5:].sum()})")
+
+    # 격자만 [10^-2.0, 10^-0.5] 로 넓히고 나머지는 위 블록과 똑같이 돌린다.
+    # 같은 시드에서 다시 시작하므로 자료도 부분표본도 위와 같다.
+    rng_w = np.random.default_rng(2024)
+    X_w = rng_w.normal(size=(n, p))
+    y_w = (rng_w.random(n) < 1 / (1 + np.exp(-(X_w @ beta)))).astype(int)
+    wide = np.logspace(-2.0, -0.5, 10)
+    sel_w = np.zeros((len(wide), p))
+    for b in range(B):
+        idx = rng_w.choice(n, size=half, replace=False)
+        for t, lam in enumerate(wide):
+            m = LogisticRegression(penalty='l1', C=1 / (lam * half),
+                                   solver='liblinear', max_iter=5000
+                                   ).fit(X_w[idx], y_w[idx])
+            sel_w[t] += np.abs(m.coef_[0]) > 1e-8
+    pi_w = (sel_w / B).max(axis=0)
+    print(f"같은 자료인가: {np.array_equal(X_w, X) and np.array_equal(y_w, y)}")
+    print(f"넓힌 격자: 잡음의 최대 선택 확률 = {pi_w[5:].max():.2f}, "
+          f"0.6 에서 선택된 잡음 = {(pi_w[5:] >= 0.6).sum()}개")
+    ```
+
+    출력:
+
+    ```
+    단일 라쏘: 선택 36개 (참양성 5, 거짓 양성 31)
+    같은 자료인가: True
+    넓힌 격자: 잡음의 최대 선택 확률 = 0.98, 0.6 에서 선택된 잡음 = 26개
+    ```
 
     !!! danger "$\lambda$ 격자를 잘못 잡으면 완전히 망가진다"
         위 코드는 격자를 $[10^{-1.4}, 10^{-0.5}]$로 **제한했다.** 이 구간에서 부분표본당 평균

@@ -109,7 +109,7 @@ def fig_bootstrap_shape():
             label="표본 하나에서 만든 부트스트랩 분포\n(중심을 맞춰 겹쳤다)")
     g = np.linspace(lo, hi, 400)
     ax.plot(g, stats.norm.pdf(g, mu_true, se), color=BLUE, lw=2.2, ls="--",
-            label=r"$t$ 근사가 강요하는 대칭 종모양")
+            label=r"정규 근사 $N(\bar{X}, s^2/n)$ — 대칭 종모양")   # t 분포가 아니라 정규 밀도를 그린다
     ax.set_xlim(lo, hi)
     ax.set_xlabel(r"표본평균 $\bar{X}$", fontsize=10.5, color=INK)
     ax.set_ylabel("밀도", fontsize=10.5, color=INK)

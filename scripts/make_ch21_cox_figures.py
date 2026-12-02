@@ -43,6 +43,11 @@ def save(fig, name):
     print("saved", path)
 
 
+def p_text(p):
+    """p 값 꼬리표. 셋째 자리에서 0 이 되면 「p = 0.000」 대신 「p < 0.001」로 적는다."""
+    return "$p$ < 0.001" if p < 0.0005 else f"$p$ = {p:.3f}"
+
+
 def clean_axis(ax):
     ax.tick_params(labelsize=10, colors=INK)
     ax.spines[["top", "right"]].set_visible(False)
@@ -64,7 +69,7 @@ def km_table(t, d):
 
 
 def cox_fit(X, t, d, tol=1e-10, maxit=60):
-    """브레슬로 동점 처리를 쓰는 콕스 부분가능도의 뉴턴-랩슨 적합."""
+    """브레슬로 동점 처리를 쓰는 콕스 부분가능도의 뉴턴–랩슨 적합."""
     X = np.atleast_2d(np.asarray(X, float))
     if X.shape[0] != len(t):
         X = X.T
@@ -331,7 +336,7 @@ def fig_loglog_parallel():
     data = make_two_datasets()
     fig, axes = plt.subplots(1, 2, figsize=(13.2, 4.9), sharey=True)
 
-    titles = ["비례위험이 성립하는 자료", "처리 효과가 사라지는 자료"]
+    titles = ["비례위험이 성립하는 자료", "처리 효과가 뒤집히는 자료"]
     for ax, key, title in zip(axes, ("ph", "nph"), titles):
         t, d, z = data[key]
         beta, se, I = cox_fit(z, t, d)
@@ -359,7 +364,7 @@ def fig_loglog_parallel():
         print(f"    간격 {['%+.2f' % g for g in gaps]}  "
               f"(ln t = {qlo:.2f} ~ {qhi:.2f})")
         ax.text(1.42, 0.78,
-                f"쇤펠트 검정:  $\\chi^2$ = {chi2[0]:.2f},   $p$ = {pv[0]:.3f}",
+                f"쇤펠트 검정:  $\\chi^2$ = {chi2[0]:.2f},   {p_text(pv[0])}",
                 fontsize=10.5, color=INK, ha="left", va="top")
         ax.set_xlim(1.35, 4.02)
         ax.set_ylim(-4.2, 1.05)
@@ -382,7 +387,7 @@ def fig_schoenfeld_residuals():
     data = make_two_datasets()
     fig, axes = plt.subplots(1, 2, figsize=(13.2, 4.9), sharey=True)
 
-    titles = ["비례위험이 성립하는 자료", "처리 효과가 사라지는 자료"]
+    titles = ["비례위험이 성립하는 자료", "처리 효과가 뒤집히는 자료"]
     fits = {}
     for key in ("ph", "nph"):
         t, d, z = data[key]
@@ -410,7 +415,7 @@ def fig_schoenfeld_residuals():
         ax.axhline(0.0, color=MUTED, lw=1.1, zorder=1)
         print(f"[{key}] 척도화 잔차 평활 범위 {sm.min():+.2f} ~ {sm.max():+.2f}")
         ax.text(1.0, yhi - 0.25,
-                f"쇤펠트 검정:  $\\chi^2$ = {chi2[0]:.2f},   $p$ = {pv[0]:.3f}",
+                f"쇤펠트 검정:  $\\chi^2$ = {chi2[0]:.2f},   {p_text(pv[0])}",
                 fontsize=10.5, color=INK, ha="left", va="top")
         ax.set_xlim(0, 40)
         ax.set_ylim(ylo, yhi)
@@ -477,7 +482,7 @@ def fig_cox_baseline_and_fit():
         x = np.concatenate([[0.0], ev_g])
         y = np.concatenate([[1.0], S_g])
         axR.plot(x, y, drawstyle="steps-post", color=col, lw=1.8, alpha=0.55,
-                 label=f"{nm} 카플란-마이어")
+                 label=f"{nm} 카플란–마이어")
         axR.plot(tg, S0 ** np.exp(beta[0] * g), color=col, lw=2.8,
                  label=f"{nm} 콕스 예측")
     axR.set_xlim(0, 40)

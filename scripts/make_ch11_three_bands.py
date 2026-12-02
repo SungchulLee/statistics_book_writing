@@ -4,7 +4,7 @@ r"""13.4절 「그림으로 보는 통계학」 — 대가 셋인데 묻는 것�
 싶으냐에 따라 폭이 달라진다.
 
   점별 신뢰대   정해 둔 x0 한 곳에서 **평균** E[y|x0] 을 담는다
-  동시 신뢰대   **직선 전체**를 한꺼번에 담는다 (워킹-호텔링)
+  동시 신뢰대   **직선 전체**를 한꺼번에 담는다 (워킹–호텔링)
   예측대        그 자리에 올 **새 관측 하나**를 담는다
 
 점별 신뢰대로 직선 전체를 말하면 약속이 깨진다. n = 30 에서 그 대가
@@ -44,7 +44,7 @@ X = np.linspace(-2, 2, N)
 XC = X - X.mean()
 SXX = float((XC ** 2).sum())
 TC = stats.t.ppf(0.975, N - 2)
-WH = float(np.sqrt(2 * stats.f.ppf(0.95, 2, N - 2)))      # 워킹-호텔링 배수
+WH = float(np.sqrt(2 * stats.f.ppf(0.95, 2, N - 2)))      # 워킹–호텔링 배수
 
 
 def main():
@@ -74,9 +74,9 @@ def main():
     print(f"    점별 신뢰대 · 한 점의 평균     {cov_point:.4f}")
     print(f"    점별 신뢰대 · 직선 전체       {cov_all_pt:.4f}   (관측 범위 안)")
     print(f"       같은 대를 x 전체로 늘리면    {exact_all_pt:.4f}   (정확값)")
-    print(f"    워킹-호텔링 · 직선 전체       {cov_all_wh:.4f}")
+    print(f"    워킹–호텔링 · 직선 전체       {cov_all_wh:.4f}")
     print(f"    예측대 · 새 관측 하나         {cov_pred:.4f}")
-    print(f"    배수   t = {TC:.4f}   워킹-호텔링 = {WH:.4f}  ({WH/TC:.2f} 배 넓다)")
+    print(f"    배수   t = {TC:.4f}   워킹–호텔링 = {WH:.4f}  ({WH/TC:.2f} 배 넓다)")
 
     fig, axes = plt.subplots(1, 2, figsize=(12.4, 4.9), constrained_layout=True)
 

@@ -1,4 +1,4 @@
-r"""6.3절 「그림으로 보는 통계학」 — 사례 170 건이 정한 수.
+r"""6.1절 「그림으로 보는 통계학」 — 사례 170 건이 정한 수.
 
 $2020$ 년 겨울, 한 코로나 백신 시험의 결론은 **확진 $170$ 건**에서 나왔다. 백신군
 $8$ 건, 위약군 $162$ 건. 배정이 반반이면 「확진자 한 명이 백신군에서 나왔을 확률」
@@ -70,8 +70,9 @@ ax.axvspan(lo, hi, color=C2, alpha=0.15)
 ax.set_xlabel(r"$\theta$ — 확진자 한 명이 백신군에서 나올 확률")
 ax.set_ylabel("가능도 (꼭대기를 1 로)")
 ax.set_title(f"① 베르누이 모수 하나 ({K}/{T})", fontsize=11)
-ax.text(th_hat + 0.004, 0.75, f"$\\hat\\theta$ = {th_hat:.4f}\n"
-        f"95% 구간\n[{lo:.4f}, {hi:.4f}]", color=C2, fontsize=9)
+ax.text(0.098, 0.75, f"$\\hat\\theta$ = {th_hat:.4f}\n"
+        f"95% 구간\n[{lo:.4f}, {hi:.4f}]", color=C2, fontsize=9,
+        bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="0.6", alpha=0.93))
 
 ax = axes[1]
 ax.plot(g, 100 * ve(g), color=C1, lw=2.2)
@@ -93,7 +94,7 @@ ax = axes[2]
 ax.plot(TS, los, color=C1, lw=2.2, label="구간의 아래끝")
 ax.fill_between(TS, los, 100, color=C1, alpha=0.12)
 ax.axhline(30, color=C2, lw=1.6, ls="--")
-ax.text(TS[0] * 1.05, 31.5, "넘어야 할 임계값 — 효능 30%", color=C2, fontsize=9)
+ax.text(TS[0] * 1.05, 31.5, "넘어야 할 기준 — 효능 30%", color=C2, fontsize=9)
 ax.axvline(T, color="0.35", lw=1.3, ls=":")
 ax.text(T * 1.06, 45, f"사례 {T} 건", color="0.35", fontsize=9)
 ax.set_xscale("log")

@@ -82,7 +82,7 @@ def solve_mom(x, rng, tries=400):
         par = unpack(r.x)
         if max(abs(mix_moments(par, 5) - target) / np.abs(target)) > 1e-8:
             continue
-        if par[1] > par[3]:                       # 이름표 바꾸기를 정리한다
+        if par[1] > par[3]:                       # 레이블 바꾸기를 정리한다
             par = np.array([1 - par[0], par[3], par[4], par[1], par[2]])
         if any(np.allclose(par, s, rtol=1e-4, atol=1e-7) for s in sols):
             continue

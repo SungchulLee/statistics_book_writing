@@ -586,7 +586,7 @@ def fig_which_column_breaks():
     ax1.set_xscale("log")
     ax1.set_yscale("log")
     ax1.set_ylim(FLOOR, 1e-1)
-    # 로그 눈금의 기본 이름표는 mathtext 라 한글 글꼴에 없는 U+2212 를 부른다
+    # 로그 눈금의 기본 레이블은 mathtext 라 한글 글꼴에 없는 U+2212 를 부른다
     ax1.set_yticks([1e-16, 1e-13, 1e-10, 1e-7, 1e-4, 1e-1],
                    ["1e-16", "1e-13", "1e-10", "1e-7", "1e-4", "1e-1"])
     ax1.set_yticks([], minor=True)

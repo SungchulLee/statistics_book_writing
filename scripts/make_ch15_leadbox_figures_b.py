@@ -168,10 +168,11 @@ ax.set_ylabel("아무 차이가 없는데도 기각하는 비율", fontsize=12)
 ax.set_ylim(0, 0.52)
 ax.legend(fontsize=11.8, loc="upper left")
 ax.grid(axis="y", alpha=0.25)
-ax.text(0.03, 0.56, "약속한 0.05", transform=ax.transAxes, ha="left",
-        va="bottom", fontsize=11.5, color="0.2", fontweight="bold")
+# 꼬리표는 점선 바로 아래에 붙인다 — 멀리 두면 무엇을 가리키는지 모른다
+ax.text(2.5, 0.040, "약속한 0.05", ha="center",
+        va="top", fontsize=11.5, color="0.2", fontweight="bold")
 ax.annotate("평균을 묻는 쪽은 모양이 바뀌어도\n선 위에 붙어 있다",
-            xy=(xx[-2], t_size[-2] + 0.012), xytext=(1.6, 0.26),
+            xy=(xx[-2], t_size[-2] + 0.012), xytext=(3.35, 0.10),
             fontsize=12, color="tab:blue", fontweight="bold", ha="left",
             arrowprops=dict(arrowstyle="->", color="tab:blue", lw=2.0))
 ax.set_title(f"같은 자료, 같은 표본크기 (n = {N9}) — 갈라지는 것은 물음이다",
@@ -222,23 +223,23 @@ ax.plot(NS10, f_dist, "s-", color="tab:red", lw=3.2, ms=11,
         label="같은 자료에서 F 검정의 실제 오류율 (약속은 0.05)")
 ax.axhline(0.05, color="0.3", lw=2.0, ls="--")
 ax.set_xscale("log")
-# 로그 눈금의 기본 이름표는 mathtext 라 한글 글꼴에서 두부가 된다
+# 로그 눈금의 기본 레이블은 mathtext 라 한글 글꼴에서 두부가 된다
 ax.set_xticks(NS10, [str(n) for n in NS10])
 ax.set_xlabel("집단당 표본크기 (로그 척도)", fontsize=12)
 ax.set_ylabel("비율", fontsize=12)
 ax.set_ylim(0, 1.05)
-ax.legend(fontsize=11.5, loc="center left", bbox_to_anchor=(0.03, 0.72))
+ax.legend(fontsize=11.5, loc="upper left")
 ax.grid(alpha=0.25)
 ax.axvspan(8, 20, color="tab:red", alpha=0.07)
 ax.text(11, 0.62, "확인이 가장 필요한 자리", ha="center", va="center",
         fontsize=12.5, color="tab:red", fontweight="bold", rotation=90)
 ax.annotate(f"n = 8 에서 {sw_power[0]:.3f} 밖에 못 잡는데",
-            xy=(8.6, sw_power[0]), xytext=(23, 0.17), fontsize=11.8,
+            xy=(8.6, sw_power[0]), xytext=(23, 0.075), fontsize=11.8,
             color="tab:blue", fontweight="bold", ha="left",
             arrowprops=dict(arrowstyle="->", color="tab:blue", lw=2.0))
 ax.annotate(f"그 자리에서 F 검정은 이미 {f_dist[0]:.3f} 이고,\n"
             f"n 을 키우면 {f_dist[-1]:.3f} 로 더 틀어진다",
-            xy=(NS10[-2], f_dist[-2]), xytext=(23, 0.36), fontsize=11.8,
+            xy=(NS10[-1], f_dist[-1]), xytext=(23, 0.47), fontsize=11.8,
             color="tab:red", fontweight="bold", ha="left",
             arrowprops=dict(arrowstyle="->", color="tab:red", lw=2.0))
 ax.set_title("작으면 못 보고, 보일 무렵에는 더 틀어져 있다",
@@ -457,11 +458,15 @@ ax1.set_title("어떤 줄은 고쳐지고 **정규 줄은 망가진다**".replac
 ax2.bar(xx, g2hat_sd, color="0.5", width=0.55)
 for i, (nm, g2, _) in enumerate(POP13):
     ax2.plot([i], [abs(g2)], "o", ms=13, color="tab:red", zorder=5)
-    ax2.text(i, g2hat_sd[i] + 0.09, f"{g2hat_sd[i]:.2f}", ha="center",
-             va="bottom", fontsize=11, fontweight="bold", color="0.25")
+    # 수는 막대 왼쪽 위에 둔다 — 막대 위 가운데에 두면 빨간 점이 가린다(t(10))
+    ax2.text(i - 0.30, g2hat_sd[i], f"{g2hat_sd[i]:.2f}", ha="right",
+             va="center", fontsize=11, fontweight="bold", color="0.25")
 ax2.plot([], [], "o", ms=11, color="tab:red", label="참 초과첨도의 크기")
-ax2.bar([], [], color="0.5", label="표본에서 잰 첨도가 흔들리는 폭")
+# 빈 bar() 는 범례에 기본색(파랑)을 내므로 손으로 만든 조각을 쓴다
+ax2.add_patch(plt.Rectangle((0, 0), 0, 0, color="0.5",
+                            label="표본에서 잰 첨도가 흔들리는 폭"))
 ax2.set_xticks(xx, [nm for nm, _, _ in POP13], fontsize=11.5)
+ax2.set_xlim(-0.8, len(POP13) - 0.45)   # 맨 왼쪽 수가 축에 잘리지 않게
 ax2.set_xlabel("모집단", fontsize=11.5)
 ax2.set_ylabel("초과첨도", fontsize=11.5)
 ax2.set_ylim(0, max(max(g2hat_sd), 6.5) * 1.22)

@@ -9,7 +9,6 @@ r"""3.5절 — 약한 큰수의 법칙과 중심극한정리를 한 그림에 �
 
 만드는 파일:
 
-  ch03/limits/img/wlln_exponential.png      윗줄만 (lln.md 용)
   ch03/limits/img/lln_clt_uniform.png       두 줄 (clt.md 용)
   ch03/limits/img/lln_clt_exponential.png
   ch03/limits/img/lln_clt_lognormal.png
@@ -40,7 +39,7 @@ M = 10_000                    # 되풀이 횟수
 EPS = 0.2                     # ε (σ 단위)
 SEED = 2026
 
-# 이름 -> (표본추출기, 평균 μ, 표준편차 σ, 라벨, 이산인가)
+# 이름 -> (표본추출기, 평균 μ, 표준편차 σ, 레이블, 이산인가)
 DISTRIBUTIONS = {
     "uniform": (
         lambda rng, s: rng.uniform(0, 1, s),
@@ -291,7 +290,8 @@ def rate_trichotomy(dist="exponential", ns=(5, 20, 100, 500)):
 
 
 if __name__ == "__main__":
-    draw("exponential", rows=1)          # lln.md 용
+    # lln.md 의 wlln_exponential.png 는 이제 그 쪽 보기 2 의 코드 블록이 그린다
+    # (쪽에 실린 코드와 그림이 같아야 하므로). 여기서는 그리지 않는다.
     for d in ("uniform", "exponential", "lognormal", "bernoulli"):
         draw(d, rows=2)                  # clt.md 용
     two_rulers("exponential")            # clt.md 정리 2 바로 뒤

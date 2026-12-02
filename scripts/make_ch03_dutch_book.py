@@ -65,21 +65,23 @@ def main():
     ax.bar(x - 0.17, recv, width=0.34, color=TEAL, label="받은 돈 (표 두 장 값)")
     ax.bar(x + 0.17, pay, width=0.34, color=AMBER, label="치러야 할 돈")
     for i in range(2):
-        ax.text(i - 0.17, recv[i] + 0.03, f"{recv[i]:.2f}", ha="center",
-                fontsize=11.5, color=INK)
-        ax.text(i + 0.17, pay[i] + 0.03, f"{pay[i]:.2f}", ha="center",
-                fontsize=11.5, color=INK)
+        # 막대의 값은 막대 안에 적어 화살표 끝과 겹치지 않게 한다
+        ax.text(i - 0.17, recv[i] - 0.08, f"{recv[i]:.2f}", ha="center",
+                fontsize=11.5, color="white")
+        ax.text(i + 0.17, pay[i] - 0.08, f"{pay[i]:.2f}", ha="center",
+                fontsize=11.5, color="white")
         ax.annotate("", xy=(i + 0.17, 1.0), xytext=(i - 0.17, s),
                     arrowprops=dict(arrowstyle="<->", color=RED, lw=1.8))
-        ax.text(i, (s + 1) / 2 + 0.02, f"{1-s:+.2f}", ha="center",
+        # 차액은 화살표 위쪽 빈자리에 둔다
+        ax.text(i + 0.06, s + 0.04, f"{1-s:+.2f}", ha="left",
                 fontsize=12, color=RED, fontweight="bold")
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontsize=11.5)
     ax.set_ylim(0, 1.5)
     ax.set_ylabel("금액", fontsize=11.5)
-    ax.set_title(f"$p(A) = {PA}$, $p(A^c) = {PAC}$ 라고 말하면\n"
-                 "두 갈래가 모두 손해다", fontsize=12.6, color=INK, pad=8)
-    ax.legend(fontsize=10.4, framealpha=0.93, loc="upper right")
+    ax.set_title(f"$p(A) = {PA}$, $p(A^c) = {PAC}$ 이면 두 갈래가 모두 손해다",
+                 fontsize=12.8, color=INK, pad=8)
+    ax.legend(fontsize=10.4, framealpha=0.93, loc="upper left")
     ax.grid(alpha=0.22, axis="y")
     ax.spines[["top", "right"]].set_visible(False)
 
@@ -92,7 +94,7 @@ def main():
             fontsize=11, color=TEAL)
     ax.plot([s], [loss], marker="o", ms=10, color=INK, zorder=5)
     ax.annotate(f"왼쪽 그림의 자리\n합 {s}, 손실 {loss:.1f}",
-                xy=(s, loss), xytext=(1.36, 0.30), fontsize=10.6, color=INK,
+                xy=(s, loss), xytext=(1.42, 0.10), fontsize=10.6, color=INK,
                 ha="center", arrowprops=dict(arrowstyle="->", color=INK, lw=1.3))
     ax.fill_between(ss, 0, np.abs(ss - 1), color=RED, alpha=0.12)
     ax.set_xlabel("$p(A) + p(A^c)$ — 당신이 매긴 두 값의 합", fontsize=11.5)

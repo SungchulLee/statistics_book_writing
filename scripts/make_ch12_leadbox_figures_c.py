@@ -65,7 +65,7 @@ def fig_what_you_can_still_fix():
     쪽의 assumption_costs 는 네 위반의 기각률을, pseudoreplication 상자는
     수조를 세는 이야기를 다룬다. 여기서는 들머리의 넷째 문단 ---
     **독립성은 설계가 정하고 나면 되돌릴 수 없다** --- 만 본다. 군집이
-    섞인 자료에서 군집 이름표를 가지고 있을 때와 없을 때를 가른다.
+    섞인 자료에서 군집 레이블을 가지고 있을 때와 없을 때를 가른다.
     """
     K, N, REPS = 3, 20, 4000
     rng = np.random.default_rng(1240)
@@ -147,7 +147,7 @@ def fig_what_you_can_still_fix():
     cols = ["tab:red", "tab:red", "tab:blue"]
     labs = ["군집을 적어 두지 않았다\n— 고칠 길이 없다",
             "뒤늦게 알아챘다\n— 그래도 고칠 길이 없다",
-            "군집 이름표가 있다\n— 모형에 적어 넣는다"]
+            "군집 레이블이 있다\n— 모형에 적어 넣는다"]
     ax2.barh(ys[::-1], [100 * v for v in vals], height=0.5, color=cols,
              alpha=0.9)
     for y_, v in zip(ys[::-1], vals):

@@ -79,7 +79,7 @@ ax1.hist(brep, bins=45, density=True, color="#9e9e9e", alpha=0.75,
          edgecolor="none", label=f"부트스트랩 복제값 ($B = 20{{,}}000$)".replace(",", "{,}"))
 top = ax1.get_ylim()[1] * 1.45
 ax1.set_ylim(0, top)
-# 세 값 가운데 둘은 거의 붙어 있으므로 이름표 높이를 엇갈리게 둔다
+# 세 값 가운데 둘은 거의 붙어 있으므로 레이블 높이를 엇갈리게 둔다
 for k, (v, c) in enumerate(zip(jvals, jcnt)):
     h = top * (0.70 if c == 1 else 0.58)
     ax1.vlines(v, 0, h, color="#d62728", lw=2.4)

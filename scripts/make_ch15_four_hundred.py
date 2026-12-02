@@ -125,7 +125,7 @@ def main():
     print(f"실력만의 분산비 = {(va-la)/(vb-lb):.3f}")
     print(f"첨도 = {stats.kurtosis(ra, fisher=False):.2f}, "
           f"{stats.kurtosis(rb, fisher=False):.2f}   "
-          f"브라운-포사이드 p = {stats.levene(ra, rb, center='median').pvalue:.2e}")
+          f"브라운–포사이드 p = {stats.levene(ra, rb, center='median').pvalue:.2e}")
 
     fig, axes = plt.subplots(1, 2, figsize=(12.4, 5.0), constrained_layout=True)
 

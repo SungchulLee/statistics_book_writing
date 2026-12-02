@@ -32,7 +32,8 @@ ax1.fill_between(g[g <= -TC], d[g <= -TC], color="tab:red", alpha=0.55)
 ax1.fill_between(g[g >= TC], d[g >= TC], color="tab:red", alpha=0.55)
 ax1.axvline(T, color="tab:blue", lw=2.6)
 ax1.plot([T], [0], "v", ms=14, color="tab:blue", clip_on=False, zorder=5)
-ax1.annotate(f"관측된 $t$ = {T:.4f}", xy=(T, 0.045), xytext=(-5.9, 0.27),
+# 글자를 세로선 오른쪽에서 시작한다. 왼쪽에서 시작하면 선이 글자를 가른다.
+ax1.annotate(f"관측된 $t$ = {T:.4f}", xy=(T, 0.045), xytext=(-5.0, 0.27),
              fontsize=12.5, color="tab:blue", fontweight="bold",
              arrowprops=dict(arrowstyle="->", color="tab:blue", lw=1.8))
 for s_ in (-1, 1):
@@ -40,8 +41,9 @@ for s_ in (-1, 1):
                  xytext=(s_ * TC + s_ * 0.9, 0.085), fontsize=10.5,
                  color="tab:red", ha="center",
                  arrowprops=dict(arrowstyle="->", color="tab:red", lw=1.2))
-ax1.text(0.0, 0.20, f"귀무가설이 참이라면\n$t$ 는 여기 떨어진다",
-         ha="center", fontsize=11.5, color="0.3")
+# 곡선 안쪽 아래에 둔다. 0.20 높이에서는 글자가 곡선 밖으로 삐져 선에 걸린다.
+ax1.text(0.0, 0.075, f"귀무가설이 참이라면\n$t$ 는 여기 떨어진다",
+         ha="center", va="bottom", fontsize=11, color="0.3")
 ax1.set_xlim(-6.6, 6.6)
 ax1.set_ylim(0, 0.42)
 ax1.set_xlabel(f"$t$ — 자유도 {DF}", fontsize=11)
@@ -58,7 +60,8 @@ for yy, m, pv in zip(y, mags, ps):
     ax2.text(max(pv, 2e-7) * 1.5, yy, f"{pv:.3g}", va="center", fontsize=11,
              fontweight="bold", color="0.2")
 ax2.axvline(0.05, color="tab:red", ls="--", lw=1.8)
-ax2.text(0.058, len(mags) - 1.35, "0.05", ha="left", fontsize=11,
+# |t|=2 와 |t|=3 막대 사이 빈 줄에 둔다. 위에 두면 0.319 막대와 겹친다.
+ax2.text(0.058, len(mags) - 2.5, "0.05", ha="left", va="center", fontsize=11,
          color="tab:red", fontweight="bold")
 ax2.set_yticks(y, [f"$|t|$ = {m:.4f}" if m > 5.1 else f"$|t|$ = {m}"
                    for m in mags], fontsize=11)

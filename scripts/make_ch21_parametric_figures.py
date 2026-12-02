@@ -404,7 +404,7 @@ def fig_three_models_fit():
     x = np.concatenate([[0.0], ev[m]])
     y = np.concatenate([[1.0], S_km[m]])
     axL.plot(x, y, drawstyle="steps-post", color=INK, lw=2.6, zorder=5,
-             label="카플란-마이어")
+             label="카플란–마이어")
     axL.plot(tg, S_e, color=RED, lw=2.2, ls=(0, (5, 2)),
              label=f"지수  (AIC {aic['지수']:.0f})")
     axL.plot(tg, S_w, color=ORANGE, lw=2.2, ls=(0, (2, 2)),

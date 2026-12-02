@@ -544,8 +544,6 @@ $\S 2$ 의 쪽지가 쓴 수가 어디서 나온 것인지 여기서 센다. 네
     import matplotlib.pyplot as plt
     from scipy.stats import t, norm
 
-    np.random.seed(42)          # 아래 출력과 그림을 재현하려면 고정한다
-
     n_simulations = 100
     # 표본크기도 분산도 서로 다르게 잡았다. 이런 설정에서 스튜던트 t가 무너지고
     # Welch가 버티는지 보려는 것이다.
@@ -553,51 +551,55 @@ $\S 2$ 의 쪽지가 쓴 수가 어디서 나온 것인지 여기서 센다. 네
     mu1, mu2 = 0.0, 0.5
     sigma1, sigma2 = 1.0, 1.5
     alpha = 0.05
-    method = "welch"  # 'welch' | 'pooled' | 'z_known' | 'z_plugin'
+    # 같은 자료(seed 42)에 방법만 바꿔 네 번 돌린다.
+    for method in ("welch", "pooled", "z_known", "z_plugin"):
+        np.random.seed(42)
+        delta_true = mu1 - mu2
+        lowers = np.empty(n_simulations)
+        uppers = np.empty(n_simulations)
+        centers = np.empty(n_simulations)
 
-    delta_true = mu1 - mu2
-    lowers = np.empty(n_simulations)
-    uppers = np.empty(n_simulations)
-    centers = np.empty(n_simulations)
+        for i in range(n_simulations):
+            x = np.random.normal(mu1, sigma1, n1)
+            y = np.random.normal(mu2, sigma2, n2)
+            xbar, ybar = x.mean(), y.mean()
+            s1, s2 = x.std(ddof=1), y.std(ddof=1)
+            diff_hat = xbar - ybar
+            centers[i] = diff_hat
 
-    for i in range(n_simulations):
-        x = np.random.normal(mu1, sigma1, n1)
-        y = np.random.normal(mu2, sigma2, n2)
-        xbar, ybar = x.mean(), y.mean()
-        s1, s2 = x.std(ddof=1), y.std(ddof=1)
-        diff_hat = xbar - ybar
-        centers[i] = diff_hat
+            if method == "welch":
+                se = np.sqrt(s1**2 / n1 + s2**2 / n2)
+                num = (s1**2 / n1 + s2**2 / n2)**2
+                den = (s1**2 / n1)**2 / (n1 - 1) + (s2**2 / n2)**2 / (n2 - 1)
+                df = num / den
+                crit = t.ppf(1 - alpha / 2, df=df)
+            elif method == "pooled":
+                df = n1 + n2 - 2
+                sp2 = ((n1 - 1) * s1**2 + (n2 - 1) * s2**2) / df
+                se = np.sqrt(sp2 * (1 / n1 + 1 / n2))
+                crit = t.ppf(1 - alpha / 2, df=df)
+            elif method == "z_known":
+                se = np.sqrt(sigma1**2 / n1 + sigma2**2 / n2)
+                crit = norm.ppf(1 - alpha / 2)
+            else:  # z_plugin
+                se = np.sqrt(s1**2 / n1 + s2**2 / n2)
+                crit = norm.ppf(1 - alpha / 2)
 
-        if method == "welch":
-            se = np.sqrt(s1**2 / n1 + s2**2 / n2)
-            num = (s1**2 / n1 + s2**2 / n2)**2
-            den = (s1**2 / n1)**2 / (n1 - 1) + (s2**2 / n2)**2 / (n2 - 1)
-            df = num / den
-            crit = t.ppf(1 - alpha / 2, df=df)
-        elif method == "pooled":
-            df = n1 + n2 - 2
-            sp2 = ((n1 - 1) * s1**2 + (n2 - 1) * s2**2) / df
-            se = np.sqrt(sp2 * (1 / n1 + 1 / n2))
-            crit = t.ppf(1 - alpha / 2, df=df)
-        elif method == "z_known":
-            se = np.sqrt(sigma1**2 / n1 + sigma2**2 / n2)
-            crit = norm.ppf(1 - alpha / 2)
-        else:  # z_plugin
-            se = np.sqrt(s1**2 / n1 + s2**2 / n2)
-            crit = norm.ppf(1 - alpha / 2)
+            lowers[i] = diff_hat - crit * se
+            uppers[i] = diff_hat + crit * se
 
-        lowers[i] = diff_hat - crit * se
-        uppers[i] = diff_hat + crit * se
-
-    covered = (lowers <= delta_true) & (delta_true <= uppers)
-    coverage_pct = 100.0 * covered.mean()
-    print(f"{method} coverage: {coverage_pct:.1f}%")
+        covered = (lowers <= delta_true) & (delta_true <= uppers)
+        coverage_pct = 100.0 * covered.mean()
+        print(f"{method} coverage: {coverage_pct:.1f}%")
     ```
 
     출력:
 
     ```
     welch coverage: 97.0%
+    pooled coverage: 95.0%
+    z_known coverage: 94.0%
+    z_plugin coverage: 93.0%
     ```
 
     **$100$회가 (1)의 순서를 뒤집는다.** 같은 자료에 `method` 만 바꾸면 웰치 $97\%$, 스튜던트 $t$ $95\%$, $z$-known $94\%$, $z$-plugin $93\%$ 가 나온다. 참값은 차례로 $0.9499,\ 0.9399,\ 0.9498,\ 0.9317$ 이므로

@@ -90,9 +90,10 @@ def mse_decomposition():
     ax.add_patch(FancyArrowPatch((mu - sd, top * 0.30), (mu + sd, top * 0.30),
                                  arrowstyle="<|-|>", mutation_scale=13,
                                  color=GREEN, linewidth=1.5, zorder=7))
-    # 라벨을 화살표 오른쪽에 둔다. 가운데에 두면 세로 파선이 글자를 가른다.
-    ax.text(mu + sd + 0.18, top * 0.30, "산포 — 분산", fontsize=11.5,
-            color=GREEN, ha="left", va="center")
+    # 레이블을 화살표 아래, 세로 파선의 오른쪽에 둔다. 가운데에 두면 파선이
+    # 글자를 가르고, 화살표 오른쪽 끝에 두면 곡선이 글자를 가로지른다.
+    ax.text(mu + 0.75, top * 0.25, "산포 — 분산", fontsize=11.5,
+            color=GREEN, ha="center", va="top")
 
     ax.text(theta - 3.9, top * 0.95,
             "$\\mathrm{MSE} = \\mathrm{Var} + \\mathrm{Bias}^2$\n"
@@ -344,7 +345,7 @@ def crlb_information():
                                  (sd_mean, peak * 0.52),
                                  arrowstyle="<|-|>", mutation_scale=12,
                                  color=BLUE, linewidth=1.4, zorder=7))
-    # 라벨을 곡선 바깥 왼쪽에 둔다. 가운데에 두면 글자가 곡선을 가로지른다.
+    # 레이블을 곡선 바깥 왼쪽에 둔다. 가운데에 두면 글자가 곡선을 가로지른다.
     ax.text(-1.0, peak * 0.60, "파란 곡선의 폭이\nCRLB 가 허용하는\n가장 좁은 폭",
             fontsize=10.5, color=BLUE, ha="left", va="center",
             linespacing=1.45)

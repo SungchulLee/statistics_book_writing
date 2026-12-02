@@ -8,7 +8,7 @@ r"""0장 부록 A(회귀를 위한 선형대수) 중 "선형대수와 통계가 
      대각합이 같아도 고윳값이 0/1 이 아니면 카이제곱이 아니다.
   2. 단순회귀에서 기울기 추정량의 분산은 $\sigma^2 / S_{xx}$ 다. 같은 $n$,
      같은 $\sigma$ 라도 설계행렬 둘째 열의 산포 $S_{xx}$ 가 작으면 적합직선이
-     $(\bar x, \bar Y)$ 를 축으로 심하게 흔들린다.
+     $(\bar x, \beta_0 + \beta_1 \bar x)$ 근처를 축으로 심하게 흔들린다.
   3. 다중회귀에서 $\hat\beta$ 의 공분산은 $\sigma^2 (X^T X)^{-1}$ 이다. 설계행렬의
      두 열을 상관 $\rho$ 로 만들면 두 계수 추정량의 상관은 정확히 $-\rho$ 가
      되고 분산은 $1/(1-\rho^2)$ 배로 부풀어, 표집분포 타원이 기울며 커진다.
@@ -264,7 +264,10 @@ def fig_slope_variance_spread():
 
     (a),(b) 같은 n, 같은 sigma, 같은 참 직선. x 를 넓게 퍼뜨린 설계와
             좁게 몰아둔 설계에서 각각 60 번 적합한 직선을 겹쳐 그린다.
-            모든 직선이 (xbar, Ybar) 를 지나므로 부채꼴이 된다.
+            직선마다 제 표본의 (xbar, Ybar) 를 지나고, xbar 는 설계가 정해
+            모든 표본에서 같으며 Ybar 만 sigma/sqrt(n) 으로 흔들리므로
+            직선들은 참 직선 위의 점 (xbar, b0 + b1*xbar) 곁을 지나는
+            부채꼴이 된다. 빨간 X 는 그 점이다.
     (c)     기울기 추정량의 모의 밀도와 이론 정규밀도.
     (d)     여러 설계에서 측정한 분산과 곡선 sigma^2 / Sxx.
     """
@@ -305,7 +308,8 @@ def fig_slope_variance_spread():
                    linewidths=0.8, zorder=5, label="한 표본")
         ax.scatter([x.mean()], [b0 + b1 * x.mean()], s=90, marker="X",
                    color=RED, zorder=6)
-        ax.annotate("$(\\bar{x}, \\bar{Y})$", (x.mean(), b0 + b1 * x.mean()),
+        ax.annotate("$(\\bar{x},\\ \\beta_0 + \\beta_1\\bar{x})$",
+                    (x.mean(), b0 + b1 * x.mean()),
                     xytext=(10, -20), textcoords="offset points",
                     color=RED, fontsize=11)
 
@@ -372,7 +376,7 @@ def fig_slope_variance_spread():
     for j, (label, x, col, fill, Sxx, beta) in enumerate(sim):
         ax.scatter([Sxx], [beta[:, 1].var()], s=140, marker="X", color=col,
                    zorder=5)
-        # j = 0 은 오른쪽 끝(넓은 설계)이므로 라벨을 왼쪽으로 붙인다
+        # j = 0 은 오른쪽 끝(넓은 설계)이므로 레이블을 왼쪽으로 붙인다
         off = (-12, 16) if j == 0 else (16, 10)
         ax.annotate(label, (Sxx, beta[:, 1].var()),
                     xytext=off, textcoords="offset points",

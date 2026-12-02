@@ -272,7 +272,8 @@ for i, k in enumerate(KS17):
     if k in (5, 8):
         ax.annotate("", xy=(k, fwer[i]), xytext=(k, indep[i]),
                     arrowprops=dict(arrowstyle="<->", color="0.3", lw=2.0))
-        ax.text(k + 0.14, (fwer[i] + indep[i]) / 2,
+        # k = 5 는 화살표 가운데에 두면 빨간 선에 걸리므로 빨간 점 아래로 내린다
+        ax.text(k + 0.14, (fwer[i] + indep[i]) / 2 if k == 8 else fwer[i] - 0.075,
                 f"상관이 {indep[i] - fwer[i]:.3f} 를\n덜어 준다", ha="left",
                 va="center", fontsize=11, color="0.25", fontweight="bold")
 ax.set_xticks(KS17)
@@ -282,7 +283,7 @@ ax.set_ylabel("아무 차이도 없는데 적어도 한 쌍을 유의하다고 �
 ax.set_ylim(0, 0.88)
 ax.legend(fontsize=11.5, loc="upper left")
 ax.grid(alpha=0.25)
-ax.text(2.1, 0.056, "명목 0.05", ha="left", va="bottom", fontsize=11,
+ax.text(2.6, 0.018, "명목 0.05", ha="left", va="bottom", fontsize=11,
         color="0.2", fontweight="bold")
 ax.text(9.9, 0.515, "절반", ha="right", va="bottom", fontsize=11,
         color="0.5", fontweight="bold")

@@ -206,11 +206,23 @@ $\lambda_{\min}$과 $\lambda_{1\text{SE}}$가 고르는 모형의 복잡도를 �
     mu, se = np.array(mu), np.array(se)
     i = mu.argmin()
     j = np.where(mu <= mu[i] + se[i])[0].min()   # 내림차순이므로 최소 인덱스가 최대 lambda
+    j_wrong = np.where(mu <= mu[i] + se[i])[0].max()   # 잘못 쓴 규칙: 가장 작은 lambda
+    for name, k in [("lambda_min", i), ("lambda_1SE", j), ("max() 로 잘못 쓴 1SE", j_wrong)]:
+        print(f"{name}: lambda = {alphas[k]:.4f}, 변수 {int((coefs[:, k] != 0).sum())}개, "
+              f"CV 오차 {mu[k]:.3f} (SE {se[k]:.3f})")
+    ```
+
+    출력:
+
+    ```
+    lambda_min: lambda = 0.0800, 변수 12개, CV 오차 1.215 (SE 0.176)
+    lambda_1SE: lambda = 0.1757, 변수 9개, CV 오차 1.386 (SE 0.220)
+    max() 로 잘못 쓴 1SE: lambda = 0.0034, 변수 20개, CV 오차 1.300 (SE 0.170)
     ```
 
     | 규칙 | $\lambda$ | 선택된 변수 수 | CV 오차 |
     |:---|---:|---:|---:|
-    | $\lambda_{\min}$ | 0.0800 | **12** | 1.216 (SE 0.176) |
+    | $\lambda_{\min}$ | 0.0800 | **12** | 1.215 (SE 0.176) |
     | $\lambda_{1\text{SE}}$ | 0.1757 | **9** | 1.386 |
     | 참값 | — | **5** | — |
 
@@ -220,7 +232,7 @@ $\lambda_{\min}$과 $\lambda_{1\text{SE}}$가 고르는 모형의 복잡도를 �
 
     **`alphas`가 내림차순이라는 점에 주의하라.** `np.where(...)[0].max()`를 쓰면 가장 **작은** $\lambda$를 고르게 되어 1-SE 규칙이 정반대로 작동한다. 실제로 그렇게 하면 $\lambda = 0.0034$, 변수 20개가 나온다.
 
-    **표준오차 $0.176$이 CV 오차 $1.216$의 14%라는 점도 중요하다.** CV 추정 자체가 그만큼 불안정하므로 최솟값을 곧이곧대로 믿지 않는 것이 합리적이다.
+    **표준오차 $0.176$이 CV 오차 $1.215$의 14%라는 점도 중요하다.** CV 추정 자체가 그만큼 불안정하므로 최솟값을 곧이곧대로 믿지 않는 것이 합리적이다.
 
 <div class="drillbox" markdown>
 

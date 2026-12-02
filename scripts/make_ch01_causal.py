@@ -446,7 +446,7 @@ def fig_simpsons_paradox_berkeley():
     ax1.set_axisbelow(True)
     style(ax1)
 
-    # --- (나) 교란의 기제 ---
+    # --- (나) 학과가 갈라 놓은 것 ---
     sizes = 520 * tot_app / tot_app.max()
     ax2.scatter(tot_rate, w_share, s=sizes, color=GREEN_F, edgecolor=GREEN,
                 linewidth=1.5, zorder=3)
@@ -466,7 +466,7 @@ def fig_simpsons_paradox_berkeley():
     ax2.set_xlabel("학과의 합격률 (%)  — 들어가기 쉬운 정도", fontsize=10,
                    color=INK)
     ax2.set_ylabel("지원자 가운데 여성의 비율 (%)", fontsize=10, color=INK)
-    ax2.set_title("(나) 교란의 기제: 여성은 좁은 문에 지원했다",
+    ax2.set_title("(나) 학과가 갈라 놓았다: 여성은 좁은 문에 지원했다",
                   fontsize=11.5, color=INK, pad=9)
     ax2.text(72, 85, f"상관 r = {r:+.2f}\n원의 크기는 지원자 수",
              fontsize=9.5, color=INK, ha="right", va="top")

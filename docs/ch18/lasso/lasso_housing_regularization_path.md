@@ -177,7 +177,8 @@ $$
 
     print(f"OLS: RMSE = {ols_rmse:,.1f},  R^2 = {ols_r2:.6f},  "
           f"0 이 아닌 계수 = {n_nonzero_ols}개")
-    print(f"sd(y) = {y.std(ddof=0):,.1f}")
+    print(f"sd(y) = {y.std(ddof=0):,.1f},  판매가 중앙값 = {y.median():,.1f},  "
+          f"SqFtTotLiving 표준편차 = {sd['SqFtTotLiving']:,.1f}")
     print(f"sd(y) * sqrt(1 - R^2) = {y.std(ddof=0) * np.sqrt(1 - ols_r2):,.1f}  <-- RMSE 와 같아야 한다")
     print("계수 큰 차례 셋:")
     for j in np.argsort(-np.abs(ols_model.coef_))[:3]:
@@ -188,7 +189,7 @@ $$
 
     ```
     OLS: RMSE = 245,393.8,  R^2 = 0.594570,  0 이 아닌 계수 = 12개
-    sd(y) = 385,394.4
+    sd(y) = 385,394.4,  판매가 중앙값 = 471,315.0,  SqFtTotLiving 표준편차 = 913.7
     sd(y) * sqrt(1 - R^2) = 245,393.8  <-- RMSE 와 같아야 한다
     계수 큰 차례 셋:
       SqFtTotLiving       181,498.5
@@ -452,7 +453,7 @@ $$
 $11.0\%$ 가 줄어든다. 정칙화를 고르는 일보다 **스무 배 크다.** (로그로 적합한 뒤
 달러로 되돌릴 때는 $14$ 장의 두안 스미어링을 썼다. 인자가 $1.0382$ 다.)
 
-![다섯 모형의 시험 MAE, 람다 경로 전체에서의 MAE, 그리고 집값 십분위별 상대오차](./img/scale_beats_lambda.png)
+![다섯 모형의 시험 MAE, λ 경로 전체에서의 MAE, 그리고 집값 십분위별 상대오차](./img/scale_beats_lambda.png)
 
 **$\lambda$ 를 더 잘 골랐으면 되는 일이 아니다.** 가운데 그림이 두 경로를
 $\lambda/\lambda_{\max}$ 축에 나란히 놓은 것이다. 달러 척도 경로에서 가장 좋은

@@ -436,9 +436,9 @@ $$H_0: \mu = 50 \quad \text{대} \quad H_a: \mu < 50$$
 
     alpha = 0.05
     if p_value <= alpha:
-        print("We choose H1, or using statistician's jargon, reject H0")
+        print("Reject H0")
     else:
-        print("We choose H0, or using statistician's jargon, fail to reject H0")
+        print("Fail to reject H0")
 
     fig, ax = plt.subplots(figsize=(12, 3))
     plot_z_statistic(statistic, ax=ax, alternative='less')
@@ -450,7 +450,7 @@ $$H_0: \mu = 50 \quad \text{대} \quad H_a: \mu < 50$$
     ```
     Statistic : -2.2030
     P-value   : 0.0138
-    We choose H1, or using statistician's jargon, reject H0
+    Reject H0
     ```
 
     ![좌측검정의 p 값](./img/one_sample_127.png)
@@ -512,9 +512,9 @@ $$H_0: \mu = 50 \quad \text{대} \quad H_a: \mu > 50$$
 
     alpha = 0.05
     if p_value <= alpha:
-        print("We choose H1, or using statistician's jargon, reject H0")
+        print("Reject H0")
     else:
-        print("We choose H0, or using statistician's jargon, fail to reject H0")
+        print("Fail to reject H0")
 
     fig, ax = plt.subplots(figsize=(12, 3))
     plot_z_statistic(statistic, ax=ax, alternative='greater')
@@ -526,7 +526,7 @@ $$H_0: \mu = 50 \quad \text{대} \quad H_a: \mu > 50$$
     ```
     Statistic : 2.2030
     P-value   : 0.0138
-    We choose H1, or using statistician's jargon, reject H0
+    Reject H0
     ```
 
     ![우측검정의 p 값](./img/one_sample_156.png)

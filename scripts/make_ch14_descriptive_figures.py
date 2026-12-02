@@ -68,7 +68,7 @@ def fig_moment_weights():
     ax.set_yscale("log")
     ax.set_ylim(0.002, 400)
     ax.set_yticks([0.01, 0.1, 1, 10, 100])
-    ax.set_yticklabels(["0.01", "0.1", "1", "10", "100"])   # 평문 라벨
+    ax.set_yticklabels(["0.01", "0.1", "1", "10", "100"])   # 평문 레이블
     ax.set_xlim(0, 3.6)
     ax.axvline(1.0, color=MUTED, lw=1.0, ls=":")
     ax.axvline(3.0, color=MUTED, lw=1.0, ls=":")
@@ -339,7 +339,7 @@ def fig_jb_calibration():
     ax.set_ylim(*lim)
     ticks = [0.001, 0.01, 0.1]
     ax.set_xticks(ticks)
-    ax.set_xticklabels(["0.001", "0.01", "0.1"])     # 로그축 평문 라벨
+    ax.set_xticklabels(["0.001", "0.01", "0.1"])     # 로그축 평문 레이블
     ax.set_yticks(ticks)
     ax.set_yticklabels(["0.001", "0.01", "0.1"])
     ax.minorticks_off()
@@ -370,22 +370,22 @@ def fig_skew_cutoff():
 
     fig, ax = plt.subplots(figsize=(8.8, 4.8))
     ax.fill_between(ns, lo, hi, color=BLUE_F, edgecolor=BLUE, linewidth=1.4,
-                    label="정규자료에서 $g_1$ 의 95% 범위")
+                    label="정규자료에서 $G_1$ 의 95% 범위")
     ax.axhline(0, color=MUTED, lw=1.2, ls="--")
     ax.plot(ns, 1.96 * np.sqrt(6 / ns), color=MUTED, lw=1.6, ls=":",
             label=r"교과서 근사값 $\pm 1.96\sqrt{6/n}$")
     ax.plot(ns, -1.96 * np.sqrt(6 / ns), color=MUTED, lw=1.6, ls=":")
 
     ax.plot([300], [2.2452], "o", color=RED, ms=8, zorder=5)
-    ax.annotate("보기의 로그정규 자료\n$n = 300$, $g_1 = 2.245$",
+    ax.annotate("보기의 로그정규 자료\n$n = 300$, $G_1 = 2.245$",
                 (300, 2.2452), textcoords="offset points", xytext=(0, -16),
                 fontsize=10, color=RED, ha="center", va="top",
                 linespacing=1.5)
 
-    ax.annotate(f"$n = 20$ 에서는\n$|g_1| < {hi[1]:.2f}$ 가 평범하다",
+    ax.annotate(f"$n = 20$ 에서는\n$|G_1| < {hi[1]:.2f}$ 가 평범하다",
                 (20, hi[1]), textcoords="offset points", xytext=(14, 16),
                 fontsize=9.5, color=BLUE, ha="left", linespacing=1.5)
-    ax.annotate(f"$n = 1000$ 에서는\n$|g_1| > {hi[7]:.2f}$ 면 유의하다",
+    ax.annotate(f"$n = 1000$ 에서는\n$|G_1| > {hi[7]:.2f}$ 면 유의하다",
                 (1000, hi[7]), textcoords="offset points", xytext=(-6, 30),
                 fontsize=9.5, color=BLUE, ha="right", linespacing=1.5)
 
@@ -396,7 +396,7 @@ def fig_skew_cutoff():
     ax.set_xlim(9, 2400)
     ax.set_ylim(-1.6, 2.7)
     ax.set_xlabel("표본크기 $n$ (로그 척도)", fontsize=10.5, color=INK)
-    ax.set_ylabel("표본왜도 $g_1$", fontsize=10.5, color=INK)
+    ax.set_ylabel("표본왜도 $G_1$", fontsize=10.5, color=INK)
     ax.set_title("같은 왜도 값도 $n$ 에 따라 전혀 다른 증거가 된다",
                  fontsize=12, color=INK)
     ax.legend(fontsize=9.5, frameon=False, loc="upper right", labelcolor=INK)

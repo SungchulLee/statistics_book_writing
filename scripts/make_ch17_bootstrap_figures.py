@@ -370,9 +370,9 @@ def fig_parametric():
             for q in (q_np, q_exp, q_nrm)]
     ymax = max(tops)
     ax2.hist(q_np, bins=bins, density=True, color=MUTED, alpha=0.45,
-             label="비모수 — 포함확률 0.855, 폭 1.77")
+             label="비모수 — 포함확률 0.854, 폭 1.77")
     ax2.hist(q_exp, bins=bins, density=True, histtype="step", color=GREEN,
-             lw=2.0, label="Exp 모형 — 포함확률 0.967, 폭 1.93")
+             lw=2.0, label="Exp 모형 — 포함확률 0.966, 폭 1.93")
     ax2.hist(q_nrm, bins=bins, density=True, histtype="step", color=RED,
              lw=2.0, ls="--", label="정규 모형 — 포함확률 0.737, 폭 1.10")
     ax2.plot([target, target], [0, ymax * 1.04], color=PURPLE, lw=2.0)

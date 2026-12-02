@@ -85,7 +85,8 @@ axL.bar([-1, 0, 1], [pm, p0, pp], width=0.52,
 for x, h, lab in [(-1, pm, f"$P(D<0) = {pm:.2f}$"), (0, p0, f"$P(D=0) = {p0:.2f}$"),
                   (1, pp, f"$P(D>0) = {pp:.2f}$")]:
     axL.text(x, h + 0.012, lab, ha="center", fontsize=9.5, color=INK)
-axL.axvline(0, color=GREEN, lw=1.6, ls="--", zorder=2)
+# 중앙값 0 을 가리키는 점선은 막대 위 꼬리표와 두 줄 설명 사이에만 긋는다 — 끝까지 그으면 글자를 가른다
+axL.vlines(0, p0 + 0.045, 0.515, color=GREEN, lw=1.6, ls="--", zorder=2)
 # mathtext 은 \le 를 모르고 마크다운 굵게도 모른다 — \leq 를 쓰고 강조는 빼 둔다
 axL.text(-1.42, 0.625, "중앙값은 정확히 $0$ 이다 — "
                        "$P(D<0)=0.24 \\leq 0.5$ 이고 $P(D>0)=0.36 \\leq 0.5$",
@@ -98,7 +99,8 @@ axL.set_xticklabels(["$D < 0$", "$D = 0$", "$D > 0$"], fontsize=10)
 axL.set_xlim(-1.5, 1.5)
 axL.set_ylim(0, 0.64)
 axL.set_ylabel("확률")
-axL.set_title("귀무가설 「중앙값 $=0$」 이 참인 분포", color=INK, fontsize=12, pad=9)
+# 「$=0$」 처럼 mathtext 를 = 로 시작하면 앞에 빈칸이 생긴다 — 평문으로 쓴다
+axL.set_title("귀무가설 「중앙값 = 0」 이 참인 분포", color=INK, fontsize=12, pad=9)
 for s in ("top", "right"):
     axL.spines[s].set_visible(False)
 
@@ -112,7 +114,7 @@ for q in QS:
     axR.plot(NS, curves[q], ls, marker=mk, color=c, lw=2.0, ms=4.5,
              zorder=3, label=lab)
 axR.axhline(ALPHA, color=GREEN, lw=1.2, ls="--", zorder=1)
-axR.text(11, 0.075, "명목 수준 $0.05$", fontsize=9, color=GREEN)
+axR.text(225, 0.062, "명목 수준 $0.05$", fontsize=9, color=GREEN)
 axR.set_xscale("log")
 axR.set_xticks(NS)
 axR.set_xticklabels([str(v) for v in NS], fontsize=8.5)
@@ -120,7 +122,7 @@ axR.minorticks_off()
 axR.set_xlim(10, 400)
 axR.set_ylim(0, 1.0)
 axR.set_xlabel("쌍의 수 $n$ (가로축은 로그 척도)")
-axR.set_ylabel("「중앙값 $=0$」을 기각할 확률")
+axR.set_ylabel("「중앙값 = 0」을 기각할 확률")
 axR.set_title("참인 귀무가설을 기각할 확률이 $1$ 로 간다",
               color=INK, fontsize=12, pad=9)
 axR.legend(loc="upper left", fontsize=9, framealpha=0.95)

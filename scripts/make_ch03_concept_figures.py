@@ -313,7 +313,7 @@ def bayes_base_rate():
     edge_arrow(root, well, "99%", "#607D8B", dx=-0.15, dy=-0.35)
     edge_arrow(sick, sp, "민감도 95%", RED, dy=0.3)
     edge_arrow(sick, sn, "5%", "#90A4AE", dy=-0.32)
-    edge_arrow(well, wp, "위양성 10%", "#BF360C", dy=0.32)
+    edge_arrow(well, wp, "거짓 양성 10%", "#BF360C", dy=0.32)
     edge_arrow(well, wn, "90%", "#90A4AE", dy=-0.3)
 
     # 두 양성 상자를 묶어 분모를 만든다
@@ -348,7 +348,7 @@ def bayes_base_rate():
     ax.axis("off")
     ax.set_title("양성 판정을 받은 1,085명의 구성", fontsize=12.5, pad=8)
 
-    fig.suptitle("기저율의 지배 — 민감도 95%, 위양성률 10%, 유병률 1%",
+    fig.suptitle("기저율의 지배 — 민감도 95%, 거짓 양성률 10%, 유병률 1%",
                  fontsize=13.5, y=1.01)
     fig.tight_layout()
     save(fig, PROB + "bayes_base_rate.png")

@@ -460,7 +460,7 @@ def cutoff_search_inflation():
     ax.text(64, ALPHA + 0.02, "명목 $\\alpha = 0.05$", fontsize=11,
             color=BLUE, ha="right", va="bottom")
 
-    # k = 2, 3 은 점이 붙어 있어 라벨을 생략한다.
+    # k = 2, 3 은 점이 붙어 있어 레이블을 생략한다.
     for k, v in zip(ks, observed):
         if k in (2, 3):
             continue

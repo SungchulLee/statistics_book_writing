@@ -473,7 +473,7 @@ for nm, c, ls in STY18:
 ax.axhline(0.05, color="0.2", lw=2.4, ls="--")
 ax.axhline(0.10, color="0.45", lw=1.8, ls=":")
 ax.set_xscale("log")
-# 로그 눈금의 기본 이름표는 mathtext 라 한글 글꼴에서 두부가 된다
+# 로그 눈금의 기본 레이블은 mathtext 라 한글 글꼴에서 두부가 된다
 ax.set_xticks(skews20, [f"{v:.2f}" if v < 10 else f"{v:.0f}"
                         for v in skews20])
 ax.set_xlabel("모집단의 왜도 (로그 척도) — 분산은 어느 자리에서나 "

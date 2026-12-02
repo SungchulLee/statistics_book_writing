@@ -54,10 +54,10 @@ def p_pm(a, b):
     return 2 * stats.t.sf(np.abs(t), n - 2)
 
 
-# === ① 1종오류 ======================================================
+# === ① 제1종 오류 ======================================================
 RHOS = [0.0, 0.3, 0.5, 0.7, 0.9, 0.95]
 N1, REP = 50, 100_000
-print(f"① 분산이 같을 때의 1종오류 (n = {N1}, 반복 {REP:,})")
+print(f"① 분산이 같을 때의 제1종 오류율 (n = {N1}, 반복 {REP:,})")
 print(f"{'상관 rho':>10}{'F 검정':>12}{'피트먼–모건':>14}")
 FA_F, FA_P = [], []
 for r in RHOS:
@@ -66,7 +66,7 @@ for r in RHOS:
     FA_P.append(float(np.mean(p_pm(a, b) < ALPHA)))
     print(f"{r:>10.2f}{FA_F[-1]:>12.4f}{FA_P[-1]:>14.4f}")
 print(f"   상관이 커질수록 F 는 {FA_F[0]:.3f} 에서 {FA_F[-1]:.4f} 로 내려간다 — "
-      f"**이름값을 지키지 못하는 쪽이 보수적**이다.")
+      f"**명목 수준을 지키지 못하는 쪽이 보수적**이다.")
 print("   피트먼–모건은 상관이 얼마든 0.05 에 붙어 있다.")
 
 # === ② 검정력 =======================================================
@@ -112,9 +112,9 @@ C_F, C_P = "#d62728", "#1f77b4"
 ax1.plot(RHOS, FA_F, "o-", color=C_F, lw=2.6, ms=9, label="$F$ 검정 (독립 가정)")
 ax1.plot(RHOS, FA_P, "s-", color=C_P, lw=2.6, ms=9, label="피트먼–모건 (짝)")
 ax1.axhline(ALPHA, color="#333333", lw=1.8, ls="--")
-ax1.text(0.02, ALPHA * 1.12, "이름값 $0.05$", fontsize=10.5, color="#333333")
+ax1.text(0.02, ALPHA * 1.12, "명목 수준 $0.05$", fontsize=10.5, color="#333333")
 ax1.set_xlabel("두 오차열의 상관 $\\rho$")
-ax1.set_ylabel("1종오류")
+ax1.set_ylabel("제1종 오류율")
 ax1.set_ylim(0, 0.075)
 ax1.set_title(f"① 상관이 생기면 ($n = {N1}$)", fontsize=12)
 ax1.legend(loc="lower left", fontsize=10.5)

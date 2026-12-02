@@ -3,7 +3,7 @@ r"""9장 대응표본 세 쪽과 일표본 검정 네 쪽의 그림을 생성한
   ch09/paired_sample_tests/img/paired_vs_unpaired.png   같은 자료, 두 분석
   ch09/paired_sample_tests/img/paired_reduction.png     차이 하나로 줄이기
   ch09/paired_sample_tests/img/pairing_efficiency.png   짝짓기가 언제 이득인가
-  ch09/one_sample_tests/img/z_rejection_two_scales.png  두 눈금 위의 기각역
+  ch09/one_sample_tests/img/z_rejection_two_scales.png  두 척도 위의 기각역
   ch09/one_sample_tests/img/t_vs_z_critical.png         t 의 두꺼운 꼬리
   ch09/one_sample_tests/img/binomial_normal_condition.png  np >= 10 의 뜻
   ch09/one_sample_tests/img/chi2_variance_nonrobust.png 정규성이 깨지면
@@ -152,8 +152,9 @@ def paired_reduction():
     ax.plot(d, np.zeros(n), "o", color=PURPLE, markersize=10, alpha=0.85,
             zorder=5)
     ax.axvline(0, color=INK, linewidth=1.8, zorder=4)
-    ax.text(0, 0.42, "$H_0:\\ \\mu_d = 0$", fontsize=12, color=INK,
-            ha="center", va="bottom")
+    # 세로선 오른쪽에 둔다. 가운데에 두면 선이 글자를 가른다.
+    ax.text(0.12, 0.42, "$H_0:\\ \\mu_d = 0$", fontsize=12, color=INK,
+            ha="left", va="bottom")
     ax.plot([dbar], [0], "D", color=RED, markersize=11, zorder=7)
     ax.plot([dbar - se, dbar + se], [-0.22] * 2, color=RED, linewidth=3.0,
             solid_capstyle="butt", zorder=6)
@@ -175,15 +176,17 @@ def paired_reduction():
                         zorder=4)
     ax.plot([t_obs, t_obs], [0, stats.t.pdf(t_obs, n - 1)], color=RED,
             linewidth=1.8, zorder=6)
-    ax.text(t_obs, stats.t.pdf(t_obs, n - 1) + 0.02,
-            f"$t = {t_obs:.2f}$", fontsize=11.5, color=RED, ha="center",
+    # 곡선 오른쪽 위 빈자리에 둔다. 점 바로 위에 두면 곡선이 글자를 가른다.
+    ax.text(t_obs + 0.35, stats.t.pdf(t_obs, n - 1) + 0.05,
+            f"$t = {t_obs:.2f}$", fontsize=11.5, color=RED, ha="left",
             va="bottom")
     tc = stats.t.ppf(0.975, n - 1)
     for s_ in (-tc, tc):
         ax.plot([s_, s_], [0, stats.t.pdf(s_, n - 1)], color=MUTED,
                 linewidth=1.3, linestyle="--", zorder=5)
-    ax.text(tc, -0.022, f"$\\pm{tc:.3f}$", fontsize=10.5, color=MUTED,
-            ha="center", va="top")
+    # 꼬리 위에 둔다. 축 아래에 두면 눈금 숫자 2 와 겹친다.
+    ax.text(tc + 0.12, stats.t.pdf(tc, n - 1) + 0.012, f"$\\pm{tc:.3f}$",
+            fontsize=10.5, color=MUTED, ha="left", va="bottom")
     ax.text(-3.4, 0.28, f"$p = {p:.4f}$", fontsize=13, color=INK,
             ha="center", va="center")
     ax.set_xlim(-4.5, 4.5)
@@ -216,9 +219,11 @@ def pairing_efficiency():
     for r in (0.3, 0.6, 0.9):
         ax.plot([r], [np.sqrt(1 - r)], "o", color=BLUE, markersize=8,
                 zorder=6)
-        ax.text(r, np.sqrt(1 - r) - 0.05, f"$\\rho={r}$\n"
+        # 0.9 는 축 오른쪽 끝에 닿아 잘리므로 점 왼쪽 아래에 둔다.
+        dx, ha = (-0.03, "right") if r == 0.9 else (0.0, "center")
+        ax.text(r + dx, np.sqrt(1 - r) - 0.05, f"$\\rho={r}$\n"
                 f"{np.sqrt(1-r):.2f}배", fontsize=10, color=BLUE,
-                ha="center", va="top", linespacing=1.4)
+                ha=ha, va="top", linespacing=1.4)
     ax.text(0.45, 1.06, "짝짓기가 이득인 영역", fontsize=11, color=GREEN,
             ha="center", va="bottom")
     ax.set_xlim(-0.3, 0.95)
@@ -234,13 +239,14 @@ def pairing_efficiency():
     for n, color in [(5, "#90CAF9"), (10, BLUE), (30, "#0D47A1")]:
         ratio = (stats.t.ppf(0.975, n - 1) / stats.t.ppf(0.975, 2 * n - 2)
                  * np.sqrt(1 - rho))
-        ax.plot(rho, ratio, color=color, linewidth=2.4, label=f"$n = {n}$")
         # 손익분기
         be = 1 - (stats.t.ppf(0.975, 2 * n - 2)
                   / stats.t.ppf(0.975, n - 1)) ** 2
+        # 손익분기 값은 범례에 적는다. 점 옆에 적으면 세 곡선이 촘촘해
+        # 어느 자리에 두어도 다른 곡선이 글자를 가른다.
+        ax.plot(rho, ratio, color=color, linewidth=2.4,
+                label=f"$n = {n}$   (손익분기 $\\rho$ = {be:.2f})")
         ax.plot([be], [1.0], "o", color=color, markersize=8, zorder=6)
-        ax.text(be, 1.04, f"{be:.2f}", fontsize=10, color=color,
-                ha="center", va="bottom")
     ax.axhline(1.0, color=RED, linewidth=1.6, linestyle="--")
     ax.text(0.93, 1.02, "여기보다 아래면 짝짓기가 낫다", fontsize=10.5,
             color=RED, ha="right", va="bottom")
@@ -265,7 +271,7 @@ def pairing_efficiency():
 
 
 # ==================================================================
-# 4. 같은 기각역을 두 눈금에서
+# 4. 같은 기각역을 두 척도에서
 # ==================================================================
 def z_rejection_two_scales():
     mu0, sigma, n = 50.0, 10.0, 25
@@ -281,7 +287,7 @@ def z_rejection_two_scales():
             dens = stats.norm.pdf(x, mu0, se)
             crit = (mu0 - 1.96 * se, mu0 + 1.96 * se)
             obs = xbar
-            lab = "$\\bar x$ 의 눈금"
+            lab = "$\\bar x$ 의 척도"
             ticks = [mu0 - 2 * se, mu0, mu0 + 2 * se]
             tlabs = [f"{t:.0f}" for t in ticks]
         else:
@@ -289,7 +295,7 @@ def z_rejection_two_scales():
             dens = stats.norm.pdf(x)
             crit = (-1.96, 1.96)
             obs = z_obs
-            lab = "$z$ 의 눈금"
+            lab = "$z$ 의 척도"
             ticks = [-2, 0, 2]
             tlabs = ["$-2$", "$0$", "$2$"]
 
@@ -303,10 +309,11 @@ def z_rejection_two_scales():
                     f"{c:.2f}" if scale == "xbar" else f"${c}$",
                     fontsize=10.5, color=RED, ha="center", va="top")
         ax.plot([obs], [0], "o", color=BLUE, markersize=10, zorder=7)
-        ax.text(obs, dens.max() * 0.22,
+        # 점 바로 위에 두면 곡선이 글자를 가르므로 점 왼쪽 위, 곡선 아래에 둔다.
+        ax.text(obs - (x[-1] - x[0]) * 0.012, dens.max() * 0.06,
                 (f"$\\bar x = {obs}$" if scale == "xbar"
                  else f"$z = {obs:.2f}$"),
-                fontsize=12, color=BLUE, ha="center", va="bottom")
+                fontsize=12, color=BLUE, ha="right", va="bottom")
         ax.set_xlim(x[0], x[-1])
         ax.set_ylim(-dens.max() * 0.30, dens.max() * 1.15)
         ax.set_xticks(ticks)
@@ -347,7 +354,9 @@ def t_vs_z_critical():
     ax.set_title("자유도가 작을수록 꼬리가 두껍다", fontsize=13, pad=10)
 
     # 꼬리 확대
-    axins = ax.inset_axes([0.56, 0.42, 0.42, 0.48])
+    # 확대 칸을 x > 1.7 쪽으로 좁혀 둔다. 더 왼쪽에서 시작하면 본 곡선의
+    # 어깨(x 0.5~1.5)를 가려 곡선이 중간에 끊겨 보인다.
+    axins = ax.inset_axes([0.69, 0.42, 0.31, 0.48])
     xx = np.linspace(1.8, 4.2, 300)
     axins.plot(xx, stats.norm.pdf(xx), color=INK, linewidth=2.2)
     for df, color in [(2, ORANGE), (5, GREEN), (30, BLUE)]:
@@ -370,8 +379,9 @@ def t_vs_z_critical():
     for df in (2, 5, 10, 30):
         v = stats.t.ppf(0.975, df)
         ax.plot([df], [v], "o", color=BLUE, markersize=8, zorder=6)
-        ax.text(df + 1.5, v, f"$n-1={df}$ : {v:.2f}", fontsize=10.5,
-                color=INK, ha="left", va="center")
+        # 점 오른쪽 위에 둔다. 점 높이에 두면 평평해진 곡선이 글자를 가른다.
+        ax.text(df + 1.2, v + 0.08, f"$n-1={df}$ : {v:.2f}", fontsize=10.5,
+                color=INK, ha="left", va="bottom")
     ax.set_xlim(0, 62)
     ax.set_ylim(1.8, 4.6)
     ax.set_xlabel("자유도 $n - 1$", fontsize=11.5, color=INK)
@@ -403,7 +413,8 @@ def binomial_normal_condition():
         ax.set_xlim(ks[0] - 0.5, ks[-1] + 0.5)
         ax.set_xlabel("성공 횟수", fontsize=11, color=INK)
         bare_axis(ax)
-        ax.set_title(f"$n = {n}$, $p_0 = {p}$\n$np_0 = {n*p:.0f}$",
+        # :.0f 는 2.5 를 2 로 내림해 찍었다(짝수 반올림). :g 로 2.5 를 그대로 둔다.
+        ax.set_title(f"$n = {n}$, $p_0 = {p}$\n$np_0 = {n*p:g}$",
                      fontsize=12, color=INK, pad=8,
                      linespacing=1.4)
         if n == 50:
@@ -413,7 +424,7 @@ def binomial_normal_condition():
                  fontsize=13.5, y=1.04)
     fig.text(0.5, -0.03,
              "왼쪽은 $np_0 = 2.5$ 로 오른쪽으로 치우쳐 있고, 가운데는 $5$, "
-             "오른쪽은 $20$ 이다. 임계값 $10$ 은 가운데와 오른쪽 사이에 있다.",
+             "오른쪽은 $20$ 이다. 기준 $10$ 은 가운데와 오른쪽 사이에 있다.",
              fontsize=11, color=INK, ha="center")
     fig.tight_layout()
     save(fig, ONE + "binomial_normal_condition.png")

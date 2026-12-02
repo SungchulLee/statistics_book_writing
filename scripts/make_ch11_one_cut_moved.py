@@ -8,13 +8,13 @@ r"""13.7절 「그림으로 보는 통계학」 — 절단점 하나가 $10$ 만
   유병률        $31.9\%$  ->  $45.6\%$   ($+13.7$ 퍼센트포인트)
   약물 권고     $34.3\%$  ->  $36.2\%$   ($+1.9$ 퍼센트포인트)
 
-**자료는 한 줄도 바뀌지 않았다.** 바뀐 것은 절단점뿐이다. 그리고 라벨은 크게
+**자료는 한 줄도 바뀌지 않았다.** 바뀐 것은 절단점뿐이다. 그리고 레이블은 크게
 움직였는데 처방 권고는 거의 그대로다.
 
 그리는 것:
 
-  ① 두 지침의 라벨 함수 — 수축기 혈압에 대한 계단함수 둘. 뛰는 자리가 $140$ 과
-     $130$ 으로 다르고, 그 사이 $10$ mmHg 띠에 든 사람들이 라벨이 갈린다
+  ① 두 지침의 레이블 함수 — 수축기 혈압에 대한 계단함수 둘. 뛰는 자리가 $140$ 과
+     $130$ 으로 다르고, 그 사이 $10$ mmHg 띠에 든 사람들이 레이블이 갈린다
   ② 그 절단점이 바꾼 것 — 유병률과 약물 권고를 $95\%$ 신뢰구간과 함께 나란히
 
 만드는 파일:
@@ -69,7 +69,7 @@ def main():
           f"({MEDS['JNC7'][1]:.1f}, {MEDS['JNC7'][2]:.1f})   "
           f"{MEDS['2017'][0]:5.1f} ({MEDS['2017'][1]:.1f}, {MEDS['2017'][2]:.1f})   "
           f"{d_meds:+5.1f} pp")
-    print(f"\n라벨은 {d_prev / d_meds:.1f} 배 더 움직였다 "
+    print(f"\n레이블은 {d_prev / d_meds:.1f} 배 더 움직였다 "
           f"({d_prev:+.1f} pp 대 {d_meds:+.1f} pp)")
     # 보고된 103.3 백만 명이 45.6% 라는 데서 성인 수를 되짚고, 13.7 pp 를 곱한다
     adults = 103.3 / (PREV["2017"][0] / 100)
@@ -78,7 +78,7 @@ def main():
 
     fig, axes = plt.subplots(1, 2, figsize=(12.4, 4.7), constrained_layout=True)
 
-    # ── ① 두 지침의 라벨 함수 ──
+    # ── ① 두 지침의 레이블 함수 ──
     ax = axes[0]
     x = np.linspace(105, 165, 1200)
     ax.axvspan(130, 140, color=AMBER, alpha=0.16)
@@ -98,7 +98,7 @@ def main():
     ax.set_yticklabels(["정상", "고혈압"], fontsize=11.5)
     ax.set_xticks([110, 120, 130, 140, 150, 160])
     ax.set_xlabel("수축기 혈압 (mmHg)", fontsize=11.5)
-    ax.set_title("① 같은 혈압, 다른 라벨", fontsize=12.8, color=INK)
+    ax.set_title("① 같은 혈압, 다른 레이블", fontsize=12.8, color=INK)
     ax.grid(alpha=0.22, axis="x")
     ax.legend(fontsize=10.2, framealpha=0.93, loc="upper left")
     ax.spines[["top", "right"]].set_visible(False)
@@ -130,7 +130,7 @@ def main():
     ax.set_xticklabels(["고혈압이라 불린 비율", "약을 권고받은 비율"], fontsize=11.8)
     ax.set_ylabel("미국 성인 가운데 ($\\%$)", fontsize=11.5)
     ax.set_ylim(0, 58)
-    ax.set_title("② 라벨은 크게, 처방은 조금", fontsize=12.8, color=INK)
+    ax.set_title("② 레이블은 크게, 처방은 조금", fontsize=12.8, color=INK)
     ax.grid(alpha=0.22, axis="y")
     ax.legend(fontsize=10.2, framealpha=0.93, loc="upper right")
     ax.spines[["top", "right"]].set_visible(False)

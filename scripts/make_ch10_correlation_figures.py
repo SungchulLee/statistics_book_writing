@@ -242,10 +242,10 @@ def fig_tau():
             label=r"$\tau = (2/\pi)\arcsin(r_s)$")
     ax.set_xlim(-1.02, 1.02)
     ax.set_ylim(-1.02, 1.02)
-    ax.set_xlabel("Spearman " + r"$r_s$", fontsize=10.5, color=INK)
-    ax.set_ylabel("Kendall " + r"$\tau$", fontsize=10.5, color=INK)
+    ax.set_xlabel("스피어만 " + r"$r_s$", fontsize=10.5, color=INK)
+    ax.set_ylabel("켄들 " + r"$\tau$", fontsize=10.5, color=INK)
     ax.legend(fontsize=10, frameon=False, loc="upper left")
-    ax.set_title("같은 자료에서 타우가 늘 0 에 더 가깝다", fontsize=12.5,
+    ax.set_title("같은 자료에서 타우가 대개 0 에 더 가깝다", fontsize=12.5,
                  color=INK, pad=8)
 
     ratio = float(np.mean(np.abs(taus) / np.maximum(np.abs(rss), 1e-9)))
@@ -281,7 +281,7 @@ def fig_partial_map():
     r_part = stats.pearsonr(eX, eY)[0]
 
     fig = plt.figure(figsize=(13.4, 4.5))
-    gs = fig.add_gridspec(1, 3, width_ratios=[1.35, 1.0, 1.0], wspace=0.32)
+    gs = fig.add_gridspec(1, 3, width_ratios=[1.35, 1.0, 1.0], wspace=0.45)
 
     ax = fig.add_subplot(gs[0, 0])
     clean(ax)

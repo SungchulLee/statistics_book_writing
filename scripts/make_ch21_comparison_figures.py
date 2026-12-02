@@ -107,7 +107,7 @@ def fig_bias_variance_paradigms():
     ev, S = km_curve(t, d)
     m = ev <= 70
     axL.plot(ev[m], S[m], drawstyle="steps-post", color=INK, lw=2.6, zorder=5,
-             label="카플란-마이어 (비모수)")
+             label="카플란–마이어 (비모수)")
     axL.plot(tg, np.exp(-(tg / sc_true) ** k_true), color=MUTED, lw=2.2,
              ls=(0, (5, 3)), label="참 곡선")
     axL.plot(tg, np.exp(-lam_e * tg), color=RED, lw=2.2, ls=(0, (2, 2)),
@@ -151,7 +151,7 @@ def fig_bias_variance_paradigms():
               f"지수 {out['exp'][-1]:.4f}  와이불 {out['wb'][-1]:.4f}   "
               f"|편향| 지수 {abs(bias['exp'][-1]):.4f}")
 
-    for key, col, nm in (("km", INK, "카플란-마이어 (비모수)"),
+    for key, col, nm in (("km", INK, "카플란–마이어 (비모수)"),
                          ("exp", RED, "지수 (잘못 지정된 모수)"),
                          ("wb", GREEN, "와이불 (옳게 지정된 모수)")):
         axR.plot(ns, out[key], color=col, lw=2.6, marker="o", ms=6,
@@ -286,7 +286,7 @@ def fig_aic_and_calibration():
     axR.set_xlim(0, 1.0)
     axR.set_ylim(0, 1.0)
     axR.set_xlabel(r"예측한 $S(25)$ (십분위 평균)", fontsize=11, color=INK)
-    axR.set_ylabel(r"관측된 $S(25)$ (카플란-마이어)", fontsize=11, color=INK)
+    axR.set_ylabel(r"관측된 $S(25)$ (카플란–마이어)", fontsize=11, color=INK)
     axR.set_title("두 모형의 일치도 지수는 소수점까지 같다",
                   fontsize=12.5, color=INK, pad=10)
     axR.text(0.97, 0.16,

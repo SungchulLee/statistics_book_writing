@@ -156,7 +156,7 @@ def main():
     for i, v in enumerate(eff):
         ax.text(i, v + 0.012, f"{v:.2f}", ha="center", fontsize=11.5,
                 color=INK)
-        ax.text(i, v / 2, f"{100*(1-v):.0f}%\n더 넓다", ha="center",
+        ax.text(i, v / 2, f"구간 폭\n{100*(1/np.sqrt(v)-1):.0f}%\n더 넓다", ha="center",
                 va="center", fontsize=10.6, color="white")
     ax.set_xticks(xs)
     ax.set_xticklabels([f"중도절단 {c:.0%}" for c in CENS], fontsize=11)

@@ -238,11 +238,12 @@ def map_vs_mle_penalty():
     ax.add_patch(FancyArrowPatch((xbar, -5.6), (map_hat, -5.6),
                                  arrowstyle="-|>", mutation_scale=14,
                                  color=RED, linewidth=1.5, zorder=6))
-    ax.text((xbar + map_hat) / 2, -5.35, "사전분포가 끌어당긴 만큼",
-            fontsize=10.5, color=RED, ha="center", va="bottom")
+    # 글자를 MLE 선 오른쪽에 둔다. 화살표 위에 두면 세로 파선 둘이 글자를 가른다.
+    ax.text(xbar + 0.08, -5.6, "사전분포가\n끌어당긴 만큼",
+            fontsize=10.5, color=RED, ha="left", va="center", linespacing=1.35)
 
     ax.set_xlim(-1.6, 3.6)
-    ax.set_ylim(-7.4, 0.9)
+    ax.set_ylim(-7.4, 3.0)   # 위에 범례 자리를 둔다 (곡선과 겹치지 않게)
     ax.set_yticks([])
     ax.set_xticks([])
     ax.spines[["top", "right", "left", "bottom"]].set_visible(False)
@@ -256,14 +257,14 @@ def map_vs_mle_penalty():
     ax.plot(t, t ** 2 / 2, color=BLUE, linewidth=2.4,
             label="정규 사전분포  $\\theta^2 / 2\\sigma_0^2$  →  능형(L2)")
     ax.plot(t, np.abs(t), color=ORANGE, linewidth=2.4,
-            label="라플라스 사전분포  $|\\theta| / b$  →  Lasso(L1)")
+            label="라플라스 사전분포  $|\\theta| / b$  →  라쏘(L1)")
     ax.plot([0], [0], "o", color=RED, markersize=8, zorder=6)
     ax.annotate("$0$ 에서 꺾인다 —\n계수를 정확히 $0$ 으로 만든다",
                 xy=(0, 0), xytext=(1.95, 0.62), fontsize=10.5, color=ORANGE,
                 ha="center", va="center", linespacing=1.45,
                 arrowprops=dict(arrowstyle="->", color=ORANGE, linewidth=1.2))
-    ax.text(-2.85, 4.1, "벌점 $= -\\log \\pi(\\theta)$", fontsize=12,
-            color=INK, ha="left", va="top")
+    ax.text(0, 3.45, "벌점 $= -\\log \\pi(\\theta)$", fontsize=12,
+            color=INK, ha="center", va="top")
 
     ax.set_xlim(-3, 3)
     ax.set_ylim(0, 4.6)

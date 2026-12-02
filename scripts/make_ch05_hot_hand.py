@@ -139,13 +139,18 @@ def main():
     for k, col, lab in KS:
         ax.plot(NS, curves[k], lw=3.2, color=col, marker="o", ms=6, label=lab)
     ax.axvline(NSHOW, color=GREY, lw=1.8, ls=":")
-    e4 = exact(4, 1)
+    # 화살표가 가리키는 점이 n = 5 이므로 그 자리의 정확한 값을 적는다
+    # (본문은 n = 4 의 0.4048 을 손으로 열거한다)
+    e5 = exact(5, 1)
     ax.annotate(f"작은 $n$ 은 손으로 열거할 수 있다\n"
-                f"— $n = 4$ 면 정확히 ${e4:.4f}$",
-                xy=(5, curves[1][0]), xytext=(17, 0.332), fontsize=10.6,
+                f"— $n = 5$ 면 정확히 ${e5:.4f}$",
+                xy=(5, curves[1][0]), xytext=(17, 0.316), fontsize=10.6,
                 color=TEAL, ha="center",
                 arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.4))
-    ax.annotate(f"${NSHOW}$ 번 던져도\n${curves[3][NS.index(NSHOW)]:.3f}$ 다",
+    # 꼬리표의 수는 오른쪽 패널의 상승폭 0 지점(같은 n·k, 60,000 번)과 같은
+    # 돌림에서 가져온다 — 본문의 0.461 · 0.039 가 그 값이다. 왼쪽 곡선의 점은
+    # 따로 돌린 모의라 넷째 자리에서 0.001 다르다.
+    ax.annotate(f"${NSHOW}$ 번 던져도\n${obs[0]:.3f}$ 다",
                 xy=(NSHOW, curves[3][NS.index(NSHOW)]), xytext=(168, 0.385),
                 fontsize=10.6, color=RED, ha="center",
                 arrowprops=dict(arrowstyle="->", color=RED, lw=1.4))
@@ -157,7 +162,7 @@ def main():
     ax.set_ylabel("「연속 성공 바로 다음」의 성공률", fontsize=11.5)
     ax.set_title("동전은 멀쩡한데 값이 내려앉는다", fontsize=12.8, color=INK,
                  pad=8)
-    ax.set_ylim(0.31, 0.545)
+    ax.set_ylim(0.295, 0.545)
     ax.legend(fontsize=10.2, framealpha=0.93, loc="lower right")
     ax.grid(alpha=0.25)
     ax.spines[["top", "right"]].set_visible(False)

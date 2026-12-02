@@ -386,7 +386,8 @@ def fig_studentized():
     rows = [
         ("부트스트랩-$t$  (포함확률 0.944)", ci_bt, GREEN),
         ("백분위수  (포함확률 0.896)", ci_p, BLUE),
-        ("고전 $t$ 구간  (포함확률 0.903)", ci_t, MUTED),
+        # 연습문제 1 의 0.903 은 정규근사(±1.96)의 포함확률이라 이 구간의 것이 아니다
+        ("고전 $t$ 구간", ci_t, MUTED),
     ]
     for i, (lab, (lo, hi), col) in enumerate(rows):
         y = i + 0.5

@@ -87,7 +87,7 @@ ax2.annotate(f"군마다 {need} 개는 되어야\n열에 여덟을 갈라낸다"
 pw12 = stats.f.sf(stats.f.ppf(0.975, D1, D2) / THETA, D1, D2) + \
     stats.f.cdf(stats.f.ppf(0.025, D1, D2) / THETA, D1, D2)
 ax2.plot([12], [100 * pw12], "o", ms=9, color="tab:blue")
-ax2.annotate(f"왼쪽 그림의 자리 — 다만 거기는\n군이 {N1} 과 {N2} 로 달랐다  "
+ax2.annotate(f"왼쪽 그림의 자리 — 다만 거기는\n군이 {N1} 와 {N2} 로 달랐다  "
              f"{100 * pw12:.1f}%", xy=(12, 100 * pw12),
              xytext=(46, 100 * pw12 - 4), fontsize=10.5, color="tab:blue",
              fontweight="bold",

@@ -47,7 +47,7 @@ ax1.text(bh_cut * 1.5, 11.4, f"BH 가 실제로 자른 자리\n{bh_cut:.6f}",
          ha="left", fontsize=11, color="tab:blue", fontweight="bold")
 ax1.set_xscale("log")
 ax1.set_xlim(1e-10, 1)
-# 로그 눈금의 기본 이름표는 mathtext 라 한글 글꼴에 없는 U+2212 를 부른다
+# 로그 눈금의 기본 레이블은 mathtext 라 한글 글꼴에 없는 U+2212 를 부른다
 T1 = [1e-10, 1e-8, 1e-6, 1e-4, 1e-2, 1]
 ax1.set_xticks(T1, ["0.0000000001", "0.00000001", "0.000001", "0.0001",
                     "0.01", "1"], fontsize=9)
@@ -78,7 +78,7 @@ for i, pv in enumerate(PS):
     col = "tab:blue" if hit_h else "0.68"
     ax2.plot([pv], [1], "o", ms=12 if hit_h else 8, color=col)
     if i < 3:
-        # 둘째 이름표는 붉은 세로선(0.01)에 걸리지 않게 오른쪽으로 뺀다
+        # 둘째 레이블은 붉은 세로선(0.01)에 걸리지 않게 오른쪽으로 뺀다
         ax2.text(pv * (1.04 if i == 1 else 1.0), 1.14, f"{pv}",
                  ha="left" if i == 1 else "center", fontsize=10.5, color=col,
                  fontweight="bold")

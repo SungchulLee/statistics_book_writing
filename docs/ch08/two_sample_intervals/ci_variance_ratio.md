@@ -135,12 +135,23 @@ $s_1^2$ 과 $s_2^2$ 은 베셀 수정을 한 표본분산(sample variance)이고
     ci_upper = rhat / F_lo
 
     print(f"95% CI for σ₁²/σ₂²: ({ci_lower:.4f}, {ci_upper:.4f})")
+    print(f"s1² = {s1_sq:.5f}, s2² = {s2_sq:.5f}, R = {rhat:.5f}")
+    print(f"F_lo = {F_lo:.5f}, F_hi = {F_hi:.5f}, F_hi/F_lo = {F_hi / F_lo:.5f}")
+
+    # 자유도를 뒤바꾸면: 임계값과 구간이 어떻게 바뀌는가
+    G_lo = f(dfn=df2, dfd=df1).ppf(alpha / 2.0)
+    G_hi = f(dfn=df2, dfd=df1).ppf(1 - alpha / 2.0)
+    print(f"뒤바꾼 임계값 ({G_lo:.5f}, {G_hi:.5f}) -> 구간 ({rhat / G_hi:.4f}, {rhat / G_lo:.4f}),"
+          f" 밀린 배수 {F_hi / G_hi:.3f}")
     ```
 
     출력:
 
     ```
     95% CI for σ₁²/σ₂²: (0.2396, 2.4903)
+    s1² = 0.84576, s2² = 1.05097, R = 0.80474
+    F_lo = 0.32314, F_hi = 3.35881, F_hi/F_lo = 10.39414
+    뒤바꾼 임계값 (0.29772, 3.09459) -> 구간 (0.2600, 2.7030), 밀린 배수 1.085
     ```
 
     **(1)·(2)와 맞는다.** 구간 $(0.2396,\ 2.4903)$ 이고 상한/하한이 $2.4903/0.2396 = 10.394$ 로 $F_{\text{hi}}/F_{\text{lo}}$ 와 같다.

@@ -168,7 +168,7 @@ def symmetric_eigen_orthogonal():
                 f"{ang:.1f}°", color=accent, fontsize=12, fontweight="bold",
                 ha="center", va="center", zorder=8)
 
-        # 라벨 — 상대편 고유벡터의 반대쪽으로 밀어 중첩을 막는다
+        # 레이블 — 상대편 고유벡터의 반대쪽으로 밀어 중첩을 막는다
         for j, col in enumerate((BLUE, ORANGE)):
             v = V[:, j]
             other = V[:, 1 - j]
@@ -493,13 +493,13 @@ def trace_det_unit_circle():
 # ==================================================================
 def quadratic_form_shapes():
     cases = [
-        (np.array([[4.0, 2.0], [2.0, 5.0]]), "양정치",
+        (np.array([[4.0, 2.0], [2.0, 5.0]]), "양의 정부호",
          "$\\mathbf{A}=\\binom{4\\ \\ \\ 2}{2\\ \\ \\ 5}$",
          "그릇 — 등고선은 타원"),
-        (np.array([[1.0, 1.0], [1.0, 1.0]]), "양반정치",
+        (np.array([[1.0, 1.0], [1.0, 1.0]]), "양의 준정부호",
          "$\\mathbf{A}=\\binom{1\\ \\ \\ 1}{1\\ \\ \\ 1}$",
          "골짜기 — 바닥이 직선"),
-        (np.array([[1.0, 2.0], [2.0, 1.0]]), "부정치",
+        (np.array([[1.0, 2.0], [2.0, 1.0]]), "부정부호",
          "$\\mathbf{A}=\\binom{1\\ \\ \\ 2}{2\\ \\ \\ 1}$",
          "안장 — 오르내림이 갈린다"),
     ]

@@ -118,7 +118,7 @@ def main():
     for mu, (l, r) in zip(MUS, tails):
         print(f"  {mu:7.1f} {l:11.4f} {r:12.4f}")
 
-    print(f"\n지침 2 — 참인 귀무가설을 기각한 비율 (약속은 {ALPHA:.2f})")
+    print(f"\n지침 2 — 참인 귀무가설을 기각한 비율 (명목 수준 {ALPHA:.2f})")
     print("   n   비스튜던트화   스튜던트화")
     for n, p, s in zip(NS, plain, stud):
         print(f"  {n:4d} {p:13.4f} {s:12.4f}")
@@ -132,9 +132,9 @@ def main():
     ax.plot(MUS, bad, "s--", ms=7, lw=2.4, color=RED,
             label="중심이동을 빼먹었다")
     ax.axhline(ALPHA, color=INK, lw=1.4, ls=":")
-    ax.text(2.8, ALPHA + 0.02, f"약속한 ${ALPHA:.2f}$", ha="right", fontsize=10.6,
+    ax.text(2.8, ALPHA + 0.02, f"명목 수준 ${ALPHA:.2f}$", ha="right", fontsize=10.6,
             color=INK)
-    ax.annotate("참 평균이 얼마든 $0$ 이다", xy=(2.0, 0.0), xytext=(1.55, 0.21),
+    ax.annotate("참 평균이 얼마든 $0$ 이다", xy=(2.0, 0.0), xytext=(1.85, 0.13),
                 fontsize=11.4, color=RED,
                 arrowprops=dict(arrowstyle="->", color=RED, lw=1.5))
     ax.set_xlabel(f"참 평균 $\\mu$   ($H_0: \\mu = {MU0:.0f}$, $n = {N_POWER}$)",
@@ -159,9 +159,8 @@ def main():
     for x, v in zip(xs + w / 2, stud):
         ax.text(x, v + 0.004, f"${v:.3f}$", ha="center", fontsize=10.8,
                 color=TEAL, fontweight="bold")
-    ax.axhline(ALPHA, color=INK, lw=1.6, ls="--")
-    ax.text(-0.42, ALPHA + 0.004, f"약속한 ${ALPHA:.2f}$", ha="left",
-            fontsize=10.6, color=INK)
+    # 막대 사이에 자리가 없어 이름표는 범례에 넣는다
+    ax.axhline(ALPHA, color=INK, lw=1.6, ls="--", label=f"명목 수준 ${ALPHA:.2f}$")
     ax.set_xticks(xs)
     ax.set_xticklabels([f"$n = {n}$" for n in NS], fontsize=11.5)
     ax.set_ylim(0, 0.175)

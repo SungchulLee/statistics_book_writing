@@ -762,9 +762,27 @@ $$
 
 **252 가지를 전수 열거해 얻는 정확값** (위 출력의 $0.0418$은 무작위 순열 $10{,}000$번의 몬테카를로 값이다):
 
+```python
+from itertools import combinations
+from scipy import stats
+
+combined = np.concatenate([group_a, group_b])
+obs = group_a.mean() - group_b.mean()
+# 10 개 가운데 A 에 갈 5 개를 고르는 252 가지를 모두 센다
+diffs = np.array([combined[list(c)].mean() - np.delete(combined, list(c)).mean()
+                  for c in combinations(range(10), 5)])
+hit = int((np.abs(diffs) >= abs(obs) - 1e-12).sum())
+print(f"Observed Difference in Means: {obs:.2f}")
+print(f"P-value: {hit / len(diffs):.4f}   ({hit}/{len(diffs)})")
+print(f"이표본 t 검정 p = {stats.ttest_ind(group_a, group_b).pvalue:.4f}")
+```
+
+출력:
+
 ```
 Observed Difference in Means: 3.00
-P-value: 0.0397
+P-value: 0.0397   (10/252)
+이표본 t 검정 p = 0.0171
 ```
 
 $5$% 수준에서 유의하다. 각 집단이 $5$개뿐이므로 가능한 순열이 $\binom{10}{5} = 252$가지이고, 이를 **전부 열거**하면 정확 $p$ 값 $10/252 = 0.0397$을 얻는다. 몬테카를로 값이 이와 몬테카를로 오차 안에서 일치한다.
@@ -848,7 +866,7 @@ for _ in range(MS):
 
 print(f"  층 둘(각 {SZS} 명), 처치효과는 참으로 0, 표본 {MS} 벌, B = {BS}")
 # 한글은 고정폭에서 두 칸을 차지하므로 f-string 자리맞춤이 보이는 열과 어긋난다
-print("    통계량 + 섞는 방식     제1종 오류율(약속 0.05)")
+print("    통계량 + 섞는 방식     제1종 오류율(명목 0.05)")
 for nm, pad in (("뭉쳐 + 전체", "   "), ("층보정 + 전체", " "), ("층보정 + 층 안", "")):
     print(f"    {nm}{pad}              {rejs[nm] / MS:.4f}")
 ```
@@ -857,7 +875,7 @@ for nm, pad in (("뭉쳐 + 전체", "   "), ("층보정 + 전체", " "), ("층�
 
 ```
   층 둘(각 60 명), 처치효과는 참으로 0, 표본 2000 벌, B = 999
-    통계량 + 섞는 방식     제1종 오류율(약속 0.05)
+    통계량 + 섞는 방식     제1종 오류율(명목 0.05)
     뭉쳐 + 전체                 0.9995
     층보정 + 전체               0.1285
     층보정 + 층 안              0.0520

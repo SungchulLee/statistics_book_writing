@@ -229,7 +229,7 @@ $$
                      fontsize=11)
         ax.set_xlim(bins[0], bins[-1])
         ax.set_xlabel(r"$\bar X_n$")
-    axes[0].set_ylabel("density of $\\bar X_n$")
+    axes[0].set_ylabel("$\\bar X_n$ 의 밀도")
     axes[0].legend(fontsize=9, loc="upper right")
     plt.show()
 

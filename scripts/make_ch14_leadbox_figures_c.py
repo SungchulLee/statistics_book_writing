@@ -70,7 +70,7 @@ fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.0),
                                gridspec_kw={"width_ratios": [1.2, 1]})
 ax1.fill_between(NS1, q05, q95, color="tab:blue", alpha=0.22,
                  label="정규 자료에서 W 가 놓이는 폭 (가운데 90%)")
-ax1.plot(NS1, q50, "-", color="tab:blue", lw=2.6, label="가운데값")
+ax1.plot(NS1, q50, "-", color="tab:blue", lw=2.6, label="중앙값")
 ax1.plot(NS1, q05, "--", color="tab:blue", lw=1.8)
 ax1.axhline(WMARK, color="tab:red", lw=3.0)
 ax1.text(1050, WMARK - 0.004, f"W = {WMARK}", ha="right", va="top",
@@ -91,8 +91,8 @@ ax1.annotate("n = 30 에서는 띠 한가운데", xy=(30, WMARK),
              fontweight="bold", ha="left",
              arrowprops=dict(arrowstyle="->", color="0.25", lw=1.8))
 ax1.annotate("n = 300 에서는 띠 아래로 한참", xy=(300, WMARK),
-             xytext=(320, 0.895), fontsize=11, color="tab:red",
-             fontweight="bold", ha="left",
+             xytext=(1000, 0.895), fontsize=11, color="tab:red",
+             fontweight="bold", ha="right",
              arrowprops=dict(arrowstyle="->", color="tab:red", lw=1.8))
 
 # 같은 W 가 n 에 따라 받는 p 값
@@ -123,8 +123,8 @@ ax2.annotate(f"n = 30 이면 {pw[i30]:.2f} — 아주 평범하다",
              xy=(30, pw[i30]), xytext=(45, 0.55), fontsize=11,
              color="0.25", fontweight="bold", ha="left",
              arrowprops=dict(arrowstyle="->", color="0.25", lw=1.8))
-ax2.annotate("n = 300 이면 눈금 아래로 내려간다", xy=(300, max(pw[i300], 1e-4)),
-             xytext=(240, 0.004), fontsize=11, color="tab:red",
+ax2.annotate("n = 300 이면 0.0001 아래로 내려간다", xy=(300, max(pw[i300], 1e-4)),
+             xytext=(150, 0.00030), fontsize=11, color="tab:red",
              fontweight="bold", ha="right",
              arrowprops=dict(arrowstyle="->", color="tab:red", lw=1.8))
 
@@ -191,11 +191,11 @@ ax1.set_yscale("log")
 ax1.set_xticks(NS2, [str(n) for n in NS2])
 ax1.set_yticks([1e-4, 1e-3, 0.01, 0.05],
                ["0.0001", "0.001", "0.01", "0.05"])
-ax1.set_ylim(5e-5, 0.12)
+ax1.set_ylim(2e-5, 0.12)   # n = 320 의 1/20000 점이 잘리지 않게
 ax1.set_xlabel("표본크기 n (로그 척도)", fontsize=11.5)
-ax1.set_ylabel("실제 1 종 오류율 (로그 척도)", fontsize=11.5)
-ax1.set_title("백 배 보수적이고, n 을 늘려도 낫지 않는다", fontsize=12.5)
-ax1.legend(fontsize=10.6, loc="lower left")
+ax1.set_ylabel("실제 제1종 오류율 (로그 척도)", fontsize=11.5)
+ax1.set_title("이백 배 넘게 보수적이고, n 을 늘려도 낫지 않는다", fontsize=12.5)
+ax1.legend(fontsize=10.6, loc="center left")
 ax1.grid(alpha=0.25, which="both")
 
 ax2.plot(NS2, power_r, "o-", color="tab:blue", lw=2.8, ms=11,
@@ -216,7 +216,7 @@ ax2.annotate("비정규인 자료를 그대로 통과시키면서\n"
              fontsize=11, color="tab:red", fontweight="bold", ha="right",
              arrowprops=dict(arrowstyle="->", color="tab:red", lw=1.8))
 
-fig.suptitle("모수를 추정하면 백 배 보수적이 된다", fontsize=15, y=1.0)
+fig.suptitle("모수를 추정하면 백 배 넘게 보수적이 된다", fontsize=15, y=1.0)
 plt.tight_layout()
 save(fig, FT + "plugging_in_costs_everything.png")
 
@@ -273,7 +273,7 @@ ax1.axhline(0.05, color="0.3", lw=2.0, ls="--")
 ax1.text(205, 0.0535, "명목 0.05", ha="right", va="bottom", fontsize=11,
          color="0.3", fontweight="bold")
 ax1.set_xlabel("표본크기 n", fontsize=11.5)
-ax1.set_ylabel("실제 1 종 오류율", fontsize=11.5)
+ax1.set_ylabel("실제 제1종 오류율", fontsize=11.5)
 ax1.set_ylim(0, 0.068)
 ax1.set_title("잘못 고른 상수는 검정을 거의 꺼 버린다", fontsize=12.5)
 ax1.legend(fontsize=10.4, loc="center right")
@@ -384,7 +384,7 @@ ax2.text(2050, 0.0515, "명목 0.05", ha="right", va="bottom", fontsize=11,
 ax2.set_xscale("log")
 ax2.set_xticks(NS4, [f"{n:,}" for n in NS4])
 ax2.set_xlabel("표본크기 n (로그 척도)", fontsize=11.5)
-ax2.set_ylabel("실제 1 종 오류율", fontsize=11.5)
+ax2.set_ylabel("실제 제1종 오류율", fontsize=11.5)
 ax2.set_ylim(0, 0.078)
 ax2.set_title("기준이 n 과 함께 움직이는 까닭이 여기 있다", fontsize=12.5)
 ax2.legend(fontsize=10.6, loc="lower right")

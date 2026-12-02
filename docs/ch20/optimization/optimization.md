@@ -357,7 +357,7 @@ $$
        넘친다([수치적 안정성 절](../softmax_regression/numerical_stability.md) 참조). 게다가
        `np.log(y_hat)`은 확률이 언더플로되면 `-inf`가 된다. 연습문제 2.
     2. **가중치 초기화의 척도가 잘못되었다.** `np.random.randn(784, 100)`은 은닉층 로짓의
-       표준편차를 7 근처로 만들어 시그모이드를 포화시킨다. 연습문제 3.
+       표준편차를 10 근처로 만들어 시그모이드를 포화시킨다. 연습문제 3.
     3. **손실이 평균이 아니라 합이다.** 따라서 실효 학습률이 배치 크기에 비례한다. 연습문제 4.
 
 ### 미니배치 학습 루프
@@ -965,21 +965,44 @@ $\mathbf{H}\odot(1-\mathbf{H})\odot[(\hat{\mathbf{Y}}-\mathbf{Y})\mathbf{W}^{oT}
     \operatorname{Var}(z^h) \approx 784 \cdot \mathbb{E}[x^2] \cdot \operatorname{Var}(w) + \operatorname{Var}(b)
     $$
 
-    이다. $[0,1]$로 척도화한 MNIST 화소는 $\mathbb{E}[x^2] \approx 0.07$이므로
-    $\operatorname{Var}(z^h) \approx 784 \times 0.07 = 55$, 표준편차는 약 $7.4$다.
+    이다. $[0,1]$로 척도화한 MNIST 화소는 $\mathbb{E}[x^2] \approx 0.11$이므로
+    $\operatorname{Var}(z^h) \approx 784 \times 0.112 = 88$, 표준편차는 약 $9.4$다.
 
-    MNIST와 비슷한 희소 입력으로, 편향을 $0$으로 두고 가중치만 바꾸어 모의실험하면 실제로 다음을 얻는다.
-    둘째 줄의 $0.26$은 $\sqrt{\mathbb{E}[x^2]}$와 같은 크기다. 편향까지 `randn`으로 두면 $\operatorname{Var}(b) = 1$이
-    더해져 표준편차가 $1$을 넘는다.
+    실제 MNIST 훈련자료로, 편향을 $0$으로 두고 가중치만 바꾸어 재면 다음을 얻는다.
+
+    ```python
+    # 실제 MNIST 훈련자료로 잰다. 편향은 0 으로 두고 가중치만 바꾼다.
+    # 전역 난수 상태를 건드리지 않도록 따로 만든 생성기를 쓴다.
+    rng3 = np.random.default_rng(0)
+    xs = x_train.astype(np.float64)
+    print(f"E[x^2] = {np.mean(xs ** 2):.4f}")
+    W = rng3.standard_normal((784, 100))
+    for name, w in [("randn(784, 100)", W), ("randn(784, 100)/np.sqrt(784)", W / np.sqrt(784))]:
+        z = xs @ w
+        h = 1 / (1 + np.exp(-z))
+        print(f"{name:30s} sd(z) = {z.std():.2f},  평균 h(1-h) = {np.mean(h * (1 - h)):.3f},  "
+              f"|z| > 6 비율 = {np.mean(np.abs(z) > 6):.3f}")
+    ```
+
+    출력:
+
+    ```
+    E[x^2] = 0.1120
+    randn(784, 100)                sd(z) = 9.63,  평균 h(1-h) = 0.042,  |z| > 6 비율 = 0.519
+    randn(784, 100)/np.sqrt(784)   sd(z) = 0.34,  평균 h(1-h) = 0.243,  |z| > 6 비율 = 0.000
+    ```
 
     | 초기화 | $\operatorname{sd}(z^h)$ | 평균 $h(1-h)$ | $\lvert z^h\rvert > 6$인 비율 |
     |---|---|---|---|
-    | `randn(784, 100)` | $7.10$ | $0.054$ | $0.397$ |
-    | `randn(784, 100)/np.sqrt(784)` | $0.26$ | $0.246$ | $0.000$ |
+    | `randn(784, 100)` | $9.63$ | $0.042$ | $0.519$ |
+    | `randn(784, 100)/np.sqrt(784)` | $0.34$ | $0.243$ | $0.000$ |
 
-    **학습에 미치는 영향.** 은닉 단위의 40%가 포화되어 $h(1-h) \approx 0$이 된다. 은닉층
+    둘째 줄의 $0.34$는 $\sqrt{\mathbb{E}[x^2]} = \sqrt{0.112} = 0.33$과 같은 크기다. 편향까지 `randn`으로 두면 $\operatorname{Var}(b) = 1$이
+    더해져 표준편차가 $1$을 넘는다.
+
+    **학습에 미치는 영향.** 은닉 단위의 절반($52\%$)이 포화되어 $h(1-h) \approx 0$이 된다. 은닉층
     기울기가 $\mathbf{H}\odot(1-\mathbf{H})$를 곱하므로, 포화된 단위로는 기울기가 거의 흐르지
-    않는다. 평균으로 보면 건강한 값 $0.25$의 5분의 1 수준이라 학습이 그만큼 느려지고, 극단적으로
+    않는다. 평균으로 보면 건강한 값 $0.25$의 6분의 1 수준이라 학습이 그만큼 느려지고, 극단적으로
     포화된 단위는 사실상 죽는다.
 
     **올바른 척도.** 시그모이드나 tanh 활성함수에는 **자비에(글로로) 초기화**(Xavier/Glorot initialization)를 쓴다.

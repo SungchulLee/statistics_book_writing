@@ -51,7 +51,7 @@ def moments(v):
 
 
 def sw(v, m=500):
-    """샤피로-윌크는 n<=5000 이므로 그대로 쓴다."""
+    """샤피로–윌크는 n<=5000 이므로 그대로 쓴다."""
     s = stats.shapiro(v[:m])
     return s.statistic, s.pvalue
 

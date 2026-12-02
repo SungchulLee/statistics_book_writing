@@ -388,7 +388,7 @@ def cv_1se():
     ax1.set_ylim(1.0, 2.9)
     ax1.set_xlabel(r'$\lambda$ (로그 척도)', fontsize=11, color=INK)
     ax1.set_ylabel("10-겹 교차검증 오차", fontsize=11, color=INK)
-    ax1.set_title("(가) 최솟값과 1-표준오차 임계값", fontsize=12, color=INK)
+    ax1.set_title("(가) 최솟값과 1-표준오차 기준", fontsize=12, color=INK)
     ax1.text(0.012, 2.82,
              f"$\\lambda_{{\\min}}={lams[i]:.2f}$\n"
              f"CV {mu[i]:.3f}  df {dfs[i]:.2f}", fontsize=10.5, color=GREEN,
@@ -397,7 +397,7 @@ def cv_1se():
              f"$\\lambda_{{1SE}}={lams[j]:.2f}$\n"
              f"CV {mu[j]:.3f}  df {dfs[j]:.2f}", fontsize=10.5, color=ORANGE,
              va="top")
-    ax1.text(120, mu[i] + se[i] + 0.05, "1-SE 임계값", fontsize=10, color=INK,
+    ax1.text(120, mu[i] + se[i] + 0.05, "1-SE 기준", fontsize=10, color=INK,
              ha="center")
     clean(ax1)
 
@@ -412,7 +412,7 @@ def cv_1se():
     ax2.set_ylim(-2.6, 3.4)
     ax2.set_xlabel(r'$\lambda$ (로그 척도)', fontsize=11, color=INK)
     ax2.set_ylabel("계수 추정값", fontsize=11, color=INK)
-    ax2.set_title("(나) 같은 두 척도를 능형 자취 위에 얹으면", fontsize=12,
+    ax2.set_title("(나) 같은 두 $\\lambda$ 를 능형 자취 위에 얹으면", fontsize=12,
                   color=INK)
     ax2.text(lams[i] * 1.25, 3.15, r'$\lambda_{\min}$', fontsize=11,
              color=GREEN)

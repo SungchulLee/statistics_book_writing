@@ -154,13 +154,15 @@ names2 = [n for n, _, _ in PEAKS]
 vals2 = [r for _, _, r in PEAKS]
 ax2.barh(range(len(names2)), vals2, color=C_B, alpha=0.9)
 ax2.axvline(1.0, color="#333333", lw=2.0, ls="--")
-ax2.text(1.05, -0.45, "자료 자체", fontsize=10.5, color="#333333")
+ax2.text(0.98, len(names2) - 0.55, "자료 자체 (1 배)", fontsize=10.5,
+         color="#333333", ha="right", va="center")
 for i, v in enumerate(vals2):
     ax2.text(v + 0.05, i, f"${v:.2f}$x", va="center", fontsize=10.5)
 ax2.set_yticks(range(len(names2)))
 ax2.set_yticklabels(names2, fontsize=10.5)
 ax2.set_xlabel("자료 크기의 몇 배까지 치솟는가")
-ax2.set_xlim(0, max(vals2) * 1.25)
+# 1 배 선이 축 안에 들어오도록 오른쪽 끝을 잡는다
+ax2.set_xlim(0, max(1.12, max(vals2) * 1.25))
 ax2.invert_yaxis()
 ax2.set_title("② 연산 봉우리는 자료보다 작다", fontsize=12)
 ax2.grid(alpha=0.25, axis="x")
@@ -171,7 +173,8 @@ bars = ax3.bar(names3, vals3, color=[C_A, C_C], alpha=0.9)
 for b, v in zip(bars, vals3):
     ax3.text(b.get_x() + b.get_width() / 2, v + max(vals3) * 0.02,
              f"${v:.1f}$ MB", ha="center", fontsize=11)
-ax3.annotate("", xy=(1, vals3[1]), xytext=(1, vals3[0]),
+# 화살표 끝이 작은 막대의 수 이름표를 가리지 않도록 이름표 위에서 멈춘다
+ax3.annotate("", xy=(1, vals3[1] + max(vals3) * 0.09), xytext=(1, vals3[0]),
              arrowprops=dict(arrowstyle="->", color="#333333", lw=2.2))
 ax3.text(1.08, (vals3[0] + vals3[1]) / 2, f"${mem_deep/mem2:.1f}$ 배",
          fontsize=11.5, color="#333333")

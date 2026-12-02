@@ -15,7 +15,7 @@ r"""0장 수학 예비지식 세 쪽의 그림을 생성한다.
        그림은 PNG로 커밋되므로 CI에서 다시 그리지 않는다.
 
 주의:  한글은 수식 $...$ 바깥에만 쓴다. mathtext 에는 한글 글리프가 없다.
-       로그축 눈금 라벨도 mathtext 를 거치므로 음의 지수는 쓰지 않는다.
+       로그축 눈금 레이블도 mathtext 를 거치므로 음의 지수는 쓰지 않는다.
 """
 
 import os
@@ -229,7 +229,7 @@ def _vec(ax, tail, head, color, lw=2.4, ls="-", z=5):
 
 
 def _manual_ticks(ax, xs, ys, dx=0.32, dy=0.30):
-    """스파인을 숨긴 대신 축선 위에 직접 눈금 라벨을 찍는다."""
+    """스파인을 숨긴 대신 축선 위에 직접 눈금 레이블을 찍는다."""
     for v in xs:
         ax.plot([v, v], [-0.09, 0.09], color=MUTED, lw=0.9, zorder=3)
         ax.text(v, -dy, f"{v:g}", ha="center", va="top", fontsize=9,

@@ -243,14 +243,14 @@ def mse_divisor_curve():
             label=r"편향제곱  $\left[(n-1)/d - 1\right]^2$")
     ax.plot(d, mse, color=BLUE, linewidth=2.8, label="MSE  (둘의 합)")
 
-    pts = [(n - 1, GREEN, "Bessel"), (n, PURPLE, "MLE"),
+    pts = [(n - 1, GREEN, "베셀"), (n, PURPLE, "MLE"),
            (n + 1, RED, "MSE 최적")]
     for dd, c, name in pts:
         v = 2 * (n - 1) / dd ** 2 + ((n - 1) / dd - 1) ** 2
         ax.plot([dd], [v], "o", color=c, markersize=9, zorder=8)
         print(f"  n={n}  d={dd}: MSE={v:.4f}")
 
-    ax.annotate("Bessel  $d = n-1 = 9$\nMSE $= 0.222$",
+    ax.annotate("베셀  $d = n-1 = 9$\nMSE $= 0.222$",
                 xy=(9, 0.2222), xytext=(7.9, 0.375), fontsize=11,
                 color=GREEN, ha="left", va="center", linespacing=1.5,
                 arrowprops=dict(arrowstyle="->", color=GREEN, linewidth=1.2))
@@ -258,8 +258,9 @@ def mse_divisor_curve():
                 xy=(10, 0.1900), xytext=(12.3, 0.300), fontsize=11,
                 color=PURPLE, ha="left", va="center", linespacing=1.5,
                 arrowprops=dict(arrowstyle="->", color=PURPLE, linewidth=1.2))
+    # 글자를 곡선 사이에 두면 주황·초록 곡선이 가로지른다 — 오른쪽 아래 빈 자리로
     ax.annotate("최적  $d = n+1 = 11$\nMSE $= 0.182$",
-                xy=(11, 0.1818), xytext=(12.9, 0.108), fontsize=11,
+                xy=(11, 0.1818), xytext=(13.2, 0.036), fontsize=11,
                 color=RED, ha="left", va="center", linespacing=1.5,
                 arrowprops=dict(arrowstyle="->", color=RED, linewidth=1.2))
 
@@ -282,13 +283,14 @@ def mse_divisor_curve():
     r_bessel = (2 / (nn - 1)) / best
     r_mle = ((2 * nn - 1) / nn ** 2) / best
     ax.plot(nn, r_bessel, color=GREEN, linewidth=2.4,
-            label="Bessel  ($n-1$ 로 나눔)")
+            label="베셀  ($n-1$ 로 나눔)")
     ax.plot(nn, r_mle, color=PURPLE, linewidth=2.4,
             label="MLE  ($n$ 으로 나눔)")
     ax.axhline(1.0, color=RED, linewidth=1.6, zorder=4)
-    # 기준선 라벨을 선 바로 위에 두면 초록 곡선이 글자를 가로지른다.
+    # 기준선 레이블을 선 바로 위에 두면 초록 곡선이 글자를 가로지른다.
+    # 화살표가 「n = 30」 꼬리표를 가로지르지 않게 글자를 오른쪽 위에 둔다
     ax.annotate("기준선 — 최적 추정량 ($n+1$)", xy=(50, 1.0),
-                xytext=(36, 1.20), fontsize=11, color=RED, ha="center",
+                xytext=(48, 1.19), fontsize=11, color=RED, ha="center",
                 va="center",
                 arrowprops=dict(arrowstyle="->", color=RED, linewidth=1.2))
 

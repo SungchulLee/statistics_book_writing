@@ -49,18 +49,18 @@ ax1.set_title("(가) 원점수 — 선이 통째로 위아래로 밀려 있다",
 ax1.grid(alpha=0.25)
 ax1.legend(fontsize=10.2, loc="upper left", ncol=2)
 ax1.annotate(f"환자 5 의 평균 {D[4].mean():.2f}", xy=(0.12, D[4, 0]),
-             xytext=(0.35, 24), fontsize=11, color=COLS[4],
+             xytext=(0.62, 15.5), fontsize=11, color=COLS[4],
              fontweight="bold", ha="left",
              arrowprops=dict(arrowstyle="->", color=COLS[4], lw=1.8))
 ax1.annotate(f"환자 4 의 평균 {D[3].mean():.2f}", xy=(0.12, D[3, 0]),
-             xytext=(0.35, 15.5), fontsize=11, color=COLS[3],
+             xytext=(0.35, 11.0), fontsize=11, color=COLS[3],
              fontweight="bold", ha="left",
              arrowprops=dict(arrowstyle="->", color=COLS[3], lw=1.8))
 ax1.plot([2], [D[3, 2]], "o", ms=20, mfc="none", mec="tab:red", mew=2.6)
 ax1.plot([1], [D[4, 1]], "o", ms=20, mfc="none", mec="tab:red", mew=2.6)
 ax1.annotate(f"환자 4 가 가장 좋다고 꼽은 {D[3, 2]:.0f} 이\n"
-             f"환자 5 가 둘째로 꼽은 {D[4, 1]:.0f} 보다 낮다",
-             xy=(1.95, D[3, 2]), xytext=(2.1, 20), fontsize=10.8,
+             f"환자 5 가 둘째로 낮게 본 {D[4, 1]:.0f} 보다 낮다",
+             xy=(1.95, D[3, 2]), xytext=(1.45, 20), fontsize=10.8,
              color="tab:red", fontweight="bold", ha="left",
              arrowprops=dict(arrowstyle="->", color="tab:red", lw=1.8))
 

@@ -150,7 +150,7 @@ def fig_shift():
     ax2.text(-8.6, ymax * 0.58, "붉은 꼬리 = $p$ 값\n$p = %.4f$" % p2,
              color=RED, fontsize=10.5, va="top")
     ax2.set_xlim(-9, 9)
-    ax2.set_title("(b) 이표본: 라벨을 지우고 합친다", fontsize=11.5, color=INK)
+    ax2.set_title("(b) 이표본: 레이블을 지우고 합친다", fontsize=11.5, color=INK)
     ax2.set_xlabel("평균차", fontsize=10, color=INK)
     tidy(ax2)
 

@@ -602,6 +602,9 @@ print("   원점 이동      교과서 꼴        Welford        참값")
 for off in (0, 10_000, 1_000_000):
     x = (CA_PRICES + off).astype(np.float32)
     print(f"{off:12,d}{float(textbook(x)):15.4f}{float(welford(x)):15.4f}{exact:12.4f}")
+
+x8 = (CA_PRICES + 100_000_000).astype(np.float32)
+print(f"\n원점을 10^8 옮기면 Welford = {float(welford(x8)):.4f}")
 ```
 
 출력:
@@ -611,6 +614,8 @@ for off in (0, 10_000, 1_000_000):
            0        13.7589        13.7559     13.7559
       10,000         7.2624        13.7556     13.7559
    1,000,000    148734.1843        13.7675     13.7559
+
+원점을 10^8 옮기면 Welford = 14.5248
 ```
 
 **원점을 $10{,}000$ 만 옮겼는데 분산이 절반으로 줄었고, $100$ 만을 옮기자 만 배로

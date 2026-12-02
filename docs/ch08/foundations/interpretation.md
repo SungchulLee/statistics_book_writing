@@ -408,6 +408,35 @@ $$
     - **갈림길의 정원:** 자료를 본 뒤에 절차를 고르면 그 "신뢰구간"은 제대로 된 신뢰구간이 아니며 포함확률이 명목값에서 크게 벗어날 수 있다.
     - **다중검정:** 신뢰구간의 $1 - \alpha$ 보장은 구간 하나당 보장이다. 20개를 만들고 "흥미로운" 것 하나만 보고하면 미포함 확률이 부풀려진다.
 
+    둘째 항목의 두 수는 이렇게 잰다.
+
+    ```python
+    import numpy as np
+    from scipy import stats
+
+    rng = np.random.default_rng(0)
+    n, reps = 10, 100_000
+    t_crit = stats.t.ppf(0.975, df=n - 1)
+
+    def coverage(sample, mu):
+        """t 구간 x̄ ± t* s/√n 이 참 평균 mu 를 잡는 비율."""
+        xbar = sample.mean(axis=1)
+        se = sample.std(axis=1, ddof=1) / np.sqrt(n)
+        return np.mean(np.abs(xbar - mu) <= t_crit * se)
+
+    expo = rng.exponential(1.0, size=(reps, n))          # 참 평균 1
+    logn = rng.lognormal(0.0, 1.0, size=(reps, n))       # 참 평균 exp(1/2)
+    print(f"지수분포   포함률 {coverage(expo, 1.0):.4f}")
+    print(f"로그정규   포함률 {coverage(logn, np.exp(0.5)):.4f}")
+    ```
+
+    출력:
+
+    ```
+    지수분포   포함률 0.9005
+    로그정규   포함률 0.8379
+    ```
+
     비율에 대한 윌슨 신뢰구간은 왈드의 나쁜 포함확률을 고치려고 개발되었다. 의심스러울 때는 항상 모의실험으로 포함확률을 확인하라.
 
 ---

@@ -89,11 +89,15 @@ ax.bar(x, [100 * v for v in vals], width=0.6,
 for xi, v in zip(x, vals):
     ax.text(xi, 100 * v + 1.6, f"{100*v:.1f}%", ha="center", fontsize=12,
             fontweight="bold", color="0.2")
-for i, ybase in ((0, 72), (2, 36)):
-    ax.annotate("", xy=(i + 0.74, ybase), xytext=(i + 0.26, ybase),
+# 화살표는 왼쪽 막대에서 오른쪽 막대로 가므로 꼬리표는 「오른쪽 빼기 왼쪽」,
+# 곧 떨어진 만큼의 음수다(쪽 figcaption 의 「35.4 퍼센트포인트 떨어지고」).
+# 화살표와 글자는 막대 사이 빈자리에, 두 막대보다 높이 둔다.
+for i, ybase in ((0, 72), (2, 62)):
+    ax.annotate("", xy=(i + 0.67, ybase), xytext=(i + 0.33, ybase),
                 arrowprops=dict(arrowstyle="->", color="0.3", lw=1.8))
-    ax.text(i + 0.5, ybase + 2.0,
-            f"{100*(vals[i]-vals[i+1]):+.1f}%p", ha="center", fontsize=11,
+    # 맨 글자의 U+2212 는 한글 글꼴에 없어 두부가 되므로 수만 mathtext 로 적는다.
+    diff = f"${100*(vals[i+1]-vals[i]):+.1f}$%p"
+    ax.text(i + 0.33, ybase + 2.0, diff, ha="left", fontsize=11,
             color="0.2", fontweight="bold")
 ax.set_xticks(x, [n for n, *_ in CASES], fontsize=10.5)
 ax.set_ylim(0, 105)

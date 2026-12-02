@@ -97,7 +97,7 @@ ax2.text(K + 0.35, FLOOR * 1.35, f"바닥 2/{TOTAL:,} = {FLOOR:.8f}", ha="right"
 ax2.text(K + 0.35, 2.2e-7, "어떤 자료도 닿을 수 없는 곳", ha="right",
          fontsize=10.5, color="0.35", fontweight="bold")
 ax2.plot(x, tau_p[:K], "o-", ms=8, lw=1.6, color="tab:blue",
-         label="켄달 τ — 순열을 모두 센 값")
+         label="켄들 τ — 순열을 모두 센 값")
 ax2.plot(x, rs_p[:K], "s-", ms=7, lw=1.6, color="tab:green",
          label="스피어만 — 순열을 모두 센 값")
 pos = rs_approx[:K] > 0
@@ -165,7 +165,7 @@ print(f"\nn = {N} · 순열 {TOTAL:,} 개 · 양측 p 의 바닥 2/{TOTAL} = "
       f"{FLOOR:.10f} = {FLOOR:.4e}")
 print(f"  가장 바깥 칸의 확률 1/{TOTAL} = {1/TOTAL:.10f}")
 print("\n가장 바깥 여덟 칸에서 닿을 수 있는 양측 p 값")
-print("   칸   |τ|       켄달(정확)     스피어만(정확)   스피어만(t 근사)")
+print("   칸   |τ|       켄들(정확)     스피어만(정확)   스피어만(t 근사)")
 for i in range(K):
     print(f"  {i+1:>3d}  {tau_v[i]:.4f}    {tau_p[i]:.8f}     "
           f"{rs_p[i]:.8f}      {rs_approx[i]:.8f}"

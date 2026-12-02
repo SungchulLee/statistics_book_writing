@@ -75,7 +75,7 @@ for x in (RHO_LO, RHO_HI):
     ax1.text(x, -0.20, f"{x:.4f}", ha="center", va="top", fontsize=11.5,
              color="tab:purple", fontweight="bold")
 ax1.axvline(R2, color="0.15", lw=2.2)
-ax1.text(R2, 0.52, f"작은 쪽을 {R2} 로\n못 박았다", ha="center", va="bottom",
+ax1.text(R2 + 0.006, 0.52, f"작은 쪽을 {R2} 로\n못 박았다", ha="left", va="bottom",
          fontsize=11, color="0.15", fontweight="bold")
 ax1.plot([R1], [0], "o", ms=12, color="white", mec="0.15", mew=2.4, zorder=5)
 ax1.text(R1, 0.17, f"관측된 {R1}", ha="center", va="bottom", fontsize=10.5,
@@ -103,6 +103,7 @@ for d, (rho, name, col) in zip(diffs, WORLDS):
              label=f"{name} (ρ₁ = {rho:.4f})")
 ax2.axvline(OBS, color="tab:green", lw=2.6)
 ax2.set_xlim(-0.36, 0.42)
+ax2.set_ylim(0, 9.6)          # 위쪽에 이름표 자리를 둔다 — 상자가 곡선을 가리지 않게
 ax2.annotate(f"관측된 차이 {OBS:.2f}", xy=(OBS, ax2.get_ylim()[1] * 0.62),
              xytext=(0.47, 0.97), textcoords="axes fraction", ha="center",
              va="top", fontsize=11, color="tab:green", fontweight="bold",
@@ -119,8 +120,8 @@ for d, (rho, name, col) in zip(diffs, WORLDS):
     side = "이상이" if rho <= R2 else "이하가"
     pr = (d >= OBS).mean() if rho <= R2 else (d <= OBS).mean()
     lines.append(f"{name} — 차가 {OBS:.2f} {side} {100 * pr:.1f}%")
-ax2.text(0.985, 0.035, "\n".join(lines), transform=ax2.transAxes, ha="right",
-         va="bottom", fontsize=10.5, fontweight="bold", color="0.2",
+ax2.text(0.015, 0.76, "\n".join(lines), transform=ax2.transAxes, ha="left",
+         va="top", fontsize=10.5, fontweight="bold", color="0.2",
          bbox=dict(boxstyle="round,pad=0.4", facecolor="white", alpha=0.94,
                    edgecolor="0.5", lw=1.0))
 

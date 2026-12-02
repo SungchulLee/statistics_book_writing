@@ -79,7 +79,7 @@ ax.plot(NS1, mean_rate, "o-", color="tab:blue", lw=3.2, ms=12,
 ax.plot(NS1, var_rate, "s-", color="tab:red", lw=3.2, ms=11,
         label="「두 산포가 같은가」를 묻는 검정")
 ax.set_xscale("log")
-# 로그 눈금의 기본 이름표는 mathtext 라 한글 글꼴에서 두부가 된다
+# 로그 눈금의 기본 레이블은 mathtext 라 한글 글꼴에서 두부가 된다
 ax.set_xticks(NS1, [f"{n:,}" for n in NS1])
 ax.set_xlabel("표본크기 (로그 척도)", fontsize=12)
 ax.set_ylabel("아무 차이가 없는데도 「다르다」고 말하는 비율", fontsize=12)
@@ -236,7 +236,7 @@ for (nm, g2, _), c in zip(FAM, COLS):
     ax.text(3400, asym_size(g2), f"{asym_size(g2):.4f}", ha="left",
             va="center", fontsize=11, color=c, fontweight="bold")
 ax.set_xscale("log")
-# 로그 눈금의 기본 이름표는 mathtext 라 한글 글꼴에서 두부가 된다
+# 로그 눈금의 기본 레이블은 mathtext 라 한글 글꼴에서 두부가 된다
 ax.set_xticks(NS3, [f"{n:,}" for n in NS3])
 ax.set_xlim(22, 3300)
 ax.set_ylim(0, 0.39)
@@ -251,7 +251,7 @@ ax.annotate("점선은 식으로 구한 극한값이다 —\n"
             arrowprops=dict(arrowstyle="->", color="0.2", lw=2.0))
 ax.set_title("곡선마다 자기 극한이 있고 그 극한은 첨도가 정한다",
              fontsize=13)
-fig.suptitle("표본을 늘려도 낫지 않는다 — 불일치를 정하는 것은 첨도다",
+fig.suptitle("표본을 늘려도 낫지 않는다 — 크기 왜곡을 정하는 것은 첨도다",
              fontsize=15, y=0.975)
 plt.tight_layout()
 save(fig, INTRO + "kurtosis_decides_n_cancels.png")
@@ -468,8 +468,9 @@ for tgt, col in [(2.0, "0.45"), (1.5, "0.3")]:
     ax.axhline(tgt, color=col, lw=1.8, ls=":")
     ax.annotate("", xy=(b, tgt), xytext=(a, tgt),
                 arrowprops=dict(arrowstyle="<->", color=col, lw=2.2))
-    ax.text(np.sqrt(a * b), tgt * 1.04,
-            f"{tgt} 배로 줄이는 데 {a} 대 {b} — {b / a:.0f} 배", ha="center",
+    # 글자를 화살표 오른쪽 끝 너머에 둔다 — 가운데에 두면 두 곡선과 겹친다
+    ax.text(b * 1.12, tgt * 1.03,
+            f"{tgt} 배로 줄이는 데 {a} 대 {b} — {b / a:.0f} 배", ha="left",
             va="bottom", fontsize=11.3, color="0.2", fontweight="bold")
 ax.set_xscale("log")
 ax.set_yscale("log")

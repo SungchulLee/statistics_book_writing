@@ -131,11 +131,12 @@ ax1.set_xticks(np.arange(3))
 ax1.set_xticklabels(names, fontsize=10.5)
 ax1.set_ylim(0, max(vals) * 1.26)
 ax1.set_ylabel("$R^2$")
-ax1.annotate("", xy=(0.08, r2_one[0] + 0.02), xytext=(1.92, r2_both - 0.012),
+ax1.annotate("", xy=(0.36, r2_one[0] + 0.03), xytext=(1.92, r2_both - 0.012),
              arrowprops=dict(arrowstyle="->", color="#d62728", lw=1.8, ls=":"))
 ax1.text(1.0, r2_both * 0.70,
          f"$y$ 와 상관이 ${r_marg[1]:+.2f}$ 인 $x_2$ 를\n버리면 이만큼 잃는다",
-         ha="center", fontsize=10.5, color="#d62728")
+         ha="center", fontsize=10.5, color="#d62728", zorder=5,
+         bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="none", alpha=0.9))
 ax1.set_title("① 상관 $0$ 인 특징이 들고 있던 것", fontsize=12)
 ax1.grid(alpha=0.25, axis="y")
 
@@ -143,12 +144,12 @@ ax2.plot(RHOS, both_l, "o-", color="#2ca02c", lw=2.6, ms=8, label="둘 다 쓸 �
 ax2.plot(RHOS, one_l, "s--", color="#d62728", lw=2.4, ms=7, label="하나만 쓸 때")
 ax2.fill_between(RHOS, one_l, both_l, color="#d62728", alpha=0.15,
                  label="버려서 잃는 몫")
-ax2.annotate(f"손실이 가장 큰 자리\n$\\varrho = {RHOS[i_worst]}$, "
+ax2.annotate(f"손실이 가장 큰 자리\n$\\rho = {RHOS[i_worst]}$, "
              f"${loss[i_worst]:.2f}$",
              xy=(RHOS[i_worst], (both_l[i_worst] + one_l[i_worst]) / 2),
              xytext=(0.3, 0.42), fontsize=10.5, color="#d62728",
              arrowprops=dict(arrowstyle="->", color="#d62728", lw=1.0))
-ax2.set_xlabel("두 특징 사이의 상관 $\\varrho$")
+ax2.set_xlabel("두 특징 사이의 상관 $\\rho$")
 ax2.set_ylabel("$R^2$")
 ax2.set_ylim(0, 1.02)
 ax2.set_title("② 가운데가 가장 위험하다", fontsize=12)

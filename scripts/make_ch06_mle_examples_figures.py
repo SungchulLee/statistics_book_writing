@@ -380,7 +380,7 @@ def score_variance_information():
     ax.legend(fontsize=10.5, frameon=False, loc="lower right")
     ax.set_title("네 분포에서 둘이 일치한다", fontsize=12.5, pad=10)
 
-    fig.suptitle("Fisher 정보량은 점수함수의 분산이다", fontsize=13.5, y=1.02)
+    fig.suptitle("피셔 정보량은 점수함수의 분산이다", fontsize=13.5, y=1.02)
     fig.tight_layout()
     save(fig, THEORY + "score_variance_information.png")
 

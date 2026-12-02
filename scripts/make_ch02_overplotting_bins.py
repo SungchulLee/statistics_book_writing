@@ -95,9 +95,13 @@ for a, col, ls in [(0.05, BLUE, "-"), (0.01, ORANGE, "--")]:
             label=f"알파 {a}")
     k_sat = int(np.ceil(np.log(1 - 0.95) / np.log(1 - a)))
     ax.plot([k_sat], [0.95], "o", ms=5, color=col)
+    # 이름표가 다른 곡선이나 축 밖으로 나가지 않도록 자리를 곡선마다 따로 잡는다
+    if a == 0.05:
+        txy, ha = (k_sat + 8, 0.88), "left"
+    else:
+        txy, ha = (k_sat, 0.80), "right"
     ax.annotate(f"{k_sat} 점이면 95 퍼센트", xy=(k_sat, 0.95),
-                xytext=(k_sat + 18, 0.95 - (0.12 if a == 0.05 else 0.0)),
-                fontsize=8.5, color=col, va="center")
+                xytext=txy, fontsize=8.5, color=col, va="center", ha=ha)
 frac = (counts >= 60).sum() / len(counts)
 share = counts[counts >= 60].sum() / counts.sum()
 ax.axhline(1.0, color=MUTED, lw=0.8, ls=":")
@@ -106,10 +110,10 @@ ax.set_xlabel("한 자리에 겹친 점의 수", fontsize=9.5, color=INK)
 ax.set_ylabel("그 자리의 불투명도", fontsize=9.5, color=INK)
 ax.set_title("③ 포화 — 그 너머의 밀도 차이는 보이지 않는다",
              fontsize=10.5, color=INK)
-ax.legend(fontsize=8.5, frameon=False, loc="lower right")
+ax.legend(fontsize=8.5, frameon=False, loc="center right")
 ax.text(0.30, 0.10,
         f"②의 칸 가운데 {100*frac:.0f} 퍼센트가 60 점 이상이고\n"
-        f"자료의 {100*share:.0f} 퍼센트가 그 칸들에 들어 있다",
+        f"자료의 {100*share:.1f} 퍼센트가 그 칸들에 들어 있다",
         transform=ax.transAxes, fontsize=9, color=RED)
 # 작은 덩어리가 선형 눈금에서 묻히는지 — 그 칸들의 점 수를 가장 붐비는 칸과 견준다
 sel = (hb.get_offsets()[:, 0] > 3.0) & (hb.get_offsets()[:, 1] < -2.0)

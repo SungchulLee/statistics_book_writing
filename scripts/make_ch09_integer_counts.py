@@ -37,21 +37,26 @@ for ax, (vals, name, size, col) in zip(
     bars = ax.bar(k, vals, width=0.68,
                   color=[col if v <= A else "0.72" for v in vals], alpha=0.9)
     for kk, v in zip(k, vals):
-        ax.text(kk, v + 0.022, f"{v:.4f}", ha="center", fontsize=10.5,
+        # 선 아래 막대의 꼬리표도 선 위로 올린다. 막대 위에 붙이면 점선이 가른다.
+        ax.text(kk, max(v, A) + 0.022, f"{v:.4f}", ha="center", fontsize=10.5,
                 fontweight="bold", color=col if v <= A else "0.3")
     ax.axhline(A, color="0.15", ls="--", lw=2.0)
-    ax.text(5.45, A + 0.02, f"$\\alpha$ = {A}", ha="right", fontsize=11,
-            color="0.15", fontweight="bold")
+    # 선 바로 위에 두면 5 의 막대 꼬리표와 겹치므로 위로 띄우고 화살표로 잇는다.
+    ax.annotate(f"$\\alpha$ = {A}", xy=(5.42, A), xytext=(5.45, 0.17),
+                ha="right", va="bottom", fontsize=11, color="0.15",
+                fontweight="bold",
+                arrowprops=dict(arrowstyle="->", color="0.15", lw=1.2,
+                                relpos=(1.0, 0.0), shrinkB=2))
     ax.set_xticks(k)
     ax.set_xlabel("다섯 번 가운데 앞면이 나온 수", fontsize=11)
-    ax.set_ylim(0, 1.18)
+    ax.set_ylim(0, 1.36)   # 위 설명 글자가 1.0000 꼬리표와 겹치지 않게
     ax.set_title(f"{name} — 실제 크기 {size:.4f}", fontsize=12.5, color=col)
     ax.grid(axis="y", alpha=0.2)
 ax1.set_ylabel("양측 $p$ 값", fontsize=11)
-ax1.text(2.5, 0.92, "$0.05$ 선 아래로 내려오는 것이\n**하나도 없다**"
+ax1.text(2.5, 1.13, "$0.05$ 선 아래로 내려오는 것이\n**하나도 없다**"
          .replace("**", ""), ha="center", fontsize=12, color="tab:blue",
          fontweight="bold")
-ax2.text(2.5, 0.92, "양 끝 둘이 선 아래로 내려온다", ha="center",
+ax2.text(2.5, 1.13, "양 끝 둘이 선 아래로 내려온다", ha="center",
          fontsize=12, color="tab:red", fontweight="bold")
 fig.suptitle("가능한 결과가 여섯뿐이면 약속한 $0.05$ 를 맞출 수가 없다",
              fontsize=14, y=1.0)

@@ -90,10 +90,12 @@ def difference_variance_adds():
     for s, c, name in [(se1, BLUE, ""), (se2, GREEN, ""), (se_d, PURPLE, "")]:
         ax.plot([-s, s], [stats.norm.pdf(s, 0, s)] * 2, color=c,
                 linewidth=2.0, alpha=0.9, zorder=6)
-    ax.text(0, top * 1.06,
-            f"차의 표준오차  $\\sqrt{{{se1:.2f}^2 + {se2:.2f}^2}} = "
-            f"{se_d:.2f}$", fontsize=12, color=PURPLE, ha="center",
-            va="bottom")
+    # 왼쪽 위 빈자리에 두 줄로 둔다. 가운데 위에 두면 점선 곡선과
+    # 초록 막대가 글자를 가른다.
+    ax.text(-2.95, 0.98,
+            f"차의 표준오차\n$\\sqrt{{{se1:.2f}^2 + {se2:.2f}^2}} = "
+            f"{se_d:.2f}$", fontsize=12, color=PURPLE, ha="left",
+            va="top", linespacing=1.6)
     ax.text(0, top * 0.42,
             "어느 쪽이 흔들려도\n차는 흔들린다", fontsize=11, color=INK,
             ha="center", va="center", linespacing=1.5)

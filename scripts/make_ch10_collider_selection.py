@@ -89,16 +89,18 @@ for b, c in zip(BYS, COL):
     ax1.plot(BSS, curves[b], color=c, lw=2.8, label=f"$b_Y = {b}$")
 ax1.axhline(1.0, color="black", lw=1.4, ls=":")
 ax1.text(0.05, 1.015, "참 오즈비 $= 1$", fontsize=10.5)
-i15 = int(np.argmin(np.abs(BSS - 1.5)))
-ax1.annotate(f"$b_S=1.5,\\ b_Y=2$ 에서\n${curves[2.0][i15]:.3f}$",
-             xy=(1.5, curves[2.0][i15]), xytext=(0.28, 0.46), fontsize=10.5,
+# 격자 BSS 에는 1.5 가 정확히 없다(가장 가까운 칸이 0.606 을 낸다). 쪽과 표가 쓰는
+# 정확한 값을 직접 계산한다
+or15 = observed(1.5, 2.0)[0]
+ax1.annotate(f"$b_S=1.5,\\ b_Y=2$ 에서\n${or15:.3f}$",
+             xy=(1.5, or15), xytext=(0.02, 0.27), fontsize=10.5,
              color="#2ca02c",
              arrowprops=dict(arrowstyle="->", color="#2ca02c", lw=1.0))
 ax1.set_xlabel("노출이 표본에 들어갈 확률을 높이는 정도 $b_S$")
 ax1.set_ylabel("표본 안에서 관측되는 오즈비")
 ax1.set_ylim(0.2, 1.1)
 ax1.set_title("① 없던 보호효과가 생긴다", fontsize=12)
-ax1.legend(loc="lower left", fontsize=10)
+ax1.legend(loc="upper right", fontsize=10)
 ax1.grid(alpha=0.25)
 
 lev = [0.3, 0.5, 0.7, 1.0, 1.25, 1.5]
@@ -118,7 +120,7 @@ ax3.text(62, 1.012, "참 오즈비 $= 1$", fontsize=10.5)
 ax3.plot(100 * rates[i_worst], ors[i_worst], "o", color="#d62728", ms=12)
 ax3.annotate(f"가장 나쁜 자리\n선택률 ${100 * rates[i_worst]:.0f}\\%$, "
              f"오즈비 ${ors[i_worst]:.3f}$",
-             xy=(100 * rates[i_worst], ors[i_worst]), xytext=(40, 0.72),
+             xy=(100 * rates[i_worst], ors[i_worst]), xytext=(28, 0.80),
              fontsize=10.5, color="#d62728",
              arrowprops=dict(arrowstyle="->", color="#d62728", lw=1.0))
 ax3.set_xlabel("표본에 들어간 사람의 비율 ($\\%$)")

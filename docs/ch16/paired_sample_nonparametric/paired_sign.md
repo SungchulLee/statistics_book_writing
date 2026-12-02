@@ -334,16 +334,17 @@ _확인한 곳 — 논문이 Joseph Putter 의 「The Treatment of Ties in Some 
     import numpy as np, itertools
     from scipy import stats
     d = np.array([4, 5, -2, 2, 7, 0, 8, 2, 3, -2])
-    nz = d[d != 0]          # 동점 제외, n = 9
+    nz = d[d != 0]          # 부호검정·윌콕슨은 0 을 뺀다, n = 9
 
     print(stats.binomtest(int((nz > 0).sum()), len(nz),
                           alternative='greater').pvalue)          # 0.0898
     print(stats.wilcoxon(nz, alternative='greater',
                          method='exact',
                          zero_method='wilcox').pvalue)            # 0.0195
-    print(stats.ttest_1samp(nz, 0, alternative='greater').pvalue) # 0.0165
+    # t 검정에게 0 은 버릴 동점이 아니라 관측값이다, n = 10
+    print(stats.ttest_1samp(d, 0, alternative='greater').pvalue)  # 0.0173
 
-    a = np.abs(nz); T = nz.sum()
+    a = np.abs(nz); T = nz.sum()      # 0 은 부호를 뒤집어도 합이 같으므로 빼도 된다
     allT = np.array([np.dot(s, a) for s in itertools.product([-1, 1], repeat=9)])
     print((allT >= T).mean())                                     # 0.0254
     ```
@@ -353,7 +354,7 @@ _확인한 곳 — 논문이 Joseph Putter 의 「The Treatment of Ties in Some 
     ```
     0.08984375
     0.01953125
-    0.01652701624852805
+    0.01730380614374253
     0.025390625
     ```
 
@@ -362,7 +363,7 @@ _확인한 곳 — 논문이 Joseph Putter 의 「The Treatment of Ties in Some 
     | 대응 부호검정 | $0.0898$ | 기각 못 함 |
     | 대응 순열검정 | $0.0254$ | 기각 |
     | 대응 윌콕슨 | $0.0195$ | 기각 |
-    | 대응 $t$ | $0.0165$ | 기각 |
+    | 대응 $t$ | $0.0173$ | 기각 |
 
     **부호검정만 결론이 다르다.** 나머지 셋은 모두 유의하다고 판정한다.
 

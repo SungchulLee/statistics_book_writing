@@ -105,11 +105,14 @@ for yy, (name, kurt, tc, cc) in zip(yd, DISTS):
     ax2.text(cc + (0.012 if cc > tc else -0.012), yy, f"{cc:.3f}",
              va="center", ha="left" if cc > tc else "right", fontsize=10,
              color="tab:orange")
+    # 흰 바탕을 깐다. 지수의 0.923 은 명목 0.95 점선 위에 놓인다.
     ax2.text(tc + (0.012 if tc > cc else -0.012), yy, f"{tc:.3f}",
              va="center", ha="left" if tc > cc else "right", fontsize=10,
-             color="tab:blue")
+             color="tab:blue", zorder=4,
+             bbox=dict(fc="white", ec="none", pad=1.0))
 
-ax2.set_yticks(yd, [f"{n}\n초과첨도 {k:.2f}" for n, k, _, _ in DISTS],
+# 연습문제 10 의 모의 자료에서 잰 **표본** 초과첨도다(이론값은 t(5)·지수 모두 6).
+ax2.set_yticks(yd, [f"{n}\n표본 초과첨도 {k:.2f}" for n, k, _, _ in DISTS],
                fontsize=10)
 ax2.set_xlim(0.655, 1.055)
 ax2.set_ylim(-0.6, len(DISTS) - 0.1)

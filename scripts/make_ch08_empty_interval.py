@@ -67,7 +67,7 @@ MU = np.linspace(0, 14, 2801)
 
 
 def fc_band():
-    """펠드먼-쿠즌스 받아들임 영역의 양 끝을 mu 마다 구한다."""
+    """펠드먼–쿠즌스 받아들임 영역의 양 끝을 mu 마다 구한다."""
     dx = XG[1] - XG[0]
     ref = stats.norm.pdf(XG, np.maximum(XG, 0.0), 1)
     lo, hi = np.empty(MU.size), np.empty(MU.size)
@@ -87,7 +87,7 @@ def main():
         ok = (lo <= x0) & (x0 <= hi)
         return (MU[ok].min(), MU[ok].max()) if ok.any() else (np.nan, np.nan)
 
-    print("    펠드먼-쿠즌스 90% 구간 (x ~ N(mu,1), mu >= 0)")
+    print("    펠드먼–쿠즌스 90% 구간 (x ~ N(mu,1), mu >= 0)")
     for x0 in (-3, -2, -1, 0, 1, 2, 3, 6):
         a, b = fc(x0)
         c0, c1 = x0 - Z95, x0 + Z95

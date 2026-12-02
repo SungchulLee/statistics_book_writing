@@ -122,15 +122,17 @@ for i, (sh, nm) in enumerate(SHAPES):
     ax1.semilogx(NS, BAL[nm], "o-", color=COL[i], lw=2.4, ms=8,
                  label=nm.replace("$", ""))
 ax1.axhline(ALPHA, color="#333333", lw=1.8, ls="--")
-ax1.text(330, ALPHA * 0.90, "이름값 $0.05$", fontsize=10.5,
-         color="#333333", ha="right", va="top")
+# 범례·빨간 선과 겹치지 않게 왼쪽 위, 점선 바로 위에 둔다
+ax1.text(10.5, ALPHA + 0.0008, "명목 수준 $0.05$", fontsize=10.5,
+         color="#333333", ha="left", va="bottom")
 ax1.set_xlabel("양쪽 표본크기 $n$")
-ax1.set_ylabel("양측 검정의 1종오류")
+ax1.set_ylabel("양측 검정의 제1종 오류율")
 ax1.set_xticks([10, 100])
 ax1.set_xticklabels(["$10$", "$10^{2}$"])
 ax1.minorticks_off()
 ax1.set_title("① 균형이 맞으면 상쇄된다", fontsize=12)
-ax1.legend(loc="upper right", fontsize=10)
+ax1.set_ylim(-0.001, 0.056)
+ax1.legend(loc="lower right", fontsize=10)
 ax1.grid(alpha=0.25)
 
 xs = np.arange(len(RATIOS))
@@ -142,7 +144,7 @@ ax2.axhline(ALPHA / 2, color="#888888", lw=1.2, ls=":")
 ax2.set_xticks(xs)
 ax2.set_xticklabels(LBL2, fontsize=11)
 ax2.set_xlabel(f"두 집단에 나눈 비 (전체 ${NTOT}$ 으로 같음)")
-ax2.set_ylabel("1종오류")
+ax2.set_ylabel("제1종 오류율")
 ax2.set_title(f"② 비만 바꿔도 무너진다 (왜도 ${2 / np.sqrt(SH2):.1f}$)",
               fontsize=12)
 ax2.legend(loc="upper left", fontsize=10.5)
@@ -153,9 +155,9 @@ for i, (r1, r2) in enumerate(RATS):
     ax3.loglog(TOTS, GROW[k], "o-", color=COL[i], lw=2.6, ms=9,
                label=f"${r1}:{r2}$")
 ax3.axhline(ALPHA, color="#333333", lw=1.8, ls="--")
-ax3.text(110, ALPHA * 1.1, "이름값 $0.05$", fontsize=10.5, color="#333333")
+ax3.text(110, ALPHA * 1.1, "명목 수준 $0.05$", fontsize=10.5, color="#333333")
 ax3.set_xlabel("전체 표본크기")
-ax3.set_ylabel("양측 검정의 1종오류")
+ax3.set_ylabel("양측 검정의 제1종 오류율")
 ax3.set_xticks([100, 1000, 10000])
 ax3.set_xticklabels(["$10^{2}$", "$10^{3}$", "$10^{4}$"])
 ax3.set_yticks([0.01, 0.05, 0.1, 0.3])

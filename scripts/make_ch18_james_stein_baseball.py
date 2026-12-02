@@ -64,7 +64,7 @@ for i in range(K):
 
 print(f"\n② 총제곱오차 (아크사인 눈금)")
 print(f"   표본평균 그대로   {E_MLE:>6.2f}  (논문 17.56)")
-print(f"   제임스-스타인     {E_JS:>6.2f}  (논문  5.01)")
+print(f"   제임스–스타인     {E_JS:>6.2f}  (논문  5.01)")
 print(f"   효율              {E_MLE / E_JS:>6.2f}  (논문  3.50)")
 gain = np.abs(JS - TH) < np.abs(X - TH)
 print(f"   나아진 선수 {gain.sum()} 명 / {K}  "
@@ -72,11 +72,11 @@ print(f"   나아진 선수 {gain.sum()} 명 / {K}  "
       f"{list(np.where(~gain)[0] + 1)})")
 i_mx = int(np.abs(X - TH).argmax())
 print(f"   최대 개인오차  표본평균 {np.abs(X - TH).max():.2f} / "
-      f"제임스-스타인 {np.abs(JS - TH).max():.2f}  "
+      f"제임스–스타인 {np.abs(JS - TH).max():.2f}  "
       f"(논문 2.17 / 1.08, 둘 다 {NAME[i_mx]})")
 
 print(f"\n③ 수축인자를 바꿔 가며")
-for lab, c in [("표본평균 (c=1)", 1.0), ("제임스-스타인", C_JS),
+for lab, c in [("표본평균 (c=1)", 1.0), ("제임스–스타인", C_JS),
                ("신탁 최적", C_ORA), ("전부 평균으로 (c=0)", 0.0)]:
     lam = np.inf if c == 0 else 1 / c - 1
     print(f"   {lab:<22} c = {c:.3f}   오차 {err(c):>6.2f}   "
@@ -117,7 +117,7 @@ yp = np.arange(K)
 w = 0.38
 ax2.barh(yp - w / 2, np.abs(X - TH)[o], w, color=C_OBS, label="표본평균")
 ax2.barh(yp + w / 2, np.abs(JS - TH)[o], w, color=C_SHR,
-         label="제임스-스타인")
+         label="제임스–스타인")
 ax2.set_yticks(yp)
 ax2.set_yticklabels([NAME[j] for j in o], fontsize=9)
 ax2.invert_yaxis()

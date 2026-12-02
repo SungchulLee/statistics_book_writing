@@ -80,10 +80,10 @@ def fig_residual_not_predictor():
     ax = axes[1]
     ax.hist(x, bins=28, density=True, color=ORANGE_F, edgecolor=ORANGE,
             linewidth=0.8,
-            label="$X$  (Shapiro $p = 1.3 \\times 10^{-14}$)")
+            label="$X$  (샤피로–윌크 $p = 1.3 \\times 10^{-14}$)")
     ax.hist(y / y.std() * x.std(), bins=28, density=True, histtype="step",
             color=PURPLE, linewidth=1.8,
-            label="$Y$ (척도 맞춤)  (Shapiro $p = 2.9 \\times 10^{-13}$)")
+            label="$Y$ (척도 맞춤)  (샤피로–윌크 $p = 2.9 \\times 10^{-13}$)")
     ax.set_xlabel("값", fontsize=10.5, color=INK)
     ax.set_ylabel("밀도", fontsize=10.5, color=INK)
     ax.set_title("둘 다 정규와 거리가 멀다", fontsize=11.5, color=INK)
@@ -99,11 +99,12 @@ def fig_residual_not_predictor():
     ax.scatter(m, rs, s=13, color=GREEN, alpha=0.85, edgecolor="none")
     ax.set_xlabel("정규 점수", fontsize=10.5, color=INK)
     ax.set_ylabel("정렬한 잔차", fontsize=10.5, color=INK)
-    ax.set_title(f"잔차의 Q-Q 그림  (Shapiro $p = {p_r:.2f}$)",
+    ax.set_title(f"잔차의 Q-Q 그림  (샤피로–윌크 $p = {p_r:.2f}$)",
                  fontsize=11.5, color=INK)
     clean(ax)
 
-    fig.suptitle("$X$ 도 $Y$ 도 정규성을 압도적으로 기각하지만 잔차는 정규다",
+    # 「잔차는 정규다」는 기각하지 못한 것을 채택으로 읽는 말이라 쓰지 않는다
+    fig.suptitle("$X$ 도 $Y$ 도 정규성을 압도적으로 기각하지만 잔차에는 어긋난다는 증거가 없다",
                  fontsize=12.5, color=INK, y=1.02)
     fig.tight_layout()
     save(fig, "residual_not_predictor.png")

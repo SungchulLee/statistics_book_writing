@@ -1,4 +1,4 @@
-"""하우크-도너 현상을 그들이 쓴 2x2 자료에서 그대로 그린다.
+"""하우크–도너 현상을 그들이 쓴 2x2 자료에서 그대로 그린다.
 
 ch19/estimation_inference/img/hauck_donner.png
 
@@ -74,9 +74,11 @@ ax1.annotate(f"R = {peak} 에서 꼭짓점\n$W^2$ = {W2.max():.1f}",
              xy=(peak, W2.max()), xytext=(62, 96), color=RED, fontsize=11,
              arrowprops=dict(arrowstyle="->", color=RED, lw=1.4))
 # 같은 구간(꼭짓점 -> 끝)에서 두 통계량이 어디로 가는지 — 기준을 맞춘다
-ax1.annotate(f"꼭짓점에서 끝까지\n증거는 {LAM[-1]/W2.max():.1f} 배 더 쌓였는데\n"
+# 비는 같은 통계량끼리 잡는다 — 가능도비는 가능도비의 꼭짓점 값과, 왈드는 왈드와.
+LAM_PK = float(LAM[W2.argmax()])
+ax1.annotate(f"꼭짓점에서 끝까지\n가능도비는 {LAM[-1]/LAM_PK:.2f} 배로 오르는데\n"
              f"왈드는 {W2[-1]/W2.max():.2f} 배로 내려간다",
-             xy=(98.4, W2[-1] - 1.5), xytext=(60, 2), color=INK, fontsize=10.5,
+             xy=(98.4, W2[-1] - 1.5), xytext=(64, 2), color=INK, fontsize=10.5,
              arrowprops=dict(arrowstyle="->", color=MUTED, lw=1.4))
 ax1.set_xlabel("둘째 집단의 성공 수 $R$  (기준 집단은 $100$ 중 $25$)")
 ax1.set_ylabel("검정통계량")

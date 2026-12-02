@@ -1,7 +1,7 @@
 r"""17장 순열검정 절(permutation/) 여섯 쪽의 개념 그림을 생성한다.
 
 만드는 파일:
-  ch17/permutation/img/label_shuffle.png        라벨을 섞어 만드는 정확 귀무분포
+  ch17/permutation/img/label_shuffle.png        레이블을 섞어 만드는 정확 귀무분포
   ch17/permutation/img/binary_permutation.png   이진 자료의 순열분포는 초기하분포다
   ch17/permutation/img/sign_flip_exact.png      부호 뒤집기의 정확분포
   ch17/permutation/img/statistic_picks.png      통계량이 대립가설을 정한다
@@ -63,7 +63,7 @@ def step_hist(ax, v, bins, col, colf, lw=1.3):
 
 
 # ===========================================================================
-# 그림 1. 라벨을 섞어 만드는 정확 귀무분포 (foundations.md)
+# 그림 1. 레이블을 섞어 만드는 정확 귀무분포 (foundations.md)
 # ===========================================================================
 def fig_label_shuffle():
     times = np.array([185, 188, 142, 160, 161, 157, 182, 181, 159, 167,
@@ -89,7 +89,7 @@ def fig_label_shuffle():
     gs = fig.add_gridspec(2, 1, height_ratios=[0.85, 1.15], hspace=0.42)
 
     ax = fig.add_subplot(gs[0])
-    for r, (lv, name) in enumerate(((lab, "원자료"), (shuf, "라벨을 한 번 섞으면"))):
+    for r, (lv, name) in enumerate(((lab, "원자료"), (shuf, "레이블을 한 번 섞으면"))):
         yy = -r * 1.0
         for j, (t, g) in enumerate(zip(times, lv)):
             col = BLUE if g == 0 else ORANGE
@@ -114,7 +114,7 @@ def fig_label_shuffle():
     ax.spines[["top", "right", "left"]].set_visible(False)
     ax.spines["bottom"].set_color(MUTED)
     ax.tick_params(labelsize=9, colors=INK, length=3)
-    ax.set_title("(a) 귀무가설이 참이면 라벨은 임의적이다", fontsize=11.5,
+    ax.set_title("(a) 귀무가설이 참이면 레이블은 임의적이다", fontsize=11.5,
                  color=INK)
 
     ax = fig.add_subplot(gs[1])
@@ -184,7 +184,7 @@ def fig_binary():
     step = edges[1] - edges[0]
     sel = (edges >= -1.65) & (edges <= 1.65)
     ax1.hist(d * sc, bins=edges[sel], density=True, color=ORANGE_F,
-             edgecolor=ORANGE, lw=0.8, label="라벨을 3만 번 섞은 결과")
+             edgecolor=ORANGE, lw=0.8, label="레이블을 3만 번 섞은 결과")
     m = np.abs(ds) < 1.7e-3
     ax1.plot(ds[m] * sc, pmf[m] / step, color=GREEN, lw=2.2,
              label="초기하분포 (재표집 없이 계산)")
@@ -281,7 +281,8 @@ def fig_sign_flip():
     ax.bar(vals[~inner], pr[~inner], width=w, color=RED)
     top = pr.max()
     ax.set_ylim(0, top * 1.46)
-    ax.plot([obs, obs], [0, top * 1.16], color=PURPLE, lw=2.0)
+    # 선을 왼쪽 위 글자 줄들 아래에서 멈춘다
+    ax.plot([obs, obs], [0, top * 0.92], color=PURPLE, lw=2.0)
     ax.text(obs - 0.25, top * 0.80, r"관측 $\bar d = -4.25$", color=PURPLE,
             fontsize=10.5, ha="right", va="center")
     tt = np.linspace(-9, 9, 500)
@@ -354,7 +355,7 @@ def fig_statistic_picks():
     ax = axes[2]
     labs = [r"Pearson $r$", r"Spearman $\rho$",
             r"$\mathrm{corr}(|x-\mathrm{med}|,\,y)$"]
-    vals = [0.331, 0.117, 0.999]
+    vals = [0.343, 0.122, 0.998]       # 연습문제 3 의 출력
     cols = [BLUE, MUTED, GREEN]
     ax.barh(np.arange(3), vals, color=cols, height=0.55)
     for i, v in enumerate(vals):
@@ -494,7 +495,7 @@ def fig_pairing():
                                                     width_ratios=[0.95, 1.25]))
 
     for i, (b0, a0) in enumerate(zip(before, after)):
-        col = GREEN if a0 >= b0 else RED
+        col = GREEN if a0 > b0 else (RED if a0 < b0 else MUTED)
         ax1.plot([0, 1], [b0, a0], "-o", color=col, lw=1.4, ms=5, alpha=0.85)
     ax1.plot([0, 1], [before.mean(), after.mean()], "-", color=PURPLE, lw=3.4)
     ax1.text(-0.06, before.mean(), "%.2f" % before.mean(), ha="right",
@@ -508,7 +509,7 @@ def fig_pairing():
     ax1.set_ylim(13.5, 38.5)
     ax1.text(0.5, 37.0, r"주별 상관 $r = %.3f$" % r, ha="center", fontsize=10.5,
              color=INK)
-    ax1.text(0.5, 14.6, "초록 = 늘어난 주,  빨강 = 줄어든 주", ha="center",
+    ax1.text(0.5, 14.6, "초록 = 늘어난 주,  빨강 = 줄어든 주,  회색 = 그대로", ha="center",
              fontsize=9.5, color=INK)
     ax1.set_title("(a) 같은 주를 두 번 잰 자료", fontsize=11.5, color=INK)
     tidy(ax1, left=True)

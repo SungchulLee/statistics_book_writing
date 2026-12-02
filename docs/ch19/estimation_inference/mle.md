@@ -741,6 +741,18 @@ $(x_4, y_4) = (4, 1)$과 모형 $\log\frac{p}{1-p} = \beta_0 + \beta_1 x$가 주
     model.fit(X, y)
     print(f"beta0 = {model.intercept_[0]:.4f}")
     print(f"beta1 = {model.coef_[0][0]:.4f}")
+    print(f"반복 횟수 = {model.n_iter_[0]}")
+
+    # max_iter 를 늘려도, tol 을 조여도 무슨 일이 생기는지 본다
+    big = LogisticRegression(penalty=None, max_iter=100_000).fit(X, y)
+    print(f"max_iter=100000      beta1 = {big.coef_[0][0]:.4f}  (반복 {big.n_iter_[0]})")
+    for tol in [1e-6, 1e-8]:
+        m = LogisticRegression(penalty=None, tol=tol, max_iter=100_000).fit(X, y)
+        print(f"tol={tol:.0e}           beta1 = {m.coef_[0][0]:.4f}  (반복 {m.n_iter_[0]})")
+
+    # 기본 L2 벌점(C=1.0)
+    l2 = LogisticRegression().fit(X, y)
+    print(f"L2, C=1.0  beta0 = {l2.intercept_[0]:.4f}, beta1 = {l2.coef_[0][0]:.4f}")
     ```
 
     출력:
@@ -748,6 +760,11 @@ $(x_4, y_4) = (4, 1)$과 모형 $\log\frac{p}{1-p} = \beta_0 + \beta_1 x$가 주
     ```
     beta0 = -47.5544
     beta1 = 18.8115
+    반복 횟수 = 16
+    max_iter=100000      beta1 = 18.8115  (반복 16)
+    tol=1e-06           beta1 = 26.8569  (반복 22)
+    tol=1e-08           beta1 = 35.6341  (반복 28)
+    L2, C=1.0  beta0 = -2.3955, beta1 = 0.9582
     ```
 
     출력은 $\hat\beta_0 = -47.5544$, $\hat\beta_1 = 18.8115$이다.
@@ -761,7 +778,7 @@ $(x_4, y_4) = (4, 1)$과 모형 $\log\frac{p}{1-p} = \beta_0 + \beta_1 x$가 주
     위에서 나온 $18.8115$라는 값은 어떤 최대점이 아니라, L-BFGS가 기울기 크기가 허용오차 아래로
     떨어졌다고 판단해 16회 반복 만에 멈춘 지점일 뿐이다. `max_iter`를 100에서 100,000으로
     늘려도 값이 그대로인 것은 수렴했기 때문이 아니라 같은 곳에서 같은 이유로 멈추기 때문이다.
-    허용오차를 더 조이면 계수는 계속 커진다.
+    허용오차를 더 조이면 계수는 계속 커진다($10^{-6}$ 에서 $26.86$, $10^{-8}$ 에서 $35.63$).
 
     **올바른 대응:** 벌점을 명시적으로 넣는다. 예컨대 기본 L2 벌점(`C=1.0`)을 쓰면
     $\hat\beta_0 = -2.3955$, $\hat\beta_1 = 0.9582$로 유한하고 안정적인 값을 얻는다. 다만 이는

@@ -171,7 +171,8 @@ def fig_mcnemar_ci_width():
     axL.text(1.0, -0.30,
              r"$\hat p_1-\hat p_2=\dfrac{b-c}{n}=\dfrac{50-30}{200}=0.10$",
              fontsize=13, color=INK, ha="center", va="center")
-    axL.text(1.0, -0.72, f"일치 짝 {a + d}쌍은 식 어디에도 없다",
+    # 일치 짝은 분자에서만 사라진다. 분모 n 에는 들어 있다(쪽 §3 의 제목 그대로).
+    axL.text(1.0, -0.72, f"일치 짝 {a + d}쌍은 분자에 없고 분모 $n$ 에만 들어간다",
              fontsize=11, color=MUTED, ha="center", va="center")
 
     axL.set_xlim(-0.95, 2.1)

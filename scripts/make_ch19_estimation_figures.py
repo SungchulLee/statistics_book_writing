@@ -190,7 +190,7 @@ def fig_newton_vs_gd():
     ax.plot(it, mask(gd[1e-4][:20001]), color=GREEN, lw=2.0,
             label="경사하강 $\\alpha=0.0001$")
     ax.plot(np.arange(1, len(nw) + 1), mask(nw), "o-", color=BLUE, lw=2.2, ms=5,
-            label="뉴턴-랩슨 (IRLS)")
+            label="뉴턴–랩슨 (IRLS)")
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(1, 22000)
@@ -385,7 +385,7 @@ def fig_wald_vs_lrt():
     ax.legend(loc="lower right", fontsize=9, frameon=False)
     tidy(ax)
 
-    # --- 하우크-도너: 신호를 키우면 ---
+    # --- 하우크–도너: 신호를 키우면 ---
     ax = axes[1]
     cs = np.arange(0.5, 8.01, 0.5)
     rng2 = np.random.default_rng(11)
@@ -432,7 +432,7 @@ def fig_wald_vs_lrt():
     ax.set_ylim(0, 125)
     ax.set_xlabel("참 계수의 크기 $c$", color=INK, fontsize=10)
     ax.set_ylabel("검정통계량 (300회 중앙값)", color=INK, fontsize=10)
-    ax.set_title("하우크-도너: 왈드는 신호가 커지면 힘을 잃는다",
+    ax.set_title("하우크–도너: 왈드는 신호가 커지면 힘을 잃는다",
                  color=INK, fontsize=11)
     ax.legend(loc="upper left", fontsize=9, frameon=False)
     tidy(ax)

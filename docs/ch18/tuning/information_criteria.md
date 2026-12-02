@@ -231,6 +231,18 @@ $n = 100$, $p = 20$, 참 변수 5개인 자료에서 라쏘 경로 위의 모든
     df  = (np.abs(coefs) > 1e-10).sum(0)
     aic = rss/s2 + 2*df
     bic = rss/s2 + df*np.log(n)
+    print(f"s2 = {s2:.4f}")
+    for name, crit in [("AIC", aic), ("BIC", bic)]:
+        k = crit.argmin()
+        print(f"{name}: lambda = {alphas[k]:.4f}, df = {df[k]}")
+    ```
+
+    출력:
+
+    ```
+    s2 = 0.9808
+    AIC: lambda = 0.0852, df = 10
+    BIC: lambda = 0.0852, df = 10
     ```
 
     | 기준 | 고른 $\lambda$ | $\text{df}$ |

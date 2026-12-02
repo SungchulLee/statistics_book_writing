@@ -21,7 +21,7 @@ r"""5.7절 「그림으로 보는 통계학」 — 평균에는 맞고 내 경�
 평균은 맞는데 어느 층에서도 맞지 않는다. 표본크기가 같으면(n = 10, 10)
 이 흔들림이 사라진다 — 어느 층에서나 0.950 이다. 범인은 **불균형**이다.
 
-그렇다고 베렌스-피셔 쪽이 답인 것도 아니다. 리닉(1966)을 비롯한 결과로
+그렇다고 베렌스–피셔 쪽이 답인 것도 아니다. 리닉(1966)을 비롯한 결과로
 이 문제에는 정확한 해가 **없다**는 것이 알려져 있다. 없는 것을 찾는 것이
 아니라 무엇을 포기할지 고르는 문제다. 오늘날 소프트웨어는 대부분 웰치를
 기본값으로 쓴다 — 전체 포함확률을 지키는 쪽을 고른 것이다.
@@ -98,7 +98,9 @@ def main():
     # ── 왼쪽: 관측한 분산비로 층을 가르면 ──
     ax = axes[0]
     ax.axhline(0.95, color=INK, lw=2.2, ls="--")
-    ax.text(0.012, 0.9555, "약속한 $0.95$", fontsize=11, color=INK)
+    # 눈금 이름표와 겹치지 않게 오른쪽 끝, 점선 아래(빈 자리)에 둔다
+    ax.text(11.0, 0.944, "약속한 $0.95$", fontsize=11, color=INK, ha="right",
+            va="top")
     for lab, col, tot, mid, cc in out:
         ax.plot(mid, cc, lw=2.8, color=col, marker="o", ms=5, label=lab)
     ax.set_xscale("log")
@@ -119,7 +121,9 @@ def main():
     ax.set_title("자료를 보고 나면 내가 어느 무리인지 알 수 있다",
                  fontsize=12.6, color=INK, pad=8)
     ax.set_ylim(0.695, 1.025)
-    ax.legend(fontsize=10.2, framealpha=0.93, loc="lower right")
+    # 오른쪽 아래에 두면 금빛 선을 가린다. 0.80–0.90 의 오른쪽은 비어 있다
+    ax.legend(fontsize=10.2, framealpha=0.93, loc="center right",
+              bbox_to_anchor=(1.0, 0.47))
     ax.grid(alpha=0.25)
     ax.spines[["top", "right"]].set_visible(False)
 
@@ -135,7 +139,8 @@ def main():
         ax.text(cc.max() + 0.004, y, f"{cc.max():.3f}", ha="left", va="center",
                 fontsize=10.4, color=col)
         ax.text(0.702, y + 0.30, lab, fontsize=11.0, color=col, ha="left")
-        ax.text(tot, y - 0.36, f"전체 {tot:.4f}", ha="center", va="top",
+        # 가운데 맞춤이면 0.95 점선이 글자를 가른다 — 점선 오른쪽에서 시작한다
+        ax.text(0.9535, y - 0.36, f"전체 {tot:.4f}", ha="left", va="top",
                 fontsize=10.2, color=INK)
     ax.axvline(0.95, color=INK, lw=2.2, ls="--")
     ax.text(0.9545, len(out) - 0.44, "약속한 $0.95$", fontsize=11, color=INK)

@@ -291,6 +291,13 @@ Seaborn은 집단화 기능이 내장된 더 다듬어진 바이올린 그림을
     print(df.groupby(["Pclass", "Sex"])["Age"]
             .agg(["count", "median", "mean"]).round(1))
 
+    # 그림이 보여 줄 두 꼬리를 미리 센다 — 어린이 무리와 고령층
+    by_class = df.dropna(subset=["Age"]).groupby("Pclass")["Age"]
+    print(pd.DataFrame({"n": by_class.count(),
+                        "10세 이하": by_class.apply(lambda s: (s <= 10).sum()),
+                        "최고령": by_class.max(),
+                        "65세 이상": by_class.apply(lambda s: (s >= 65).sum())}))
+
     fig, ax = plt.subplots(figsize=(10, 4))
 
     # x   : 바이올린을 나눌 기준 (객실 등급 1, 2, 3)
@@ -322,6 +329,11 @@ Seaborn은 집단화 기능이 내장된 더 다듬어진 바이올린 그림을
            male       99    30.0  30.7
     3      female    102    21.5  21.8
            male      253    25.0  26.5
+              n  10세 이하   최고령  65세 이상
+    Pclass                           
+    1       186       3  80.0       6
+    2       173      17  70.0       2
+    3       355      44  74.0       3
     ```
 
     ![객실 등급과 성별에 따른 나이 분포](./img/violin_titanic_split.png)
@@ -563,6 +575,21 @@ $n = 10$ 이면 **자료가 차지한 구간의 $80\%$ 만큼을 더** 그린다
     plt.suptitle('')      # pandas가 자동으로 붙이는 제목을 지운다
     plt.tight_layout()
     plt.show()
+
+    # 중앙값이 같은 두 항공사의 상자 길이(IQR)와 수염 밖 점의 수
+    for name in ['American', 'United']:
+        v = airline_stats.loc[airline_stats['airline'] == name, 'pct_carrier_delay']
+        q1, q3 = v.quantile([0.25, 0.75])
+        iqr = q3 - q1
+        n_out = ((v < q1 - 1.5 * iqr) | (v > q3 + 1.5 * iqr)).sum()
+        print(f"{name:<9} IQR = {iqr:.2f}   수염 밖 점 {n_out}개")
+    ```
+
+    출력:
+
+    ```
+    American  IQR = 3.95   수염 밖 점 5개
+    United    IQR = 4.78   수염 밖 점 6개
     ```
 
     ![항공사별 지연 상자그림](./img/gce_airline_box.png)
@@ -767,6 +794,10 @@ $n = 10$ 이면 **자료가 차지한 구간의 $80\%$ 만큼을 더** 그린다
     print((loans.groupby('grade')['income']
            .agg(['mean', 'median', 'std']) / 1000).round(1))
 
+    # 하한 10천으로 잘려 쌓인 값의 수 — 뽑을 때 10천 미만이었던 것들이다
+    print("\n하한 10천에 쌓인 수:",
+          (loans['income'] == 10_000).groupby(loans['grade']).sum().to_dict())
+
     fig, ax = plt.subplots(figsize=(10, 5))
     sns.violinplot(data=loans, x='grade', y='income', ax=ax, color='lightgreen')
     ax.set_xlabel('대출 등급 (A=최상, G=최하)')
@@ -788,6 +819,8 @@ $n = 10$ 이면 **자료가 차지한 구간의 $80\%$ 만큼을 더** 그린다
     E      53.5    49.1  32.6
     F      43.1    38.2  32.4
     G      36.2    23.9  32.2
+
+    하한 10천에 쌓인 수: {'A': 0, 'B': 0, 'C': 1, 'D': 9, 'E': 9, 'F': 29, 'G': 37}
     ```
 
     ![신용등급별 소득 바이올린 그림](./img/gce_loans_violin.png)

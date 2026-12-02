@@ -170,7 +170,7 @@ def fig_type1_vs_n():
 
     ax.set_xscale("log")
     ax.set_xticks(ns)
-    ax.set_xticklabels([str(v) for v in ns])      # 로그축 라벨은 평문으로
+    ax.set_xticklabels([str(v) for v in ns])      # 로그축 레이블은 평문으로
     ax.minorticks_off()
     ax.set_xlabel("표본크기 $n$ (로그 척도)", fontsize=10.5, color=INK)
     ax.set_ylabel("실제 제1종 오류율", fontsize=10.5, color=INK)

@@ -49,7 +49,7 @@ def trial(t0, hr, rng, n=N_ARM):
 
 
 def km(t, ev):
-    """카플란-마이어. (시간, 생존확률) 을 계단으로 돌려준다."""
+    """카플란–마이어. (시간, 생존확률) 을 계단으로 돌려준다."""
     o = np.argsort(t)
     t, ev = t[o], ev[o]
     n_risk = len(t) - np.arange(len(t))

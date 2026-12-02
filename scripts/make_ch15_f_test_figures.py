@@ -303,7 +303,7 @@ def fig_shapiro_power():
     ax.axhline(0.8, color=GREEN, lw=1.2, ls=(0, (5, 3)))
     ax.text(121, 0.81, "검정력 0.8", fontsize=10, color=GREEN, ha="right")
     ax.vlines(8, 0, 1.0, color=INK, lw=1.2, ls=(0, (2, 2)))
-    ax.annotate("본문 보기의 $n = 8$", xy=(8, 0.62), xytext=(17, 0.70),
+    ax.annotate("본문 보기의 $n = 8$", xy=(8, 0.62), xytext=(36, 0.58),
                 fontsize=10.5, color=INK,
                 arrowprops=dict(arrowstyle="->", color=INK, lw=1.0))
     ax.set_xlim(0, 126)
@@ -312,7 +312,8 @@ def fig_shapiro_power():
     ax.set_ylabel("샤피로–윌크가 비정규성을 잡아낼 확률", fontsize=11,
                   color=INK)
     clean(ax)
-    ax.legend(fontsize=10, frameon=False, loc="lower right")
+    ax.legend(fontsize=10, frameon=False, loc="lower right",
+              bbox_to_anchor=(1.0, 0.09))
     ax.set_title("정규성 검정의 검정력 ($\\alpha = 0.05$, 3000회 반복)",
                  fontsize=12.5, color=INK, pad=10)
     save(fig, "shapiro_power.png")
@@ -389,9 +390,10 @@ def fig_required_n():
     for r in marks:
         m = brentq(lambda v: power_equal_n(r, v) - 0.8, 4.0, 4000.0)
         ax1.plot([r], [m], marker="o", ms=6.5, color=ORANGE, zorder=5)
-        ax1.text(r + 0.04, m + 12, f"비 {r}배 →  n = {m:.0f}", fontsize=10,
+        # 필요한 n 은 검정력이 0.8 을 넘는 가장 작은 정수다 — 반올림하면 18.3 이 18 이 된다
+        ax1.text(r + 0.04, m + 12, f"비 {r}배 →  n = {int(np.ceil(m))}", fontsize=10,
                  color=ORANGE)
-        print(f"  ratio {r}: n = {m:.1f}")
+        print(f"  ratio {r}: n = {m:.1f} → {int(np.ceil(m))}")
     ax1.set_xlim(1.1, 3.05)
     ax1.set_ylim(0, 330)
     ax1.set_xlabel("참 표준편차비 $\\sigma_2/\\sigma_1$", fontsize=11,
@@ -411,8 +413,8 @@ def fig_required_n():
     ax2.text(118, 0.82, "0.8", fontsize=10, color=GREEN, ha="right")
     p10 = power_equal_n(2.0, 10)
     ax2.plot([10], [p10], marker="o", ms=7, color=RED, zorder=5)
-    ax2.annotate(f"본문 모의실험: $n = 10$, 검정력 {p10:.3f}",
-                 xy=(10, p10), xytext=(26, 0.34), fontsize=10, color=RED,
+    ax2.annotate(f"본문 모의실험\n$n = 10$, 검정력 {p10:.3f}",
+                 xy=(10, p10), xytext=(24, 0.06), fontsize=10, color=RED,
                  arrowprops=dict(arrowstyle="->", color=RED, lw=1.0))
     ax2.set_xlim(0, 125)
     ax2.set_ylim(0, 1.04)

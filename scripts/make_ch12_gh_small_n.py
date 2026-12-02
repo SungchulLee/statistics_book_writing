@@ -1,6 +1,6 @@
-r"""저자들이 붙여 둔 단서 — 작은 n 에서의 게임스-하월.
+r"""저자들이 붙여 둔 단서 — 작은 n 에서의 게임스–하월.
 
-이 쪽은 분산이 다를 때 쓰는 쌍별 비교로 게임스-하월을 세운다. 그 방법을 내놓은
+이 쪽은 분산이 다를 때 쓰는 쌍별 비교로 게임스–하월을 세운다. 그 방법을 내놓은
 $1976$ 년 논문의 초록은 마지막 문장을 이렇게 닫는다 — 「n 이 셋부터인 불균등
 표본에서는 이 통계량으로도 만족스러운 통제가 의심스럽다」.
 
@@ -75,7 +75,7 @@ def run(nmin, rep=REP):
                          + (v[:, j] / n[j]) ** 2 / (n[j] - 1))
         d = np.abs(m[:, i] - m[:, j])
 
-        # 게임스-하월: 스튜던트화 범위를 sqrt(2) 로 나눈 것을 임계값으로
+        # 게임스–하월: 스튜던트화 범위를 sqrt(2) 로 나눈 것을 임계값으로
         q = q_crit(K, df, ALPHA)
         hit_gh = d > (q / np.sqrt(2)) * np.sqrt(se2)
 
@@ -103,19 +103,19 @@ for nm in NMIN:
     print(f"   {nm:>10}   {a:>11.4f}   {c:>8.4f}   {b:>20.4f}   {d:>6.4f}")
 
 i6, i8 = NMIN.index(6), NMIN.index(8)
-print(f"\n   n = 3 에서 게임스-하월의 집단오류가 {GH_F[0]:.4f} 로 "
+print(f"\n   n = 3 에서 게임스–하월의 집단오류가 {GH_F[0]:.4f} 로 "
       f"이름값의 {GH_F[0]/ALPHA:.1f} 배다.")
 print(f"   n = 6 에서 {GH_F[i6]:.4f}, n = 8 에서 {GH_F[i8]:.4f} 로 가라앉는다 —")
 print(f"   초록이 「여섯부터」라 적은 자리를 둘러싼다.")
 print(f"   본페로니 보정 웰치도 n = 3 에서는 {BW_F[0]:.4f} 로 이름값을 넘지만,")
-print(f"   n = 4 부터 {BW_F[1]:.4f} 로 내려와 줄곧 게임스-하월보다 낮다.")
+print(f"   n = 4 부터 {BW_F[1]:.4f} 로 내려와 줄곧 게임스–하월보다 낮다.")
 print("   **작은 불균등 표본에서는 어느 쪽도 이름값을 지키지 못한다.**")
 
 # === 그림 ============================================================
 fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(15.6, 5.2))
 C_G, C_B, C_R = "#d62728", "#1f77b4", "#2ca02c"
 
-ax1.plot(NMIN, GH_F, "o-", color=C_G, lw=2.8, ms=10, label="게임스-하월")
+ax1.plot(NMIN, GH_F, "o-", color=C_G, lw=2.8, ms=10, label="게임스–하월")
 ax1.axhline(ALPHA, color="#333333", lw=1.8, ls="--")
 ax1.axvline(6, color=C_R, lw=2.0, ls=":")
 ax1.text(6.3, max(GH_F) * 0.86, "초록이 말한\n「여섯부터」", fontsize=10.5,
@@ -127,7 +127,7 @@ ax1.set_title("① 작은 $n$ 에서 느슨해진다", fontsize=12)
 ax1.legend(loc="upper right", fontsize=10.5)
 ax1.grid(alpha=0.25)
 
-ax2.plot(NMIN, GH_P, "o-", color=C_G, lw=2.8, ms=10, label="게임스-하월")
+ax2.plot(NMIN, GH_P, "o-", color=C_G, lw=2.8, ms=10, label="게임스–하월")
 ax2.plot(NMIN, BW_P, "s-", color=C_B, lw=2.6, ms=9, label="본페로니 보정 웰치")
 ax2.axhline(ALPHA / len(PAIRS), color="#333333", lw=1.8, ls="--")
 ax2.text(16, ALPHA / len(PAIRS) * 1.3, "$0.05/6$", fontsize=10.5,
@@ -138,7 +138,7 @@ ax2.set_title("② 쌍 하나로 보아도 같다", fontsize=12)
 ax2.legend(loc="upper right", fontsize=10.5)
 ax2.grid(alpha=0.25)
 
-ax3.plot(NMIN, GH_F, "o-", color=C_G, lw=2.8, ms=10, label="게임스-하월")
+ax3.plot(NMIN, GH_F, "o-", color=C_G, lw=2.8, ms=10, label="게임스–하월")
 ax3.plot(NMIN, BW_F, "s-", color=C_B, lw=2.6, ms=9, label="본페로니 보정 웰치")
 ax3.axhline(ALPHA, color="#333333", lw=1.8, ls="--")
 ax3.text(16, ALPHA * 1.1, "이름값 $0.05$", fontsize=10.5, color="#333333")

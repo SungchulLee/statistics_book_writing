@@ -132,7 +132,7 @@ def fig_t_vs_z_cost():
                  fontsize=10.5, color=INK, ha="left", va="center",
                  arrowprops=dict(arrowstyle="->", color=MUTED, lw=1.1,
                                  shrinkA=2, shrinkB=4))
-    axR.text(31.5, 1.185, r"관행적 임계값 $n=30$", fontsize=10.5, color=GREEN,
+    axR.text(31.5, 1.185, r"관행적 기준 $n=30$", fontsize=10.5, color=GREEN,
              ha="left", va="center")
 
     axR.set_xlim(2, 122)
@@ -294,23 +294,27 @@ def fig_wald_vs_wilson():
                  lw=2.6, solid_capstyle="butt", zorder=3)
     axL.plot(ks, phat, color=INK, lw=1.0, ls=(0, (3, 3)), zorder=4)
 
-    axL.plot([], [], color=ORANGE, lw=2.6, label="Wald")
-    axL.plot([], [], color=BLUE, lw=2.6, label="Wilson")
+    # 쪽 본문이 「왈드·윌슨」으로 적으므로 그림도 한글로 적는다.
+    axL.plot([], [], color=ORANGE, lw=2.6, label="왈드")
+    axL.plot([], [], color=BLUE, lw=2.6, label="윌슨")
     axL.plot([], [], color=INK, lw=1.0, ls=(0, (3, 3)), label=r"$\hat p=k/n$")
     axL.legend(fontsize=10, frameon=False, loc="upper left",
                bbox_to_anchor=(0.01, 1.0))
 
-    axL.annotate(f"Wald: $k=0$ 이면 폭 0인 한 점",
-                 xy=(-0.16, 0.0), xytext=(2.4, -0.13),
+    # 두 주석을 위아래로 갈라 화살표가 서로와 글자를 가로지르지 않게 한다.
+    # 왈드는 아래에서 k=0 의 점으로, 윌슨은 위의 빈자리에서 막대 꼭대기로.
+    axL.annotate(f"왈드: $k=0$ 이면 폭 0인 한 점",
+                 xy=(-0.16, 0.0), xytext=(1.4, -0.17),
                  fontsize=10.5, color=ORANGE, ha="left", va="center",
                  arrowprops=dict(arrowstyle="->", color=ORANGE, lw=1.2,
-                                 shrinkA=2, shrinkB=4))
-    axL.annotate(f"Wilson: 그래도 $[0,\\ {s_hi[0]:.3f}]$ 를 남긴다",
-                 xy=(0.16, s_hi[0] * 0.5), xytext=(2.4, -0.26),
-                 fontsize=10.5, color=BLUE, ha="left", va="center",
+                                 shrinkA=2, shrinkB=4, relpos=(0.0, 0.5)))
+    axL.annotate(f"윌슨: 그래도\n$[0,\\ {s_hi[0]:.3f}]$ 를 남긴다",
+                 xy=(0.16, s_hi[0]), xytext=(0.2, 0.62),
+                 fontsize=10.5, color=BLUE, ha="left", va="bottom",
+                 linespacing=1.4,
                  arrowprops=dict(arrowstyle="->", color=BLUE, lw=1.2,
-                                 shrinkA=2, shrinkB=4))
-    axL.annotate("Wald 는 1을 넘어선다",
+                                 shrinkA=2, shrinkB=3, relpos=(0.0, 0.0)))
+    axL.annotate("왈드는 1을 넘어선다",
                  xy=(18.84, w_hi[19]), xytext=(11.3, 1.17),
                  fontsize=10.5, color=ORANGE, ha="left", va="center",
                  arrowprops=dict(arrowstyle="->", color=ORANGE, lw=1.2,
@@ -330,17 +334,18 @@ def fig_wald_vs_wilson():
     cov_w, _, _ = coverage_curve(n, lambda k, nn: ci_wald(k, nn, z), ps)
     cov_s, _, _ = coverage_curve(n, lambda k, nn: ci_wilson(k, nn, z), ps)
 
-    axR.plot(ps, cov_w, color=ORANGE, lw=1.4, label="Wald")
-    axR.plot(ps, cov_s, color=BLUE, lw=1.4, label="Wilson")
+    axR.plot(ps, cov_w, color=ORANGE, lw=1.4, label="왈드")
+    axR.plot(ps, cov_s, color=BLUE, lw=1.4, label="윌슨")
     axR.axhline(0.95, color=INK, lw=1.4, ls=(0, (5, 4)))
-    axR.text(0.5, 0.962, "명목 95%", fontsize=10.5, color=INK,
-             ha="center", va="bottom")
+    # 축 오른쪽 바깥에 둔다. 안에 두면 톱니 모양 곡선이 글자를 가른다.
+    axR.text(1.012, 0.95, "명목\n95%", fontsize=10.5, color=INK,
+             ha="left", va="center", clip_on=False, linespacing=1.2)
 
     c10 = float(np.interp(0.1, ps, cov_w))
     axR.plot([0.1, 0.1], [0.625, c10], color=ORANGE, lw=1.2, ls=(0, (3, 3)),
              zorder=2)
     axR.plot([0.1], [c10], marker="o", ms=6, color=ORANGE, zorder=5)
-    axR.text(0.118, 0.645, f"$p=0.1$ 에서 Wald 는 {c10:.3f}",
+    axR.text(0.118, 0.645, f"$p=0.1$ 에서 왈드는 {c10:.3f}",
              fontsize=10.5, color=ORANGE, ha="left", va="center")
     axR.legend(fontsize=10, frameon=False, loc="lower center",
                bbox_to_anchor=(0.5, -0.02), ncol=2)

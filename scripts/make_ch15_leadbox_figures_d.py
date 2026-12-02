@@ -177,13 +177,15 @@ ax.set_ylabel("「변동성이 달라졌다」고 답하는 비율", fontsize=12
 ax.set_ylim(0, max(max(v) for v in res22.values()) * 1.32)
 ax.legend(fontsize=11.5, loc="upper left")
 ax.grid(axis="y", alpha=0.25)
-ax.annotate("꼬리에는 두 쪽이 버티는데", xy=(1 + 0.0, res22["브라운–포사이드"][1]),
+# 화살촉을 막대 위 수보다 높이 둔다 — 막대 끝을 가리키면 수(0.051)를 덮는다
+ax.annotate("꼬리에는 두 쪽이 버티는데", xy=(1 + 0.0, res22["브라운–포사이드"][1] + 0.035),
             xytext=(0.62, 0.30), fontsize=11.8, color="tab:blue",
             fontweight="bold", ha="left",
             arrowprops=dict(arrowstyle="->", color="tab:blue", lw=1.9))
-ax.annotate("군집 앞에서는 셋이 함께 무너진다", xy=(2 - 0.1, 0.22),
-            xytext=(1.15, 0.41), fontsize=11.8, color="0.2",
-            fontweight="bold", ha="left",
+# 글자는 두 묶음 사이 빈자리에 두고 오른쪽으로 가리킨다 — 막대 위에 얹으면 가린다
+ax.annotate("군집 앞에서는 셋이 함께 무너진다", xy=(1.62, 0.40),
+            xytext=(1.56, 0.45), fontsize=11.8, color="0.2",
+            fontweight="bold", ha="right", va="bottom",
             arrowprops=dict(arrowstyle="->", color="0.2", lw=1.9))
 ax.set_title("로버스트성은 꼬리에 대한 것이지 종속에 대한 것이 아니다",
              fontsize=13)

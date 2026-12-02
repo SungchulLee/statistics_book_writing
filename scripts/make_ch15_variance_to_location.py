@@ -1,6 +1,6 @@
 r"""15.5절 「그림으로 보는 통계학」 — 산포를 묻는 일을 위치를 묻는 일로.
 
-로버스트 분산 검정 셋(르빈·브라운포사이드·플리그너킬린)은 겉보기에 서로
+로버스트 분산 검정 셋(레빈·브라운–포사이드·플리그너–킬린)은 겉보기에 서로
 다른 검정 같지만 **한 가지 수법**의 변주다.
 
   1 단계  관측값을 「제 집단의 중심에서 얼마나 떨어졌나」로 바꾼다
@@ -12,9 +12,9 @@ r"""15.5절 「그림으로 보는 통계학」 — 산포를 묻는 일을 위�
 
 세 검정은 1 단계만 다르다.
 
-  르빈           |x - 집단평균|
-  브라운포사이드   |x - 집단중앙값|      <- 평균을 중앙값으로 바꾼 것뿐
-  플리그너킬린    |x - 집단중앙값| 의 순위를 정규점수로
+  레빈           |x - 집단평균|
+  브라운–포사이드  |x - 집단중앙값|      <- 평균을 중앙값으로 바꾼 것뿐
+  플리그너–킬린   |x - 집단중앙값| 의 순위를 정규점수로
 
 네 검정의 구현은 scipy 의 bartlett · levene(center=...) · fligner 와
 p 값이 소수점 아래 끝자리까지 같은 것을 확인했다.
@@ -99,7 +99,7 @@ def all_tests(x):
 def main():
     rng = np.random.default_rng(SEED)
     rows = []
-    print(f"{'모집단':9}{'바틀릿':>9}{'르빈(평균)':>11}{'BF(중앙값)':>11}{'FK(순위)':>10}")
+    print(f"{'모집단':9}{'바틀렛':>9}{'레빈(평균)':>11}{'BF(중앙값)':>11}{'FK(순위)':>10}")
     for kind in KINDS:
         x = draw(kind, (REPS, G, M), rng)
         ps = all_tests(x)
@@ -109,12 +109,12 @@ def main():
 
     fig, ax = plt.subplots(figsize=(9.8, 5.2), constrained_layout=True)
 
-    # ── 실제 1 종 오류율 ──
+    # ── 실제 제1종 오류율 ──
     xs_ = np.arange(len(KINDS))
-    for j, (nm, col, mk) in enumerate([("바틀릿", RED, "o"),
-                                       ("르빈 — 평균", AMBER, "s"),
-                                       ("브라운포사이드 — 중앙값", TEAL, "D"),
-                                       ("플리그너킬린 — 순위", BLUE, "^")]):
+    for j, (nm, col, mk) in enumerate([("바틀렛", RED, "o"),
+                                       ("레빈 — 평균", AMBER, "s"),
+                                       ("브라운–포사이드 — 중앙값", TEAL, "D"),
+                                       ("플리그너–킬린 — 순위", BLUE, "^")]):
         ax.plot(xs_, rows[:, j] * 100, marker=mk, ms=8, lw=2.6, color=col, label=nm)
     ax.axhline(5, color=MUTED, lw=2.0, ls="--")
     ax.annotate(f"{rows[-1,0]*100:.1f}%", xy=(4, rows[-1, 0] * 100),
@@ -125,18 +125,18 @@ def main():
     ax.set_xticks(xs_)
     ax.set_xticklabels(KINDS, fontsize=11)
     ax.set_xlabel("모집단 — 오른쪽으로 갈수록 정규에서 멀다", fontsize=11.5)
-    ax.set_ylabel("명목 5% 의 실제 1 종 오류율 (%)", fontsize=11.5)
+    ax.set_ylabel("명목 5% 의 실제 제1종 오류율 (%)", fontsize=11.5)
     ax.grid(alpha=0.25)
     ax.legend(fontsize=10, framealpha=0.93, loc="upper left")
     ax.spines[["top", "right"]].set_visible(False)
 
     fig.suptitle(f"한 글자씩 바꾸었을 뿐인데 ${rows[-1,0]*100:.1f}\\%$ 가 "
                  f"${rows[-1,2]*100:.1f}\\%$ 가 된다", fontsize=14.5)
-    ax.set_title(f"분산은 세 집단 모두 같게 두었다  ({REPS//1000} 천 번)",
+    ax.set_title(f"분산은 세 집단 모두 같게 두었다  (반복 {REPS:,} 회)",
                  fontsize=12.8, color=INK, pad=8)
     fig.text(0.5, -0.05,
              f"집단 {G} 개에 각 {M} 개씩, 세 집단의 분산을 모두 같게 두었으므로 "
-             "$H_0$ 가 참이다. 네 검정 모두 scipy 의 것과 $p$ 값이 끝자리까지 "
+             "$H_0$ 이 참이다. 네 검정 모두 scipy 의 것과 $p$ 값이 끝자리까지 "
              "같은 것을 확인했다.",
              ha="center", fontsize=10.4, color=INK)
 

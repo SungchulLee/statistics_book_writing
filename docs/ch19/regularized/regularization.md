@@ -1067,6 +1067,8 @@ L1 벌점은 희소한 해를 만드는데 L2 벌점은 그렇지 않은 이유�
     print(f"Best CV accuracy: {best_acc:.4f}")
     print(f"Non-zero coefficients: "
           f"{np.sum(model_cv.coef_[0] != 0)} / {p}")
+    n_true_cv = np.sum(model_cv.coef_[0][:5] != 0)   # 앞의 다섯이 참 신호다
+    print(f"  (true {n_true_cv}, noise {np.sum(model_cv.coef_[0] != 0) - n_true_cv})")
     ```
 
     출력:
@@ -1075,6 +1077,7 @@ L1 벌점은 희소한 해를 만드는데 L2 벌점은 그렇지 않은 이유�
     Best C: 0.0886
     Best CV accuracy: 0.8000
     Non-zero coefficients: 4 / 50
+      (true 4, noise 0)
     ```
 
     선택된 $C = 0.0886$, 교차검증 정확도 $0.8000$, 0이 아닌 계수는 **4개**이고 모두 참

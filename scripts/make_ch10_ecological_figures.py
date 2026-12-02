@@ -61,8 +61,10 @@ def fig_berkeley():
     nf = np.array([108, 25, 593, 375, 393, 341], float)
     pf = np.array([0.82, 0.68, 0.34, 0.35, 0.24, 0.07])
 
-    all_m = (nm * pm).sum() / nm.sum()
-    all_f = (nf * pf).sum() / nf.sum()
+    # 합친 점은 반올림한 학과 합격률이 아니라 실제 합격자 수(표 1)로 잡는다.
+    # 반올림한 비율로 가중하면 여성이 30.33% 가 되어 쪽의 표(557/1835 = 30.4%)와 갈린다.
+    all_m = 1198 / nm.sum()
+    all_f = 557 / nf.sum()
     dept_rate = (nm * pm + nf * pf) / (nm + nf)
     share_f = nf / (nm + nf)
 

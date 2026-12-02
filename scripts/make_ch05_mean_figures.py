@@ -79,7 +79,7 @@ def unbiased_all_n_rate():
               f"SD = {xbar.std():.4f}  (이론 {1/np.sqrt(n):.4f})")
 
     top = 3.0
-    # 세로선을 곡선 꼭대기보다 조금만 높게 세우고 라벨을 그 위에 둔다.
+    # 세로선을 곡선 꼭대기보다 조금만 높게 세우고 레이블을 그 위에 둔다.
     # 왼쪽 위에 두면 범례와 겹친다.
     ax.plot([mu, mu], [0, top * 0.99], color=RED, linewidth=1.7, zorder=6)
     ax.text(mu - 0.06, top * 1.02, r"참값 $\mu = 1$", fontsize=11.5,
@@ -101,7 +101,7 @@ def unbiased_all_n_rate():
     # --- (b) 좁아지는 속도 — 정밀도 2배에 자료 4배 ---
     ax = axes[1]
     # n 을 10 부터 그린다. 1 부터 그리면 세로축이 1.0 까지 늘어나 곡선 아래의
-    # 빈 자리가 눌리고, 아래쪽 화살표 라벨이 곡선에 닿는다.
+    # 빈 자리가 눌리고, 아래쪽 화살표 레이블이 곡선에 닿는다.
     n = np.arange(10, 431)
     se = 1.0 / np.sqrt(n)
     ax.plot(n, se, color=BLUE, linewidth=2.4, zorder=5)
@@ -386,7 +386,7 @@ def sample_mean_linear_blue():
     ax.plot([0.5], [0.5], "o", color=RED, markersize=9, zorder=7)
     ax.plot([0.5, 0.5], [0, 0.5], color=RED, linewidth=1.3, linestyle="--",
             zorder=4)
-    # 라벨을 파선 왼쪽에 둔다. 가운데에 두면 파선이 글자를 세로로 가른다.
+    # 레이블을 파선 왼쪽에 둔다. 가운데에 두면 파선이 글자를 세로로 가른다.
     ax.text(0.46, 0.44, "동등가중\n$w = 1/2$", fontsize=11.5, color=RED,
             ha="right", va="top", linespacing=1.5)
 

@@ -595,7 +595,7 @@ $$
     | 30회 중 QDA가 더 나은 횟수 | | $29$ |
 
     로 QDA의 이점이 분명히 나타난다. 시드 하나의 차이는 CV 정확도의 표집오차(시드 사이
-    표준편차가 $0.013$ 수준)에 묻힌다.
+    표준편차가 $0.013$–$0.015$ 수준)에 묻힌다.
 
     이 시나리오에서 이점이 작은 이유는 평균 $(0,0)$과 $(1.5,1.5)$의 차이가 커서 분류가
     **대부분 선형적으로** 이루어지기 때문이다. 공분산 차이는 경계를 조금 휘게 할 뿐이다.
@@ -603,6 +603,39 @@ $$
     $\boldsymbol\Sigma_1 = 4I$) 차이가 극적으로 벌어진다. 같은 시드 30개의 평균으로 LDA는
     $0.5052$로 무작위 추측 수준이지만 QDA는 $0.7363$을 낸다. 선형경계로는 한 범주가 다른 범주를 **감싸는** 구조를
     표현할 방법이 아예 없기 때문이다.
+
+    표와 앞 문단의 수는 아래 코드로 얻었다. 교차검증은 위와 같은 `cv=10`(섞지 않는 층화(stratification) 10겹)이다.
+
+    ```python
+    # 같은 생성 과정을 시드 30개로 되풀이한다 (np.random.seed(s), s = 0..29).
+    def generate_same_mean(n_per_class=200):
+        # 평균은 같고 공분산만 다르다: Sigma0 = I, Sigma1 = 4I
+        X0 = np.random.multivariate_normal([0, 0], np.eye(2), n_per_class)
+        X1 = np.random.multivariate_normal([0, 0], 4 * np.eye(2), n_per_class)
+        return np.vstack([X0, X1]), np.array([0] * n_per_class + [1] * n_per_class)
+
+    res = {"B": [], "same mean": []}
+    for s in range(30):
+        for key, gen in [("B", generate_diff_cov), ("same mean", generate_same_mean)]:
+            np.random.seed(s)
+            Xs, ys = gen()
+            a_l = cross_val_score(LinearDiscriminantAnalysis(), Xs, ys, cv=10).mean()
+            a_q = cross_val_score(QuadraticDiscriminantAnalysis(), Xs, ys, cv=10).mean()
+            res[key].append((a_l, a_q))
+
+    for key, r in res.items():
+        r = np.array(r)
+        print(f"{key:9s}: 평균 LDA {r[:, 0].mean():.4f}, QDA {r[:, 1].mean():.4f},  "
+              f"QDA 가 더 나은 시드 {int((r[:, 1] > r[:, 0]).sum())}/30,  "
+              f"시드 사이 SD LDA {r[:, 0].std(ddof=1):.4f}, QDA {r[:, 1].std(ddof=1):.4f}")
+    ```
+
+    출력:
+
+    ```
+    B        : 평균 LDA 0.8769, QDA 0.8932,  QDA 가 더 나은 시드 29/30,  시드 사이 SD LDA 0.0129, QDA 0.0151
+    same mean: 평균 LDA 0.5052, QDA 0.7363,  QDA 가 더 나은 시드 30/30,  시드 사이 SD LDA 0.0393, QDA 0.0192
+    ```
 
     **교훈:** 단일 자료에서의 CV 정확도 차이로 방법을 비교하지 말라. 반복이 필요하다.
 

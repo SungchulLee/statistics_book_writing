@@ -1001,9 +1001,11 @@ CNN의 모수 개수가 이층 신경망보다 훨씬 적은데도 충분히 학
     # 세 모형의 학습 곡선을 겹쳐 그린다. 구조가 복잡할수록 같은 세대에서
     # 손실이 더 낮게 내려간다.
     fig, ax = plt.subplots(figsize=(8, 4))
-    ax.plot(loss_linear, marker='o', label='Softmax Regression')
-    ax.plot(loss_twolayer, marker='s', label='Two-Layer Net')
-    ax.plot(loss_cnn, marker='^', label='Simple CNN')
+    epochs = range(1, len(loss_cnn) + 1)
+    ax.plot(epochs, loss_linear, marker='o', label='Softmax Regression')
+    ax.plot(epochs, loss_twolayer, marker='s', label='Two-Layer Net')
+    ax.plot(epochs, loss_cnn, marker='^', label='Simple CNN')
+    ax.set_xticks(list(epochs))
     ax.set_xlabel("Epoch")
     ax.set_ylabel("Average Cross-Entropy Loss")
     ax.set_title("Training Loss Comparison")

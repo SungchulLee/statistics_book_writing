@@ -280,6 +280,20 @@ $78$ 가지를 미리 만들어 쓴 것은
 !!! warning "`>` 가 아니라 `>=` 를 써야 한다"
     $p$ 값을 셀 때 `np.abs(perm_diffs) > np.abs(observed_diff)`처럼 **엄격한 부등호**를 쓰면 관측값과 정확히 같은 순열들이 빠진다. 이 자료에서 그 차이는 $0.3080$ 대 $0.3310$으로 작지 않다.
 
+    ```python
+    # 위 보기의 perm_diffs 와 observed_diff 를 그대로 두고 부등호만 바꾼다
+    p_strict = np.mean(np.abs(perm_diffs) > np.abs(observed_diff))
+    print(f"> 로 센 p  = {p_strict:.4f}")
+    print(f">= 로 센 p = {p_value:.4f}")
+    ```
+
+    출력:
+
+    ```
+    > 로 센 p  = 0.3080
+    >= 로 센 p = 0.3310
+    ```
+
     이산자료나 동점이 많은 자료에서는 차이가 훨씬 커진다. 표준적인 정의는 $\ge$이며, 여기에 관측 배열 자신을 세는 $+1$ 보정을 더한 형태
 
     $$

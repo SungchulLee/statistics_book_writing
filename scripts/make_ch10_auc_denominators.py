@@ -76,11 +76,11 @@ ax1.legend(fontsize=8.5, loc="upper center", ncol=1, framealpha=0.95,
            bbox_to_anchor=(0.5, 1.0))
 
 # ── (우) 같은 셈에서 나온 세 수 ──────────────────────────────────────
-ITEMS = [("AUC", auc, f"(일치 + 동점/2) ÷ {den_auc:,}", "눈금 0~1, 우연이 0.5",
+ITEMS = [("AUC", auc, f"(일치 + 동점/2) ÷ {den_auc:,}", "척도 0~1, 우연이 0.5",
           "tab:green"),
          ("Somers D\n= 2·AUC - 1", somers, f"(일치 - 불일치) ÷ {den_auc:,}",
-          "눈금 -1~1, 우연이 0", "tab:blue"),
-         ("켄달 타우-b", tau_b, f"(일치 - 불일치) ÷ {den_tau:,.0f}",
+          "척도 -1~1, 우연이 0", "tab:blue"),
+         ("켄들 타우-b", tau_b, f"(일치 - 불일치) ÷ {den_tau:,.0f}",
           "분자는 같고 분모만 크다", "tab:orange")]
 y2 = np.arange(len(ITEMS))[::-1]
 

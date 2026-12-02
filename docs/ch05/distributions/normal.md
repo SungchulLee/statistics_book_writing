@@ -118,8 +118,8 @@ Z = (X - X.mean(0)) / X.std(0)
 print("\n가장 가까운 200 명이 어떤 사람들인가 (점수 폭 / 시간 폭)")
 for name, data, qq in [("그대로  ", X, q), ("표준화 뒤", Z, (q - X.mean(0)) / X.std(0))]:
     near = X[np.argsort(np.linalg.norm(data - qq, axis=1))[:200]]
-    print(f"  {name}  점수 {near[:,0].ptp():5.1f} 점 폭,  시간 {near[:,1].ptp():4.2f} 시간 폭")
-print(f"  (전체)     점수 {X[:,0].ptp():5.1f} 점 폭,  시간 {X[:,1].ptp():4.2f} 시간 폭")
+    print(f"  {name}  점수 {np.ptp(near[:,0]):5.1f} 점 폭,  시간 {np.ptp(near[:,1]):4.2f} 시간 폭")
+print(f"  (전체)     점수 {np.ptp(X[:,0]):5.1f} 점 폭,  시간 {np.ptp(X[:,1]):4.2f} 시간 폭")
 ```
 
 출력:

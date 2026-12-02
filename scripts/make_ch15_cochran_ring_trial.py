@@ -110,7 +110,7 @@ def main():
     # ── ① 대안의 모양에 따른 검정력 ──
     mcounts = list(range(0, 7))
     # 한글은 고정폭에서 두 칸을 차지하므로 f-string 자리맞춤이 보이는 열과 어긋난다
-    print("\n표준편차가 큰 실험실 수   코크런    바틀렛    브라운-포사이드")
+    print("\n표준편차가 큰 실험실 수   코크런    바틀렛    브라운–포사이드")
     pw = []
     for m in mcounts:
         sig = np.array([RATIO] * m + [1.0] * (P - m))
@@ -122,7 +122,7 @@ def main():
     pw = np.array(pw)
 
     # ── ② 반복수에 따른 귀무 크기 ──
-    print("\n   n   바틀렛   브라운-포사이드   (H0 크기)")
+    print("\n   n   바틀렛   브라운–포사이드   (H0 크기)")
     size = []
     for n in NS:
         x = rng.normal(size=(REPS, P, n))

@@ -52,7 +52,7 @@ for (rho, name), col in zip(RHOS, COLS):
 v5, v50 = port_var(5, RHO_PAGE), port_var(50, RHO_PAGE)
 ax1.plot([5, 50], [v5, v50], "o", ms=11, color="tab:red", zorder=5)
 ax1.annotate(f"다섯에서 쉰으로 열 배 늘려도\n{v5:.3f} 에서 {v50:.3f} 로 "
-             f"내려갈 뿐이다", xy=(50, v50), xytext=(5.4, 0.735), fontsize=11,
+             f"내려갈 뿐이다", xy=(50, v50), xytext=(5.4, 0.665), fontsize=11,
              color="tab:red", fontweight="bold",
              arrowprops=dict(arrowstyle="->", color="tab:red", lw=1.8))
 ax1.set_xscale("log")
@@ -65,7 +65,8 @@ ax1.set_xlabel("담은 종목 수 (로그 척도)", fontsize=11)
 ax1.set_ylabel("포트폴리오의 분산 (한 종목이 1)", fontsize=11)
 ax1.set_title("바닥을 정하는 것은 종목 수가 아니라 평균 상관이다",
               fontsize=12.5)
-ax1.legend(fontsize=10, loc="center right", framealpha=0.95)
+ax1.legend(fontsize=10, loc="upper right", bbox_to_anchor=(1.0, 0.47),
+           framealpha=0.95)   # 주황 바닥(0.5)과 청록 곡선 사이 빈자리
 ax1.grid(alpha=0.25, which="major")
 
 # ── (우) 절반으로 줄이려면 몇 종목이 드나 ──────────────────────────
@@ -80,7 +81,9 @@ ax2.text(0.72, 60, "평균 상관이 0.5 를 넘으면\n종목을 무한히 늘�
 for v in (0.0, 0.2, 0.3, 0.45):
     n = (1 - v) / (0.5 - v)
     ax2.plot([v], [n], "o", ms=9, color="tab:purple", zorder=5)
-    ax2.text(v, n + 4, f"{n:.1f} 종목", ha="center", va="bottom",
+    # 양 끝 이름표는 축 끝과 점선에 걸리지 않게 안쪽으로 민다
+    ha, dx = {0.0: ("left", 0.004), 0.45: ("right", -0.012)}.get(v, ("center", 0))
+    ax2.text(v + dx, n + 4, f"{n:.1f} 종목", ha=ha, va="bottom",
              fontsize=10.5, color="tab:purple", fontweight="bold")
 ax2.set_xlim(0, 0.95)
 ax2.set_ylim(0, 115)

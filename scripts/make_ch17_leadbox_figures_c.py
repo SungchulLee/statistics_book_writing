@@ -113,7 +113,7 @@ ax2.set_ylim(0, max(only_perm, only_boot) / tot * 1.5)
 ax2.grid(axis="y", alpha=0.25)
 ax2.set_title("불일치는 대칭이 아니다", fontsize=13)
 ax2.annotate("치우친 자료에서는 구간 쪽이\n먼저 0 을 뺀다",
-             xy=(0.72, only_boot / tot), xytext=(-0.46, max(
+             xy=(0.72, only_boot / tot), xytext=(-0.30, max(
                  only_perm, only_boot) / tot * 1.14), fontsize=11.5,
              color="tab:blue", fontweight="bold", ha="left",
              arrowprops=dict(arrowstyle="->", color="tab:blue", lw=2.0))
@@ -342,7 +342,7 @@ save(fig, CMP + "four_places_it_breaks.png")
 # ════════════════════════════════════════════════════════════════════
 # 18. foundations — 부등호 하나가 들고 나가는 몫
 #
-# 쪽의 label_shuffle 이 라벨 섞기와 그것이 만드는 정확 귀무분포를
+# 쪽의 label_shuffle 이 레이블 섞기와 그것이 만드는 정확 귀무분포를
 # 통째로 그려 들머리의 첫·둘째 문단을 담는다. 그려지지 않은 것은
 # **셋째 문단**이다 — 「±5.40 자리의 막대가 통째로 걸려 있어서, 그
 # 자리를 세면 0.3256 이고 빼면 0.3068 로 0.019 가 사라진다.」
@@ -448,7 +448,7 @@ save(fig, PRM + "one_inequality_carries_mass.png")
 #
 # 쪽에 그림이 넷이지만 모두 **귀무분포 히스토그램**이거나 p 값 분포다.
 # 들머리의 첫·둘째 문단이 세우는 것은 히스토그램이 아니다 — 「x = (1,
-# 2, 3) 과 y = (4, 5, 6) … 이름표를 붙이는 방법이 20 가지뿐이고 관측된
+# 2, 3) 과 y = (4, 5, 6) … 레이블을 붙이는 방법이 20 가지뿐이고 관측된
 # 배정만큼 극단인 것은 둘이어서 p = 2/20 = 0.1 이다」, 그리고 「쓸
 # 함수를 믿으려면 먼저 답을 아는 자료로 검산해야 한다.」
 #
@@ -494,7 +494,7 @@ ax1.set_yticks([])
 ax1.set_xlim(0.4, 8.2)
 ax1.set_ylim(-0.8, len(rows) - 0.2)
 ax1.set_xlabel("여섯 수", fontsize=12)
-ax1.set_ylabel(f"이름표를 붙이는 {len(rows)} 가지 (평균차 순)",
+ax1.set_ylabel(f"레이블을 붙이는 {len(rows)} 가지 (평균차 순)",
                fontsize=11.5)
 ax1.set_title("빨간 네모가 x 집단 · 평균차는 오른쪽에", fontsize=12.5)
 ax1.scatter([], [], s=150, marker="s", color="tab:red", label="x 집단")

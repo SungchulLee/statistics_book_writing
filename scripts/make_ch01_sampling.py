@@ -187,7 +187,7 @@ def fig_frame_coverage(path):
 
     bx.set_yticks(ypos)
     bx.set_yticklabels([f"목표 모집단\n{P['n_target']}명 전체",
-                        f"표집틀\n{n_cov}명"], fontsize=11, color=INK)
+                        f"연구 모집단\n{n_cov}명"], fontsize=11, color=INK)
     bx.set_xlim(0.0, 0.62)
     bx.set_ylim(-1.35, 1.62)
     bx.set_xlabel("어떤 정책에 찬성하는 비율", fontsize=11, color=INK)
@@ -205,7 +205,8 @@ def fig_frame_coverage(path):
             bbox=dict(boxstyle="round,pad=0.22", facecolor="white",
                       edgecolor="none", alpha=0.85))
     bx.text(0.0, -1.25,
-            "표본을 20명에서 2만 명으로 늘려도\n표본비율은 아래 값으로 모인다.",
+            # 연구 모집단이 163명이므로 비복원 표본은 그보다 클 수 없다
+            f"표본을 20명에서 {n_cov}명 전원까지 늘려도\n표본비율은 아래 값으로 모인다.",
             color=INK, fontsize=10.2, ha="left", va="bottom")
 
     fig.suptitle("표집틀이 목표 모집단과 어긋난 만큼이 커버리지 오차다",

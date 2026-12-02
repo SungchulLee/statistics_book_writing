@@ -169,13 +169,14 @@ def mom_three_families():
     # 정규 — 평균과 분산을 그대로
     z = rng.normal(8.0, 2.0, n)
     cases.append(("정규분포", z, stats.norm(z.mean(), z.std(ddof=0)),
-                  "$\\hat\\mu = \\bar x$,   $\\hat\\sigma^2 = s^2$", BLUE))
+                  "$\\hat\\mu = \\bar x$,   $\\hat\\sigma^2 = M_2$", BLUE))
     # 감마 — 두 식을 풀어야 한다
     g = rng.gamma(3.0, 1 / 1.5, n)
     a_h = g.mean() ** 2 / g.var(ddof=0)
     b_h = g.mean() / g.var(ddof=0)
     cases.append(("감마분포", g, stats.gamma(a_h, scale=1 / b_h),
-                  f"$\\hat\\alpha = {a_h:.2f}$,   $\\hat\\beta = {b_h:.2f}$",
+                  # 쪽은 형상–척도 모수화를 쓴다: 척도 β̂ = M_2/x̄ = 1/b_h
+                  f"$\\hat\\alpha = {a_h:.2f}$,   $\\hat\\beta = {1 / b_h:.2f}$",
                   GREEN))
     # 베타 — 모수가 둘 다 비선형으로 얽힌다
     b = rng.beta(2.0, 5.0, n)
@@ -183,7 +184,8 @@ def mom_three_families():
     c = mb * (1 - mb) / vb - 1
     a_b, b_b = mb * c, (1 - mb) * c
     cases.append(("베타분포", b, stats.beta(a_b, b_b),
-                  f"$\\hat\\alpha = {a_b:.2f}$,   $\\hat\\beta = {b_b:.2f}$",
+                  # 쪽은 베타분포의 모수를 a, b 로 적는다
+                  f"$\\hat a = {a_b:.2f}$,   $\\hat b = {b_b:.2f}$",
                   ORANGE))
 
     fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.0))
@@ -293,7 +295,7 @@ def gmm_overidentification():
     r1 = m1
     r2 = np.sqrt(m2 / 2)
 
-    fig, axes = plt.subplots(1, 2, figsize=(13, 4.6))
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5.4))
 
     # (a) 두 조건이 한 점에서 만나지 않는다
     ax = axes[0]
@@ -310,8 +312,9 @@ def gmm_overidentification():
             color=ORANGE, ha="left", va="top", linespacing=1.4)
     ax.annotate("", xy=(r1, 0.30), xytext=(r2, 0.30),
                 arrowprops=dict(arrowstyle="<|-|>", color=RED, linewidth=1.5))
-    ax.text((r1 + r2) / 2, 0.36, "두 근이 다르다", fontsize=11, color=RED,
-            ha="center", va="bottom")
+    # 화살표 왼쪽에 둔다. 위에 두면 주황 직선이 글자를 가른다.
+    ax.text(r1 - 0.015, 0.30, "두 근이 다르다", fontsize=11, color=RED,
+            ha="right", va="center")
     ax.set_xlim(0.75, 1.45)
     ax.set_ylim(-1.0, 0.72)
     ax.set_xlabel("모수 $\\theta$", fontsize=11.5, color=INK, labelpad=16)
@@ -343,19 +346,28 @@ def gmm_overidentification():
         i = int(np.argmin(q))
         ax.plot([th[i]], [1.0], "o", color=c, markersize=8, zorder=6)
         # 값은 표시점 위에 적는다. 축 아래에 두면 눈금 숫자와 겹친다.
-        ax.text(th[i], 1.7, f"${th[i]:.3f}$", fontsize=10.5, color=c,
-                ha="center", va="bottom")
+        # 회색 값은 위에 두면 오른쪽 점선(1.178)과 보라 곡선이 가르므로
+        # 점선 오른쪽, 두 곡선 아래의 빈자리에 둔다.
+        if c == MUTED:
+            ax.text(th[i] + 0.02, 0.3, f"${th[i]:.3f}$", fontsize=10.5,
+                    color=c, ha="left", va="bottom")
+        else:
+            ax.text(th[i], 1.7, f"${th[i]:.3f}$", fontsize=10.5, color=c,
+                    ha="center", va="bottom")
     for r, c in [(r1, BLUE), (r2, ORANGE)]:
         ax.axvline(r, color=c, linewidth=1.1, linestyle=":", alpha=0.9)
 
-    ax.text(0.78, 19.5,
-            "$W = I$ 는 눈금이 큰 $g_2$ 에 끌려가고,\n"
-            "분산으로 나누면 두 조건이 대등해진다",
+    # 설명은 축 아래에 둔다. 축 안에 두면 회색 곡선과 점선이 글자를 가른다.
+    ax.text(0.0, -0.34,
+            "$W = I$ 는 척도가 큰 $g_2$ 에\n끌려가고, 분산으로 나누면\n"
+            "두 조건이 대등해진다",
+            transform=ax.transAxes,
             fontsize=10.5, color=INK, ha="left", va="top", linespacing=1.5)
-    ax.text(0.78, 12.0,
-            f"최적 가중 $W = S^{{-1}}$ 의 답은 ${th_opt:.3f}$ 이다.\n"
+    ax.text(0.52, -0.34,
+            f"최적 가중 $W = S^{{-1}}$ 의 답은 ${th_opt:.3f}$.\n"
             f"두 조건의 상관이 ${corr:.2f}$ 로 높아\n두 근 바깥으로도 갈 수 있다.",
-            fontsize=10, color=RED, ha="left", va="top", linespacing=1.5)
+            transform=ax.transAxes,
+            fontsize=10.5, color=RED, ha="left", va="top", linespacing=1.5)
 
     ax.set_xlim(0.75, 1.45)
     ax.set_ylim(0, 22)
@@ -365,7 +377,9 @@ def gmm_overidentification():
     ax.tick_params(axis="x", labelsize=10, colors=INK, length=3)
     ax.spines[["top", "right", "left"]].set_visible(False)
     ax.spines["bottom"].set_color(MUTED)
-    ax.legend(fontsize=10.5, frameon=False, loc="upper right")
+    # 범례는 두 곡선이 다 위로 빠져나간 가운데 위에 흰 바탕으로 둔다.
+    ax.legend(fontsize=10.5, frameon=True, facecolor="white", edgecolor="none",
+              framealpha=1.0, loc="upper center")
     ax.set_title("가중을 어떻게 주느냐가 답을 바꾼다", fontsize=12.5, pad=10)
 
     fig.suptitle(f"지수분포 표본 $n = {n}$ — $E[X] = \\theta$ 와 "

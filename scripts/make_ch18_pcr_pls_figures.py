@@ -22,6 +22,8 @@ from sklearn.decomposition import PCA
 from sklearn.cross_decomposition import PLSRegression
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import KFold, cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
 plt.rcParams["font.family"] = "Apple SD Gothic Neo"
 plt.rcParams["axes.unicode_minus"] = False
@@ -61,26 +63,29 @@ def pcr_vs_pls_components():
     A = rng.normal(size=(3, p))
     X = Z @ A + rng.normal(0, 0.5, (n, p))
     y = Z[:, 0] * 2 - Z[:, 2] * 1.5 + rng.normal(0, 1, n)
-    Xc, yc = X - X.mean(0), y - y.mean()
     kf = KFold(5, shuffle=True, random_state=0)
 
+    # 표준화와 PCA 를 파이프라인 안에 두어 겹마다 훈련 겹으로만 다시 적합한다
+    # (전체 자료에 PCA 를 한 번 적합하고 겹을 나누면 누설이다).
+    # PLSRegression 은 scale=True 가 기본이라 겹마다 스스로 표준화한다.
     ks = np.arange(1, 9)
     r_pcr, r_pls = [], []
     for k in ks:
-        pc = PCA(k).fit_transform(Xc)
-        r_pcr.append(cross_val_score(LinearRegression(), pc, yc, cv=kf,
-                                     scoring="r2").mean())
-        r_pls.append(cross_val_score(PLSRegression(k), Xc, yc, cv=kf,
+        pcr = make_pipeline(StandardScaler(), PCA(k), LinearRegression())
+        r_pcr.append(cross_val_score(pcr, X, y, cv=kf, scoring="r2").mean())
+        r_pls.append(cross_val_score(PLSRegression(k), X, y, cv=kf,
                                      scoring="r2").mean())
     r_pcr, r_pls = np.array(r_pcr), np.array(r_pls)
     print("PCR", r_pcr.round(3))
     print("PLS", r_pls.round(3))
 
-    ev = PCA().fit(Xc).explained_variance_ratio_
+    # 오른쪽 그림은 PCR 이 실제로 쓰는 표준화한 자료의 주성분을 그린다
+    Xs = StandardScaler().fit_transform(X)
+    ev = PCA().fit(Xs).explained_variance_ratio_
     print("설명분산비", ev[:5].round(3))
     # 각 주성분과 y 의 상관
-    P = PCA(5).fit_transform(Xc)
-    cors = [abs(np.corrcoef(P[:, j], yc)[0, 1]) for j in range(5)]
+    P = PCA(5).fit_transform(Xs)
+    cors = [abs(np.corrcoef(P[:, j], y)[0, 1]) for j in range(5)]
     print("주성분-y 상관", np.round(cors, 3))
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.7))
@@ -94,7 +99,8 @@ def pcr_vs_pls_components():
     ax1.plot([ks[i2]], [r_pcr[i2]], "*", ms=18, color=RED, mec="white",
              mew=1.0, zorder=5)
     ax1.set_xticks(ks)
-    ax1.set_ylim(0.35, 0.95)
+    ax1.set_ylim(-0.2, 0.98)
+    ax1.axhline(0, color=MUTED, lw=0.8, ls=":")
     ax1.set_xlabel("성분 수", fontsize=11, color=INK)
     ax1.set_ylabel(r'5-겹 교차검증 $R^2$', fontsize=11, color=INK)
     ax1.set_title(r'(가) $n=100$, $p=30$, 잠재요인 3개 중 2개만 $y$ 에 관여',

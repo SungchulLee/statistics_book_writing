@@ -175,7 +175,7 @@ def f_construction():
     ax.text(6.92, 5.75, "같은 가정을 두 번 빌려 쓴다 — 불일치는 상쇄되지 않고 더해진다",
             fontsize=11.5, color=RED, ha="center", va="bottom")
 
-    ax.text(7.6, -0.35, "분자도 분모도 2차 적률이다. 중심극한정리가 손댈 자리가 없다.",
+    ax.text(7.6, -0.35, "분자도 분모도 2차 적률이다. 중심극한정리를 거쳐도 첨도가 남는다.",
             fontsize=11.5, color=INK, ha="center", va="center")
 
     ax.set_xlim(-0.2, 15.4)
@@ -216,7 +216,7 @@ def diff_means_tree():
     def link(p, q, label, dx=0.0, dy=0.18, t=0.5):
         ax.plot([p[0], q[0]], [p[1], q[1]], color=MUTED, linewidth=1.4,
                 zorder=2)
-        # t 로 라벨을 선 위 어디에 놓을지 고른다. 마름모 꼭짓점과 겹치지 않게.
+        # t 로 레이블을 선 위 어디에 놓을지 고른다. 마름모 꼭짓점과 겹치지 않게.
         ax.text(p[0] + t * (q[0] - p[0]) + dx,
                 p[1] + t * (q[1] - p[1]) + dy, label, fontsize=10,
                 color=INK, ha="center", va="center", zorder=5)
@@ -234,7 +234,7 @@ def diff_means_tree():
          BLUE, BLUE_F)
     leaf((14.6, 3.5), "C", "합동 $t$\n$\\mathrm{df} = n_1 + n_2 - 2$",
          GREEN, GREEN_F)
-    leaf((14.6, 1.6), "D", "Welch $t$\nSatterthwaite 자유도",
+    leaf((14.6, 1.6), "D", "웰치 $t$\n웰치–새터스웨이트 자유도",
          ORANGE, ORANGE_F)
     leaf((14.6, -0.3), "E", "보수적 $t$\n$\\mathrm{df} = \\min(n_1-1, n_2-1)$",
          ORANGE, ORANGE_F)
@@ -244,7 +244,7 @@ def diff_means_tree():
     link(q2, (8.4, 5.3), "예")
     link(q2, q3, "아니오 — 정규모집단 가정", dx=-0.55, dy=-0.42, t=0.4)
     link(q3, (12.6, 3.5), "예", dy=0.22, t=0.62)
-    link(q3, (12.6, 1.6), "아니오", dx=0.45, dy=-0.26, t=0.6)
+    link(q3, (12.6, 1.6), "아니오", dx=0.0, dy=-0.30, t=0.55)
     ax.plot([12.6, 12.0, 12.0, 12.6], [1.6, 1.6, -0.3, -0.3], color=MUTED,
             linewidth=1.4, zorder=2)
     ax.text(11.55, 0.62, "손으로\n계산할 때", fontsize=9.5, color=INK,
@@ -254,7 +254,7 @@ def diff_means_tree():
                                 boxstyle="round,pad=0,rounding_size=0.12",
                                 facecolor="#FFF3E0", edgecolor=ORANGE,
                                 linewidth=1.5, zorder=4))
-    ax.text(4.8, -0.45, "실무 권고 — 조건을 모르면 처음부터 D(Welch)를 쓴다",
+    ax.text(4.8, -0.45, "실무 권고 — 조건을 모르면 처음부터 D(웰치)를 쓴다",
             fontsize=11.5, color=ORANGE, ha="center", va="center", zorder=5)
 
     ax.set_xlim(0, 17.0)

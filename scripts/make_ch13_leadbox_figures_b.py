@@ -125,7 +125,7 @@ for (v, pv, n) in big_pts:
 ax.set_yscale("log")
 ax.set_ylim(1e-14, 6.0)
 ax.set_xlim(0, 1.0)
-# 로그 눈금의 기본 이름표는 mathtext 라 U+2212 를 끌고 와 한글 글꼴에서
+# 로그 눈금의 기본 레이블은 mathtext 라 U+2212 를 끌고 와 한글 글꼴에서
 # 두부가 된다. 맨 문자열로 직접 적는다 (ASCII 붙임표는 글꼴에 있다)
 ax.set_yticks([1e-12, 1e-8, 1e-4, 0.05, 1.0],
               ["1e-12", "1e-8", "1e-4", "0.05", "1"])
@@ -313,7 +313,7 @@ def cochran_q(d):
 
 
 def exact_p(d, kk=3):
-    """사람마다 이름표를 섞는 3^m 가지를 다 세어 정확한 p 를 낸다."""
+    """사람마다 레이블을 섞는 3^m 가지를 다 세어 정확한 p 를 낸다."""
     info = d[(d.sum(1) > 0) & (d.sum(1) < kk)]
     m = len(info)
     obs = cochran_q(d)

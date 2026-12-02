@@ -105,10 +105,11 @@ def magnitude_discarded():
         ax.set_ylabel("부호순위", fontsize=10.5, color=INK)
         ax.set_title(f"{name} — 절대차이의 부호순위", fontsize=12, color=INK,
                      loc="left", pad=7)
-        ax.text(1.0, -11.9,
+        # 칸 위쪽에 둔다 — 아래쪽에 두면 자료 B 의 −10 막대와 겹친다
+        ax.text(1.0, 15.3,
                 f"$W^+$ = {wplus:g}      부호검정 $p$ = {p_sign:.4f}"
-                f"      Wilcoxon $p$ = {p_w:.4f}",
-                fontsize=10.5, color=INK, ha="left", va="bottom")
+                f"      윌콕슨 $p$ = {p_w:.4f}",
+                fontsize=10.5, color=INK, ha="left", va="top")
         print(name, "W+ =", wplus, "sign p = %.4f" % p_sign,
               "wilcoxon p = %.4f" % p_w)
 

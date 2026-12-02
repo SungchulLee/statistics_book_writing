@@ -55,10 +55,12 @@ ax1.scatter([Y], [Y], s=90, c="0.55", zorder=5, edgecolor="white", lw=1.4)
 ax1.annotate(f"단순 표준화 {Y:.4f}", (Y, Y), textcoords="offset points",
              xytext=(-10, 6), ha="right", fontsize=10.5, color="0.35")
 ax1.annotate(f"변환하면 {Z1:.4f}\n— {(1 - Z1 / Y) * 100:.0f}% 깎인다", (Y, Z1),
-             textcoords="offset points", xytext=(-12, -4), ha="right",
-             va="top", fontsize=11, color="tab:red", fontweight="bold")
+             textcoords="data", xytext=(15.4, 7.6), ha="right",
+             va="top", fontsize=11, color="tab:red", fontweight="bold",
+             arrowprops=dict(arrowstyle="-", color="tab:red", lw=0.9))
+# 이름표를 곡선 아래로 내려 파란 곡선과 겹치지 않게 한다
 ax1.axhline(1.959964, color="0.45", lw=1.1)
-ax1.text(0.3, 2.35, "유의 임계값 1.96", fontsize=9.5, color="0.45")
+ax1.text(19.7, 2.35, "유의 임계값 1.96", fontsize=9.5, color="0.45", ha="right")
 
 ax1.set_xlim(0, 20); ax1.set_ylim(0, 20)
 ax1.set_xlabel("단순 표준화 Y = g₁ ÷ SD(g₁)")

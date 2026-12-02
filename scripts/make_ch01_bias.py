@@ -99,13 +99,14 @@ def fig_nonresponse_bias():
     print(f"    참 비율 {p_true:.3f}  응답자 {p_resp:.3f}  무응답자 {p_non:.3f}"
           f"  응답률 {resp_rate:.2f}  → 편향 {100 * (p_resp - p_true):.2f}%p")
 
-    lo_hi = []
+    lo_hi, means = [], []
     for n in ns:
         m = rng.binomial(n, resp_rate, reps)             # 응답한 사람 수
         m = np.maximum(m, 1)
         est = rng.binomial(m, p_resp) / m                # 응답자만의 비율
         lo, hi = np.quantile(est, [0.025, 0.975])
         lo_hi.append((lo, hi))
+        means.append(est.mean())
         print(f"    n = {n:>9,}  응답자 {m.mean():>9.0f}명"
               f"  추정 평균 {100 * est.mean():6.2f}%"
               f"  95% 구간 [{100 * lo:.2f}, {100 * hi:.2f}]"
@@ -119,10 +120,12 @@ def fig_nonresponse_bias():
     axR.text(len(ns) - 0.55, 60.6, "응답자만 보면 57.5%",
              fontsize=9.5, color=RED, ha="right", va="center")
 
-    for xi, (lo, hi) in zip(x, lo_hi):
+    # 점은 추정값의 평균이다(본문이 적는 57.49% 등). 구간 양 끝의 가운데가 아니다 —
+    # n = 100 에서는 이항분포가 비대칭이라 둘이 0.5%p 갈린다
+    for xi, (lo, hi), mu in zip(x, lo_hi, means):
         axR.vlines(xi, 100 * lo, 100 * hi, color=BLUE, linewidth=7,
                    alpha=0.45, zorder=3)
-        axR.plot([xi], [100 * (lo + hi) / 2], "o", color=BLUE, markersize=7,
+        axR.plot([xi], [100 * mu], "o", color=BLUE, markersize=7,
                  markeredgecolor="white", markeredgewidth=1.2, zorder=4)
 
     axR.annotate("표집오차는 줄어드는데", xy=(2.0, 59.7), xytext=(0.55, 64.3),

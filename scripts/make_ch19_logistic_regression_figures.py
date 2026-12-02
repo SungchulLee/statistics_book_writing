@@ -138,7 +138,7 @@ def fig_or_vs_rr():
     ax.plot(p0, p_or, color=BLUE, lw=2.4, label="오즈비 $2$ 를 적용한 확률",
             zorder=3)
     ax.plot(p0, p_rr, color=ORANGE, lw=2.0, ls="--",
-            label="확률을 두 배로 (상대위험도 $2$)", zorder=3)
+            label="확률을 두 배로 (위험비 $2$)", zorder=3)
     ax.plot(p0, p0, color=MUTED, lw=1.2, ls=":", label="변화 없음", zorder=2)
 
     for base, txy in ((0.10, (0.17, 0.06)), (0.30, (0.40, 0.25)),
@@ -181,7 +181,7 @@ def fig_or_vs_rr():
     ax.set_ylim(0.9, 2.25)
     ax.set_xlabel("기준 확률 $p_0$", color=INK, fontsize=10)
     ax.set_ylabel("실제 확률 배수", color=INK, fontsize=10)
-    ax.set_title("드문 사건에서만 오즈비가 위험도비에 가깝다",
+    ax.set_title("드문 사건에서만 오즈비가 위험비에 가깝다",
                  color=INK, fontsize=11)
     tidy(ax)
 
@@ -195,7 +195,7 @@ def fig_or_vs_rr():
 def fig_crossentropy():
     fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.3))
 
-    # --- 한 관측치의 손실 (y = 1) ---
+    # --- 한 관측값의 손실 (y = 1) ---
     ax = axes[0]
     s = np.linspace(0.002, 1.0, 800)
     ax.plot(s, -np.log(s), color=BLUE, lw=2.4, label=r"로그손실 $-\log\sigma$")
@@ -215,7 +215,7 @@ def fig_crossentropy():
                 color=PURPLE, fontsize=9.5,
                 arrowprops=dict(arrowstyle="->", color=PURPLE, lw=1.0))
     ax.set_xlabel(r"예측확률 $\sigma$ (참값은 $y=1$)", color=INK, fontsize=10)
-    ax.set_ylabel("한 관측치의 손실", color=INK, fontsize=10)
+    ax.set_ylabel("한 관측값의 손실", color=INK, fontsize=10)
     ax.set_title("확신에 찬 오답의 값: 한쪽은 발산, 한쪽은 $1$ 에서 멈춘다",
                  color=INK, fontsize=11)
     ax.legend(loc="upper right", fontsize=9, frameon=False)
@@ -237,11 +237,13 @@ def fig_crossentropy():
     ax.set_xlim(-4, 2)
     ax.set_ylim(5.5, 14.5)
     ax.annotate(r"$\hat\theta_0=\operatorname{logit}(0.3)=-0.847$",
-                xy=(th_hat - 0.05, l_min + 0.08), xytext=(-3.9, 6.75),
+                xy=(th_hat - 0.05, l_min - 0.05), xytext=(-3.9, 5.78),
                 color=RED, fontsize=9.8, va="center",
                 arrowprops=dict(arrowstyle="->", color=RED, lw=1.0))
-    ax.text(0.42, l_min + 0.32,
-            "최솟값 $6.109 = 10\\times H(0.3)$", color=RED, fontsize=9.8)
+    # 두 글자가 곡선과 오른쪽 축 밖으로 넘지 않게 점선 아래·안쪽에 둔다.
+    ax.text(1.95, l_min - 0.32,
+            "최솟값 $6.109 = 10\\times H(0.3)$", color=RED, fontsize=9.8,
+            ha="right")
     ax.text(-3.9, 13.9, "볼록하므로 홈이 하나뿐이다\n(국소최솟값이 곧 전역최솟값)",
             color=INK, fontsize=9.8, va="top")
     ax.set_xlabel(r"절편 $\theta_0$", color=INK, fontsize=10)

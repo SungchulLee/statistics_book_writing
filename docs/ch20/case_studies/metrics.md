@@ -158,8 +158,24 @@ $C\times C$ 혼동행렬(confusion matrix) $M$의 원소 $M_{jk}$는 참 범주�
 
     보고서 아래쪽의 `accuracy`, `macro avg`, `weighted avg`가 모두 $0.97$로 찍히는 것도 눈여겨볼 만하다. 자료가 거의 균형 잡혀 있고($29$에서 $43$ 사이) 모든 범주가 고르게 잘 맞으므로 어떤 가중치로 평균해도 비슷해지는 것이다. **범주가 불균형하거나 한 범주만 망가지면 이 셋이 곧바로 갈라진다.** 그 경우를 다루는 것이 [거시·미시·가중 평균](averaging.md)이다.
 
-    !!! warning "이 블록은 몇 분 걸린다"
-        특성을 척도화하지 않은 채 `max_iter=10_000`으로 lbfgs를 돌리므로 수렴이 느리다. `digits.data / 16.0`으로 나누어 넣으면 반복이 $81$번에 끝나 훨씬 빠르지만, 그러면 **정확도가 $0.9806$으로 달라져** 위 혼동행렬도 바뀐다. 여기서는 출력을 그대로 두기 위해 원래 코드를 유지했다.
+    !!! warning "척도화하면 반복이 절반으로 줄고 결과도 달라진다"
+        특성을 척도화하지 않은 채 lbfgs를 돌리므로 수렴에 반복이 $160$번 든다(`max_iter=10_000`은 넉넉한 상한일 뿐이다). `digits.data / 16.0`으로 나누어 넣으면 반복이 $81$번에 끝나지만, 그러면 **정확도가 $0.9806$으로 달라져** 위 혼동행렬도 바뀐다. 여기서는 출력을 그대로 두기 위해 원래 코드를 유지했다.
+
+        ```python
+        # 같은 분할(random_state=1)에 화소를 16 으로 나눈 것만 다르다.
+        xs_train, xs_test, _, _ = train_test_split(
+            digits.data / 16.0, digits.target, test_size=0.2, random_state=1)
+        scaled = LogisticRegression(solver='lbfgs', max_iter=10_000).fit(xs_train, y_train)
+        print(f"원래 코드   반복 {model.n_iter_[0]:5d}번,  정확도 {model.score(x_test, y_test):.4f}")
+        print(f"/16 척도화  반복 {scaled.n_iter_[0]:5d}번,  정확도 {scaled.score(xs_test, y_test):.4f}")
+        ```
+
+        출력:
+
+        ```
+        원래 코드   반복   160번,  정확도 0.9722
+        /16 척도화  반복    81번,  정확도 0.9806
+        ```
 
 !!! note "`load_digits`는 MNIST가 아니다"
     scikit-learn의 `load_digits`는 $8 \times 8$ 화소의 저해상도 손글씨 숫자 1,797장이고,
@@ -421,6 +437,8 @@ for i, j in np.dstack(np.unravel_index(np.argsort(-cells, axis=None)[:4], cells.
         print(f"  세대 {e + 1} -> {e + 2}:  손실 {loss_trace[e]:.4f}"
               f" -> {loss_trace[e + 1]:.4f},"
               f"  정확도 {acc_trace[e]:.4f} -> {acc_trace[e + 1]:.4f}")
+
+    draw_loss_and_accuracy(loss_trace, acc_trace)
     ```
 
     출력:
@@ -436,6 +454,8 @@ for i, j in np.dstack(np.unravel_index(np.argsort(-cells, axis=None)[:4], cells.
       세대 8 -> 9:  손실 1.7276 -> 1.6625,  정확도 0.8977 -> 0.8970
       세대 22 -> 23:  손실 1.0901 -> 1.0615,  정확도 0.9068 -> 0.9061
     ```
+
+    ![왼쪽은 300 세대 동안 매끈하게 내려가는 훈련 손실, 오른쪽은 0.09 에서 출발해 몇 세대 만에 0.9 근처로 뛴 뒤 0.96 까지 천천히 오르는 훈련 정확도 곡선으로 작은 역행은 보이지 않는다](./img/metrics_loss_accuracy.png)
 
     **(1)의 표가 그대로 재현된다.** 손실 $1.2712 \to 0.7646$, 정확도 $1.00 \to 0.50$이다.
 

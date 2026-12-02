@@ -16,7 +16,7 @@ r"""1.4절 「그림으로 보는 통계학」 — 걷고, 말하고, 보고, �
 자료를 백 배 주어도, 천 배 주어도 달라지지 않는다. 편향-분산 분해에서
 분산은 자료로 줄일 수 있지만 편향은 그럴 수 없다.
 
-xy > 0 을 1 로 두고 이름표에 5% 잡음을 섞어 재면
+xy > 0 을 1 로 두고 레이블에 5% 잡음을 섞어 재면
 
        자료 수      x1, x2 만      x1*x2 를 더하면
           50          0.518           0.849
@@ -95,7 +95,7 @@ def main():
         b = np.mean([acc(rng, n, True) for _ in range(REPS)])
         plain.append(a); crossed.append(b)
         print(f"{n:>10,}{a:>14.3f}{b:>18.3f}")
-    print(f"\n  이름표 잡음이 {FLIP:.0%} 이므로 천장은 {1-FLIP:.2f} 다.")
+    print(f"\n  레이블 잡음이 {FLIP:.0%} 이므로 천장은 {1-FLIP:.2f} 다.")
 
     fig, axes = plt.subplots(1, 2, figsize=(13.2, 5.1), constrained_layout=True)
 
@@ -134,7 +134,7 @@ def main():
     # ── 오른쪽: 자료를 더 준다고 되는 일이 아니다 ──
     ax = axes[1]
     ax.axhline(1 - FLIP, color=GREY, lw=2.2, ls=":")
-    ax.text(62, 1 - FLIP + 0.013, f"이름표 잡음이 정하는 천장 ${1-FLIP:.2f}$",
+    ax.text(62, 1 - FLIP + 0.013, f"레이블 잡음이 정하는 천장 ${1-FLIP:.2f}$",
             fontsize=10.6, color=GREY)
     ax.plot(NS, crossed, lw=3.6, color=TEAL, marker="o", ms=7,
             label="$x_1 x_2$ 항을 하나 더한 모형")
@@ -160,7 +160,7 @@ def main():
 
     fig.suptitle("걷고, 말하고, 보고, 쓰고", fontsize=14.5)
     fig.text(0.5, -0.06,
-             f"참 규칙은 $x_1 x_2 > 0$ 이고 이름표의 ${FLIP*100:.0f}\\%$ 를 "
+             f"참 규칙은 $x_1 x_2 > 0$ 이고 레이블의 ${FLIP*100:.0f}\\%$ 를 "
              "뒤집어 잡음을 넣었다. 두 모형 모두 로지스틱 회귀이며 "
              "다른 것은 설명변수 목록뿐이다.",
              ha="center", fontsize=10.4, color=INK)

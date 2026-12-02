@@ -157,7 +157,7 @@ ax.plot(NS2, cov_mu, "o-", color="tab:blue", lw=3.0, ms=11,
 ax.plot(NS2, cov_s2, "s-", color="tab:red", lw=3.0, ms=10,
         label="분산의 95% 신뢰구간")
 ax.set_xscale("log")
-# 로그 눈금의 기본 이름표는 mathtext 라 한글 글꼴에서 두부가 된다
+# 로그 눈금의 기본 레이블은 mathtext 라 한글 글꼴에서 두부가 된다
 ax.set_xticks(NS2, [str(n) for n in NS2])
 ax.set_xlabel("표본크기 n (로그 척도)", fontsize=12)
 ax.set_ylabel("실제 포함률", fontsize=12)
@@ -229,15 +229,15 @@ for ax, n in zip(axs, NPAIR):
     ax.set_title(f"n = {n}", fontsize=13.5)
     ax.set_ylim(0, 0.78)
     ax.grid(alpha=0.25)
-axs[0].set_ylabel("실제 1 종 오류율 (약속은 0.05)", fontsize=12)
+axs[0].set_ylabel("실제 제1종 오류율 (약속은 0.05)", fontsize=12)
 axs[0].legend(fontsize=11, loc="upper left")
-axs[0].text(skews[-1], 0.016, "가로 점선이 약속한 0.05", ha="right",
+axs[0].text(skews[-1], 0.060, "가로 점선이 약속한 0.05", ha="right",
             va="bottom", fontsize=11, color="0.3", fontweight="bold")
 axs[1].annotate(f"n 을 스무 배로 키우면 거의 돌아온다\n"
                 f"(같은 왜도에서 {res[20]['t'][-1]:.3f} → "
                 f"{res[400]['t'][-1]:.3f})",
                 xy=(skews[-2] + 0.3, res[400]["t"][-2] + 0.012),
-                xytext=(0.25, 0.265), fontsize=11.3, color="tab:blue",
+                xytext=(2.9, 0.22), fontsize=11.3, color="tab:blue",
                 fontweight="bold", ha="left",
                 arrowprops=dict(arrowstyle="->", color="tab:blue", lw=1.9))
 axs[1].annotate(f"n 을 키우면 오히려 **나빠진다**\n"
@@ -290,7 +290,7 @@ ax1.plot(KS4, yn, "o-", color="tab:red", lw=3.0, ms=11,
 ax1.plot(KS4, yt, "s-", color="tab:blue", lw=3.0, ms=10,
          label="꼬리를 두껍게 잡을 때 (초과첨도 1)")
 ax1.set_yscale("log")
-# 로그 눈금 이름표를 맨 문자열로 적는다 (기본 이름표는 mathtext 라 두부가 된다)
+# 로그 눈금 레이블을 맨 문자열로 적는다 (기본 레이블은 mathtext 라 두부가 된다)
 ax1.set_yticks([0.1, 1, 10, 100, 1000, 10_000, 100_000],
                ["0.1", "1", "10", "100", "1,000", "1만", "10만"])
 ax1.set_ylim(0.08, 3e5)

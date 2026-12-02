@@ -169,26 +169,28 @@ def dunn_fwer():
     ax.bar(x - w, raw, width=w, color=ORANGE_F, edgecolor=ORANGE, lw=1.3,
            label="보정하지 않음")
     ax.bar(x, bon, width=w, color=BLUE_F, edgecolor=BLUE, lw=1.3,
-           label="Bonferroni 보정")
+           label="본페로니 보정")
     ax.bar(x + w, hol, width=w, color=GREEN_F, edgecolor=GREEN, lw=1.3,
-           label="Holm 보정")
+           label="홀름 보정")
     ax.plot(x, indep, "D--", color=PURPLE, lw=1.6, ms=6,
             label="검정이 독립이라면 $1-(1-\\alpha)^m$")
     ax.axhline(0.05, color=RED, lw=1.5, ls=(0, (5, 3)))
     ax.text(len(ks) - 0.55, 0.062, "명목 $\\alpha = 0.05$", fontsize=10.5,
             color=RED, ha="right", va="bottom")
     for xi, v in zip(x - w, raw):
-        ax.text(xi, v + 0.012, f"{v:.3f}", fontsize=9, color=ORANGE,
-                ha="center")
+        # 수를 막대 안쪽 위에 둔다 — 막대 위에 두면 보라 점선이 지나간다(k = 4)
+        ax.text(xi, v - 0.012, f"{v:.3f}", fontsize=9, color=ORANGE,
+                ha="center", va="top")
     ax.set_xticks(x)
     ax.set_xticklabels([f"$k$ = {k}\n($m$ = {k*(k-1)//2} 쌍)" for k in ks])
     ax.set_ylim(0, 0.85)
     clean(ax)
-    ax.set_ylabel("집단별 오류율 (FWER)", fontsize=10.5, color=INK)
+    ax.set_ylabel("가족단위 오류율 (FWER)", fontsize=10.5, color=INK)
     ax.legend(fontsize=10, loc="upper left", frameon=False)
-    ax.text(1.45, 0.60,
-            "Bonferroni 와 Holm 은 '적어도 하나 기각'의 조건이 같아\n"
-            "FWER 이 정확히 일치한다. Holm 이 더 강력한 것은\n"
+    # 점선 위 빈자리에 둔다 — 아래에 두면 k = 6 의 보라 점과 겹친다
+    ax.text(1.15, 0.80,
+            "본페로니와 홀름은 '적어도 하나 기각'의 조건이 같아\n"
+            "FWER 이 정확히 일치한다. 홀름이 더 강력한 것은\n"
             "두 번째 이후 쌍을 판정할 때다.",
             fontsize=10.5, color=INK, ha="left", va="top")
     ax.set_title("모든 집단이 동일한 자료에서 '유의한 쌍'을 하나라도 찾을 확률",

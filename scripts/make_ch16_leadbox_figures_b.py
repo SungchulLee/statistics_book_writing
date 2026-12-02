@@ -390,16 +390,16 @@ ax.set_ylabel("어떤 자료가 와도 그보다 작아질 수 없는 양측 p �
               fontsize=12)
 ax.legend(fontsize=11.5, loc="upper right")
 ax.grid(alpha=0.25, which="both")
-ax.text(5.1, 0.056, "0.05", ha="left", va="bottom", fontsize=11,
+ax.text(2.62, 0.054, "0.05", ha="left", va="bottom", fontsize=11,
         color="0.2", fontweight="bold")
-ax.text(5.1, 0.0112, "0.01", ha="left", va="bottom", fontsize=11,
+ax.text(2.62, 0.0108, "0.01", ha="left", va="bottom", fontsize=11,
         color="0.5", fontweight="bold")
 ax.annotate("세 선이 포개져 있다 —\n같은 2 의 n 제곱 가지를 쓰기 때문이다",
-            xy=(8, floor_perm[5]), xytext=(8.6, 0.38), fontsize=12,
+            xy=(8, floor_perm[5]), xytext=(8.6, 0.075), fontsize=12,
             color="0.2", fontweight="bold", ha="left",
             arrowprops=dict(arrowstyle="->", color="0.2", lw=2.0))
 ax.annotate("다섯 쌍으로는 어떤 자료가 와도\n0.05 에서 기각이 일어나지 않는다",
-            xy=(5, floor_perm[2]), xytext=(5.4, 0.78), fontsize=12,
+            xy=(5, floor_perm[2]), xytext=(3.2, 0.0035), fontsize=12,
             color="tab:blue", fontweight="bold", ha="left",
             arrowprops=dict(arrowstyle="->", color="tab:blue", lw=2.0))
 ax.set_title("바닥의 높이는 자료가 아니라 쌍의 개수가 정한다", fontsize=13)

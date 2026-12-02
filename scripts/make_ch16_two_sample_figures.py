@@ -121,6 +121,9 @@ def ranksum_null_enumeration():
     ax.set_ylabel("확률 / 밀도", fontsize=10.5, color=INK)
     ax.set_ylim(0, pr.max() * 1.45)
     ax.legend(fontsize=10, loc="upper left", frameon=False)
+    # 본문이 (가)·(나) 로 부르므로 아래 칸에도 이름을 단다
+    ax.set_title("(나) 924 가지 배정에서 나온 정확 귀무분포",
+                 fontsize=11.5, color=INK, loc="left", pad=8)
     ax.annotate(f"관측 $W$ = {W:.0f}\n정확 양측 $p$ = {p_exact:.5f}\n"
                 f"정규근사 $p$ = {p_approx:.5f}",
                 xy=(W + 0.4, pr[ks == W][0] + 0.002),
@@ -277,7 +280,7 @@ def mw_tests_not_mean():
     fy = np.where(gpos > 0, stats.lognorm.pdf(np.maximum(gpos, 1e-9), 1.0), 0.0)
     ax.plot(grid, fx, color=BLUE, lw=2.1, label="$X$ (정규)")
     ax.fill_between(grid, 0, fx, color=BLUE_F, alpha=0.65)
-    ax.plot(grid, fy, color=ORANGE, lw=2.1, label="$Y$ (치우친 분포)")
+    ax.plot(grid, fy, color=ORANGE, lw=2.1, label="$Y$ (중심을 맞춘 로그정규)")
     ax.fill_between(grid, 0, fy, color=ORANGE_F, alpha=0.55)
     med_y = 1.0 - mY
     ax.vlines(0, 0, 0.42, color=INK, lw=1.6, ls=(0, (5, 3)))
@@ -316,11 +319,12 @@ def mw_tests_not_mean():
         pt = stats.ttest_ind(x, y, axis=1, equal_var=False).pvalue
         rm.append((pm < 0.05).mean())
         rt.append((pt < 0.05).mean())
-    ax.plot(ns, rm, "-o", color=PURPLE, lw=2.0, ms=6, label="Mann-Whitney $U$")
-    ax.plot(ns, rt, "-s", color=INK, lw=2.0, ms=6, label="Welch $t$ 검정")
+    ax.plot(ns, rm, "-o", color=PURPLE, lw=2.0, ms=6, label="만–휘트니 $U$")
+    ax.plot(ns, rt, "-s", color=INK, lw=2.0, ms=6, label="웰치 $t$ 검정")
     ax.axhline(0.05, color=RED, lw=1.2, ls=(0, (5, 3)))
-    ax.text(162, 0.010, "$\\alpha = 0.05$", fontsize=10, color=RED,
-            ha="right", va="bottom")
+    # 꼬리표를 점선 위·두 점 사이에 둔다 — 아래 오른쪽 끝에 두면 n = 160 의 점과 겹친다
+    ax.text(113, 0.012, "$\\alpha = 0.05$", fontsize=10, color=RED,
+            ha="center", va="bottom")
     ax.set_xscale("log")
     ax.set_xticks(ns)
     ax.set_xticklabels([str(v) for v in ns])
@@ -337,7 +341,7 @@ def mw_tests_not_mean():
                     textcoords="offset points", fontsize=9, color=PURPLE,
                     ha="center")
 
-    fig.suptitle("Mann-Whitney 검정의 귀무가설은 '평균이 같다'가 아니다",
+    fig.suptitle("만–휘트니 검정의 귀무가설은 '평균이 같다'가 아니다",
                  fontsize=13.5, color=INK, y=1.02)
     fig.tight_layout()
     save(fig, "mw_tests_not_mean.png")

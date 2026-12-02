@@ -6,7 +6,7 @@ r"""0장 4절(도구)의 코드 세 쪽에 들어갈 개념 도식 세 장을 �
 만드는 파일:
 
   ch00/tools/img/name_vs_object.png
-      파이썬 기초 — 대입은 복사가 아니라 이름표 붙이기다.
+      파이썬 기초 — 대입은 복사가 아니라 레이블 붙이기다.
       같은 리스트에 이름 둘이 붙었을 때와 .copy() 로 떼어 냈을 때를 나란히 그린다.
 
   ch00/tools/img/broadcasting_rule.png
@@ -65,7 +65,7 @@ def arrow(ax, p, q, color=INK, lw=1.6, scale=14, style="-|>"):
 
 
 def tag(ax, x, ycen, name, color, face, w=1.5, h=0.85, fs=12):
-    """이름표(변수 이름) 하나. 오른쪽 끝의 x 좌표를 돌려준다."""
+    """레이블(변수 이름) 하나. 오른쪽 끝의 x 좌표를 돌려준다."""
     ax.add_patch(FancyBboxPatch((x, ycen - h / 2), w, h,
                                 boxstyle="round,pad=0,rounding_size=0.16",
                                 facecolor=face, edgecolor=color,
@@ -137,7 +137,7 @@ def fig_name_vs_object(path=OUT + "name_vs_object.png"):
     fig, axes = plt.subplots(2, 1, figsize=(13.2, 6.9))
     X0 = [0.4, 11.6, 22.8]           # 세 장면의 왼쪽 끝
     PW = 10.6                        # 장면 하나의 너비
-    NAME_X = 0.7                     # 이름표 x (장면 기준)
+    NAME_X = 0.7                     # 레이블 x (장면 기준)
     OBJ_X = 4.9                      # 객체 첫 칸 x (장면 기준)
 
     def scene_frame(ax, k, code):
@@ -168,7 +168,7 @@ def fig_name_vs_object(path=OUT + "name_vs_object.png"):
     obj_box(ax, x0 + OBJ_X, 5.0, [1, 2, 3], INK, "#F7F9FA")
     arrow(ax, (xr + 0.25, 6.4), (x0 + OBJ_X - 0.45, 5.35), color=BLUE)
     arrow(ax, (xr + 0.25, 3.6), (x0 + OBJ_X - 0.45, 4.65), color=ORANGE)
-    ax.text(x0 + 0.1, 1.5, "새 객체는 만들어지지 않는다.\n이름표 하나가 더 붙었을 뿐이다.",
+    ax.text(x0 + 0.1, 1.5, "새 객체는 만들어지지 않는다.\n레이블 하나가 더 붙었을 뿐이다.",
             ha="left", va="center", fontsize=11, color=INK)
 
     x0 = scene_frame(ax, 2, "b.append(4)")

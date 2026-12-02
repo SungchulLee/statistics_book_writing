@@ -161,8 +161,8 @@ def kendall_pairs():
     clean(ax)
     ax.set_xlabel("심사위원 1 의 순위", fontsize=10.5, color=INK)
     ax.set_ylabel("심사위원 2 의 순위", fontsize=10.5, color=INK)
-    ax.plot([], [], color=GREEN, lw=2.0, label=f"올라가는 선분 = 부합  $C$ = {C}")
-    ax.plot([], [], color=RED, lw=2.4, label=f"내려가는 선분 = 비부합  $D$ = {D}")
+    ax.plot([], [], color=GREEN, lw=2.0, label=f"올라가는 선분 = 일치  $C$ = {C}")
+    ax.plot([], [], color=RED, lw=2.4, label=f"내려가는 선분 = 불일치  $D$ = {D}")
     ax.legend(fontsize=10.5, loc="upper left", frameon=False)
     ax.text(0.45, 6.45,
             f"$S = C - D$ = {S_stat},   "

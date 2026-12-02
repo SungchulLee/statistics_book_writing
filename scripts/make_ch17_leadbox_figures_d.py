@@ -55,10 +55,10 @@ def signs(n, m, rng):
 r21 = np.random.default_rng(17_021)
 N21, REPS21, M21 = 12, 4000, 1024
 SHAPES = [("정규 (대칭)", lambda m, n: r21.standard_normal((m, n))),
-          ("약하게 왜도", lambda m, n: r21.gamma(8.0, 1.0, (m, n))),
-          ("왜도", lambda m, n: r21.gamma(2.0, 1.0, (m, n))),
-          ("세게 왜도", lambda m, n: r21.gamma(0.7, 1.0, (m, n))),
-          ("아주 세게", lambda m, n: r21.gamma(0.3, 1.0, (m, n)))]
+          ("약한 왜도", lambda m, n: r21.gamma(8.0, 1.0, (m, n))),
+          ("중간 왜도", lambda m, n: r21.gamma(2.0, 1.0, (m, n))),
+          ("강한 왜도", lambda m, n: r21.gamma(0.7, 1.0, (m, n))),
+          ("아주 강한 왜도", lambda m, n: r21.gamma(0.3, 1.0, (m, n)))]
 sizes, skews = [], []
 for nm, gen in SHAPES:
     d = gen(REPS21, N21)
@@ -94,23 +94,29 @@ print(f"  부호 뒤집기가 내는 임계값: 가운데값 {np.median(crit):.4
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.3))
 ax1.plot(skews, sizes, "o-", color="tab:red", lw=3.2, ms=13)
 ax1.axhline(0.05, color="0.25", lw=2.4, ls="--")
-ax1.text(skews[0], 0.0525, "명목 0.05", ha="left", va="bottom",
+ax1.text(skews[-1], 0.046, "명목 0.05", ha="right", va="top",
          fontsize=11.5, color="0.25", fontweight="bold")
-for s, v, (nm, _) in zip(skews, sizes, SHAPES):
-    ax1.annotate(nm, xy=(s, v), xytext=(0, -17),
-                 textcoords="offset points", ha="center", fontsize=10.6,
+# 이름표가 점·점선과 겹치지 않게 자리를 점마다 정한다 — 앞의 둘은 점선 바로
+# 위에 있어 위로, 마지막은 오른쪽 끝이라 왼쪽으로 뺀다
+OFFS = [((0, 13), "center", "bottom"), ((0, 13), "center", "bottom"),
+        ((11, -5), "left", "top"), ((0, -15), "center", "top"),
+        ((-14, 0), "right", "center")]
+for s, v, (nm, _), (off, ha_, va_) in zip(skews, sizes, SHAPES, OFFS):
+    ax1.annotate(nm, xy=(s, v), xytext=off,
+                 textcoords="offset points", ha=ha_, va=va_, fontsize=10.6,
                  color="0.3")
+ax1.set_xlim(-0.4, max(skews) + 0.3)
 ax1.set_xlabel("차이의 왜도 (평균은 모두 0 으로 묶어 두었다)",
                fontsize=11.5)
 ax1.set_ylabel("아무 효과가 없는데 기각하는 비율", fontsize=11.5)
 ax1.set_ylim(0, max(sizes) * 1.3)
 ax1.grid(alpha=0.25)
-ax1.set_title("한쪽으로만 어긋난다 — 늘 거짓 기각이 늘는 쪽", fontsize=12.5)
+ax1.set_title("한쪽으로만 어긋난다 — 늘 거짓 기각이 느는 쪽", fontsize=12.5)
 
 ax2.hist(crit, bins=60, color="tab:red", alpha=0.72)
 ax2.axvline(true_crit, color="0.15", lw=3.0)
 ax2.text(true_crit + 0.012, ax2.get_ylim()[1] * 0.96,
-         f" 참 임계값 {true_crit:.3f}", ha="left", va="top", fontsize=12.5,
+         f" 참 경계 {true_crit:.3f}", ha="left", va="top", fontsize=12.5,
          color="0.15", fontweight="bold")
 ax2.axvline(float(np.median(crit)), color="tab:red", lw=2.4, ls="--")
 ax2.set_xlabel("그 표본의 부호 뒤집기가 정한 기각 경계", fontsize=11.5)
@@ -259,11 +265,11 @@ save(fig, PRM + "size_holds_power_does_not.png")
 # 그림에 들어오고, 관측된 5.4 가 어느 n 에서 기각선을 넘는지 보인다.
 # ════════════════════════════════════════════════════════════════════
 r23 = np.random.default_rng(17_023)
-SD23, OBS23 = 11.69, 5.4          # 쪽의 자료에서 온 흩어짐과 관측 평균차
+SD23, OBS23 = 11.69, 5.4          # 쪽의 자료에서 온 산포와 관측 평균차
 NS23 = [10, 15, 20, 30, 50, 80, 120, 200, 400]
 crit, mde80 = [], []
 NP23 = 4000
-print(f"\n[ab_testing] 흩어짐 {SD23} · 관측 평균차 {OBS23}")
+print(f"\n[ab_testing] 산포 {SD23} · 관측 평균차 {OBS23}")
 for n in NS23:
     if n <= 10:                    # 작은 n 은 전수로 열거한다
         pool = np.r_[r23.standard_normal(n), r23.standard_normal(n)]
@@ -305,7 +311,7 @@ ax.scatter([10], [crit[0]], s=330, facecolor="none", edgecolor="tab:red",
            lw=3.0, zorder=5)
 ax.annotate(f"집단마다 10 명이면 기각선이 {crit[0]:.1f} 초 —\n"
             f"관측값의 {crit[0] / OBS23:.1f} 배다",
-            xy=(10.6, crit[0]), xytext=(22, crit[0] + 2.6), fontsize=12,
+            xy=(10.6, crit[0]), xytext=(13, crit[0] + 3.9), fontsize=12,
             color="tab:red", fontweight="bold", ha="left",
             arrowprops=dict(arrowstyle="->", color="tab:red", lw=2.0))
 ax.axvline(cross, color="0.4", lw=1.8, ls=":")
@@ -320,7 +326,7 @@ ax.set_ylabel("평균차 (초)", fontsize=12)
 ax.set_ylim(0, max(max(crit), max(mde80)) * 1.08)
 ax.legend(fontsize=11.5, loc="lower left")
 ax.grid(alpha=0.25)
-ax.set_title(f"자료의 흩어짐 {SD23} 초를 고정해 두고 사람 수만 바꾸었다",
+ax.set_title(f"자료의 산포 {SD23} 초를 고정해 두고 사람 수만 바꾸었다",
              fontsize=13)
 fig.suptitle("기각역을 미리 그려 보면 설계의 한계가 먼저 드러난다",
              fontsize=15, y=0.99)

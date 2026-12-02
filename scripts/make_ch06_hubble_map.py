@@ -1,4 +1,4 @@
-r"""6.4절 「그림으로 보는 통계학」 — 거울을 못 고치는 동안.
+r"""6.3절 「그림으로 보는 통계학」 — 거울을 못 고치는 동안.
 
 $1990$ 년 올라간 허블 우주망원경의 주경은 가장자리가 $2.2$ 마이크로미터 평평하게
 깎여 있었다. 수리까지 세 해 반 동안, 흐려진 영상은 **통계적 복원**으로 쓰였다.
@@ -122,8 +122,9 @@ it = np.arange(1, ITERS + 1)
 ax.plot(it, err_ml, color="#c0532b", lw=2, label="ML (리처드슨–루시)")
 ax.plot(it, err_map, color="#1f6f8b", lw=2, label=f"MAP (사전분포 β = {BETA})")
 ax.axvline(best_ml, color="#c0532b", ls=":", lw=1.2)
-ax.text(best_ml * 1.15, err_ml.max() * 0.6, f"ML 의 최적 {best_ml} 회",
-        color="#c0532b", fontsize=9)
+# 점선 왼쪽 위에 둔다. 오른쪽에 두면 솟아오르는 ML 곡선이 글자를 가른다.
+ax.text(best_ml / 1.12, err_ml.max() * 0.75, f"ML 의 최적 {best_ml} 회",
+        color="#c0532b", fontsize=9, ha="right")
 ax.set_xscale("log")
 ax.set_xlabel("반복 횟수")
 ax.set_ylabel("참 영상과의 RMSE")

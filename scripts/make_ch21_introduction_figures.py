@@ -46,7 +46,7 @@ def clean_axis(ax):
     ax.spines[["left", "bottom"]].set_color(MUTED)
 
 
-# === 카플란-마이어 (numpy 만으로) ===
+# === 카플란–마이어 (numpy 만으로) ===
 def km_curve(t, d):
     """관측시간 t, 사건지시자 d 로부터 (시점, S) 계단을 돌려준다."""
     t = np.asarray(t, float)
@@ -62,7 +62,7 @@ def km_curve(t, d):
 
 
 def km_area(t, d, tmax):
-    """카플란-마이어 곡선 아래 넓이 (tmax 까지의 제한 평균)."""
+    """카플란–마이어 곡선 아래 넓이 (tmax 까지의 제한 평균)."""
     ts, Ss = km_curve(t, d)
     keep = ts <= tmax
     ts, Ss = ts[keep], Ss[keep]

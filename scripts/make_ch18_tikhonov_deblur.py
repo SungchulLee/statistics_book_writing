@@ -86,10 +86,18 @@ ins.set_xticks([0, 100, 200])
 ins.set_xticklabels(["$0$", "$100$", "$200$"], fontsize=7.5)
 
 ax2.plot(t, f, color=C_T, lw=2.8, label="참 신호", zorder=1)
-for lam, col, ls in [(L_LO, C_N, "-"), (L_OPT, "#111111", "-"),
-                     (L_HI, "#ff7f0e", "--")]:
+def lam_tex(lam, d):
+    """본문 표와 같은 꼴: 2×10⁻⁸ · 1.7×10⁻⁵ · 0.1."""
+    m, e = f"{lam:.{d}e}".split("e")
+    if int(e) >= -1:
+        return f"{lam:.{max(0, -int(e)) + d}f}"
+    return f"{m} \\times 10^{{{int(e)}}}"
+
+
+for lam, d, col, ls in [(L_LO, 0, C_N, "-"), (L_OPT, 1, "#111111", "-"),
+                        (L_HI, 0, "#ff7f0e", "--")]:
     ax2.plot(t, tik(lam), color=col, lw=1.8, ls=ls,
-             label=f"$\\lambda = {lam:.0e}$".replace("e-0", "e-")
+             label=f"$\\lambda = {lam_tex(lam, d)}$"
                    + f"  (오차 ${err(tik(lam)):.3f}$)")
 ax2.set_xlabel("격자 칸")
 ax2.set_ylabel("세기")
@@ -101,11 +109,11 @@ ax2.grid(alpha=0.25)
 ax3.loglog(LAMS, E, color="#111111", lw=2.6)
 ax3.plot([L_OPT], [E_OPT], "o", color="#111111", ms=12, zorder=4)
 ax3.axhline(err(y), color=C_Y, lw=1.8, ls="--")
-ax3.text(1e-13, err(y) * 0.62, "흐린 $y$ 를 그대로 답이라 하면", fontsize=10,
+ax3.text(1.3e-14, err(y) * 0.62, "흐린 $y$ 를 그대로 답이라 하면", fontsize=9.5,
          color=C_Y)
-ax3.annotate(f"$\\lambda = {L_OPT:.1e}$".replace("e-0", "e-")
+ax3.annotate(f"$\\lambda = {lam_tex(L_OPT, 1)}$"
              + f"\n오차 ${E_OPT:.3f}$",
-             xy=(L_OPT, E_OPT), xytext=(4e-10, 2.6), textcoords="data",
+             xy=(L_OPT, E_OPT), xytext=(2e-4, 2.6), textcoords="data",
              fontsize=10.5, arrowprops=dict(arrowstyle="->", lw=1.1))
 ax3.set_xticks([1e-14, 1e-11, 1e-8, 1e-5, 1e-2, 1e1])
 ax3.set_xticklabels(["$10^{-14}$", "$10^{-11}$", "$10^{-8}$", "$10^{-5}$",

@@ -733,22 +733,23 @@ NumPy의 기본값은 `ddof=0`(모집단)이고 pandas의 기본값은 `ddof=1`(
         tag = {99: "  <- ddof=1", 100: "  <- ddof=0", 101: "  <- 최소"}.get(c, "")
         print(f"  c = {c:>3}: MSE {np.mean((SS / c - S2) ** 2):.4f}{tag}")
 
-    # 두 추정값의 분포를 겹쳐 그리고 참값 자리에 세로선을 긋는다.
+    # 두 추정값의 분포를 겹쳐 그리고 ddof=1 의 과녁 S^2 자리에 세로선을 긋는다.
+    # np.var(population) 은 분모가 N 이라 과녁이 아니다(보기 4).
     # 두 분포의 모양은 같고 위치만 조금 다르다. 그 차이가 편향이다.
     fig, ax = plt.subplots(figsize=(8, 4))
     ax.hist(biased_vars, bins=40, alpha=0.55, color="#1565C0",
             label="편향 (ddof=0)", density=True)
     ax.hist(unbiased_vars, bins=40, alpha=0.55, color="#E65100",
             label="불편 (ddof=1)", density=True)
-    ax.axvline(pop_var, color="#D32F2F", linestyle="--", lw=2,
-               label=f"참값 $\\sigma^2$ = {pop_var:.1f}")
+    ax.axvline(S2, color="#D32F2F", linestyle="--", lw=2,
+               label=f"과녁 $S^2$ = {S2:.1f}")
     ax.set_xlabel("분산 추정값")
     ax.set_ylabel("밀도")
-    ax.set_title("모분산과 표본분산의 추정값 분포")
+    ax.set_title("n 과 n-1 로 나눈 분산 추정값의 분포")
     ax.legend(fontsize=8)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
-    fig.savefig("descriptive_measures_advanced_179.png", dpi=170,
+    fig.savefig("variance_std_ddof_bias.png", dpi=170,
                 facecolor="white", bbox_inches="tight")
     ```
 

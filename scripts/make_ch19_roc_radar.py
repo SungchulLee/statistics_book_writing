@@ -140,7 +140,7 @@ def main():
                 xy=(stats.norm.sf(cstar), stats.norm.sf(cstar - DB)),
                 xytext=(0.56, 0.56), fontsize=10.6, color=TEAL, ha="center",
                 arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.4))
-    ax.set_xlabel("오경보율 (위양성률)", fontsize=11.5)
+    ax.set_xlabel("오경보율 (거짓 양성률)", fontsize=11.5)
     ax.set_ylabel("적중률 (참양성률)", fontsize=11.5)
     ax.set_title("절단값은 곡선 위를, 능력은 곡선을 바꾼다",
                  fontsize=12.8, color=INK, pad=8)

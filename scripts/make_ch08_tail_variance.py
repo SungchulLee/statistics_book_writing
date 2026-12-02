@@ -90,7 +90,7 @@ for n in NS3:
         row.append(c)
     print(f"   {n:>6}   {row[0]:>6.4f}   {row[1]:>14.4f}   {row[2]:>14.4f}")
 print("   정규에서는 0.95 를 지키지만 치우친 자료에서는 무너진다.")
-print("   **n 을 키워도 돌아오지 않는다** — 이름값이 기대는 것은 표본 수가 아니라 모양이다.")
+print("   **n 을 키워도 돌아오지 않는다** — 명목값이 기대는 것은 표본 수가 아니라 모양이다.")
 
 # === 그림 ============================================================
 fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(15.6, 5.2))
@@ -133,7 +133,7 @@ for key, lab, c in (("정규", "정규", "#2ca02c"),
                     ("cv1.5", "로그정규 (강한 왜도)", "#d62728")):
     ax3.semilogx(NS3, COV[key], "o-", color=c, lw=2.6, ms=9, label=lab)
 ax3.axhline(0.95, color="#333333", lw=1.8, ls="--")
-ax3.text(10.4, 1.005, "이름값 $95\\%$", fontsize=10.5, color="#333333")
+ax3.text(10.4, 1.005, "명목값 $95\\%$", fontsize=10.5, color="#333333")
 ax3.set_xlabel("두 표본의 크기 $n$")
 ax3.set_ylabel("$F$ 구간의 실제 포함률")
 ax3.set_xticks([10, 100])

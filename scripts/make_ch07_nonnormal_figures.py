@@ -69,7 +69,7 @@ def skew_center_and_clt():
     ax.plot(x, pdf, color=BLUE, linewidth=2.4, zorder=5)
     ax.fill_between(x, pdf, color=BLUE, alpha=0.13, zorder=3)
 
-    # 세 라벨을 오른쪽으로 내려오는 계단처럼 배치한다. 최빈값 라벨을
+    # 세 레이블을 오른쪽으로 내려오는 계단처럼 배치한다. 최빈값 레이블을
     # 선 왼쪽에 두면 그림 왼쪽 경계 밖으로 잘린다.
     marks = [(mode, GREEN, "최빈값", 0.90), (median, PURPLE, "중앙값", 0.70),
              (mean, ORANGE, "평균", 0.50)]

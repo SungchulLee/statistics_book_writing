@@ -1,14 +1,14 @@
 r"""21.4절 「그림으로 보는 통계학」 — 콕스가 「다시 한다면 모수적으로」라고 한 말의 값.
 
 콕스 모형은 기저위험 $h_0(t)$ 를 적지 않는다. 그 대신 부분가능도로 $\beta$ 만 뽑는다.
-$1994$ 년 대담에서 콕스 자신은 「나라면 보통은 모수적으로 다루고, 기저위험을 베이불
+$1994$ 년 대담에서 콕스 자신은 「나라면 보통은 모수적으로 다루고, 기저위험을 와이불
 같은 것으로 두겠다」고 말했다. 그 말의 값을 수로 재어 본다.
 
-자료는 베이불 비례위험에서 만든다 — 모양모수 $k$, 처리효과 $\beta = \ln 2$,
+자료는 와이불 비례위험에서 만든다 — 모양모수 $k$, 처리효과 $\beta = \ln 2$,
 집단당 $100$ 명, 중도절단 $30\%$.
 
   ① $k = 2$ 에서 세 추정량의 분포
-       콕스(부분가능도) · 맞는 베이불 PH · 모양을 1 로 고정한 지수 PH
+       콕스(부분가능도) · 맞는 와이불 PH · 모양을 1 로 고정한 지수 PH
   ② 기저위험의 모양 $k$ 를 바꾸며 본 평균 추정값
 
 맞게 적으면 분산이 $2$–$5\%$ 작아지고, 틀리게 적으면 $k = 3$ 에서 $\beta$ 가 절반
@@ -66,7 +66,7 @@ REPS_CURVE = 800
 
 
 def gen(k, rng):
-    """베이불 비례위험 자료 — S(t|x) = exp(-t^k e^{beta x})."""
+    """와이불 비례위험 자료 — S(t|x) = exp(-t^k e^{beta x})."""
     x = np.repeat([0.0, 1.0], N // 2)
     t = (-np.log(rng.uniform(size=N)) / np.exp(BETA * x)) ** (1 / k)
     c = rng.exponential(np.quantile(t, 1 - CENS) * 2.0, size=N)
@@ -93,7 +93,7 @@ def cox_beta(y, d, x):
 
 
 def weibull_ph(y, d, x, fix_k=None):
-    """베이불 비례위험의 최대가능도. fix_k=1 이면 지수 모형이다."""
+    """와이불 비례위험의 최대가능도. fix_k=1 이면 지수 모형이다."""
     def nll(p):
         k = np.exp(p[0]) if fix_k is None else fix_k
         lam, b = np.exp(p[-2]), p[-1]
@@ -120,14 +120,14 @@ def main():
     main_run = run(K_MAIN, REPS_HIST, rng)
     # 한글은 고정폭에서 두 칸을 차지하므로 f-string 자리맞춤이 보이는 열과 어긋난다
     print(f"k = {K_MAIN} · {REPS_HIST} 번")
-    for nm, col in zip(["콕스", "베이불", "지수"], range(3)):
+    for nm, col in zip(["콕스", "와이불", "지수"], range(3)):
         v = main_run[:, col]
         print(f"  {nm:<5} 평균 {v.mean():+.4f}  표준편차 {v.std(ddof=1):.4f}  "
               f"위험비 {np.exp(v.mean()):.3f}")
     eff = main_run[:, 0].var(ddof=1) / main_run[:, 1].var(ddof=1)
-    print(f"  분산비 (콕스/베이불) = {eff:.3f}")
+    print(f"  분산비 (콕스/와이불) = {eff:.3f}")
 
-    print(f"\n   k     콕스     베이불       지수    분산비")
+    print(f"\n   k     콕스     와이불       지수    분산비")
     curve = []
     for k in KS:
         r = run(k, REPS_CURVE, rng)
@@ -143,7 +143,7 @@ def main():
     ax = axes[0]
     bins = np.linspace(0.0, 1.3, 60)
     for col, c, lab in [(2, RED, "지수 PH — 모양을 $1$ 로 고정(틀린 모형)"),
-                        (1, TEAL, "베이불 PH — 맞는 모형"),
+                        (1, TEAL, "와이불 PH — 맞는 모형"),
                         (0, AMBER, "콕스 — 기저위험을 적지 않는다")]:
         ax.hist(main_run[:, col], bins=bins, alpha=0.55, color=c,
                 edgecolor="white", label=lab)
@@ -163,7 +163,7 @@ def main():
     ax.plot(KS, curve[:, 0], marker="o", ms=11, lw=6, color=AMBER, alpha=0.45,
             label="콕스")
     ax.plot(KS, curve[:, 1], marker="D", ms=6.5, lw=2.2, ls="--", color=TEAL,
-            label="베이불 PH (맞는 모형) — 콕스와 겹친다")
+            label="와이불 PH (맞는 모형) — 콕스와 겹친다")
     ax.plot(KS, curve[:, 2], marker="s", ms=7, lw=2.6, color=RED,
             label="지수 PH (틀린 모형)")
     ax.axhline(BETA, color=INK, lw=1.8, ls="--")

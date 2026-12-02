@@ -96,7 +96,7 @@ def oblique_vs_orthogonal():
     xlim, ylim = (-1.7, 5.0), (-1.3, 3.5)
 
     specs = [
-        dict(ax=axes[0], title="비스듬한 사영",
+        dict(ax=axes[0], title="빗각 사영",
              P=np.array([[1.0, -1.0], [0.0, 0.0]]),
              w=np.array([1.0, 1.0]),
              mat=r"$\mathbf{P}\mathbf{x}=(x_{1}-x_{2},\;0)^{T}$",

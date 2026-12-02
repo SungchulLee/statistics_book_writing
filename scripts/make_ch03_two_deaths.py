@@ -74,7 +74,7 @@ def main():
     ax.set_xlabel("둘째도 잃을 확률을 몇 분의 1 로 보는가  "
                   "(왼쪽 끝이 독립, 오른쪽으로 갈수록 두 죽음이 서로 얽힌다)", fontsize=11)
     ax.set_ylabel("두 번 모두 일어날 확률 — 몇 분의 1", fontsize=11.5)
-    ax.set_title("곱해도 되는지를 묻지 않으면 분모가 백 배로 부풀어 오른다",
+    ax.set_title("곱해도 되는지를 묻지 않으면 결합확률을 수십·수백 배 작게 잡는다",
                  fontsize=13.5, color=INK, pad=10)
     ax.grid(alpha=0.25, which="major")
     ax.spines[["top", "right"]].set_visible(False)

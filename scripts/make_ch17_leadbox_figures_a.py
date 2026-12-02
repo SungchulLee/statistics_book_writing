@@ -255,7 +255,7 @@ ax.set_yticks([3, 10, 30, 60], ["3", "10", "30", "60"])
 ax.set_xlabel("되풀이 횟수 B (로그 척도)", fontsize=12)
 ax.set_ylabel("표준오차 추정값 자체가 흔들리는 폭 (로그 척도)",
               fontsize=12)
-ax.legend(fontsize=11.8, loc="upper right")
+ax.legend(fontsize=11.8, loc="center left")
 ax.grid(alpha=0.25, which="both")
 ax.annotate("평균 쪽은 횟수를 키우면 줄어든다 —\n"
             "흔들림이 거의 전부 되풀이에서 오기 때문이다",
@@ -264,8 +264,10 @@ ax.annotate("평균 쪽은 횟수를 키우면 줄어든다 —\n"
             arrowprops=dict(arrowstyle="->", color="tab:blue", lw=1.9))
 ax.annotate("중앙값 쪽은 키워도 바닥이 남는다 —\n"
             "자료가 가진 값이 성기기 때문이다",
-            xy=(BS3[-1], sd_by_B["중앙값"][-1]), xytext=(130, 48),
-            fontsize=11.8, color="tab:red", fontweight="bold", ha="left",
+            # 두 선 사이의 빈자리(오른쪽 아래)에 둔다 — 파란 선을 가리지 않게
+            xy=(BS3[-1], sd_by_B["중앙값"][-1]), xytext=(6000, 48),
+            fontsize=11.8, color="tab:red", fontweight="bold", ha="right",
+            va="center",
             arrowprops=dict(arrowstyle="->", color="tab:red", lw=1.9))
 ax.set_title(f"소득꼴 자료 {N3:,} 개 · 표본을 바꿔 가며 {REPS3} 번",
              fontsize=13)
@@ -472,9 +474,9 @@ ax1.set_xlabel("표본크기 n (로그 척도)", fontsize=11.5)
 ax1.set_ylabel("명목 95% 구간이 참값을 담는 비율", fontsize=11.5)
 ax1.set_ylim(min(cov6) - 0.03, 0.98)
 ax1.grid(alpha=0.25)
-ax1.text(NS6[0], 0.955, "약속한 0.95", ha="left", va="bottom",
+ax1.text(NS6[0], 0.955, "명목 수준 0.95", ha="left", va="bottom",
          fontsize=11.5, color="0.2", fontweight="bold")
-ax1.set_title("치우친 통계량에서 약속에 못 미친다", fontsize=12.5)
+ax1.set_title("치우친 통계량에서 명목 수준에 못 미친다", fontsize=12.5)
 
 ax2.plot(NS6, err6, "o-", color="tab:red", lw=3.2, ms=13,
          label="모자란 양")
@@ -512,8 +514,8 @@ save(fig, CI + "error_shrinks_only_by_root_n.png")
 # 담는다. **셋째 문단**은 그려져 있지 않다 — 「뒤집어 얻은 끝점은 실제
 # 재표본에서 계산된 값이 아니므로 통계량이 가질 수 없는 값이 될 수
 # 있다. 분산의 구간을 만들어 보면 다섯 번에 한 번꼴로 하한이 음수가
-# 된다.」 쪽이 변동계수 0.510 이라는 임계값으로 못 박으므로 그 축으로
-# 그린다.
+# 된다.」 쪽이 못 박는 경계 0.510 은 **부트스트랩 분포의** 변동계수라
+# 이 그림의 가로축(자료의 변동계수)과 다른 양이다. 그래서 그 선은 긋지 않는다.
 # ════════════════════════════════════════════════════════════════════
 r7 = np.random.default_rng(17_007)
 CVS = np.array([0.25, 0.4, 0.51, 0.65, 0.8, 1.0, 1.4])
@@ -539,9 +541,6 @@ fig, ax = plt.subplots(figsize=(11.0, 5.8))
 for n, c in zip(NS7, ["tab:red", "tab:orange", "tab:blue"]):
     ax.plot(CVS, neg_rate[n], "o-", color=c, lw=3.0, ms=12,
             label=f"n = {n}")
-ax.axvline(0.510, color="0.2", lw=2.4, ls="--")
-ax.text(0.520, 0.92, "쪽이 못 박는 임계값 0.510", ha="left", va="top",
-        fontsize=12, color="0.2", fontweight="bold", rotation=90)
 ax.set_xlabel("자료의 변동계수", fontsize=12)
 ax.set_ylabel("분산의 하한이 **음수**가 되는 비율".replace("**", ""),
               fontsize=12)

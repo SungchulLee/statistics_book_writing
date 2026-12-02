@@ -157,17 +157,13 @@ def main():
                  f"($n = {N}$ 에 평균 ${int(N*EPS_SHOW)}$ 개)",
                  fontsize=12.8, color=INK, pad=8)
     ax.set_xlim(0.82, 1.22)
-    ax.legend(fontsize=10.4, framealpha=0.93, loc="upper left")
+    # 왼쪽 위에 두면 청록 막대의 꼭대기를 가린다
+    ax.legend(fontsize=10.4, framealpha=0.93, loc="upper right")
     ax.grid(alpha=0.25)
     ax.spines[["top", "right"]].set_visible(False)
 
     fig.suptitle("천 개 가운데 둘", fontsize=14.5)
-    fig.text(0.5, -0.06,
-             f"오염은 $N(0,1)$ 대신 $N(0,{K:.0f}^2)$ 에서 뽑는 것이다. "
-             "왼쪽은 점근 상대효율을 식으로 구한 것이고, 오른쪽은 "
-             f"${REPS//1000}{{,}}000$ 번 모의해 두 추정량의 흔들림을 "
-             "직접 잰 것이다.",
-             ha="center", fontsize=10.4, color=INK)
+    # 설명 줄은 쪽의 figcaption 이 같은 말을 하므로 그림 안에 두지 않는다
 
     path = OUT + "tukey_contamination.png"
     fig.savefig(path, dpi=165, facecolor="white", bbox_inches="tight")

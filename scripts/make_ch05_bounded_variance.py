@@ -97,10 +97,15 @@ ax1.axhline(0.25, color=C_H, lw=2.0, ls="--")
 ax1.text(0.0, 0.258, "천장 $(b-a)^2/4 = 0.25$ — 두 점에 반씩", color=C_H,
          fontsize=10.5)
 ax1.axhline(1 / 12, color="#333333", lw=1.4, ls=":")
-ax1.text(4.4, 1 / 12 + 0.008, "균등 $1/12$", color="#333333", fontsize=10,
-         ha="right")
+# 오른쪽 끝에 두면 짙은 막대에 가린다 — 낮은 첫 막대 위 빈 자리에 둔다
+ax1.text(-0.42, 1 / 12 + 0.006, "균등 $1/12$", color="#333333", fontsize=10,
+         ha="left")
 for i, v in enumerate(VARS):
-    ax1.text(i, v + 0.007, f"${v:.3f}$", ha="center", fontsize=10)
+    if v > 0.22:    # 천장 점선에 닿는 막대는 값을 막대 안에 흰 글자로 쓴다
+        ax1.text(i, v - 0.008, f"${v:.3f}$", ha="center", va="top",
+                 fontsize=10, color="white")
+    else:
+        ax1.text(i, v + 0.007, f"${v:.3f}$", ha="center", fontsize=10)
 ax1.set_xticks(xs)
 ax1.set_xticklabels(LBL, fontsize=9, rotation=12)
 ax1.set_ylabel("분산")
@@ -111,13 +116,13 @@ ax1.grid(alpha=0.25, axis="y")
 ax2.semilogx(NS, COV_N, "o-", color=C_N, lw=2.4, ms=8, label="정규근사 ($t$ 구간)")
 ax2.semilogx(NS, COV_H, "s-", color=C_H, lw=2.4, ms=8, label="호에프딩")
 ax2.axhline(0.95, color="#333333", lw=1.8, ls="--")
-ax2.text(11, 0.955, "말한 $95\\%$", fontsize=10.5, color="#333333")
+ax2.text(11, 0.960, "말한 $95\\%$", fontsize=10.5, color="#333333")
 ax2.set_xlabel("표본크기 $n$")
 ax2.set_ylabel("실제 포함률")
 ax2.set_xticks([10, 100, 1000])
 ax2.set_xticklabels(["$10$", "$10^{2}$", "$10^{3}$"])
 ax2.minorticks_off()
-ax2.set_ylim(0.60, 1.02)
+ax2.set_ylim(0.50, 1.02)
 ax2.set_title("② 분포를 몰라도 지켜진다 (베타 $0.05,\\,3$)", fontsize=12)
 ax2.legend(loc="lower right", fontsize=10.5)
 ax2.grid(alpha=0.25)

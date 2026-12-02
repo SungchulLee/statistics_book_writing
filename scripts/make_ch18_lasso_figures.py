@@ -169,7 +169,9 @@ def soft_threshold_min():
         ax.set_xlim(-0.9, 2.4)
         ax.set_xlabel(r'$\beta$', fontsize=12, color=INK)
         ax.set_title(ttl, fontsize=12, color=INK)
-        ax.legend(fontsize=10.5, loc="lower right", frameon=False)
+        # z 를 가리키는 짧은 세로 막대(높이 0.06)가 범례에 가리지 않게 범례를 올린다.
+        ax.legend(fontsize=10.5, loc="lower right", frameon=False,
+                  bbox_to_anchor=(1.0, 0.07))
         clean(ax)
     axes[0].set_ylabel("목적함수 값", fontsize=11, color=INK)
     axes[0].annotate(r'$0$ 에서 꺾인다',
@@ -182,8 +184,8 @@ def soft_threshold_min():
                      arrowprops=dict(arrowstyle="->", color=INK, lw=1.2))
     axes[0].text(1.25, 2.45, r'$\lambda=0.6$', fontsize=11, color=INK,
                  va="top")
-    axes[1].text(2.35, 2.45, "짧은 세로 막대가 $z$ 의 위치", fontsize=10,
-                 color=INK, ha="right", va="top")
+    axes[1].text(0.05, 2.45, "짧은 세로 막대가 $z$ 의 위치", fontsize=10,
+                 color=INK, ha="left", va="top")
     fig.tight_layout()
     save(fig, "soft_threshold_min.png")
 
@@ -509,23 +511,41 @@ def path_cv():
     y = Xr @ bt + np.random.randn(n) * 2
     X = (Xr - Xr.mean(0)) / Xr.std(0)
     yc = y - y.mean()
+    # 겹 나누기 — 쪽의 cv_lasso 와 같은 자리에서 섞는다. sklearn 의 Lasso 는
+    # 적합할 때마다 전역 난수를 하나씩 소비하므로 경로를 그리기 **전에** 섞어야 한다.
+    idx = np.arange(n)
+    np.random.shuffle(idx)
 
     lams = np.logspace(1, -2, 120)
     coefs = np.array([Lasso(alpha=l, fit_intercept=False, max_iter=100000)
                       .fit(X, yc).coef_ for l in lams])
 
-    from sklearn.model_selection import KFold
+    # 교차검증은 lasso.md 보기 4 의 cv_lasso·lasso_cd 를 그대로 옮긴다.
+    # 자료를 뽑은 직후 같은 전역 난수로 겹을 섞고, 중심화하지 않은 y 와
+    # 그 쪽의 좌표하강을 쓴다. 그래야 그림의 최소 CV MSE 가 출력 4.774 와 맞는다.
+    def lasso_cd(Xa, ya, lam, max_iter=1000, tol=1e-6):
+        m, q = Xa.shape
+        b = np.zeros(q)
+        for _ in range(max_iter):
+            b_old = b.copy()
+            for j in range(q):
+                r_j = ya - Xa @ b + Xa[:, j] * b[j]
+                rho = Xa[:, j] @ r_j / m
+                b[j] = np.sign(rho) * max(abs(rho) - lam, 0.0)
+            if np.max(np.abs(b - b_old)) < tol:
+                break
+        return b
+
     lams_cv = np.logspace(1, -2, 30)
-    kf = KFold(5, shuffle=True, random_state=0)
-    mse = []
-    for l in lams_cv:
-        e = []
-        for tr, te in kf.split(X):
-            b = Lasso(alpha=l, fit_intercept=False, max_iter=100000) \
-                .fit(X[tr], yc[tr]).coef_
-            e.append(((yc[te] - X[te] @ b) ** 2).mean())
-        mse.append(np.mean(e))
-    mse = np.array(mse)
+    fs = n // 5
+    mse = np.zeros(len(lams_cv))
+    for f in range(5):
+        va = idx[f * fs:(f + 1) * fs]
+        tr = np.setdiff1d(idx, va)
+        for i, l in enumerate(lams_cv):
+            b = lasso_cd(X[tr], y[tr], l)
+            mse[i] += np.mean((y[va] - X[va] @ b) ** 2)
+    mse /= 5
     k = int(np.argmin(mse))
     best = lams_cv[k]
     bb = Lasso(alpha=best, fit_intercept=False, max_iter=100000).fit(X, yc).coef_
@@ -548,7 +568,7 @@ def path_cv():
                  va="bottom" if dy > 0 else "top")
     logx_plain(ax1, [0.01, 0.1, 1, 10], ["0.01", "0.1", "1", "10"])
     ax1.set_xlim(0.01, 10)
-    ax1.set_ylim(-3.6, 4.6)
+    ax1.set_ylim(-4.0, 4.6)
     ax1.set_xlabel(r'$\lambda$ (로그 척도)', fontsize=11, color=INK)
     ax1.set_ylabel("계수 추정값", fontsize=11, color=INK)
     ax1.set_title("(가) 정칙화 경로", fontsize=12, color=INK)

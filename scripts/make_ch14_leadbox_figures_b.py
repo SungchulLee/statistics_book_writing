@@ -63,8 +63,16 @@ fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.0),
 
 ax1.fill_between(theo, -band, band, color="tab:blue", alpha=0.22,
                  label="참으로 정규일 때 점이 흔들리는 폭 (95%)")
-one = np.sort(r1.standard_normal(NQ)) - theo
-ax1.plot(theo, one, "o", ms=2.8, color="0.3",
+# 점은 쪽의 보기 1 이 쓰는 그 표본(np.random.seed(0), n = 1000)이고, 세로는 쪽과
+# 같이 probplot 이 맞춘 직선에서의 잔차다 — 들머리의 682 점·46 점, 0.0544·0.3587 이
+# 이 점들에서 나온다
+_x0 = np.random.RandomState(0).normal(0, 1, NQ)
+(_osm, _osr), (_sl, _ic, _) = stats.probplot(_x0, dist="norm")
+one_x, one = _osm, _osr - (_ic + _sl * _osm)
+print(f"  보기 1 표본: |q|<1 {np.sum(np.abs(_osm) < 1)} 점 최대 "
+      f"{np.abs(one[np.abs(_osm) < 1]).max():.4f} · |q|>2 {np.sum(np.abs(_osm) > 2)} 점 "
+      f"최대 {np.abs(one[np.abs(_osm) > 2]).max():.4f}")
+ax1.plot(one_x, one, "o", ms=2.8, color="0.3",
          label="정규에서 뽑은 표본 하나")
 ax1.axhline(0, color="tab:red", lw=2.0)
 ax1.set_xlim(-3.6, 3.6)
@@ -215,7 +223,7 @@ for nm, col, mk in STYLE:
     ax1.plot(NS3, se[nm], mk, color=col, lw=2.6, ms=9, label=nm)
 ax1.set_xscale("log")
 ax1.set_yscale("log")
-# 로그 눈금 이름표를 맨 문자열로 — 기본 이름표는 mathtext 라 두부가 된다
+# 로그 눈금 레이블을 맨 문자열로 — 기본 레이블은 mathtext 라 두부가 된다
 ax1.set_xticks(NS3, [f"{n:,}" for n in NS3])
 ax1.set_yticks([0.01, 0.03, 0.1, 0.3, 1, 3],
                ["0.01", "0.03", "0.1", "0.3", "1", "3"])
@@ -471,10 +479,13 @@ ax1.annotate(f"n = 300 에서 {3 + bias[i300]:.6f}", xy=(300, bias[i300]),
 N6B = 300
 d6 = r6.standard_normal((200_000, N6B))
 g2 = stats.kurtosis(d6, axis=1)
-se2b = np.sqrt(24 * N6B * (N6B - 1) ** 2 /
-               ((N6B - 3) * (N6B - 2) * (N6B + 3) * (N6B + 5)))
+# g2 = b2 - 3 (비보정) 이므로 표준오차도 b2 의 것을 쓴다 — 쪽의 식, n = 300 에서 0.275877
+se2b = np.sqrt(24 * N6B * (N6B - 2) * (N6B - 3) /
+               ((N6B + 1) ** 2 * (N6B + 3) * (N6B + 5)))
 grid = np.linspace(0.0, 1.4, 160)
-p_simple = np.array([2 * stats.norm.sf(v / se2b) for v in grid])
+# 단순 표준화는 쪽의 u 와 같은 셈이다 — 기댓값 3(n-1)/(n+1) 을 빼고 표준오차로 나눈다
+cen2 = 3 * (N6B - 1) / (N6B + 1) - 3.0
+p_simple = np.array([2 * stats.norm.sf((v - cen2) / se2b) for v in grid])
 # 변환된 점수는 표본에서 직접 얻어 g2 순으로 세운 뒤 격자에 끼워 넣는다
 order = np.argsort(g2)
 g2s = g2[order]
@@ -495,10 +506,12 @@ ax2.set_ylabel("매겨지는 p 값 (로그 척도)", fontsize=11.5)
 ax2.set_title("같은 통계량에 두 표준화가 다른 p 를 매긴다", fontsize=12.5)
 ax2.legend(fontsize=11, loc="lower left")
 ax2.grid(alpha=0.25, which="both")
-gmark = 0.95
-ps = 2 * stats.norm.sf(gmark / se2b)
-pt = float(np.interp(gmark, grid, p_trans))
-ax2.annotate(f"초과첨도가 {gmark} 인 자리\n{ps:.1e} 대 {pt:.1e} — "
+# 표시하는 자리는 쪽의 보기 1 (b2 = 4.011938, u = 3.7403, Z2 = 2.7603) 이다
+gmark = 4.011938 - 3.0
+ps = 2 * stats.norm.sf((gmark - cen2) / se2b)
+pt = float(np.interp(gmark, g2s, 2 * stats.norm.sf(np.abs(ztr_all))))
+print(f"  보기 1 의 자리 g2 = {gmark:.4f}: 단순 {ps:.6f} · 변환 {pt:.6f} · 비 {pt / ps:.1f}")
+ax2.annotate(f"보기 1 의 자료 (초과첨도 {gmark:.2f})\n{ps:.1e} 대 {pt:.1e} — "
              f"{pt / ps:.0f} 배 다르다", xy=(gmark, ps * 1.6),
              xytext=(1.37, 0.14), fontsize=11.3, color="0.25",
              fontweight="bold", ha="right",

@@ -135,7 +135,7 @@ save(fig, IDX + "order_survives_the_value.png")
 # 다른 이야기인데 그려져 있지 않다 — 「3 과 4 의 간격이 8 과 9 의
 # 간격과 같다고 아무도 보장하지 않았다.」
 #
-# 그 말을 재려면 같은 응답에 **다른 눈금**을 씌워 보면 된다. 환자가
+# 그 말을 재려면 같은 응답에 **다른 척도**를 씌워 보면 된다. 환자가
 # 고른 칸은 그대로인데 칸에 매기는 수만 바꾸면, 평균을 쓰는 검정의 답은
 # 바뀌고 순위를 쓰는 검정의 답은 바뀌지 않는다.
 # ════════════════════════════════════════════════════════════════════
@@ -145,9 +145,9 @@ probs_t = np.array([.05, .08, .10, .12, .14, .14, .13, .11, .08, .05])
 probs_c = np.array([.02, .04, .06, .09, .12, .15, .16, .15, .12, .09])
 # 둘 다 1~10 칸을 고르는 **순서**는 같고, 칸에 매기는 수만 다르다.
 SCALES = {
-    "고른 눈금": np.arange(1, 11, dtype=float),
-    "위가 벌어진 눈금": np.array([1, 2, 3, 4, 5, 6.5, 8.5, 11, 15, 22.]),
-    "아래가 벌어진 눈금": np.array([1, 4, 7, 10, 12, 14, 15.5, 17, 18, 19.]),
+    "고른 척도": np.arange(1, 11, dtype=float),
+    "위가 벌어진 척도": np.array([1, 2, 3, 4, 5, 6.5, 8.5, 11, 15, 22.]),
+    "아래가 벌어진 척도": np.array([1, 4, 7, 10, 12, 14, 15.5, 17, 18, 19.]),
 }
 REPS2 = 6000
 names2 = list(SCALES)
@@ -172,8 +172,8 @@ print("\n[motivation] 고른 칸은 그대로 두고 칸에 매기는 수만 바
 for k in names2:
     print(f"  {k:14s} 기각률 {np.mean(pvals[k] < 0.05):.4f}")
 print(f"  {'순위를 쓰면':14s} 기각률 {np.mean(p_rank < 0.05):.4f} "
-      f"(어느 눈금에서나 같은 수다)")
-print(f"  눈금에 따라 **판정이 뒤집힌** 표본 {flip}/{REPS2} "
+      f"(어느 척도에서나 같은 수다)")
+print(f"  척도에 따라 **판정이 뒤집힌** 표본 {flip}/{REPS2} "
       f"= {flip / REPS2:.4f}")
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.0),
@@ -187,7 +187,7 @@ ax1.set_title("칸의 순서는 같고 간격만 다르다", fontsize=12.5)
 ax1.legend(fontsize=11, loc="upper left")
 ax1.grid(alpha=0.25)
 
-ax2.plot(pvals["위가 벌어진 눈금"], pvals["아래가 벌어진 눈금"], "o",
+ax2.plot(pvals["위가 벌어진 척도"], pvals["아래가 벌어진 척도"], "o",
          ms=3.0, color="0.55", alpha=0.35)
 ax2.axhline(0.05, color="tab:red", lw=2.2, ls="--")
 ax2.axvline(0.05, color="tab:red", lw=2.2, ls="--")
@@ -209,7 +209,7 @@ ax2.text(0.97, 0.955, f"판정이 뒤집힌 표본이\n"
          color="tab:red", fontweight="bold",
          bbox=dict(boxstyle="round,pad=0.45", fc="white", ec="tab:red"))
 ax2.text(0.03, 0.05, "순위를 쓰면 이 산점도가 생기지 않는다 —\n"
-         "세 눈금이 **한 점**을 준다".replace("**", ""),
+         "세 척도가 **한 점**을 준다".replace("**", ""),
          transform=ax2.transAxes, ha="left", va="bottom", fontsize=11.3,
          color="tab:blue", fontweight="bold",
          bbox=dict(boxstyle="round,pad=0.42", fc="white", ec="tab:blue"))
@@ -456,9 +456,10 @@ ax1.plot(g, stats.lognorm.pdf(g, SIG6), color="0.3", lw=3.0)
 ax1.fill_between(g, 0, stats.lognorm.pdf(g, SIG6), color="0.85")
 ax1.axvline(med6, color="tab:blue", lw=3.0)
 ax1.axvline(mean6, color="tab:red", lw=3.0, ls="--")
-ax1.text(med6 - 0.07, 0.68, f"중앙값 {med6:.3f}", ha="right", va="top",
+# 중앙값 꼬리표는 선의 오른쪽(두 선 사이)에 둔다 — 왼쪽에 두면 밀도 곡선과 겹친다
+ax1.text(med6 + 0.07, 0.72, f"중앙값 {med6:.3f}", ha="left", va="top",
          fontsize=12.5, color="tab:blue", fontweight="bold", rotation=90)
-ax1.text(mean6 + 0.09, 0.68, f"평균 {mean6:.3f}", ha="left", va="top",
+ax1.text(mean6 + 0.09, 0.72, f"평균 {mean6:.3f}", ha="left", va="top",
          fontsize=12.5, color="tab:red", fontweight="bold", rotation=90)
 ax1.set_xlim(0, 6)
 ax1.set_ylim(0, 0.75)
@@ -484,7 +485,9 @@ ax2.axhline(0.05, color="0.2", lw=2.2, ls="--")
 ax2.set_xticks(xx, [f"귀무값 = 중앙값 ({med6:.3f})",
                     f"귀무값 = 평균 ({mean6:.3f})"], fontsize=11.5)
 ax2.set_ylabel("기각하는 비율", fontsize=11.5)
-ax2.set_ylim(0, max(rows[0][2], rows[1][3]) * 1.3)
+# 네 막대 가운데 가장 큰 것에 맞춘다 — 둘만 보면 0.329·0.461 이 칸 밖으로 나가
+# 수가 그림 위 허공에 찍히고 bbox_inches="tight" 가 그림을 세로로 늘린다
+ax2.set_ylim(0, max(max(r[2], r[3]) for r in rows) * 1.15)
 ax2.legend(fontsize=11.5, loc="upper left")
 ax2.grid(axis="y", alpha=0.25)
 ax2.set_title("각자 자기 모수에서만 0.05 를 지킨다", fontsize=12.5)

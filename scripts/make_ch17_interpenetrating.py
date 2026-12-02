@@ -126,7 +126,7 @@ print(f"지어낸 기록: 평균 {fake.mean():.2f},  적발률 = {power:.3f}")
 
 # --- 그림 ---------------------------------------------------------------
 fig = plt.figure(figsize=(15.0, 4.9))
-gs = fig.add_gridspec(1, 3, width_ratios=[1.05, 1, 1], wspace=0.30)
+gs = fig.add_gridspec(1, 3, width_ratios=[1.05, 1, 1], wspace=0.46)
 C1, C2 = "#1f6f8b", "#c0532b"
 
 # ① 구역과 두 그룹
@@ -163,8 +163,8 @@ ax.plot(bx, half_se, "o-", color=C1, lw=2, ms=6,
 ax.plot(bx, iid_se, "s-", color=C2, lw=2, ms=6,
         label="독립을 가정한 공식  s / √n")
 ax.axhline(1.0, color="0.45", ls=":", lw=1.2)
-ax.text(bx[-1], 1.04, "참 표준오차", color="0.35", fontsize=9,
-        ha="right", va="bottom")
+ax.text(bx[-1], 0.96, "참 표준오차", color="0.35", fontsize=9,
+        ha="right", va="top")
 ax2 = ax.twinx()
 ax2.plot(bx, alarm * 100, "--", color="0.45", lw=1.5,
          label="|d| 가 경보선을 넘는 비율 (오른쪽 축)")

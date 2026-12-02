@@ -10,7 +10,7 @@ A/B 검정을 돌려 놓고 자꾸 들여다보면, 한 번도 효과가 없는�
      멈추는 규칙은 별개다
 
 ①은 분산을 안다고 두고 $Z_n=(\sum a-\sum b)/\sqrt{2n}$ 을 누적합으로 한 번에
-계산한다(귀무에서 정확히 표준정규다). ②는 라벨을 실제로 섞어 순열 p 값을 구하므로
+계산한다(귀무에서 정확히 표준정규다). ②는 레이블을 실제로 섞어 순열 p 값을 구하므로
 느리다 — 전체가 $1$–$2$ 분 걸린다.
 
 만드는 파일:
@@ -115,13 +115,13 @@ def main():
 
     fig, axes = plt.subplots(1, 2, figsize=(12.6, 4.7), constrained_layout=True)
 
-    # ── ① 들여다본 횟수와 거짓양성률 ──
+    # ── ① 들여다본 횟수와 거짓 양성률 ──
     ax = axes[0]
     ks = np.array(LOOKS, dtype=float)
     vs = np.array([rates[k] for k in LOOKS])
     ax.plot(ks, vs, "o-", ms=9, lw=2.6, color=RED)
     ax.axhline(ALPHA, color=INK, lw=1.6, ls="--")
-    ax.text(50, ALPHA + 0.012, f"약속한 ${ALPHA:.2f}$", ha="right", fontsize=11,
+    ax.text(50, ALPHA + 0.012, f"명목 수준 ${ALPHA:.2f}$", ha="right", fontsize=11,
             color=INK)
     for k, v in zip(ks, vs):
         ax.annotate(f"${v:.3f}$", xy=(k, v), xytext=(0, 9),
@@ -145,19 +145,18 @@ def main():
     ax.bar(xs - w / 2, [lt, et], width=w, color=BLUE, alpha=0.85, label="$t$ 검정")
     ax.bar(xs + w / 2, [lp, ep], width=w, color=TEAL, alpha=0.85, label="순열검정")
     for x, v in zip(xs - w / 2, [lt, et]):
-        ax.text(x, v + 0.008, f"${v:.3f}$", ha="center", fontsize=11.5, color=BLUE,
+        ax.text(x, v + 0.012, f"${v:.3f}$", ha="center", fontsize=11.5, color=BLUE,
                 fontweight="bold")
     for x, v in zip(xs + w / 2, [lp, ep]):
-        ax.text(x, v + 0.008, f"${v:.3f}$", ha="center", fontsize=11.5, color=TEAL,
+        ax.text(x, v + 0.012, f"${v:.3f}$", ha="center", fontsize=11.5, color=TEAL,
                 fontweight="bold")
-    ax.axhline(ALPHA, color=INK, lw=1.6, ls="--")
-    ax.text(1.46, ALPHA + 0.008, f"약속한 ${ALPHA:.2f}$", ha="right", fontsize=11,
-            color=INK)
+    # 막대 사이에 자리가 없어 이름표는 범례에 넣는다
+    ax.axhline(ALPHA, color=INK, lw=1.6, ls="--", label=f"명목 수준 ${ALPHA:.2f}$")
     ax.set_xticks(xs)
     ax.set_xticklabels(["마지막에 한 번만 본다", f"{K_P} 번 들여다본다"],
                        fontsize=11.5)
     ax.set_ylim(0, 0.29)
-    ax.set_ylabel("거짓양성률", fontsize=11.5)
+    ax.set_ylabel("거짓 양성률", fontsize=11.5)
     ax.set_title("② 정확한 검정이어도 마찬가지다", fontsize=12.8, color=INK)
     ax.grid(alpha=0.22, axis="y")
     ax.legend(fontsize=10.6, framealpha=0.93, loc="upper left")
@@ -168,7 +167,7 @@ def main():
     fig.text(0.5, -0.05,
              f"두 판 모두 두 집단이 같은 분포인 자료다. 왼쪽은 "
              f"${REPS_Z // 10000}$ 만 번, 오른쪽은 ${REPS_P}$ 번 되풀이해 세었고, "
-             f"오른쪽의 순열 p 값은 라벨을 ${B_PERM}$ 번 섞어 구했다.",
+             f"오른쪽의 순열 p 값은 레이블을 ${B_PERM}$ 번 섞어 구했다.",
              ha="center", fontsize=10.4, color=INK)
 
     os.makedirs(OUT, exist_ok=True)

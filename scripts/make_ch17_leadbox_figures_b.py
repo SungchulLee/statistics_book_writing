@@ -247,9 +247,14 @@ COLS10 = {"분위수": "0.45", "반사": "tab:orange", "자리 옮김": "tab:blu
 for ax, (nm, d) in zip(axs, res10.items()):
     for k, (c, w_) in d.items():
         ax.plot([w_], [c], "o", ms=20, color=COLS10[k])
-        ax.annotate(k, xy=(w_, c), xytext=(0, 19),
-                    textcoords="offset points", ha="center", fontsize=11.5,
-                    color=COLS10[k], fontweight="bold")
+        # 분위수와 반사는 거의 같은 자리에 찍히므로 이름표를 위아래로 가른다
+        below = k == "분위수"
+        ax.annotate(k, xy=(w_, c), xytext=(0, -19 if below else 19),
+                    textcoords="offset points", ha="center",
+                    va="top" if below else "bottom", fontsize=11.5,
+                    color=COLS10[k], fontweight="bold",
+                    bbox=dict(boxstyle="square,pad=0.1", fc="white",
+                              ec="none", alpha=0.85))
     ax.axhline(0.95, color="0.2", lw=2.2, ls="--")
     ws = [w_ for _, w_ in d.values()]
     cs = [c for c, _ in d.values()]
@@ -260,8 +265,9 @@ for ax, (nm, d) in zip(axs, res10.items()):
     ax.set_title(nm, fontsize=13)
     ax.grid(alpha=0.25)
 axs[0].set_ylabel("참값을 담는 비율", fontsize=11.5)
-axs[0].text(0.03, 0.06, "세 점이 흩어져 있다 —\n고를 일이 생긴다",
-            transform=axs[0].transAxes, ha="left", va="bottom",
+axs[0].text(0.97, 0.55, "세 점이 흩어져 있다 —\n고를 일이 생긴다",
+            transform=axs[0].transAxes, ha="right", va="bottom",
+            multialignment="left",
             fontsize=11.5, color="0.2", fontweight="bold",
             bbox=dict(boxstyle="round,pad=0.42", fc="white", ec="0.7"))
 axs[1].text(0.03, 0.06, "세 점이 한자리에 모인다 —\n고를 일이 없다",
@@ -388,9 +394,10 @@ for i in range(SHOW):
     ax1.plot([los[i], his[i]], [i, i], "-", color=c,
              lw=2.6 if cover[i] else 3.2, alpha=0.85)
 ax1.axvline(truth12, color="0.15", lw=3.0)
-ax1.text(truth12 + 0.02, SHOW * 0.985, "참 평균", ha="left", va="top",
-         fontsize=12.5, color="0.15", fontweight="bold", rotation=90)
-ax1.set_ylim(-1.5, SHOW + 0.5)
+# 세로로 눕힌 한글은 구간 막대와 겹쳐 읽히지 않는다 — 축 위 빈자리에 가로로 쓴다
+ax1.text(truth12 + 0.03, SHOW + 1.2, f"참 평균 {truth12:.3f}", ha="left",
+         va="bottom", fontsize=12, color="0.15", fontweight="bold")
+ax1.set_ylim(-1.5, SHOW + 4.5)
 ax1.set_yticks([])
 ax1.set_xlabel("평균", fontsize=11.5)
 ax1.set_ylabel(f"표본 (앞의 {SHOW} 개만 그렸다)", fontsize=11.5)
@@ -402,14 +409,15 @@ ax1.grid(axis="x", alpha=0.25)
 ax2.bar([0], [cover.mean()], color="tab:blue", width=0.5)
 ax2.bar([0], [1 - cover.mean()], bottom=[cover.mean()], color="tab:red",
         width=0.5)
-ax2.axhline(0.95, color="0.15", lw=2.6, ls="--")
-ax2.text(0.42, 0.955, "약속한 0.95", ha="right", va="bottom",
+# 점선은 막대 위에만 긋고, 이름표는 막대 오른쪽에 둔다 — 빨간 칸의 글자와 겹치지 않게
+ax2.hlines(0.95, -0.3, 0.3, color="0.15", lw=2.6, ls="--")
+ax2.text(0.32, 0.955, "명목 수준 0.95", ha="left", va="bottom",
          fontsize=12, color="0.15", fontweight="bold")
 ax2.text(0, cover.mean() / 2, f"담았다\n{cover.mean():.3f}", ha="center",
          va="center", fontsize=15, color="white", fontweight="bold")
-ax2.text(0, cover.mean() + (1 - cover.mean()) / 2,
-         f"놓쳤다 {1 - cover.mean():.3f}", ha="center", va="center",
-         fontsize=12.5, color="white", fontweight="bold")
+ax2.text(0.32, 0.935, f"놓쳤다 {1 - cover.mean():.3f}", ha="left",
+         va="top", fontsize=12.5, color="tab:red", fontweight="bold")
+ax2.set_xlim(-0.45, 0.95)
 ax2.set_xticks([0], [f"표본 {REPS12:,} 개"], fontsize=12.5)
 ax2.set_ylim(0, 1.05)
 ax2.set_yticks([0, 0.25, 0.5, 0.75, 0.95, 1.0],
@@ -544,18 +552,23 @@ for ax, g, nm in [(axs[0], grid_pool, "합쳐 놓고 두 집단을 다시 뽑기
 axs[0].set_ylabel("사람 수의 나눔", fontsize=11.5)
 fig.colorbar(im, ax=axs, label="아무 차이가 없는데 기각하는 비율",
              fraction=0.025)
-axs[0].annotate("맨 아래 줄 — 사람 수가 같으면\n분산비를 키워도 "
-                "움직이지 않는다", xy=(1.6, 0.06), xytext=(0.3, 1.0),
-                fontsize=10.6,
-                color="0.15", fontweight="bold", ha="left",
+# 이름표는 칸 사이의 경계(y = 0.5, 1.5)에 놓아 칸의 수와 겹치지 않게 한다
+axs[0].annotate("맨 아래 줄 — 사람 수가 같으면 분산비를 키워도\n"
+                "두 길이 0.07 언저리에서 함께 움직인다",
+                xy=(1.5, 0.15), xytext=(-0.42, 0.5), fontsize=10.6,
+                color="0.15", fontweight="bold", ha="left", va="center",
+                bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="0.6",
+                          alpha=0.92),
                 arrowprops=dict(arrowstyle="->", color="0.15", lw=1.8))
 
 axs[1].annotate("사람 수가 불균형하고 분산비까지 크면\n합치는 쪽이 "
                 f"{grid_pool[-1, -1]:.3f} 대 {grid_cent[-1, -1]:.3f} 로 "
                 "더 부푼다",
-                xy=(2.6, 3), xytext=(-0.4, 1.45), fontsize=10.6,
-                color="0.15", fontweight="bold", ha="left",
+                xy=(2.75, 2.75), xytext=(-0.42, 2.5), fontsize=10.6,
+                color="0.15", fontweight="bold", ha="left", va="center",
+                bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="0.6",
+                          alpha=0.92),
                 arrowprops=dict(arrowstyle="->", color="0.15", lw=1.8))
 fig.suptitle("두 길은 사람 수가 같을 때만 같은 답을 낸다 — "
-             "불일치의 방향은 분산비가 정한다", fontsize=15, y=0.99)
+             "갈리는 방향은 분산비가 정한다", fontsize=15, y=0.99)
 save(fig, TEST + "both_conditions_needed.png")

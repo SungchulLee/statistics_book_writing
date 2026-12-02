@@ -1590,24 +1590,31 @@ $$
 
 ??? success "풀이"
     ```python
-    import numpy as np
-    from scipy.stats import mannwhitneyu, median_test
+    import numpy as np, itertools
+    from scipy.stats import rankdata, median_test
     a = np.array([50, 55, 60, 65, 70]); b = np.array([45, 50, 55, 60, 65])
-    print(mannwhitneyu(a, b, method='exact'))    # U=17.0, p=0.4206
+    # 50·55·60·65 가 두 집단에 다 있어 동점이 넷이다. mannwhitneyu(method='exact')
+    # 는 동점이 없다고 보고 만든 분포를 쓰므로(p = 0.4206) 여기서는 맞지 않는다.
+    # 평균순위를 그대로 두고 C(10, 5) = 252 가지 나눔을 모두 열거한다
+    r = rankdata(np.r_[a, b])
+    U = r[:5].sum() - 5 * 6 / 2
+    allU = np.array([r[list(c)].sum() - 15 for c in itertools.combinations(range(10), 5)])
+    p_exact = np.mean(np.abs(allU - 12.5) >= abs(U - 12.5) - 1e-9)
+    print(f"U = {U}, 동점을 반영한 정확 p = {p_exact:.4f}")   # U=17.0, p=0.4444
     print(median_test(a, b))                     # stat=0.0, p=1.0
     ```
 
     출력:
 
     ```
-    MannwhitneyuResult(statistic=17.0, pvalue=0.42063492063492064)
+    U = 17.0, 동점을 반영한 정확 p = 0.4444
     MedianTestResult(statistic=0.0, pvalue=1.0, median=57.5, table=array([[3, 2],
            [2, 3]]))
     ```
 
     | 검정 | 통계량 | $p$ 값 |
     |:---|---:|---:|
-    | 만–휘트니 U | $U_1 = 17$ | $0.421$ |
+    | 만–휘트니 U (동점 반영 정확) | $U_1 = 17$ | $0.444$ |
     | 무드 중앙값 (예이츠 보정) | $\chi^2 = 0$ | $1.000$ |
     | 무드 중앙값 (보정 없음) | $\chi^2 = 0.4$ | $0.527$ |
 

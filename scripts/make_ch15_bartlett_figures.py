@@ -81,7 +81,8 @@ def fig_size_vs_kurtosis():
     ax.text(-1.15, 0.062, "명목 0.05", fontsize=10.5, color=INK)
     ax.annotate("", xy=(6.0, 0.383), xytext=(6.0, 0.217),
                 arrowprops=dict(arrowstyle="<->", color=PURPLE, lw=1.6))
-    ax.text(5.75, 0.30, "같은 첨도 6,\n왜도만 다르다", fontsize=10.5,
+    # 본문(limitations §)이 이 차이를 왜도가 아니라 극한에 다가가는 속도로 읽는다
+    ax.text(5.75, 0.30, "같은 첨도 6 —\n왜도가 아니라\n수렴 속도가 가른다", fontsize=10.5,
             color=PURPLE, ha="right", va="center")
     ax.plot([], [], marker="o", ms=9, color=MUTED, lw=0, label="대칭분포")
     ax.plot([], [], marker="D", ms=9, color=MUTED, lw=0, label="치우친 분포")
@@ -143,9 +144,10 @@ def fig_equals_f():
         ax2.vlines(v, 0, 12, color=RED, lw=1.2, ls=(0, (5, 3)))
     ax2.text(lo, 12.4, f"{lo:.3f}", fontsize=10, color=RED, ha="center")
     ax2.text(hi, 12.4, f"{hi:.3f}", fontsize=10, color=RED, ha="center")
-    ax2.text(1.05, 6.6, f"가로선: $\\chi^2_{{0.95,1}}$ = {crit:.3f}\n"
+    # 글자를 두 세로선 밖, 가로선 아래에 둔다 — 가운데에 두면 왼쪽 세로선과 겹친다
+    ax2.text(2.12, 2.0, f"가로선: $\\chi^2_{{0.95,1}}$ = {crit:.3f}\n"
                         f"세로선: $F$ 검정의 2.5% 임계값\n"
-                        f"세 선이 한 점에서 만난다",
+                        f"세 선이 거의 한 점에서 만난다",
              fontsize=10, color=RED, ha="center", va="center")
     for sig, T, F, p in obs:
         ax2.plot([F], [T], marker="o", ms=7, color=BLUE, zorder=5)
@@ -154,7 +156,7 @@ def fig_equals_f():
     ax2.set_xlabel("$F = s_x^2/s_y^2$", fontsize=11, color=INK)
     ax2.set_ylabel("바틀렛 통계량 $T$", fontsize=11, color=INK)
     clean(ax2)
-    ax2.set_title("$T$ 는 $|\\ln F|$ 의 증가함수 — 두 기각역이 정확히 겹친다",
+    ax2.set_title("$T$ 는 $|\\ln F|$ 의 증가함수 — 두 기각역이 거의 겹친다",
                   fontsize=11.5, color=INK, pad=9)
 
     fig.tight_layout()

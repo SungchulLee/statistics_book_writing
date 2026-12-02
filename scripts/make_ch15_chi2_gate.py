@@ -102,10 +102,9 @@ def main():
             if n0 > p:
                 ax.plot([n0], [rate(n0, p) * 100], marker=mk, ms=8.5, color=col)
     ax.axhline(ALPHA * 100, color=MUTED, lw=1.8, ls="--")
-    ax.annotate("맞춰 둔 값 $1\\%$", xy=(3000, 1), xytext=(900, 1.7),
-                fontsize=10.8, color=INK)
+    ax.text(3.6, 1.12, "맞춰 둔 값 $1\\%$", fontsize=10.8, color=INK)
     ax.annotate(f"$n = 200$ · $p = 20$ 에서 ${rate(200,20)*100:.1f}\\%$",
-                xy=(200, rate(200, 20) * 100), xytext=(330, 7.5),
+                xy=(200, rate(200, 20) * 100), xytext=(620, 6.5),
                 fontsize=11, color=AMBER,
                 arrowprops=dict(arrowstyle="->", color=AMBER, lw=1.4))
     ax.set_xscale("log")
@@ -148,7 +147,7 @@ def main():
     fig.text(0.5, -0.045,
              "두 칸 모두 자료가 정확히 정규일 때의 값이다. 곡선은 모의실험이 아니라 "
              "$D^2 \\sim \\frac{p(n^2-1)}{n(n-p)}F(p,\\,n-p)$ 에서 계산한 것이고, "
-             "표의 「모의」 열로 맞춰 보았다.",
+             "본문 코드의 모의 경보율로 맞춰 보았다.",
              ha="center", fontsize=10.4, color=INK)
 
     path = OUT + "chi2_gate.png"

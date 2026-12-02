@@ -17,7 +17,7 @@
 
 <figure markdown>
   ![두 칸짜리 그림. 왼쪽은 구간 예순 개를 가로 막대로 쌓고 참값을 놓친 것을 빨갛게 칠한 것, 오른쪽은 표본 2,000 개에서 센 포함 비율](img/ninety_five_belongs_to_the_procedure.png){ width="900" }
-  <figcaption markdown>**왼쪽 — 「반복했을 때」를 눈으로.** 같은 모집단에서 $n = 20$ 을 뽑아 $95\%$ 백분위수 구간을 만드는 일을 반복했다. 앞의 $60$ 개 가운데 둘이 참 평균을 놓쳤다(빨간 막대). **오른쪽.** $2{,}000$ 벌로 세면 담은 비율이 $0.886$ 이다. 두 가지를 함께 읽어야 한다 — $95\%$ 는 **구간**이 아니라 **절차**에 붙은 수이고, 그 절차가 실제로 내는 비율은 세어 보아야 안다. 여기서는 약속보다 낮다. 쪽의 보기 2 가 같은 자리에서 $0.898$ 을 얻고 경고 상자로 그 까닭을 적는다.</figcaption>
+  <figcaption markdown>**왼쪽 — 「반복했을 때」를 눈으로.** 같은 모집단에서 $n = 20$ 을 뽑아 $95\%$ 백분위수 구간을 만드는 일을 반복했다. 앞의 $60$ 개 가운데 둘이 참 평균을 놓쳤다(빨간 막대). **오른쪽.** $2{,}000$ 벌로 세면 담은 비율이 $0.886$ 이다. 두 가지를 함께 읽어야 한다 — $95\%$ 는 **구간**이 아니라 **절차**에 붙은 수이고, 그 절차가 실제로 내는 비율은 세어 보아야 안다. 여기서는 명목 수준보다 낮다. 쪽의 보기 2 가 같은 자리에서 $0.898$ 을 얻고 경고 상자로 그 까닭을 적는다.</figcaption>
 </figure>
 
 
@@ -135,7 +135,7 @@ $$[\hat{F}_{\alpha/2}^*, \, \hat{F}_{1-\alpha/2}^*]$$
     ax1.axvspan(ci_90_lower, ci_90_upper, alpha=0.2, color='green', label='90% CI')
 
     ci_90_mid = (ci_90_lower + ci_90_upper) / 2
-    ax1.text(ci_90_mid, 35, f'90% CI\n[${ci_90_lower:,.0f}, ${ci_90_upper:,.0f}]',
+    ax1.text(ci_90_mid, 35, f'90% CI\n[\\${ci_90_lower:,.0f}, \\${ci_90_upper:,.0f}]',
              ha='center', va='center', fontsize=10,
              bbox=dict(boxstyle='round', facecolor='white', edgecolor='darkred', linewidth=1.5))
     ax1.axvline(original_mean, color='black', linestyle='-', linewidth=2,
@@ -155,7 +155,7 @@ $$[\hat{F}_{\alpha/2}^*, \, \hat{F}_{1-\alpha/2}^*]$$
     ax2.axvspan(ci_95_lower, ci_95_upper, alpha=0.2, color='orange', label='95% CI')
 
     ci_95_mid = (ci_95_lower + ci_95_upper) / 2
-    ax2.text(ci_95_mid, 35, f'95% CI\n[${ci_95_lower:,.0f}, ${ci_95_upper:,.0f}]',
+    ax2.text(ci_95_mid, 35, f'95% CI\n[\\${ci_95_lower:,.0f}, \\${ci_95_upper:,.0f}]',
              ha='center', va='center', fontsize=10,
              bbox=dict(boxstyle='round', facecolor='white', edgecolor='darkblue', linewidth=1.5))
     ax2.axvline(original_mean, color='black', linestyle='-', linewidth=2,
@@ -515,7 +515,35 @@ print(f"    치른 재표집 횟수 {MS*B1*B2:,} 번")
     치른 재표집 횟수 64,000,000 번
 ```
 
-보정이 듣는다. 포함확률이 $0.938$ 에서 $0.955$ 로 올라가 약속에 닿는다. 어떻게
+보정이 듣는다. 이 돌림에서는 포함확률이 $0.938$ 에서 $0.955$ 로 올라가 약속에 닿는다.
+다만 표본이 $400$ 벌이라 몬테카를로 오차가 약 $0.011$ 이고, 보통 백분위수의 $0.938$ 부터가
+보기 2 의 $0.898$ 보다 높게 나온 돌림이다. 시드만 바꾸어 다시 재면 이렇다.
+
+```python
+# 위의 calibrate 를 그대로 쓰고 시드만 바꾼다 (calibrate 는 전역 rgd 를 쓴다)
+for seed in (2, 3, 4):
+    rgd = np.random.default_rng(seed)
+    hp = hc = 0
+    for _ in range(MS):
+        xs = rgd.exponential(1.0, NB)
+        rep, lam = calibrate(xs)
+        lo, hi = np.quantile(rep, [0.025, 0.975])
+        lo2, hi2 = np.quantile(rep, [(1-lam)/2, 1-(1-lam)/2])
+        hp += lo <= MU0 <= hi
+        hc += lo2 <= MU0 <= hi2
+    print(f"  시드 {seed}: 보통 백분위수 {hp/MS:.3f}   이중 부트스트랩 보정 {hc/MS:.3f}")
+```
+
+출력:
+
+```
+  시드 2: 보통 백분위수 0.915   이중 부트스트랩 보정 0.950
+  시드 3: 보통 백분위수 0.892   이중 부트스트랩 보정 0.920
+  시드 4: 보통 백분위수 0.897   이중 부트스트랩 보정 0.920
+```
+
+보정은 시드마다 포함확률을 올리지만, $B_1 = B_2 = 400$ 에서 늘 $0.95$ 에 닿는 것은
+아니다 — 보정 전이 $0.90$ 언저리인 돌림에서는 보정 뒤도 $0.92$ 에 머문다. 어떻게
 올라갔는지도 분명하다 — 보정된 명목 수준의 중앙값이 $0.9806$ 이다. **「$95\%$ 를
 실제로 얻으려면 $98\%$ 라고 적어야 한다」**는 말을 자료가 스스로 한 것이고,
 $z_0$ 도 $a$ 도 쓰지 않았다.

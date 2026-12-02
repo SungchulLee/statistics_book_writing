@@ -99,7 +99,8 @@ def panel_proportions(ax):
         ax.spines[s].set_color(MUTED)
 
     ax.text(0.02, 0.985,
-            "$\\chi^2(2) = 240.93$,  $p < 10^{-50}$\n"
+            # 쪽 본문의 표기를 따른다: 통계량은 X², 자유도는 말로.
+            "$X^2 = 240.93$ (자유도 $2$),  $p < 10^{-50}$\n"
             "크라메르 $V = 0.0092$  (관례적 기준 0.1 = 작음)",
             transform=ax.transAxes, fontsize=10, color=INK, ha="left", va="top",
             bbox=dict(boxstyle="round,pad=0.45", facecolor="white",
@@ -124,11 +125,11 @@ def panel_sample_size(ax):
         ax.plot([ni], [ci], "o", ms=7.5, zorder=5,
                 color=col, mec="white", mew=1.1)
         if ni == 14_244:                      # 아래쪽으로 빼서 중첩을 피한다
-            ax.annotate(f"{lab}\n$\\chi^2 = {shown:.1f}$",
+            ax.annotate(f"{lab}\n$X^2 = {shown:.1f}$",
                         xy=(ni, ci), xytext=(10, -2), textcoords="offset points",
                         ha="left", va="top", fontsize=9.3, color=col)
         else:
-            ax.annotate(f"{lab}\n$\\chi^2 = {shown:.1f}$",
+            ax.annotate(f"{lab}\n$X^2 = {shown:.1f}$",
                         xy=(ni, ci), xytext=(-7, 8), textcoords="offset points",
                         ha="right", va="bottom", fontsize=9.3, color=col)
 
@@ -152,7 +153,7 @@ def panel_sample_size(ax):
     ax.set_yticks([1, 10, 100])
     ax.set_yticklabels(["1", "10", "100"], fontsize=10)
     ax.minorticks_off()
-    ax.set_xlabel("표본크기 $N$  (비율 차이는 고정, $\\chi^2 = N w^2$, 코헨 $w = 0.013$)",
+    ax.set_xlabel("표본크기 $N$  (비율 차이는 고정, $X^2 = N w^2$, 코헨 $w = 0.013$)",
                   fontsize=10.5, color=INK)
     ax.set_ylabel("카이제곱 통계량", fontsize=10.5, color=INK)
     ax.set_title("판정을 정하는 것은 표본크기다", fontsize=12.5, color=INK, pad=10)

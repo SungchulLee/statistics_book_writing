@@ -61,7 +61,7 @@ for x, v in zip([0, 1], VAL):
              fontweight="bold", color=COL[x])
 ax2.set_yscale("log")
 ax2.set_ylim(0.012, 4.0)
-# 로그 눈금의 기본 이름표는 mathtext 라 한글 글꼴에 없는 U+2212 를 부른다.
+# 로그 눈금의 기본 레이블은 mathtext 라 한글 글꼴에 없는 U+2212 를 부른다.
 # 눈금을 직접 적어 막는다.
 TICKS = [0.02, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0]
 ax2.set_yticks(TICKS, [f"{t:g}" for t in TICKS])

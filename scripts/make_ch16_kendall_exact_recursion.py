@@ -1,6 +1,6 @@
 r"""16.6 Kendall의 타우(재론) 쪽의 상자에 들어가는 그림을 만든다.
 
-비부합쌍의 수는 순열의 뒤바뀜(inversion) 수와 같고, 뒤바뀜 수의 분포는 되풀이식으로
+불일치 쌍의 수는 순열의 뒤바뀜(inversion) 수와 같고, 뒤바뀜 수의 분포는 점화식으로
 쌓인다. 그래서 tau 의 정확 귀무분포는 n 이 커도 바로 나온다 — r_s 가 n = 10 에서
 멈춰야 했던 것과 대조된다. 그 정확분포로 「n >= 10 이면 정규근사」를 검사한다.
 
@@ -68,7 +68,7 @@ def normal_size(n):
     return pmf[np.abs(S) / np.sqrt(var) > ZC].sum()
 
 
-# ------------------------------------------------- 되풀이식이 맞는지 전수로 확인
+# ------------------------------------------------- 점화식이 맞는지 전수로 확인
 for n in (6, 8):
     base = np.arange(n)
     exact = np.zeros(n * (n - 1) // 2 + 1)
@@ -77,7 +77,7 @@ for n in (6, 8):
         inv = sum((p[i] > p[j]) for i in range(n) for j in range(i + 1, n))
         exact[inv] += 1
     exact /= exact.sum()
-    print(f"n = {n}: 되풀이식과 {math.factorial(n):,} 가지 전수 열거의 "
+    print(f"n = {n}: 점화식과 {math.factorial(n):,} 가지 전수 열거의 "
           f"최대 불일치 = {np.abs(exact - inversion_pmf(n)).max():.3e}")
 
 # ------------------------------------------------- Daniels 의 부등식도 확인
@@ -114,7 +114,7 @@ for n_show, color, fill, off in [(8, BLUE, BLUE_F, 0), (40, GREEN, "#DCEDC8", 0)
     stepz = z[0] - z[1]
     axL.bar(z, pmf / stepz, width=stepz * 0.95, color=fill, edgecolor=color,
             linewidth=0.3, zorder=2,
-            label=f"$n = {n_show}$ 정확분포 (되풀이식)")
+            label=f"$n = {n_show}$ 정확분포 (점화식)")
 zg = np.linspace(-4, 4, 600)
 axL.plot(zg, stats.norm.pdf(zg), color=ORANGE, lw=2.2, zorder=4,
          label="$\\mathcal{N}(0,1)$")
@@ -136,9 +136,9 @@ axR.plot(NS, sizes, "-", color=BLUE, lw=1.6, zorder=3,
          label="$Z$ 를 그대로 썼을 때의 실제 크기")
 axR.plot(NS, sizes, "o", color=BLUE, ms=3.2, zorder=4)
 axR.axvline(10, color=GREEN, lw=1.2, ls=":", zorder=2)
-axR.text(10.6, 0.0795, "쪽이 적어 둔 임계값 $n = 10$", fontsize=9, color=GREEN)
+axR.text(10.6, 0.0795, "쪽이 적어 둔 기준 $n \\geq 10$", fontsize=9, color=GREEN)
 axR.axvspan(4, 10, color=MUTED, alpha=0.14, zorder=0)
-axR.annotate("$r_s$ 는 이 언저리에서\n셈이 끊긴다 ($n! $ 을 다 세야 한다)",
+axR.annotate("$r_s$ 는 이 언저리에서\n셈이 끊긴다 ($n!$ 을 다 세야 한다)",
              xy=(7.2, 0.0135), xytext=(13.5, 0.0120), fontsize=9, color=INK,
              va="center", arrowprops=dict(arrowstyle="->", color=MUTED, lw=1.0))
 axR.set_xlim(4, 60)

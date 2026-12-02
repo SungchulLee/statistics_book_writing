@@ -166,6 +166,27 @@
 
     셋째 줄이 둘째 줄을 재현하는지 보면 된다. 모의 평균 $0.4993$은 $0.4980$에서 몬테카를로(Monte Carlo) 오차 $0.0013$의 1배만큼 떨어져 있어 잘 맞는다. 모의 표준편차 $0.1268$은 이론값 $0.1287$보다 $1.5\%$ 작은데, 표준편차 자체의 몬테카를로 오차가 대략 $\mathrm{SE}/\sqrt{2B} = 0.0009$이므로($B = 10{,}000$ 은 반복 횟수다) 두 배쯤 어긋난 셈이다. 반복을 5만 번으로 늘리면 $0.1290$, 20만 번으로 늘리면 $0.1286$이 되어 이론값으로 수렴한다. **체계적 차이가 아니라 몬테카를로 오차다.**
 
+    두 수는 위 블록을 반복 횟수만 바꿔 같은 시드로 다시 돌린 것이다.
+
+    ```python
+    for n_big in (50_000, 200_000):
+        np.random.seed(1)                                   # 위 블록과 같은 시드, 같은 순서
+        population = np.random.uniform(size=(n_population,))
+        np.random.choice(population, size=sample_size, replace=False)   # single_sample 몫
+        means_big = [
+            np.mean(np.random.choice(population, size=sample_size, replace=False))
+            for _ in range(n_big)
+        ]
+        print(f"{n_big:>8,} 번   표준편차 {np.std(means_big, ddof=1):.4f}")
+    ```
+
+    출력:
+
+    ```
+      50,000 번   표준편차 0.1290
+     200,000 번   표준편차 0.1286
+    ```
+
     그림의 세 칸을 위에서 아래로 훑어보라. 모집단은 0과 1 사이에 고르게 퍼진 평평한 모양이고, 가운데의 표본 다섯 개도 그 구간 아무 데나 흩어져 있다. 그런데 맨 아래 칸의 표본평균들은 평평하지도 않고 넓지도 않다. 종 모양이며 $0.5$ 언저리에 $\sqrt{5} = 2.24$배 좁게 모여 있다. **모집단에서 물려받지 않은 모양이 통계량의 층에서 새로 생겨난 것**이고, 중심극한정리(central limit theorem)를 미리 엿보는 셈이다.
 
 ---

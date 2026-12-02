@@ -226,7 +226,7 @@ def fig_shapiro_null_scale():
         ax.set_yticks([])
         top = ax.get_ylim()[1]
         ax.set_ylim(0, top * 1.18)
-        # 라벨은 선 옆이 아니라 비어 있는 왼쪽 위에 모아 둔다
+        # 레이블은 선 옆이 아니라 비어 있는 왼쪽 위에 모아 둔다
         ax.text(0.03, 0.97, f"귀무분포의 5백분위 (회색 파선)  {q05:.4f}",
                 transform=ax.transAxes, fontsize=9.5, color=INK,
                 ha="left", va="top")
@@ -390,11 +390,11 @@ def fig_lilliefors_null_shift():
     ax.set_ylim(0, top * 1.24)
     ax.axvline(q_est, color=ORANGE, lw=1.6, ls="--")
     ax.axvline(q_fix, color=BLUE, lw=1.6, ls="--")
-    ax.text(q_est - 0.006, top * 1.20, f"Lilliefors 5% 임계값\n{q_est:.3f}",
+    ax.text(q_est - 0.006, top * 1.20, f"릴리포스 5% 임계값\n{q_est:.3f}",
             fontsize=9.5, color=ORANGE, ha="right", va="top", linespacing=1.4)
     ax.text(q_fix - 0.006, top * 1.20, f"KS 5% 임계값\n{q_fix:.3f}",
             fontsize=9.5, color=BLUE, ha="right", va="top", linespacing=1.4)
-    ax.annotate(f"KS 임계값을 쓰면\n실제 유의수준은 {size_naive:.5f}",
+    ax.annotate(f"KS 임계값을 쓰면\n실제 유의수준은 {size_naive:.6f}",   # 6/80000 — .5f 는 0.00007 로 내려 적는다
                 xy=(q_fix, 0.6), xytext=(0.30, top * 0.55),
                 fontsize=10, color=INK, ha="center", va="center",
                 linespacing=1.5,
@@ -429,7 +429,7 @@ def fig_ad_weight():
     ax.set_yscale("log")
     ax.set_ylim(0.6, 400)
     ax.set_yticks([1, 4, 10, 100])
-    ax.set_yticklabels(["1", "4", "10", "100"])   # 로그축 라벨은 평문으로
+    ax.set_yticklabels(["1", "4", "10", "100"])   # 로그축 레이블은 평문으로
     ax.set_xlim(0, 1)
     ax.set_xticks([0, 0.05, 0.25, 0.5, 0.75, 0.95, 1.0])
     ax.set_xticklabels(["0", "0.05", "0.25", "0.5", "0.75", "0.95", "1"])

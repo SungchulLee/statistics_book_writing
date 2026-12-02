@@ -95,7 +95,7 @@ ax1.plot([pk], [NS_NON[pk]], "o", color="#333333", ms=13, zorder=5)
 _m, _e = f"{NS_NON[pk]:.3e}".split("e")
 ax1.annotate(f"봉우리 ${_m} \\times 10^{{{int(_e)}}}$\n($n = {pk}$)",
              (pk, NS_NON[pk]),
-             xytext=(0.8, -1.4), textcoords="offset fontsize", fontsize=10.5,
+             xytext=(1.4, -1.4), textcoords="offset fontsize", fontsize=10.5,
              color="#333333")
 # 로그 축의 음수 지수는 mathtext 를 거치므로 unicode_minus 로 막지 못한다 —
 # 눈금과 글자를 직접 적는다
@@ -106,7 +106,7 @@ ax1.minorticks_off()
 ax1.set_ylim(1e-13, 3e7)
 ax1.set_xlabel("$n$")
 ax1.set_ylabel("$\\|A^n\\|_2$")
-ax1.set_title(f"① 고윳값이 둘 다 모두 ${RHO}$ 인데", fontsize=12)
+ax1.set_title(f"① 고윳값이 모두 ${RHO}$ 인데", fontsize=12)
 ax1.legend(loc="lower left", fontsize=10.5)
 ax1.grid(alpha=0.25)
 

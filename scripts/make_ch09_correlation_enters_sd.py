@@ -52,13 +52,16 @@ bins = np.linspace(-75, 45, 70)
 for (rho, _, _, d, sd, t), c in zip(res, ("tab:orange", "tab:green")):
     ax.hist(d, bins=bins, histtype="step", lw=2.4, color=c,
             label=f"상관 {rho} — $s_D$ = {sd:.1f},  $t$ = {t:.1f}")
+# 위에 빈자리를 넉넉히 두어 범례와 평균 꼬리표가 막대에 얹히지 않게 한다.
+ax.set_ylim(0, 165)
 ax.axvline(0, color="0.15", lw=2.0)
-ax.text(1.5, ax.get_ylim()[1] * 0.95, "변화 없음", fontsize=10.5,
+ax.text(1.5, 165 * 0.95, "변화 없음", fontsize=10.5,
         color="0.15")
 ax.axvline(res[0][3].mean(), color="0.45", ls="--", lw=1.6)
-ax.text(res[0][3].mean(), ax.get_ylim()[1] * 0.46,
-        f"평균 {res[0][3].mean():.1f} kg\n(두 경우가 거의 같다)", ha="center",
-        va="top", fontsize=10.5, color="0.35")
+# 점선 왼쪽에 둔다. 오른쪽에 두면 0 의 실선이 글자를 가른다.
+ax.text(res[0][3].mean() - 1.2, 112,
+        f"평균 {res[0][3].mean():.1f} kg (두 경우가 거의 같다)", ha="right",
+        va="bottom", fontsize=10.5, color="0.35")
 ax.set_xlabel("68 주 뒤 빼기 시작 (kg)", fontsize=11)
 ax.set_ylabel("사람 수", fontsize=11)
 ax.set_title("검정이 보는 것은 이 한 열뿐이다", fontsize=12.5)

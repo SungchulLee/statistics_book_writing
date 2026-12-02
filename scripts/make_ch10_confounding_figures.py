@@ -96,7 +96,7 @@ def fig_confounding_directions():
 
         headroom(ax, 0.34)
         ax.text(0.03, 0.97,
-                f"조야한 기울기  {crude:+.2f}\n"
+                f"거친 기울기  {crude:+.2f}\n"
                 f"Z 를 통제하면  {adj:+.2f}\n"
                 f"참 효과      {BETA:+.2f}",
                 transform=ax.transAxes, fontsize=10.2, color=INK, va="top",
@@ -104,7 +104,7 @@ def fig_confounding_directions():
         ax.set_xlabel("X", fontsize=10.5, color=INK)
         ax.set_ylabel("Y", fontsize=10.5, color=INK)
         ax.set_title(name, fontsize=12.5, color=INK, pad=8)
-        print(f"  {name}: 조야={crude:+.3f}, 조정={adj:+.3f}")
+        print(f"  {name}: 거친={crude:+.3f}, 조정={adj:+.3f}")
 
     fig.suptitle("참 효과는 셋 다 " + r"$+1$" +
                  " 인데 교란변수를 빼놓은 직선(붉은 파선)만 달라진다",
@@ -181,7 +181,7 @@ def fig_lurking_firefighters():
     ax.set_title("화재 규모를 통제한 뒤", fontsize=12.5, color=INK, pad=8)
 
     save(fig, "lurking_firefighters.png")
-    print(f"  r_obs={r_obs:.3f} 조야기울기={crude:.3f} 조정기울기={adj:.3f} "
+    print(f"  r_obs={r_obs:.3f} 거친기울기={crude:.3f} 조정기울기={adj:.3f} "
           f"r_res={r_res:.3f}")
 
 

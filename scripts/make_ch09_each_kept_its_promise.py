@@ -31,13 +31,19 @@ ax1.plot(s[~hit, 0], s[~hit, 1], ".", ms=2.4, color="0.72", alpha=0.7)
 ax1.plot(s[hit, 0], s[hit, 1], ".", ms=3.4, color="tab:red", alpha=0.9)
 ax1.axvline(A, color="tab:red", lw=1.6)
 ax1.axhline(A, color="tab:red", lw=1.6)
-ax1.text(A + 0.012, 0.92, f"$p_1 < {A}$", fontsize=10.5, color="tab:red")
+# 점이 빽빽하므로 글자마다 흰 바탕을 깐다. 바탕이 없으면 점이 글자를 갉는다.
+BOX = dict(boxstyle="round,pad=0.25", fc="white", ec="none", alpha=0.92)
+ax1.text(A + 0.012, 0.92, f"$p_1 < {A}$", fontsize=10.5, color="tab:red",
+         bbox=BOX, zorder=5)
 ax1.text(0.97, A + 0.015, f"$p_2 < {A}$", va="bottom", ha="right",
-         fontsize=10.5, color="tab:red")
+         fontsize=10.5, color="tab:red", bbox=BOX, zorder=5)
 ax1.text(0.52, 0.52, "두 변수 다 조용한 자리", ha="center", fontsize=11.5,
-         color="0.45")
-ax1.text(0.03, 0.74, "ㄱ 자 모양의 이 띠가\n「어느 하나라도」다",
-         fontsize=11.5, color="tab:red", fontweight="bold")
+         color="0.45", bbox=BOX, zorder=5)
+# 세로 띠(p₁ 작음)와 가로 띠(p₂ 작음)가 왼쪽 아래에서 만나므로 ㄴ 자다.
+# 붉은 세로 띠 위에 얹지 않도록 띠 오른쪽에서 시작한다.
+ax1.text(0.09, 0.74, "ㄴ 자 모양의 이 띠가\n「어느 하나라도」다",
+         fontsize=11.5, color="tab:red", fontweight="bold", bbox=BOX,
+         zorder=5)
 ax1.set_xlim(0, 1); ax1.set_ylim(0, 1)
 ax1.set_xlabel("첫째 평가변수의 $p$ 값", fontsize=11)
 ax1.set_ylabel("둘째 평가변수의 $p$ 값", fontsize=11)

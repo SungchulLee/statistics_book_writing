@@ -69,8 +69,9 @@ for s in ("top", "right"):
 # ---------------------------------------------- 오른쪽: 「예」 가 알려 주는 것
 axR.plot(p, reveal, color=RED, lw=2.6, zorder=4)
 axR.axhline(PI, color=MUTED, lw=1.3, ls="--", zorder=3)
-axR.text(0.515, PI + 0.025, f"아무것도 알려 주지 않는 선 ($\\pi={PI:.2f}$)",
-         fontsize=9.5, color=INK)
+# 곡선이 선 위로 올라가는 쪽이므로 이름표는 선 아래 오른쪽에 둔다(곡선과 겹치지 않게)
+axR.text(0.99, PI - 0.025, f"아무것도 알려 주지 않는 선 ($\\pi={PI:.2f}$)",
+         fontsize=9.5, color=INK, ha="right", va="top")
 for q in MARKS:
     py = q * PI + (1 - q) * (1 - PI)
     r = q * PI / py

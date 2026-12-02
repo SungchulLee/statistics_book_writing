@@ -2,14 +2,14 @@ r"""21.2 비모수 생존 추정 네 쪽의 개념 그림을 생성한다.
 
 만드는 파일:
   ch21/nonparametric/img/km_risk_set.png        중도절단은 위험집합을 줄여 다음 하강을 키운다
-  ch21/nonparametric/img/na_vs_km.png           넬슨-알렌 곡선은 언제나 카플란-마이어 위에
+  ch21/nonparametric/img/na_vs_km.png           넬슨–알렌 곡선은 언제나 카플란–마이어 위에
   ch21/nonparametric/img/logrank_crossing.png   곡선이 교차하면 부호가 상쇄된다
   ch21/nonparametric/img/km_ci_transforms.png   선형 구간은 [0,1] 을 벗어난다
 
 실행:  python3 scripts/make_ch21_nonparametric_figures.py   (저장소 최상위에서)
 필요:  numpy, scipy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
-       카플란-마이어와 로그순위는 numpy 로 직접 구현한다(lifelines 불필요).
+       카플란–마이어와 로그순위는 numpy 로 직접 구현한다(lifelines 불필요).
 """
 import os
 
@@ -123,7 +123,7 @@ def fig_km_risk_set():
     axT.spines["left"].set_visible(False)
     axT.spines["bottom"].set_visible(False)
 
-    # 아래: 카플란-마이어 계단
+    # 아래: 카플란–마이어 계단
     x, y = step_xy(ev, S, 1.0, 10.0)
     axB.plot(x, y, drawstyle="steps-post", color=BLUE, lw=2.6, zorder=4)
     axB.fill_between(x, y, step="post", color=BLUE_F, alpha=0.75, zorder=1)
@@ -159,7 +159,7 @@ def fig_km_risk_set():
     return dict(ev=ev, n_j=n_j, S=S)
 
 
-# === 그림 2. 넬슨-알렌 대 카플란-마이어 ===
+# === 그림 2. 넬슨–알렌 대 카플란–마이어 ===
 def fig_na_vs_km():
     fig, (axL, axR) = plt.subplots(1, 2, figsize=(13.2, 4.8))
 
@@ -175,9 +175,9 @@ def fig_na_vs_km():
     xn, yn = step_xy(ev, S_na, 1.0, 10.5)
     axL.fill_between(xk, yk, yn, step="post", color=ORANGE_F, alpha=0.65, zorder=1)
     axL.plot(xk, yk, drawstyle="steps-post", color=BLUE, lw=2.6, zorder=3,
-             label=r"카플란-마이어 $\hat S_{KM}$")
+             label=r"카플란–마이어 $\hat S_{KM}$")
     axL.plot(xn, yn, drawstyle="steps-post", color=GREEN, lw=2.6, zorder=3,
-             ls=(0, (5, 2)), label=r"넬슨-알렌 $e^{-\hat H}$")
+             ls=(0, (5, 2)), label=r"넬슨–알렌 $e^{-\hat H}$")
     for u, a, b in [(5.0, S[2], S_na[2]), (9.0, S[3], S_na[3])]:
         axL.annotate("", xy=(u + 0.55, a), xytext=(u + 0.55, b),
                      arrowprops=dict(arrowstyle="<->", color=RED, lw=1.5))
@@ -189,7 +189,7 @@ def fig_na_vs_km():
     axL.set_ylim(-0.02, 1.06)
     axL.set_xlabel("시간", fontsize=11, color=INK)
     axL.set_ylabel("생존 추정치", fontsize=11, color=INK)
-    axL.set_title("넬슨-알렌 곡선은 언제나 위에 있다", fontsize=12.5, color=INK, pad=10)
+    axL.set_title("넬슨–알렌 곡선은 언제나 위에 있다", fontsize=12.5, color=INK, pad=10)
     axL.legend(fontsize=10, frameon=False, loc="lower left")
     clean_axis(axL)
 
@@ -220,7 +220,7 @@ def fig_na_vs_km():
     axR.set_xlim(0, 18.6)
     axR.set_ylim(0, 2.5)
     axR.set_xlabel("시간 $t$", fontsize=11, color=INK)
-    axR.set_ylabel(r"넬슨-알렌 $\hat H(t)$", fontsize=11, color=INK)
+    axR.set_ylabel(r"넬슨–알렌 $\hat H(t)$", fontsize=11, color=INK)
     axR.set_title("누적위험 그림은 직선인지만 보면 된다",
                   fontsize=12.5, color=INK, pad=10)
     axR.legend(fontsize=10, frameon=False, loc="upper left")
@@ -342,12 +342,15 @@ def fig_km_ci_transforms():
         print(f"t={ev[j]:.0f} n={n_j[j]} S={S[j]:.3f} "
               f"선형=({lo[j]:.3f},{hi[j]:.3f}) 로그로그=({llo[j]:.3f},{lhi[j]:.3f})")
 
-    xk, yk = step_xy(ev[m], S[m], 1.0, 21.0)
+    # 마지막 관측 t = 20 이 사건이라 그 자리에서 Ŝ 가 0 으로 떨어진다. 곡선은 그
+    # 떨어짐까지 그리고, Ŝ = 0 에서 정의되지 않는 구간은 t = 20 에서 끝낸다.
+    xk, yk = step_xy(ev, S, 1.0, 21.0)
     axL.plot(xk, yk, drawstyle="steps-post", color=INK, lw=2.6, zorder=5)
-    xa, y_lo = step_xy(ev[m], lo[m], 1.0, 21.0)
-    _, y_hi = step_xy(ev[m], hi[m], 1.0, 21.0)
-    _, y_llo = step_xy(ev[m], llo[m], 1.0, 21.0)
-    _, y_lhi = step_xy(ev[m], lhi[m], 1.0, 21.0)
+    T_END = float(ev[~m][0]) if (~m).any() else 21.0
+    xa, y_lo = step_xy(ev[m], lo[m], 1.0, T_END)
+    _, y_hi = step_xy(ev[m], hi[m], 1.0, T_END)
+    _, y_llo = step_xy(ev[m], llo[m], 1.0, T_END)
+    _, y_lhi = step_xy(ev[m], lhi[m], 1.0, T_END)
     axL.fill_between(xa, y_llo, y_lhi, step="post", color=GREEN_F, alpha=0.75,
                      zorder=1)
     axL.plot(xa, y_llo, drawstyle="steps-post", color=GREEN, lw=1.8, zorder=3)
@@ -359,7 +362,7 @@ def fig_km_ci_transforms():
     ci_handles = [
         plt.Line2D([], [], color=INK, lw=2.6, label=r"$\hat S(t)$"),
         plt.Line2D([], [], color=RED, lw=1.6, ls=(0, (4, 2)), label="선형 95% 구간"),
-        plt.Line2D([], [], color=GREEN, lw=1.8, label="로그-로그 95% 구간"),
+        plt.Line2D([], [], color=GREEN, lw=1.8, label="로그–로그 95% 구간"),
     ]
 
     axL.axhline(1.0, color=MUTED, lw=1.2, ls=(0, (5, 3)), zorder=0)
@@ -398,7 +401,7 @@ def fig_km_ci_transforms():
     axR.plot(xb, yb, drawstyle="steps-post", color=INK, lw=2.4, zorder=4)
 
     for tq, dx, dy, ha in ((8.0, 0.7, 0.035, "left"), (20.0, 0.7, 0.115, "left"),
-                           (32.0, -0.7, 0.035, "right")):
+                           (32.0, -0.7, 0.075, "right")):
         j = np.argmin(np.abs(ev2[m2] - tq))
         u = ev2[m2][j]
         w = lhi2[m2][j] - llo2[m2][j]

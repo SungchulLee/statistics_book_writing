@@ -176,7 +176,8 @@ ax1.set_xlim(-1.35, 1.35)
 ax1.set_ylim(-1.35, 1.35)
 ax1.set_title("① 실선 $L_q$, 파선 덧셈 — 둘 다 마름모에서 원으로",
               fontsize=11.5)
-ax1.legend(loc="upper right", fontsize=8.5, ncol=2)
+# 마름모 안쪽이 비어 있으므로 범례를 그리로 옮긴다(오른쪽 위는 곡선을 가렸다).
+ax1.legend(loc="center", fontsize=8.5, ncol=2)
 ax1.grid(alpha=0.25)
 
 bb = np.linspace(0, 0.30, 600)
@@ -189,18 +190,20 @@ ax2.plot([0] * len(QS), [1.0 if abs(q - 1) < 1e-12 else 0.0 for q in QS],
          "o", color="#d62728", ms=11, zorder=5)
 ax2.plot([0] * len(AS), AS, "s", color="#1f77b4", ms=9, zorder=5)
 ax2.set_xlim(-0.012, 0.30)
-ax2.set_ylim(-0.08, 2.1)
+ax2.set_ylim(-0.32, 2.1)
 ax2.set_xlabel("$\\beta_j$")
 ax2.set_ylabel("벌점의 기울기 $\\partial P / \\partial \\beta_j$")
 ax2.set_title("② $\\beta_j = 0$ 에서의 기울기가 전부다", fontsize=12)
 ax2.legend(loc="upper left", fontsize=9, ncol=2, title="실선 $L_q$")
 ax2.grid(alpha=0.25)
+# 두 주석의 글자가 선 다발 위에 얹히지 않게 빈자리(0 아래, 1 위)로 뺀다.
 ax2.annotate("$q > 1$ 은 모두 $0$ 으로 내려앉는다", (0, 0),
-             xytext=(1.2, 1.1), textcoords="offset fontsize", fontsize=10.5,
+             xytext=(0.035, -0.23), textcoords="data", fontsize=10.5,
+             va="center",
              color="#d62728",
              arrowprops=dict(arrowstyle="->", lw=1.6, color="#d62728"))
 ax2.annotate("덧셈은 $\\alpha$ 에서 멈춘다", (0, 0.5),
-             xytext=(2.0, 1.0), textcoords="offset fontsize", fontsize=10.5,
+             xytext=(0.165, 1.2), textcoords="data", fontsize=10.5,
              color="#1f77b4",
              arrowprops=dict(arrowstyle="->", lw=1.6, color="#1f77b4"))
 
@@ -215,7 +218,7 @@ ax3.set_ylabel(f"정확히 $0$ 인 계수의 최대 개수 (전체 ${P}$)")
 ax3.set_title(f"③ $\\lambda$ 를 {len(LGRID)} 곳에서 훑어도", fontsize=12)
 ax3.legend(loc="upper right", fontsize=10.5)
 ax3.grid(alpha=0.25, axis="y")
-ax3.text(3.35, P * 0.72,
+ax3.text(3.5, P * 0.57,
          "$q \\geq 1.05$ 는 어느\n$\\lambda$ 에서도 $0$ 이 없다",
          fontsize=10.5, color="#d62728")
 

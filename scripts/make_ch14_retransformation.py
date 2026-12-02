@@ -100,6 +100,11 @@ for kind in ("normal", "skewed"):
         tm = float(np.mean(np.exp(truth(x)) * np.mean(np.exp(e))))
         for h in curves[kind]:
             curves[kind][h].append(100 * (back(x, b, r, h).mean() / tm - 1))
+    # σ = SIG0 자리는 ② 와 같은 모의실험의 값을 쓴다 — 따로 뽑으면 ② 의 막대
+    # (-48.2 · -28.9) 와 ③ 의 점(-46.5 · -26.5)이 같은 σ 에서 갈린다
+    i0 = int(np.argmin(np.abs(SIGS - SIG0)))
+    for h in curves[kind]:
+        curves[kind][h][i0] = 100 * res_tbl[kind][h]
     print(f"   [{kind}]")
     for h in curves[kind]:
         print(f"     {h:>6}: " + " ".join(f"{v:>7.1f}" for v in curves[kind][h]))
@@ -118,8 +123,10 @@ for s in (0.5, 1.0):
              zorder=5)
     ax1.annotate(f"$\\sigma = {SIGS[i]}$ 이면\n${100 * (1 - 1 / ratio[i]):.0f}\\%$",
                  xy=(SIGS[i], 100 * (1 - 1 / ratio[i])),
-                 xytext=(SIGS[i] - 0.05, 100 * (1 - 1 / ratio[i]) + 13),
-                 fontsize=10.5, ha="right",
+                 # σ = 0.4 의 이름표는 오른쪽 정렬이면 세로축 밖으로 나간다
+                 xytext=((0.17, 30) if SIGS[i] < 0.5 else
+                         (SIGS[i] - 0.05, 100 * (1 - 1 / ratio[i]) + 13)),
+                 fontsize=10.5, ha=("left" if SIGS[i] < 0.5 else "right"),
                  arrowprops=dict(arrowstyle="->", color="#555555", lw=1.0))
 ax1.set_xlabel("로그 척도에서 잔차의 표준편차 $\\sigma$")
 ax1.set_ylabel("평균을 얼마나 적게 예측하는가 ($\\%$)")

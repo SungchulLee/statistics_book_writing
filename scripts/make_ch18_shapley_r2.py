@@ -6,7 +6,7 @@ regularization_path 쪽은 라쏘의 **진입 순서**를 변수 중요도로 �
 이 그림은 같은 자료에 **섀플리값**을 대어 본다. 특징 집합 S 만 넣고
 적합했을 때의 R^2 을 v(S) 로 두고, 모든 S 에 대해 증가분을 가중평균한다.
 
-  왼쪽   가중치 w(s) = s!(n-s-1)!/n! 를 크기 s 마다 다 더하면 꼭 1/n 이다.
+  왼쪽   가중치 w(s) = s!(p-s-1)!/p! 를 크기 s 마다 다 더하면 꼭 1/p 이다.
          크기가 s 인 S 가 C(n-1, s) 개이고 w(s) = 1/(n C(n-1,s)) 이므로.
          층이 n 개이니 전체가 1 이 되고, 그래서 기여의 합이 R^2 을 정확히
          복원한다.
@@ -99,14 +99,14 @@ def main():
 
     fig, axes = plt.subplots(1, 2, figsize=(12.2, 4.9), constrained_layout=True)
 
-    # ── 왼쪽: 층마다 무게의 합이 1/n ──
+    # ── 왼쪽: 층마다 무게의 합이 1/p ──
     ax = axes[0]
     sizes = np.arange(P)
     layer = np.array([comb(P - 1, s) * factorial(s) * factorial(P - s - 1)
                       / factorial(P) for s in sizes])
     ax.bar(sizes, layer, color=TEAL, width=0.7)
     ax.axhline(1 / P, color=RED, lw=2.2, ls="--")
-    ax.text((P - 1) / 2, 1 / P * 1.28, f"층마다 1/n = {1/P:.4f}",
+    ax.text((P - 1) / 2, 1 / P * 1.28, f"층마다 $1/p = {1/P:.4f}$",
             ha="center", fontsize=11.5, color=RED)
     for s in (0, 5, 11):
         ax.text(s, layer[s] + 0.004, f"{comb(P-1,s)} 개", ha="center",
@@ -133,7 +133,7 @@ def main():
     ax.text(0.98, 0.93, f"참 변수 넷(황갈색)이 $R^2$ 의 {phi[:4].sum()/phi.sum()*100:.1f}%",
             transform=ax.transAxes, ha="right", fontsize=10.6, color=AMBER)
 
-    fig.suptitle("라쏘가 다섯째로 부른 변수는 기여가 사실상 $0$ 이다", fontsize=14.5)
+    fig.suptitle("라쏘가 여섯째로 부른 변수는 기여가 사실상 $0$ 이다", fontsize=14.5)
     fig.text(0.5, -0.045,
              "오른쪽에서 5·6·7 번으로 들어온 x6·x7·x12 의 막대가 바닥에 붙어 있다. "
              "진입 순서는 상관 구조가 정하고, 섀플리 기여는 설명한 몫이 정한다.",

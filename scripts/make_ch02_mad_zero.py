@@ -7,7 +7,7 @@ r"""MAD 가 $0$ 이 되는 평범한 자료.
 ① 동점의 비율이 $0.5$ 를 넘으면 $\mathrm{MAD} = 0$ 이 된다. 경계가 날카롭다.
 ② 그 자리에서 $\mathrm{MAD}$ 기반 이상치 규칙은 자료의 절반 가까이를 찍는다.
    사분위범위 규칙은 버틴다.
-③ 눈금 위에 놓인 지표 — 흩어짐이 눈금의 절반 아래면 $\mathrm{MAD}$ 가 늘 $0$ 이고,
+③ 눈금 위에 놓인 지표 — 산포가 눈금의 절반 아래면 $\mathrm{MAD}$ 가 늘 $0$ 이고,
    **관측을 늘릴수록 더 그렇다.**
 
 만드는 파일: docs/ch02/spread/img/mad_zero.png
@@ -92,14 +92,14 @@ print(f"   Qn 도 함께 무너진다 ({100 * FL['qn'][i50]:.0f}%) — "
 
 # === ③ 눈금 위에 놓인 지표 ===========================================
 print(f"\n③ 눈금 위에 놓인 지표에서 MAD = 0 이 될 확률")
-print(f"{'흩어짐/눈금':>11}" + "".join(f"{f'n={n}':>9}" for n in NS_GRID))
+print(f"{'산포/눈금':>11}" + "".join(f"{f'n={n}':>9}" for n in NS_GRID))
 PG = {n: [] for n in NS_GRID}
 for r in RATIOS:
     for n in NS_GRID:
         PG[n].append(float(np.mean(
             [mad(np.round(RNG.normal(0, r, n))) == 0 for _ in range(R_GRID)])))
     print(f"{r:>11.2f}" + "".join(f"{PG[n][-1]:>9.3f}" for n in NS_GRID))
-print("   흩어짐이 눈금의 절반 아래면 거의 늘 0 이고, "
+print("   산포가 눈금의 절반 아래면 거의 늘 0 이고, "
       "관측을 늘릴수록 더 그렇다.")
 
 # === 그림 ============================================================
@@ -139,12 +139,13 @@ for n in NS_GRID:
     ax3.semilogx(RATIOS, PG[n], "o-", color=CG[n], lw=2.6, ms=6,
                  label=f"관측 ${n}$ 개")
 ax3.axvline(0.5, color="black", lw=1.5, ls="--")
-ax3.text(0.52, 0.5, "흩어짐 = 눈금의 절반", fontsize=10.5, rotation=90,
-         va="center")
+# 선의 오른쪽은 곡선이 지나가므로 이름표를 선 왼쪽 빈자리에 둔다
+ax3.text(0.47, 0.42, "산포 = 눈금의 절반", fontsize=10.5, rotation=90,
+         va="center", ha="right")
 ax3.set_xticks(RATIOS)
 ax3.set_xticklabels([f"${v}$" for v in RATIOS], fontsize=9.5)
 ax3.minorticks_off()
-ax3.set_xlabel("흩어짐 $\\div$ 눈금 간격")
+ax3.set_xlabel("산포 $\\div$ 눈금 간격")
 ax3.set_ylabel("$\\mathrm{MAD} = 0$ 이 될 확률")
 ax3.set_ylim(-0.03, 1.05)
 ax3.set_title("③ 늘릴수록 나빠지는 쪽", fontsize=12)

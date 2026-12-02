@@ -18,7 +18,7 @@ r"""21.3절 「그림으로 보는 통계학」 — 두 사람이 같은 것을 
 
 참 중앙생존시간이 0.693 인 지수 모형에서 재면 이렇다.
 
-  절단 비율    카플란-마이어   (가) 버림   (나) 사건으로
+  절단 비율    카플란–마이어   (가) 버림   (나) 사건으로
       0%        0.691        0.696       0.696
      20%        0.697        0.557       0.557
      50%        0.699        0.349       0.347
@@ -97,7 +97,7 @@ def median_from(xs, ys):
 def main():
     rng = np.random.default_rng(SEED)
     print(f"    참 중앙생존시간 = {MED:.4f}")
-    print(f"{'절단 비율':>10}{'카플란-마이어':>14}{'절단을 버림':>13}{'절단을 사건으로':>16}")
+    print(f"{'절단 비율':>10}{'카플란–마이어':>14}{'절단을 버림':>13}{'절단을 사건으로':>16}")
     km_m, drop_m, ev_m = [], [], []
     for c in CS:
         a, b, e = [], [], []
@@ -164,7 +164,7 @@ def main():
                 color=RED, ha="center",
                 arrowprops=dict(arrowstyle="->", color=RED, lw=1.5))
     ax.annotate("절단이 늘어도 흔들리지 않는다",
-                xy=(60, km_m[CS.index(0.6)]), xytext=(42, 0.88),
+                xy=(60, km_m[CS.index(0.6)]), xytext=(25, 0.82),
                 fontsize=10.8, color=TEAL, ha="center",
                 arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.5))
     ax.set_xlabel("중도절단된 비율 (%)", fontsize=11.5)
