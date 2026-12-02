@@ -159,6 +159,8 @@ $$
 
     (가운데 식은 $\sum_i (x_i-\bar x)x_i = \sum_i (x_i-\bar x)^2$ 을 썼다. $\sum_i (x_i - \bar x)\bar x = 0$ 이기 때문이다.)
 
+    **$\bar y$ 를 먼저 빼는 까닭 — 흔한 실수.** 분자를 $\sum_i (x_i-\bar x)(y_i-\bar y)$ 그대로 두고, $y_i - \bar y$ 의 분산을 $y_i$ 와 $\bar y$ 가 독립인 것처럼 $\sigma^2 + \sigma^2/n$ 으로 놓으면 $\operatorname{Var}(\hat\beta_1) = \sigma^2(1 + 1/n)/S_{xx}$ 가 나온다. 두 군데가 틀렸다. $\bar y$ 는 $y_i$ 를 품고 있어 $y_i$ 와 독립이 아니고(실제로 $\operatorname{Var}(y_i - \bar y) = \sigma^2(1 - 1/n)$ 이다), 항끼리도 같은 $\bar y$ 를 나눠 쓰므로 서로 독립이 아니다. 위처럼 $\bar y$ 를 통째로 빼 버리면 남는 $y_i$ 들은 서로 독립이어서 그런 셈이 필요 없고, $1/n$ 은 어디에도 나타나지 않는다 — 바로 아래의 답 $\sigma^2/S_{xx}$ 이다.
+
     **평균과 분산이 거기서 바로 나온다.** $y_i$ 가 서로 독립이고 $E[y_i] = \beta_0 + \beta_1 x_i$, $\operatorname{Var}(y_i) = \sigma^2$ 이므로
 
     $$
