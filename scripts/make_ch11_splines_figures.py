@@ -113,7 +113,7 @@ def fig_smoothing():
         tr_r.append(np.sqrt(((y - curve(beta, x)) ** 2).mean()))
         te_r.append(np.sqrt(((yt - curve(beta, xt)) ** 2).mean()))
     ed = np.array(ed)
-    ax.plot(ed, te_r, color=RED, lw=2.6, label="검정 RMSE")
+    ax.plot(ed, te_r, color=RED, lw=2.6, label="시험 RMSE")
     ax.plot(ed, tr_r, color=BLUE, lw=2.6, label="훈련 RMSE")
     ax.axhline(1.1, color=MUTED, lw=1.4, ls="--")
     ax.annotate(r"잡음 $\sigma = 1.1$", xy=(17, 1.1), xytext=(17, 0.74),
@@ -121,7 +121,7 @@ def fig_smoothing():
                 arrowprops=dict(arrowstyle="->", color=INK, lw=1.1))
     i = int(np.argmin(te_r))
     ax.scatter([ed[i]], [te_r[i]], s=70, color=GREEN, zorder=6)
-    ax.annotate(f"최적 edf = {ed[i]:.1f}\n검정 RMSE {te_r[i]:.3f}",
+    ax.annotate(f"최적 edf = {ed[i]:.1f}\n시험 RMSE {te_r[i]:.3f}",
                 xy=(ed[i], te_r[i]), xytext=(11.5, 2.35), fontsize=9.8,
                 color=GREEN, linespacing=1.6, ha="center",
                 arrowprops=dict(arrowstyle="->", color=GREEN, lw=1.3))
@@ -140,7 +140,7 @@ def fig_smoothing():
     print(f"  기저함수 {B.shape[1]}개")
     for lam, e in zip(lams, edfs):
         print(f"  lambda={lam:<10.0e} edf={e:.3f}")
-    print(f"  최적 edf={ed[i]:.2f}, 검정 RMSE={te_r[i]:.4f}, "
+    print(f"  최적 edf={ed[i]:.2f}, 시험 RMSE={te_r[i]:.4f}, "
           f"훈련 RMSE={tr_r[i]:.4f}")
 
 
@@ -277,7 +277,7 @@ def fig_steps():
         _, _, f_tr, f_te = step_fit(K, age, price, at)
         tr.append(np.sqrt(((price - f_tr) ** 2).mean()))
         te.append(np.sqrt(((pt - f_te) ** 2).mean()))
-    ax.plot(Ks, te, color=RED, lw=2.4, marker="s", ms=5, label="검정 RMSE")
+    ax.plot(Ks, te, color=RED, lw=2.4, marker="s", ms=5, label="시험 RMSE")
     ax.plot(Ks, tr, color=BLUE, lw=2.4, marker="o", ms=5, label="훈련 RMSE")
     ax.axhline(70, color=MUTED, lw=1.4, ls="--")
     ax.annotate(r"잡음 $\sigma = 70$", xy=(30, 70), xytext=(30, 58),
@@ -285,7 +285,7 @@ def fig_steps():
                 arrowprops=dict(arrowstyle="->", color=INK, lw=1.1))
     best = Ks[int(np.argmin(te))]
     ax.axvline(best, color=GREEN, lw=1.6, ls=":")
-    ax.annotate(f"검정 RMSE 최소: 구간 {best}개  ({min(te):.1f})",
+    ax.annotate(f"시험 RMSE 최소: 구간 {best}개  ({min(te):.1f})",
                 xy=(best, min(te)), xytext=(13, 108), fontsize=9.8,
                 color=GREEN, ha="left",
                 arrowprops=dict(arrowstyle="->", color=GREEN, lw=1.3))
@@ -306,7 +306,7 @@ def fig_steps():
     print(f"  직선 기울기 {bl[1]:+.3f}, 구간 5개 평균 {means.round(1)}")
     for K, a, b in zip(Ks, tr, te):
         if K in (2, 5, 10, 20, 50, 120):
-            print(f"  K={K:4d}  훈련 RMSE={a:7.2f}  검정 RMSE={b:7.2f}")
+            print(f"  K={K:4d}  훈련 RMSE={a:7.2f}  시험 RMSE={b:7.2f}")
     print(f"  최적 K = {best}")
 
 
@@ -382,7 +382,7 @@ def fig_gam():
     tr = [models[k][0] for k in names]
     te = [models[k][1] for k in names]
     ax.bar(idx - w / 2, tr, w, color=BLUE, label="훈련 RMSE")
-    ax.bar(idx + w / 2, te, w, color=RED, label="검정 RMSE")
+    ax.bar(idx + w / 2, te, w, color=RED, label="시험 RMSE")
     for i in range(3):
         ax.text(i - w / 2, tr[i] + 0.05, f"{tr[i]:.2f}", ha="center",
                 fontsize=10, color=INK)
@@ -404,7 +404,7 @@ def fig_gam():
     save(fig, "gam_partial_functions.png")
     for k in names:
         print(f"  {k:8s} 훈련 RMSE={models[k][0]:.4f}  "
-              f"검정 RMSE={models[k][1]:.4f}")
+              f"시험 RMSE={models[k][1]:.4f}")
     print(f"  GAM 부분함수 최대 오차: f1 {np.abs(hat1-f1(g)).max():.3f}, "
           f"f2 {np.abs(hat2-f2(g)).max():.3f}")
 

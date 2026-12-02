@@ -429,7 +429,7 @@ def fig_cv_flat():
     ax2.text(2.75, 0.3465, "파란 굵은 선 = LOOCV", fontsize=9.5, color=BLUE,
              ha="left")
     ax2.set_xlabel("다항식 차수 $d$", fontsize=10, color=INK)
-    ax2.set_ylabel("검정 MSE", fontsize=10, color=INK)
+    ax2.set_ylabel("시험 MSE", fontsize=10, color=INK)
     ax2.set_title(r"(b) 검증집합 방법 10회 ($d \geq 3$ 만 확대)", fontsize=11.5,
                   color=INK)
     tidy(ax2, left=True)

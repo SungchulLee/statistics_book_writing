@@ -511,50 +511,104 @@ save(fig, CI + "error_shrinks_only_by_root_n.png")
 # 7. basic — 반사한 끝점은 있을 수 없는 값이 될 수 있다
 #
 # 쪽의 basic_is_a_mirror 가 두 구간을 그려 들머리의 첫·둘째 문단을
-# 담는다. **셋째 문단**은 그려져 있지 않다 — 「뒤집어 얻은 끝점은 실제
-# 재표본에서 계산된 값이 아니므로 통계량이 가질 수 없는 값이 될 수
-# 있다. 분산의 구간을 만들어 보면 다섯 번에 한 번꼴로 하한이 음수가
-# 된다.」 쪽이 못 박는 경계 0.510 은 **부트스트랩 분포의** 변동계수라
-# 이 그림의 가로축(자료의 변동계수)과 다른 양이다. 그래서 그 선은 긋지 않는다.
+# 담는다. **셋째·넷째 문단**은 그려져 있지 않다 — 「뒤집어 얻은 끝점은
+# 실제 재표본에서 계산된 값이 아니므로 통계량이 가질 수 없는 값이 될 수
+# 있다」, 그리고 그 조건을 「부트스트랩 분포의 변동계수 0.510 이라는
+# 경계로 못 박는다」.
+#
+# 경계 0.510 = 1/1.96 은 **부트스트랩 분포의** 변동계수 c* 에 대한 것이다.
+# 쪽 보기 1 의 정의 그대로 부트스트랩 분포를 평균 θ̂, 표준편차 θ̂·c* 로
+# 보므로 c* = (복제값의 표준편차) / θ̂ 다. 그래서 가로축을 자료의 변동계수가
+# 아니라 이 c* 로 두어야 0.510 선을 그을 수 있다. 선은 정규근사가 주는
+# **기준**이지 검정의 임계값이 아니다.
+#
+# 자료는 쪽 보기 1 의 모의실험을 그대로 다시 돌린다 — Exp(1), n = 10, 20,
+# 30, 50, 벌마다 M = 200, B = 1000, seed 5. 난수를 같은 차례로 쓰므로
+# 표본크기별 비율이 쪽의 출력(0.180 · 0.175 · 0.100 · 0.065)과 같고,
+# 벌마다 c* 만 함께 적어 둔다.
 # ════════════════════════════════════════════════════════════════════
-r7 = np.random.default_rng(17_007)
-CVS = np.array([0.25, 0.4, 0.51, 0.65, 0.8, 1.0, 1.4])
-NS7 = [10, 20, 40]
-REPS7, B7 = 1500, 800
-neg_rate = {n: [] for n in NS7}
+r7 = np.random.default_rng(5)
+NS7, M7, B7 = (10, 20, 30, 50), 200, 1000
+CUT7 = 1 / stats.norm.ppf(0.975)          # 0.510
+rows7 = []                                 # (n, c*, 하한 < 0)
 for n in NS7:
-    for cv in CVS:
-        sig = np.sqrt(np.log(1 + cv ** 2))
-        hit = 0
-        for _ in range(REPS7):
-            x = np.exp(r7.normal(0, sig, n))
-            v = x.var(ddof=1)
-            bv = x[r7.integers(0, n, (B7, n))].var(ddof=1, axis=1)
-            lo_basic = 2 * v - np.percentile(bv, 97.5)
-            hit += lo_basic < 0
-        neg_rate[n].append(hit / REPS7)
-print("\n[basic] 반사한 하한이 음수가 되는 비율")
+    for _ in range(M7):
+        x = r7.exponential(1.0, n)
+        bsv = np.var(x[r7.integers(0, n, (B7, n))], axis=1, ddof=1)
+        t = x.var(ddof=1)
+        p = np.percentile(bsv, [2.5, 97.5])
+        rows7.append((n, bsv.std(ddof=1) / t, (2 * t - p[1]) < 0))
+n7 = np.array([r[0] for r in rows7])
+c7 = np.array([r[1] for r in rows7])
+g7 = np.array([r[2] for r in rows7])
+print("\n[basic] 반사한 하한이 음수가 되는 비율 (쪽 보기 1 과 같은 돌림)")
 for n in NS7:
-    print(f"  n = {n:3d}: " + " ".join(f"{v:.3f}" for v in neg_rate[n]))
+    m = n7 == n
+    print(f"  n = {n:3d}: {g7[m].mean():.3f}   c* > {CUT7:.3f} 인 벌 "
+          f"{(c7[m] > CUT7).sum():3d}")
+lo7, hi7 = c7 <= CUT7, c7 > CUT7
+print(f"  c* <= {CUT7:.3f}: {g7[lo7].sum()} / {lo7.sum()} = "
+      f"{g7[lo7].mean():.3f}")
+print(f"  c* >  {CUT7:.3f}: {g7[hi7].sum()} / {hi7.sum()} = "
+      f"{g7[hi7].mean():.3f}")
+print(f"  음수가 된 벌의 가장 작은 c*: {c7[g7].min():.3f} · "
+      f"음수가 안 된 벌의 가장 큰 c*: {c7[~g7].max():.3f}")
 
-fig, ax = plt.subplots(figsize=(11.0, 5.8))
-for n, c in zip(NS7, ["tab:red", "tab:orange", "tab:blue"]):
-    ax.plot(CVS, neg_rate[n], "o-", color=c, lw=3.0, ms=12,
-            label=f"n = {n}")
-ax.set_xlabel("자료의 변동계수", fontsize=12)
-ax.set_ylabel("분산의 하한이 **음수**가 되는 비율".replace("**", ""),
-              fontsize=12)
-ax.set_ylim(0, 1.02)
-ax.legend(fontsize=11.8, loc="upper left")
-ax.grid(alpha=0.25)
-ax.annotate("분산은 음수가 될 수 없는 양인데\n"
-            "반사한 끝점은 실제 재표본의 값이 아니다",
-            xy=(0.85, neg_rate[20][4]), xytext=(0.30, 0.68),
-            fontsize=12, color="0.2", fontweight="bold", ha="left",
-            arrowprops=dict(arrowstyle="->", color="0.2", lw=2.0))
-ax.set_title("분위수를 그대로 읽는 쪽은 한 번도 음수로 내려가지 않는다",
-             fontsize=13)
-fig.suptitle("반사는 공짜가 아니다 — 있을 수 없는 값이 나온다", fontsize=15,
-             y=0.975)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.4),
+                               gridspec_kw=dict(width_ratios=[1.25, 1]))
+jit = np.random.default_rng(17_007).uniform(-0.28, 0.28, len(c7))
+for j, n in enumerate(NS7):
+    m = n7 == n
+    ok, bad = m & ~g7, m & g7
+    ax1.scatter(c7[ok], j + jit[ok], s=22, color="0.62", alpha=0.75,
+                lw=0, label="하한 ≥ 0" if j == 0 else None)
+    ax1.scatter(c7[bad], j + jit[bad], s=34, color="tab:red", lw=0,
+                label="하한 < 0 (음의 분산)" if j == 0 else None)
+    ax1.text(1.02, j, f"{g7[m].mean():.3f}", transform=ax1.get_yaxis_transform(),
+             ha="left", va="center", fontsize=12, color="tab:red",
+             fontweight="bold")
+ax1.text(1.02, len(NS7) - 0.45, "음수 비율", transform=ax1.get_yaxis_transform(),
+         ha="left", va="center", fontsize=11, color="tab:red")
+ax1.axvline(CUT7, color="0.15", lw=2.2, ls="--")
+ax1.set_yticks(range(len(NS7)), [f"n = {n}" for n in NS7], fontsize=11.5)
+ax1.set_ylim(-0.5, len(NS7) + 0.05)
+ax1.set_xlim(0.1, 0.92)
+ax1.set_xlabel(r"부트스트랩 분포의 변동계수  $c^{*}$ = (복제값의 표준편차) / $\hat{\theta}$",
+               fontsize=11.5)
+ax1.legend(fontsize=11, loc="upper left", ncol=2, framealpha=0.95)
+ax1.text(CUT7 + 0.008, len(NS7) - 0.3, f"기준 {CUT7:.3f}", ha="left",
+         va="center", fontsize=11.5, color="0.15", fontweight="bold")
+ax1.grid(axis="x", alpha=0.25)
+ax1.set_title(f"Exp(1) 자료 {len(c7)} 벌 — 한 점이 한 벌의 부트스트랩",
+              fontsize=12.5)
+
+# 구간 끝을 기준에 맞춘다 — 한 막대가 선을 걸치지 않도록
+edges = CUT7 + 0.1 * np.arange(-4, 5)
+mid, rate, cnt = [], [], []
+for a, b in zip(edges[:-1], edges[1:]):
+    m = (c7 > a) & (c7 <= b)
+    if m.sum():
+        mid.append((a + b) / 2)
+        rate.append(g7[m].mean())
+        cnt.append(m.sum())
+print("  c* 구간별: " + " ".join(f"{x:.2f}:{r:.2f}({k})" for x, r, k in zip(mid, rate, cnt)))
+ax2.bar(mid, rate, width=0.085,
+        color=["tab:red" if x > CUT7 else "0.6" for x in mid])
+for x, r, k in zip(mid, rate, cnt):
+    ax2.text(x, r + 0.02, f"{r:.2f}\n({k}벌)", ha="center", va="bottom",
+             fontsize=9.8)
+ax2.axvline(CUT7, color="0.15", lw=2.2, ls="--")
+ax2.text(CUT7 - 0.015, 0.93, f"기준 {CUT7:.3f}\n= 1/1.96", ha="right",
+         va="top", fontsize=11.5, color="0.15", fontweight="bold")
+ax2.set_xlim(0.1, 0.92)
+ax2.set_ylim(0, 1.12)
+ax2.set_xlabel(r"$c^{*}$ 의 구간 (폭 0.1, 끝을 기준에 맞췄다)", fontsize=11.5)
+ax2.set_ylabel("분산의 하한이 음수가 된 비율", fontsize=11.5)
+ax2.grid(axis="y", alpha=0.25)
+ax2.set_title(f"왼쪽 {g7[lo7].sum()}/{lo7.sum()} · 오른쪽 "
+              f"{g7[hi7].sum()}/{hi7.sum()}", fontsize=12.5)
+
+fig.suptitle("반사는 공짜가 아니다 — 경계를 정하는 것은 부트스트랩 분포의 "
+             "변동계수다", fontsize=15, y=1.0)
 plt.tight_layout()
 save(fig, CI + "mirror_can_leave_the_range.png")

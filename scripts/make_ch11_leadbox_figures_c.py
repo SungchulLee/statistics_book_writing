@@ -381,11 +381,11 @@ def fig_ceiling_draws_a_line():
 
 # ════════════════════════════════════════════════════════════════════
 def fig_floor_is_the_noise():
-    """11.6 다항회귀 — 검정 RMSE 의 바닥은 잡음이 정한다.
+    """11.6 다항회귀 — 시험 RMSE 의 바닥은 잡음이 정한다.
 
     쪽의 polynomial_degree 는 차수를 올린 적합들을, runge_edges 상자는
     끝에서 벌어지는 일을 그린다. 여기서는 들머리의 마지막 문단 ---
-    **검정 RMSE 의 바닥이 잡음의 표준편차이고 그 아래로는 어떤 모형도
+    **시험 RMSE 의 바닥이 잡음의 표준편차이고 그 아래로는 어떤 모형도
     내려갈 수 없다** --- 만 본다. 잡음을 셋으로 바꾸어 가며 바닥이
     따라 옮겨 가는 것을 보인다.
     """
@@ -418,7 +418,7 @@ def fig_floor_is_the_noise():
     ax1.plot(DEG, tr, "o-", ms=8, lw=2.6, color="tab:blue",
              label="훈련 RMSE")
     ax1.plot(DEG, te, "s-", ms=8, lw=2.6, color="tab:red",
-             label="검정 RMSE")
+             label="시험 RMSE")
     ax1.axhline(2.0, color="0.25", ls="--", lw=1.8)
     ax1.text(12, 2.12, "잡음의 표준편차 $2.0$", ha="right", va="bottom",
              fontsize=10.5, color="0.25", fontweight="bold")
@@ -454,7 +454,7 @@ def fig_floor_is_the_noise():
     ax2.set_yticks([], minor=True)
     ax2.set_xticks(DEG)
     ax2.set_xlabel("다항식의 차수", fontsize=11)
-    ax2.set_ylabel("검정 RMSE (로그 척도)", fontsize=11)
+    ax2.set_ylabel("시험 RMSE (로그 척도)", fontsize=11)
     ax2.set_title("바닥은 잡음이 정한다 — 점선이 각자의 σ 다", fontsize=12.5)
     ax2.legend(fontsize=10.5, loc="upper left", framealpha=0.95)
     ax2.grid(alpha=0.25)
@@ -468,7 +468,7 @@ def fig_floor_is_the_noise():
     for sg in SIGMAS:
         tr, te = out[sg]
         j = int(np.argmin(te))
-        print(f"  σ = {sg:g}  가장 좋은 차수 {DEG[j]}  검정 RMSE "
+        print(f"  σ = {sg:g}  가장 좋은 차수 {DEG[j]}  시험 RMSE "
               f"{te[j]:.3f}  (σ 와의 비 {te[j] / sg:.3f})")
 
 

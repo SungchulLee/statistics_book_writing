@@ -45,7 +45,7 @@ def fig_three_rulers():
     rng = np.random.default_rng(1170)
 
     tr, adj, te = (np.zeros(len(KS)) for _ in range(3))
-    pick = {"훈련 $R^2$": [], "수정 $R^2$": [], "검정 $R^2$": []}
+    pick = {"훈련 $R^2$": [], "수정 $R^2$": [], "시험 $R^2$": []}
     for _ in range(REPS):
         x = rng.normal(0, 1, N)
         noise = rng.normal(0, 1, (N, KS.max()))
@@ -71,13 +71,13 @@ def fig_three_rulers():
         te += np.array(row_te) / REPS
         pick["훈련 $R^2$"].append(KS[int(np.argmax(row_tr))])
         pick["수정 $R^2$"].append(KS[int(np.argmax(row_adj))])
-        pick["검정 $R^2$"].append(KS[int(np.argmax(row_te))])
+        pick["시험 $R^2$"].append(KS[int(np.argmax(row_te))])
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 4.9))
 
     ax1.plot(KS, tr, "-", lw=2.8, color="tab:blue", label="훈련 $R^2$")
     ax1.plot(KS, adj, "-", lw=2.8, color="tab:orange", label="수정 $R^2$")
-    ax1.plot(KS, te, "-", lw=2.8, color="tab:red", label="검정 $R^2$")
+    ax1.plot(KS, te, "-", lw=2.8, color="tab:red", label="시험 $R^2$")
     ax1.axhline(0, color="0.2", lw=1.6)
     ax1.set_ylim(-3.2, 1.15)
     ax1.set_xlabel("더해 넣은 잡음 변수의 수", fontsize=11)
@@ -85,7 +85,7 @@ def fig_three_rulers():
     ax1.set_title(f"$n = {N}$ · {REPS} 번 평균", fontsize=12.5)
     ax1.legend(fontsize=10.5, loc="lower left", framealpha=0.95)
     ax1.grid(alpha=0.25)
-    ax1.text(0.97, 0.92, "검정 $R^2$ 가 음수라는 것은\n"
+    ax1.text(0.97, 0.92, "시험 $R^2$ 가 음수라는 것은\n"
              "평균 하나를 찍는 것보다 나쁘다는 뜻이다",
              transform=ax1.transAxes, ha="right", va="top", fontsize=10.5,
              fontweight="bold", color="tab:red",

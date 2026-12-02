@@ -87,7 +87,7 @@ def fig_r2_inflation():
     ax.plot(ps, r2_adj, color=GREEN, lw=2.4, marker="s", ms=5,
             label=r"수정 $R^2$")
     ax.plot(ps, r2_te, color=RED, lw=2.4, marker="^", ms=5,
-            label=r"검정 $R^2$")
+            label=r"시험 $R^2$")
     ax.set_ylim(-3.0, 1.3)
     ax.set_xlabel("설명변수의 개수 p  (첫 하나만 진짜, 나머지는 잡음)",
                   fontsize=10, color=INK)
@@ -125,7 +125,7 @@ def fig_r2_inflation():
     ax.legend(fontsize=9.6, loc="upper left", frameon=False)
     ax.text(0.97, 0.06,
             "훈련점 50개는 대각선 위에 정확히 얹히고\n"
-            f"검정점은 사방으로 흩어진다 ({out}개는 화면 밖)",
+            f"시험점은 사방으로 흩어진다 ({out}개는 화면 밖)",
             transform=ax.transAxes, fontsize=9.6, color=INK, ha="right",
             va="bottom", linespacing=1.6)
     clean(ax)

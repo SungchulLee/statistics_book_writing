@@ -337,13 +337,13 @@ def fig_polynomial():
     ax.plot(degs, tr_rmse, color=BLUE, lw=2.4, marker="o", ms=5,
             label="훈련 RMSE")
     ax.plot(degs, te_rmse, color=RED, lw=2.4, marker="s", ms=5,
-            label="검정 RMSE")
+            label="시험 RMSE")
     ax.axhline(2.0, color=MUTED, lw=1.4, ls="--")
     ax.text(15.3, 2.12, r"잡음 $\sigma = 2$", fontsize=9.6, color=INK,
             ha="right")
     best = degs[int(np.argmin(te_rmse))]
     ax.axvline(best, color=GREEN, lw=1.6, ls=":")
-    ax.annotate(f"검정 RMSE 최소: 차수 {best}  ({min(te_rmse):.2f})",
+    ax.annotate(f"시험 RMSE 최소: 차수 {best}  ({min(te_rmse):.2f})",
                 xy=(best, min(te_rmse)), xytext=(3.4, 0.9), fontsize=9.8,
                 color=GREEN,
                 arrowprops=dict(arrowstyle="->", color=GREEN, lw=1.3))
@@ -369,7 +369,7 @@ def fig_polynomial():
     for d in (1, 2, 3, 5, 10, 15):
         i = degs.index(d)
         print(f"  차수 {d:2d}: 훈련 RMSE {tr_rmse[i]:.3f}  "
-              f"검정 RMSE {te_rmse[i]:.3f}")
+              f"시험 RMSE {te_rmse[i]:.3f}")
     print(f"  최적 차수 = {best}")
 
 

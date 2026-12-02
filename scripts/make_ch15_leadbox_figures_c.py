@@ -73,27 +73,40 @@ TESTS = {"바틀렛": stats.bartlett, "레빈 (평균 중심)": lev,
 # 그래서 왼쪽에 **흔들리지 않음**(다섯 모집단에서 평평한 선)을, 오른쪽에
 # 그 보수성이 치르는 값(검정력)을 둔다. 안전해 보이는 것이 공짜가 아니다.
 # ════════════════════════════════════════════════════════════════════
-r15 = np.random.default_rng(15_215)
-POP15 = [
-    ("균등", lambda n: r15.uniform(-np.sqrt(3), np.sqrt(3), n)),
-    ("정규", lambda n: r15.standard_normal(n)),
-    ("t(5)", lambda n: r15.standard_t(5, n) * np.sqrt(3 / 5)),
-    ("지수", lambda n: r15.exponential(1.0, n)),
-    ("로그정규", lambda n: np.exp(r15.normal(0, 1, n))),
+# 왼쪽 칸의 크기는 쪽 보기 1 의 다섯 모집단 표를 **그대로 다시 돌린다** —
+# n = 20, 5000 번, seed 7, 모집단을 쪽의 차례대로 뽑아 난수를 같은 차례로
+# 쓴다. 그래서 그림의 수가 쪽 출력(정규 0.0370 · 로그정규 바틀렛 0.6866 ·
+# 폭 0.0172 대 0.6834)과 소수 넷째 자리까지 같다. 그리는 차례만 왼쪽에서
+# 오른쪽으로 첨도가 커지게 바꾼다.
+K15, N15, REPS15 = 3, 20, 5000
+r15b = np.random.default_rng(7)
+POP15_PAGE = [   # 쪽 보기 1 의 차례
+    ("정규", lambda m: r15b.normal(0, 1, (m, N15))),
+    ("균등", lambda m: r15b.uniform(0, 1, (m, N15))),
+    ("지수", lambda m: r15b.exponential(1, (m, N15))),
+    ("t(5)", lambda m: r15b.standard_t(5, (m, N15))),
+    ("로그정규", lambda m: r15b.lognormal(0, 1, (m, N15))),
 ]
-K15, N15, REPS15 = 3, 30, 5000
-size_bf, size_bart = [], []
-for nm, gen in POP15:
-    res = run(gen, K15, N15, REPS15, r15,
-              tests={"bf": bf, "bart": stats.bartlett})
-    size_bf.append(res["bf"])
-    size_bart.append(res["bart"])
-print("[levene_simulation] 다섯 모집단에서의 크기")
-for (nm, _), a, b in zip(POP15, size_bf, size_bart):
+size15 = {}
+for nm, draw in POP15_PAGE:
+    A, B, C = draw(REPS15), draw(REPS15), draw(REPS15)
+    hb = hk = 0
+    for i in range(REPS15):
+        g = (A[i], B[i], C[i])
+        hb += bf(*g).pvalue < 0.05
+        hk += stats.bartlett(*g).pvalue < 0.05
+    size15[nm] = (hb / REPS15, hk / REPS15)
+ORDER15 = ["균등", "정규", "t(5)", "지수", "로그정규"]   # 첨도가 커지는 차례
+size_bf = [size15[nm][0] for nm in ORDER15]
+size_bart = [size15[nm][1] for nm in ORDER15]
+print("[levene_simulation] 다섯 모집단에서의 크기 (쪽 보기 1 과 같은 돌림)")
+for nm, a, b in zip(ORDER15, size_bf, size_bart):
     print(f"  {nm:8s} 브라운–포사이드 {a:.4f} · 바틀렛 {b:.4f}")
-print(f"  폭: {min(size_bf):.3f}~{max(size_bf):.3f} 대 "
-      f"{min(size_bart):.3f}~{max(size_bart):.3f}")
+print(f"  폭: {min(size_bf):.4f}~{max(size_bf):.4f} ({max(size_bf) - min(size_bf):.4f}) 대 "
+      f"{min(size_bart):.4f}~{max(size_bart):.4f} ({max(size_bart) - min(size_bart):.4f})")
 
+# 오른쪽 칸의 검정력은 쪽에 없는 수라 따로 돌린다 — 같은 n = 20.
+r15 = np.random.default_rng(15_215)
 RATIOS15 = [1.0, 1.5, 2.0, 3.0, 4.0]
 pw_bf, pw_bart = [], []
 for ratio in RATIOS15:
@@ -107,26 +120,28 @@ for ratio, a, b in zip(RATIOS15, pw_bf, pw_bart):
     print(f"    분산비 {ratio}:  브라운–포사이드 {a:.4f} · 바틀렛 {b:.4f}")
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.0))
-xx = np.arange(len(POP15))
+xx = np.arange(len(ORDER15))
 ax1.axhline(0.05, color="0.2", lw=2.2, ls="--")
 ax1.plot(xx, size_bart, "s-", color="tab:red", lw=3.0, ms=12,
          label="바틀렛")
 ax1.plot(xx, size_bf, "o-", color="tab:blue", lw=3.0, ms=12,
          label="브라운–포사이드 (중앙값 중심)")
+# 브라운–포사이드의 값은 점 아래 한 줄에 모은다 — 점 바로 밑에 두면 균등의
+# 바틀렛 점(0.003)과 겹친다
 for i in xx:
-    ax1.text(i, size_bf[i] - 0.035, f"{size_bf[i]:.3f}", ha="center",
-             va="top", fontsize=10.8, fontweight="bold", color="tab:blue")
-ax1.set_xticks(xx, [nm for nm, _ in POP15], fontsize=11.5)
+    ax1.text(i, -0.085, f"{size_bf[i]:.3f}", ha="center",
+             va="center", fontsize=10.8, fontweight="bold", color="tab:blue")
+ax1.set_xticks(xx, ORDER15, fontsize=11.5)
 ax1.set_xlabel("모집단 (분산은 어느 자리에서나 세 집단이 같다)",
                fontsize=11.5)
 ax1.set_ylabel("아무 차이가 없는데도 기각하는 비율", fontsize=11.5)
-ax1.set_ylim(-0.08, 0.82)
+ax1.set_ylim(-0.13, 0.82)
 ax1.legend(fontsize=11, loc="upper left")
 ax1.grid(alpha=0.25)
 ax1.set_title("흔들리지 않는다 — 그런데 늘 명목선 **아래**다".replace("**", ""),
               fontsize=12.5)
 ax1.annotate("0.05 가 아니라 그 아래에 평평하다",
-             xy=(2, size_bf[2]), xytext=(1.1, 0.30), fontsize=11.3,
+             xy=(2, size_bf[2]), xytext=(2.25, 0.17), fontsize=11.3,
              color="tab:blue", fontweight="bold", ha="left",
              arrowprops=dict(arrowstyle="->", color="tab:blue", lw=1.9))
 
@@ -138,9 +153,9 @@ for i, ratio in enumerate(RATIOS15):
     if ratio in (2.0, 3.0):
         ax2.annotate("", xy=(ratio, pw_bf[i]), xytext=(ratio, pw_bart[i]),
                      arrowprops=dict(arrowstyle="<->", color="0.3", lw=2.0))
-        ax2.text(ratio - 0.07, (pw_bf[i] + pw_bart[i]) / 2 + 0.03,
-                 f"{pw_bart[i] - pw_bf[i]:.2f} 만큼\n덜 잡는다", ha="right",
-                 va="center", fontsize=10.8, color="0.25",
+        ax2.text(ratio + 0.08, pw_bf[i] - 0.06,
+                 f"{pw_bart[i] - pw_bf[i]:.2f} 만큼\n덜 잡는다", ha="left",
+                 va="top", fontsize=10.8, color="0.25",
                  fontweight="bold")
 ax2.set_xlabel("세 집단 가운데 하나의 분산비 (정규 자료)", fontsize=11.5)
 ax2.set_ylabel("참으로 다를 때 잡아내는 비율", fontsize=11.5)
@@ -384,13 +399,16 @@ POP19 = [("정규", lambda n: r19.standard_normal(n)),
          ("t(5)", lambda n: r19.standard_t(5, n)),
          ("지수", lambda n: r19.exponential(1.0, n)),
          ("로그정규", lambda n: np.exp(r19.normal(0, 1, n)))]
-K19, N19, REPS19 = 3, 30, 5000
+# 설정은 쪽 §2·§3 의 표와 같게 둔다 — k = 3, 집단당 n = 20, 반복 10,000.
+# 표는 쪽 안의 코드가 낸 수가 아니어서 소수 셋째 자리는 몬테카를로 오차
+# (약 0.002) 안에서 갈릴 수 있다.
+K19, N19, REPS19 = 3, 20, 10_000
 worst = {nm: 0.0 for nm in TESTS}
 for pnm, gen in POP19:
     res = run(gen, K19, N19, REPS19, r19, tests=TESTS)
     for nm in TESTS:
         worst[nm] = max(worst[nm], res[nm])
-pw19 = run(lambda n: r19.standard_normal(n), K19, N19, 5000, r19,
+pw19 = run(lambda n: r19.standard_normal(n), K19, N19, REPS19, r19,
            ratios=np.array([1.0, 1.0, 3.0]), tests=TESTS)
 print("\n[comparison] 네 모집단에서의 **가장 나쁜** 크기와 정규에서의 검정력")
 for nm in TESTS:
@@ -405,11 +423,12 @@ cols = ["tab:green" if v <= PASS else "tab:red" for v in w_vals]
 xx = np.arange(len(names19))
 ax1.bar(xx, w_vals, color=cols, width=0.6)
 for i, v in enumerate(w_vals):
-    ax1.text(i, v + 0.015, f"{v:.3f}", ha="center", va="bottom",
+    # 통과선 아래 막대의 값은 선 위로 올린다 — 점선에 걸치지 않게
+    ax1.text(i, max(v, PASS) + 0.015, f"{v:.3f}", ha="center", va="bottom",
              fontsize=12, fontweight="bold")
 ax1.axhline(0.05, color="0.2", lw=2.2, ls="--")
 ax1.axhline(PASS, color="tab:red", lw=2.2, ls=":")
-ax1.text(2.0, PASS + 0.022, f"통과선 {PASS} (점선) · 명목 0.05 (파선)",
+ax1.text(2.5, 0.30, f"통과선 {PASS} (점선) · 명목 0.05 (파선)",
          ha="center", va="bottom", fontsize=11.3, color="tab:red",
          fontweight="bold")
 ax1.set_xticks(xx, [nm.replace(" ", "\n") for nm in names19], fontsize=10.5)
