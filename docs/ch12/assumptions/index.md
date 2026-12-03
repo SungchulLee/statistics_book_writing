@@ -49,7 +49,191 @@
 
 ---
 
-## 4. 절 개요
+## 4. 요약표의 아래 칸 — 잔차를 네 줄로 읽는다
+
+statsmodels 의 `summary()` 는 계수 표 아래에 여덟 칸을 더 찍는다. 12.1절 [다중선형회귀](../linear_regression/multiple.md)의 교호작용 모형(`Sales ~ TV + Radio + TV:Radio`, 처음 $140$ 개 시장)에서는 이렇다.
+
+```text
+Omnibus:                       93.789   Durbin-Watson:                   2.227
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              767.071
+Skew:                          -2.266   Prob(JB):                    2.71e-167
+Kurtosis:                      13.534   Cond. No.                     1.84e+04
+```
+
+이 여덟 칸은 **계수에 대한 것이 아니다.** 일곱은 잔차의 요약이고 하나(Cond. No.)는 설계행렬의 성질이다. 위 계수 표의 $t$ 와 $p$ 를 얼마나 믿어도 되는지 가늠하는 자리다.
+
+### 한눈에 읽기
+
+**왼쪽 열은 아래에서 위로 쌓인다.** Skew 와 Kurtosis 는 **기술통계량**이다 — 잔차의 왜도(skewness)와 첨도(kurtosis)이고, 귀무가설도 $p$ 값도 붙어 있지 않다. 정규분포라면 왜도는 $0$, 첨도는 $3$ 이다(초과첨도가 아니라 첨도 그대로 찍힌다). **Omnibus 는 그 둘로 만든 검정통계량**이다. 왜도와 첨도를 각각 $z$ 점수로 바꿔 제곱해 더한 다고스티노–피어슨 $K^2$ 이고, **Prob(Omnibus) 는 그 $p$ 값**이다. 귀무가설은 「오차가 정규분포를 따른다(왜도 $0$ 이고 동시에 첨도 $3$)」이다.
+
+**오른쪽 열의 가운데 두 칸도 같은 짜임이다.** Jarque-Bera (JB) 는 **같은 왜도와 첨도로 만든 또 하나의 검정통계량**이고 Prob(JB) 가 **그 $p$ 값**이다. 귀무가설도 Omnibus 와 같다. 다른 것은 식뿐이다 — JB 는 왜도와 첨도를 그대로 넣는 더 거친 근사다.
+
+**Durbin-Watson 은 이웃한 잔차끼리의 상관을 재는 통계량**이다(독립성). 늘 $0$ 과 $4$ 사이에 있고 대략 $2(1 - r_1)$ 이다. 여기서 $r_1$ 은 각 잔차와 바로 앞 잔차의 상관이다.
+
+- $2$ 근처면 1차 자기상관(autocorrelation)이 없다.
+- $2$ 보다 뚜렷이 작으면(→ $0$) 양의 자기상관이다. 잔차가 앞의 것을 닮는, 시계열의 전형이다.
+- $2$ 보다 뚜렷이 크면(→ $4$) 음의 자기상관이다. 잔차의 부호가 번갈아 바뀐다.
+
+흔히 $1.5$–$2.5$ 를 무난하다고 본다. $p$ 값은 찍히지 않는다. 그리고 **행의 순서가 뜻을 가질 때(대개 시간)만** 읽는다.
+
+**Cond. No. 는 설계행렬의 조건수(condition number)**다. 「크면 나쁘다」가 대체로 맞다. 크면 다중공선성으로 계수가 불안정하고 표준오차가 부풀 수 있다. 다만 statsmodels 는 열을 **그대로** 둔 채 재므로, 열의 단위가 서로 많이 다르기만 해도 커진다. 공선성은 분산팽창인자(VIF)나 표준화한 행렬의 조건수로 확인한다.
+
+| 칸 | 정체 | 귀무가설 | 이 표에서 |
+|---|---|---|---|
+| Skew, Kurtosis | 기술통계량 | 없음 | $-2.27$, $13.5$ — 정규($0$, $3$)에서 멀다 |
+| Omnibus / Prob(Omnibus) | 검정통계량 / $p$ 값 | 오차가 정규 | $93.8$, $p = 4 \times 10^{-21}$ → 기각 |
+| JB / Prob(JB) | 검정통계량 / $p$ 값 | 오차가 정규 | $767$, $p = 3 \times 10^{-167}$ → 기각 |
+| Durbin-Watson | 통계량($p$ 값 없음) | 1차 자기상관이 없다 | $2.23$ — 그러나 행 순서가 뜻이 없어 읽지 않는다 |
+| Cond. No. | 설계행렬의 성질 | 없음 | $1.84 \times 10^4$ — 대부분 단위 탓이다 |
+
+아래는 각 칸의 식과 근거, 그리고 이 표의 수를 잔차에서 직접 다시 셈한 것이다.
+
+### 자세히 — 식과 보는 가정
+
+1절의 LINE 가운데 어느 가정을 보는지로 나누면 다음과 같다.
+
+| 칸 | 무엇인가 | 보는 가정 | 정규 오차에서 | 자세히 |
+|---|---|---|---|---|
+| Skew | 잔차의 왜도(skewness) $m_3/m_2^{3/2}$ ($m_k = \frac1n\sum e_i^k$) | 정규성 | $0$ 근처 | [정규성](checking_normality.md) |
+| Kurtosis | 잔차의 첨도(kurtosis) $m_4/m_2^2$ — **초과첨도가 아니다** | 정규성 | $3$ 근처 | [정규성](checking_normality.md) |
+| Omnibus, Prob(Omnibus) | 다고스티노–피어슨 $K^2$. 왜도와 첨도를 각각 $z$ 로 바꿔 제곱해 더하고 $\chi^2_2$ 와 견준다 | 정규성 | $p$ 가 크다 | 14장 [다고스티노 K 제곱 검정](../../ch14/descriptive_statistics/dagostino.md) |
+| Jarque-Bera (JB), Prob(JB) | $\frac n6\bigl(S^2 + (K-3)^2/4\bigr)$ 를 $\chi^2_2$ 와 견준다 | 정규성 | $p$ 가 크다 | [정규성](checking_normality.md) §7 |
+| Durbin-Watson | $\sum_t (e_t - e_{t-1})^2 / \sum_t e_t^2 \approx 2(1 - \hat\rho_1)$ | 독립성 | $2$ 근처 | [독립성](checking_independence.md) |
+| Cond. No. | 설계행렬 $\mathbf X$ 의 조건수(condition number) — 가장 큰 특이값 ÷ 가장 작은 특이값 | 가정이 아니라 공선성과 수치 안정성 | 단위에 달렸다 | [다중공선성과 분산팽창인자](../diagnostics/multicollinearity.md) |
+
+**선형성과 등분산성을 보는 칸은 없다.** 1절이 가장 무겁다고 한 선형성을 요약표는 직접 재지 않는다. 그래서 아래에서 보듯 선형성의 문제가 정규성 칸에 엉뚱한 얼굴로 나타나기도 한다. 등분산성은 브로이시–페이건 검정을 따로 돌려야 한다([등분산성](checking_homoscedasticity.md)).
+
+### 자세히 — 잔차에서 다시 셈하기
+
+네 줄을 잔차에서 직접 다시 셈해 보면 각 칸이 무엇을 요약한 것인지가 분명해진다.
+
+```python
+import numpy as np
+import pandas as pd
+import statsmodels.formula.api as smf
+from scipy import stats
+
+url = 'https://raw.githubusercontent.com/justmarkham/scikit-learn-videos/8545c74961398def7724501648fd504dbf061b41/data/Advertising.csv'
+train_data = pd.read_csv(url, usecols=[1, 2, 3, 4]).iloc[:140]
+fit = smf.ols('Sales ~ TV + Radio + TV:Radio', train_data).fit()
+e = fit.resid.to_numpy()
+n = len(e)
+
+# 왜도와 첨도 — 분모 n 의 표본 적률이다. 첨도는 「초과」가 아니라 정규에서 3 이다
+S = stats.skew(e)
+K = stats.kurtosis(e, fisher=False)
+print(f"Skew      {S:.3f}   Kurtosis  {K:.3f}")
+
+# 옴니버스 = 다고스티노–피어슨 K² = Z(왜도)² + Z(첨도)², 자유도 2 의 카이제곱과 견준다
+K2, p_omni = stats.normaltest(e)
+print(f"Omnibus   {K2:.3f}   Prob      {p_omni:.3g}")
+
+# 자크–베라 = n/6 · (S² + (K−3)²/4), 역시 자유도 2 의 카이제곱
+JB = n / 6 * (S**2 + (K - 3) ** 2 / 4)
+print(f"JB        {JB:.3f}  Prob(JB)  {stats.chi2.sf(JB, 2):.3g}")
+
+# 더빈–왓슨 = Σ(e_t − e_{t−1})² / Σe_t² ≈ 2(1 − ρ̂₁)
+DW = np.sum(np.diff(e) ** 2) / np.sum(e**2)
+r1 = np.corrcoef(e[:-1], e[1:])[0, 1]
+print(f"DW        {DW:.3f}   2(1 − r1) = {2 * (1 - r1):.3f}   (r1 = {r1:.3f})")
+
+# 조건수 — 설계행렬 X 를 그대로 둔 특이값의 비. 단위에 따라 달라진다
+X = fit.model.exog
+print(f"Cond. No. {np.linalg.cond(X):.3g}")
+Xs = X.copy()
+Xs[:, 1:] = (Xs[:, 1:] - Xs[:, 1:].mean(0)) / Xs[:, 1:].std(0)
+print(f"열을 표준화한 뒤        {np.linalg.cond(Xs):.3g}")
+tv_c = train_data.TV - train_data.TV.mean()
+ra_c = train_data.Radio - train_data.Radio.mean()
+Xc = np.column_stack([np.ones(n), tv_c, ra_c, tv_c * ra_c])
+Xc[:, 1:] = Xc[:, 1:] / Xc[:, 1:].std(0)
+print(f"중심화한 뒤 곱하고 표준화 {np.linalg.cond(Xc):.3g}")
+```
+
+출력:
+
+```text
+Skew      -2.266   Kurtosis  13.534
+Omnibus   93.789   Prob      4.31e-21
+JB        767.071  Prob(JB)  2.71e-167
+DW        2.227   2(1 − r1) = 2.229   (r1 = -0.115)
+Cond. No. 1.84e+04
+열을 표준화한 뒤        5.13
+중심화한 뒤 곱하고 표준화 1.12
+```
+
+여섯 수가 요약표와 끝자리까지 같다. 요약표의 `Prob(Omnibus): 0.000` 은 $4.31 \times 10^{-21}$ 을 셋째 자리에서 반올림한 것이다.
+
+### 자세히 — 왜도와 첨도를 검정으로
+
+$-2.266$ 이 큰지 작은지는 표준오차에 대어 보아야 한다. 정규 오차에서 표본왜도의 표준오차는 대략 $\sqrt{6/n}$, 표본첨도는 $\sqrt{24/n}$ 이다. Omnibus 는 왜도와 첨도를 각각 정확한 변환으로 $z$ 로 바꾼 뒤 제곱해 더한 것이라, 두 $z$ 를 따로 보면 어느 쪽이 기각을 이끄는지까지 보인다.
+
+```python
+# 표준오차에 대어 본 크기 (정규 오차에서의 근사 표준오차)
+print(f"Skew     {S:+.3f} / sqrt(6/n)  = {S / np.sqrt(6 / n):+.2f} 표준오차")
+print(f"Kurtosis {K - 3:+.3f} / sqrt(24/n) = {(K - 3) / np.sqrt(24 / n):+.2f} 표준오차  (3 을 뺀 값)")
+
+# 정확한 변환 — H0: 왜도 = 0, H0: 첨도 = 3
+zs, ps = stats.skewtest(e)
+zk, pk = stats.kurtosistest(e)
+print(f"skewtest     z = {zs:.3f}  p = {ps:.3g}")
+print(f"kurtosistest z = {zk:.3f}  p = {pk:.3g}")
+print(f"zs^2 + zk^2 = {zs**2 + zk**2:.3f}   (= Omnibus)")
+```
+
+출력:
+
+```text
+Skew     -2.266 / sqrt(6/n)  = -10.95 표준오차
+Kurtosis +10.534 / sqrt(24/n) = +25.44 표준오차  (3 을 뺀 값)
+skewtest     z = -7.464  p = 8.41e-14
+kurtosistest z = 6.171  p = 6.78e-10
+zs^2 + zk^2 = 93.789   (= Omnibus)
+```
+
+왜도 $-2.266$ 은 표준오차의 열한 배쯤 된다. 정확한 변환으로도 $z = -7.46$, $p = 8.4 \times 10^{-14}$ 이니 「오차의 왜도는 $0$」이라는 귀무가설을 기각한다 — 잔차는 왼쪽으로 치우쳤다. 근사 $\sqrt{6/n}$ 이 정확한 변환보다 과장하는 것은 왜도의 분포가 이 $n$ 에서 아직 정규보다 꼬리가 두껍기 때문이다(14장 [다고스티노 K 제곱 검정](../../ch14/descriptive_statistics/dagostino.md)). 그리고 두 $z$ 의 제곱합 $93.789$ 가 요약표의 Omnibus 그대로다. Durbin-Watson 은 통계량만 찍히고 $p$ 값은 없으며(임계값 표나 [독립성](checking_independence.md)의 검정을 따로 써야 한다), Cond. No. 는 검정이 아니다.
+
+### 자세히 — 이 표를 읽으면
+
+**정규성 칸 넷이 모두 크게 기각한다.** 왜도 $-2.27$ 은 잔차가 왼쪽으로 길게 늘어졌다는 것이고, 첨도 $13.5$ 는 그 꼬리가 정규보다 훨씬 무겁다는 것이다. JB 의 $767$ 을 나누면 첨도 몫이 $\frac{140}{6}\cdot\frac{10.534^2}{4} = 647$, 왜도 몫이 $\frac{140}{6}\cdot 2.266^2 = 120$ 이다. 그런데 **원인이 오차의 분포라는 보장은 없다.** 크게 빗나간 시장을 뽑아 보면 한쪽에 몰려 있다.
+
+```python
+d = train_data.assign(resid=fit.resid)
+
+# 가장 크게 빗나간 다섯 시장 — 왜도 −2.27 이 어디서 오는가
+print(d.nsmallest(5, 'resid').round(2).to_string())
+
+# TV 예산이 작은 시장과 나머지의 잔차
+small = d.TV < 30
+print(f"\nTV < 30   : {small.sum():3d} 곳, 평균 잔차 {d.resid[small].mean():+.3f}")
+print(f"TV >= 30  : {(~small).sum():3d} 곳, 평균 잔차 {d.resid[~small].mean():+.3f}")
+```
+
+출력:
+
+```text
+      TV  Radio  Newspaper  Sales  resid
+130  0.7   39.6        8.7    1.6  -6.23
+78   5.4   29.9        9.4    5.3  -2.55
+56   7.3   28.1       41.4    5.5  -2.39
+8    8.6    2.1        1.0    4.8  -2.31
+132  8.4   27.2        2.1    5.7  -2.22
+
+TV < 30   :  20 곳, 평균 잔차 -1.355
+TV >= 30  : 120 곳, 평균 잔차 +0.226
+```
+
+가장 크게 빗나간 다섯 시장은 모두 TV 예산이 $10$ 미만이다. TV 가 $30$ 미만인 $20$ 곳의 평균 잔차는 $-1.355$ 로 나머지($+0.226$)와 부호까지 다르다. 잔차가 우연히 흩어진 것이 아니라 **TV 예산이 작은 쪽에서 모형이 체계적으로 과대예측**한다 — 선형성의 문제가 정규성 칸에 나타난 것이다. 정규성 검정이 기각했다고 변환부터 찾지 말고 [선형성](checking_linearity.md)의 잔차–적합값 그림을 먼저 그려야 하는 까닭이다. 그리고 $n = 140$ 에서 계수의 $t$ 는 중심극한정리로 근사적으로 버티지만, 예측구간은 이 꼬리를 그대로 물려받는다(2절).
+
+**더빈–왓슨 $2.227$ 은 이 자료에서 뜻이 없다.** 이 통계량은 행의 **순서**를 쓴다($e_t$ 와 $e_{t-1}$). 시계열이라면 그 순서가 시간이지만, Advertising 의 행은 시장들이고 순서에 의미가 없다. 행을 섞으면 값이 바뀐다. $2$ 에 가깝다는 것은 「파일에 적힌 순서로 이웃한 시장끼리 잔차의 상관이 작다($r_1 = -0.115$)」는 말일 뿐이다.
+
+**조건수 $1.84 \times 10^4$ 와 주석 [2] 는 대부분 단위 탓이다.** statsmodels 는 $\mathbf X$ 를 그대로 둔 채 조건수를 잰다. 절편 열은 $1$ 인데 TV:Radio 열은 두 예산의 곱이라 중앙값이 $2{,}419$, 최댓값이 $12{,}254$ 에 이르므로 공선성이 없어도 특이값의 비가 커진다. 열을 표준화하면 $5.13$ 이 되고, 곱을 만들기 **전에** 중심화하면 $1.12$ 가 된다. 남는 $5.13$ 은 중심화하지 않은 곱이 TV(상관 $0.70$)·Radio(상관 $0.65$)와 함께 움직여 생긴 공선성이고, 중심화하면 사라진다. 중심화는 주효과 계수의 뜻을 바꾸지만(중심화 전 TV 의 $0.0183$ 은 Radio $= 0$ 에서의 기울기다) 적합값과 교호작용 계수, 그 $t$ 는 바꾸지 않는다. [교호작용 항](../interaction_polynomial/interaction_terms.md)과 12.11절 [무엇을 언제 쓸 것인가](../package_usage/comparison.md) 보기 4 가 같은 이야기를 다른 자료로 한다.
+
+정리하면, 요약표의 아래 칸은 가정이 지켜졌는지에 대한 판정이 아니라 **어떤 그림을 먼저 그려 볼지** 알려 주는 표지판이다. 넷 가운데 하나는 선형성의 증상이었고, 하나는 이 자료에서 뜻이 없었으며, 하나는 단위의 문제였다.
+
+---
+
+## 5. 절 개요
 
 | 쪽 | 주제 | 핵심 진단 |
 |---------|-------|----------------|

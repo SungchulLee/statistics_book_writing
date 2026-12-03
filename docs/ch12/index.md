@@ -82,7 +82,7 @@ _확인한 곳 — 12.6절 [선형성](assumptions/checking_linearity.md)의 필
 
 네 가지 핵심 가정(LINE)과 그것을 확인하는 방법, 깨졌을 때의 처방을 다룬다.
 
-- **[가정 점검 (LINE)](assumptions/index.md)** — 선형성(Linearity), 오차의 독립성(Independence), 오차의 정규성(Normality), 등분산성(Equal variance)이라는 네 요건을 정리하고 진단 절차를 제시한다.
+- **[가정 점검 (LINE)](assumptions/index.md)** — 선형성(Linearity), 오차의 독립성(Independence), 오차의 정규성(Normality), 등분산성(Equal variance)이라는 네 요건을 정리하고 진단 절차를 제시한다. statsmodels 요약표 아래 칸(옴니버스·왜도·첨도·자크–베라·더빈–왓슨·조건수)이 각각 어느 가정을 보는지, 그리고 그 칸들이 엉뚱한 것을 가리키는 때를 읽는다.
 - **[잔차 분석](assumptions/residuals.md)** — 잔차(관측값 빼기 예측값)를 살펴 모형 오설정, 비상수 분산, 비정규성을 시사하는 패턴을 확인한다.
 - **[선형성](assumptions/checking_linearity.md)** — 반응변수의 조건부 평균이 설명변수들의 선형결합이라는 가정. 모수에 대한 선형성이 무엇을 뜻하는지와, 곡선 관계에 직선을 맞추면 기울기가 0.08 로 나와 「관계가 없다」로 읽히는 손해, 그리고 산점도·잔차그림·성분+잔차 그림·다항 항으로 하는 진단과 대책까지 다룬다.
 - **[독립성](assumptions/checking_independence.md)** — 오차가 서로 독립이라는 가정. 자기상관이 계수는 건드리지 않고 표준오차만 망가뜨리는 까닭과, 더빈–왓슨·브로이시–고드프리·자료 구조 검토로 하는 진단, 그리고 비독립성에 대한 대책까지 한자리에서 다룬다.
