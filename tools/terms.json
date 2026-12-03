@@ -85,7 +85,7 @@
     "WLS": {
       "ko": "가중최소제곱",
       "en": "weighted least squares",
-      "def": "ch12/assumptions/weighted_regression.md"
+      "def": "ch12/assumptions/checking_homoscedasticity.md"
     },
     "AUC": {
       "ko": "곡선아래면적",

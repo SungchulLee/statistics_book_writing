@@ -21,7 +21,7 @@ _확인한 곳 — 이 쪽 [「쉰세 점을 찍어 놓고 여섯 점에 그었�
 
 </div>
 
-이 쪽은 선형성 가정을 적고, 그것이 깨졌을 때 무엇이 망가지는지 수로 보이고, 확인하는 방법 네 가지를 차례로 다룬다.
+이 쪽은 선형성 가정을 적고, 그것이 깨졌을 때 무엇이 망가지는지 수로 보이고, 확인하는 방법 네 가지를 차례로 다룬 뒤, 참 관계가 굽은 자료에서 그 진단과 다항 항이 하는 일을 본다.
 
 ---
 
@@ -89,7 +89,7 @@ $$
 
 ## 2. 네 진단이 같은 자료와 모형을 쓴다
 
-네 가정의 진단 쪽(선형성·정규성(normality)·등분산성·독립성(independence))은 모두 아래 자료와 모형 하나를 쓴다. 이 페이지의 진단도 모두 그것을 놓고 수행한다.
+네 가정의 진단 쪽(선형성·정규성(normality)·등분산성·독립성(independence))은 모두 아래 자료와 모형 하나를 쓴다. 이 페이지의 3–6절 진단도 그것을 놓고 수행한다. 7절은 참 관계가 굽은 자료를 따로 만들어 같은 진단이 무엇을 보이는지 본다.
 
 <div class="exbox" markdown>
 
@@ -346,6 +346,16 @@ _확인한 곳 — 필립스 「The Relation between Unemployment and the Rate o
 ## 4. 잔차그림
 
 **잔차그림**은 선형성을 확인하는 또 하나의 강력한 도구이다. 잔차는 관측값과 회귀모형이 예측한 값의 차이이다. 잔차를 예측값에 대해 그리면 선형성 가정이 성립하는지 평가할 수 있다.
+
+이 그림 한 장에서 **네 가정을 한꺼번에** 훑을 수 있다 — 굽으면 선형성, 부채꼴이면 등분산성, 줄무늬가 지면 독립성, 꼬리가 뻗으면 정규성이다. 이 쪽은 그 가운데 **굽음**을 읽고, 같은 그림의 **퍼짐**은 12.6절 [등분산성 확인](checking_homoscedasticity.md) §3 이 읽는다.
+
+**일반 잔차그림과의 구분**: 잔차–적합값 그림은 $x$축에 적합값(예측값)을 두어 모형 전체를 점검한다. 일반적인 "잔차그림"은 $x$축에 개별 설명변수나 관측 순번을 두어 특정 설명변수와의 관계나 시간 추세를 진단하기도 한다.
+
+| 항목 | 잔차–적합값 그림 | 일반 잔차그림 |
+|---|---|---|
+| **주된 목적** | 선형성과 등분산성 확인 | 개별 설명변수와의 관계 평가 |
+| **X축** | 적합값(예측값) | 설명변수 또는 관측 순번 |
+| **쓰는 때** | 적합 후 전반적 가정 점검 | 특정 설명변수나 시간 효과 진단 |
 
 **절차는 이렇다.**
 
@@ -741,7 +751,509 @@ $$
 
 ---
 
-## 7. 선형성 진단 요약
+## 7. 굽은 자료에 직선을 맞추면 — 잔차의 U자와 다항 항
+
+3–6절의 진단은 선형성이 성립하는 공유 자료에 대었고, 그래서 곡률이 잡히지 않는 것이 옳은 답이었다. 이 절은 참 관계가 다항식인 자료에 직선만 맞추어 잔차그림이 무엇을 드러내는지 보고(보기 6·7), 다항 항을 넣어 그 무늬를 지운다(보기 8). 자료가 다항 관계를 갖는데 선형모형만 적합하면 잔차에 뚜렷한 곡선 패턴이 나타난다. 선형성이 위배되었다는 신호이다.
+
+<div class="storybox" markdown id="storybox-2">
+
+**그림으로 보는 통계학 2.** $8$ 분을 넘기지 않은 사람
+
+<figure markdown>
+  ![케플러의 얼굴과 별이 뜬 하늘 아래 망원경이 늘어선 천문대를 그린 1971년 루마니아 우표](./img/cn__stamp_romania1971.png){ width=270 align=right }
+  <figcaption markdown>루마니아 $1971$ 년, 액면 $55$ 바니. 「$400$ ANI DE LA NAŞTERE」— 탄생 $400$ 주년 — 이라 적혀 있다. *(Wikimedia Commons, PD)*</figcaption>
+</figure>
+
+잔차에 남은 패턴을 그냥 넘기지 않아 모형을 통째로 바꾼 가장 유명한 사람이 **요하네스 케플러**다. 그때까지 천 년이 넘도록 행성은 **완전한 원**을 그린다고 여겨졌다. 원이 아니면 하늘이 아름답지 않다고 생각했기 때문이다.
+
+케플러에게는 스승 튀코 브라헤가 평생 모은 관측 자료가 있었다. 망원경이 나오기 전이라 맨눈으로 잰 것인데도 그때까지 누구의 것보다 정확했다. 케플러는 화성의 자리를 원 궤도로 맞춰 보았고, 아무리 애써도 **각도로 $8$ 분**이 남았다.
+
+$8$ 분은 보름달 지름의 $4$ 분의 $1$ 도 안 되는 각이다. 누구라도 관측 오차로 넘길 만했다. **그는 넘기지 않았다.** 자기 계산이 아니라 자료를 믿기로 하고 원을 버렸고, 궤도가 **타원**이며 태양이 그 **한 초점**에 있다는 것을 찾아냈다. 뒷날 그는 이렇게 적었다 — 이 $8$ 분이 천문학 전체를 다시 세우는 길을 열어 주었다고.
+
+아래 보기 6 이 하는 일이 꼭 그것이다. 직선을 맞추었는데 잔차가 뚜렷한 곡선을 그리면, 그 곡선은 **잡음이 아니라 아직 적지 않은 항**이다. 케플러의 $8$ 분이 잔차그림의 패턴이고, 원에서 타원으로 옮긴 것이 모형을 바꾼 일이다. **타원은 아름다워서 고른 것이 아니라, 자료가 그렇게 말해서 받아들인 것이다.**
+
+케플러는 궤도의 어디에 있는가를 묻는 문제에도, 하늘이 아니라 술통의 부피를 따지는 문제에도 같은 손을 댔다. 하던 일은 늘 같다 — 남이 눈대중으로 넘긴 자리를 끝까지 재어 본 것이다.
+
+*확인한 곳 — 우표의 「POSTA ROMANA」·액면 「$55$ B」·「$400$ ANI DE LA NASTERE」·「$1971$」·「KEPLER」·도안가 이름 「VLASTO」는 위 사진에서 직접 읽었다 · 화성 궤도에 남은 $8$ 분의 오차와 튀코의 관측 자료는 [MacTutor 「Johannes Kepler」](https://mathshistory.st-andrews.ac.uk/Biographies/Kepler/) · [Wikipedia 「Kepler's laws of planetary motion — History」](https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion#History)*
+
+</div>
+
+<div class="exbox" markdown>
+
+**보기 6.** <span class="diff easy" title="쉬움"></span> 이차 자료를 직선으로 맞추면. `generate_data(d=2)`는 $y_i = 1 + 2x_i + 3x_i^2 + 3u_i$를 만든다. $x_i \sim N(0,1)$이다.
+
+**(1)** 이 자료에 직선을 맞추면 $n \to \infty$에서 기울기가 $2$, 절편이 $4$로 수렴함을 보이시오($E[x] = E[x^3] = 0$, $E[x^2] = 1$을 쓴다). 또 잔차가
+
+$$
+e_i = \underbrace{\big[3x_i^2 \text{ 를 } (1, x) \text{ 에 사영하고 남은 것}\big]}_{\text{곡률}} + \underbrace{\big[3u_i \text{ 를 } (1, x) \text{ 에 사영하고 남은 것}\big]}_{\text{잡음}}
+$$
+
+로 **정확히** 갈린다는 것을 보이시오.
+
+**(2)** 두 조각을 실제로 계산해 잔차의 산포 가운데 곡률이 차지하는 몫을 재시오.
+
+</div>
+
+??? success "풀이"
+
+    **(1) 해석적으로.** 직선 적합의 극한 기울기는 모집단 공분산의 비다.
+
+    $$
+    \beta_1^* = \frac{\operatorname{Cov}(x, y)}{\operatorname{Var}(x)}
+    = \frac{\operatorname{Cov}(x,\, 2x + 3x^2)}{1}
+    = 2\operatorname{Var}(x) + 3\operatorname{Cov}(x, x^2)
+    $$
+
+    인데 $\operatorname{Cov}(x, x^2) = E[x^3] - E[x]E[x^2] = 0 - 0 = 0$이므로 $\beta_1^* = 2$다. **표준정규는 대칭이라 $x$와 $x^2$이 무상관이고, 그래서 이차항이 기울기를 전혀 건드리지 않는다.** 절편은
+
+    $$
+    \beta_0^* = E[y] - \beta_1^* E[x] = (1 + 0 + 3 \cdot 1) - 0 = 4
+    $$
+
+    이다. **기울기는 멀쩡하고 절편만 $1$에서 $4$로 밀린다.** 이차항의 평균 $3E[x^2] = 3$이 통째로 절편에 얹힌 것이다.
+
+    잔차의 분해는 최소제곱이 선형사영이라는 데서 바로 나온다. $M$을 $(1, x)$ 위로의 사영을 빼는 행렬이라 하면 $\mathbf e = M\mathbf y$이고
+
+    $$
+    \mathbf y = \mathbf 1 + 2\mathbf x + 3\mathbf x^2 + 3\mathbf u
+    \quad\Longrightarrow\quad
+    \mathbf e = M\mathbf 1 + 2M\mathbf x + 3M\mathbf x^2 + 3M\mathbf u
+    = 3M\mathbf x^2 + 3M\mathbf u
+    $$
+
+    이다. $M\mathbf 1 = M\mathbf x = \mathbf 0$이기 때문이다. **앞의 항이 곡률의 몫이고 뒤의 항이 잡음의 몫이며, 둘의 합이 잔차와 정확히 같다.** 앞의 항은 $x$만으로 정해지는 함수이므로 잔차 그림에서 **매끄러운 포물선 모양**으로 나타난다. 이것이 "U자"의 정체다.
+
+    **(2) 수치적으로.**
+
+    ```python
+    import matplotlib.pyplot as plt
+    import numpy as np
+    from sklearn.linear_model import LinearRegression
+
+    def perform_regression(x, y):
+        """최소제곱으로 적합하고 예측값까지 돌려준다."""
+        model = LinearRegression()
+        model.fit(x, y)
+        y_pred = model.predict(x)
+        return model, y_pred
+
+    def plot_regression_and_residuals(x, y, y_pred):
+        """회귀 그림과 잔차 그림을 나란히 그린다. 아래에서 반복해 쓴다."""
+        fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(12, 3))
+
+        ax0.plot(x, y, 'o', label="Data")
+        ax0.plot(x, y_pred, '-b', label="Predicted")
+        ax0.set_title('Regression Plot')
+        ax0.legend()
+
+        ax1.plot(x, y - y_pred, 'o', label="Residuals")
+        ax1.set_title('Residual Plot')
+        ax1.legend()
+
+        for ax in (ax0, ax1):
+            ax.spines['top'].set_visible(False)
+            ax.spines['right'].set_visible(False)
+            ax.spines['bottom'].set_position("zero")
+
+        plt.tight_layout()
+        plt.show()
+
+    def generate_data(n=50, noise_level=3.0, d=1, seed=0):
+        """차수 d 인 다항 자료를 만든다. d=1 이면 기울기 2 의 직선이다."""
+        np.random.seed(seed)
+        x = np.random.randn(n, 1)
+        x.sort(axis=0)
+        noise = np.random.normal(0, 1, size=x.shape)
+        y = (1 + np.sum([(k+1) * x**k for k in range(1, d+1)], axis=0) + noise_level * noise).reshape((-1,))
+        return x, y
+
+    # 이차 자료를 직선으로 맞춘다. 회귀 그림만 보면 그럴듯해 보이지만
+    # 잔차 그림에는 굽은 무늬가 또렷하게 남는다. 잔차 그림을 보는 까닭이다.
+    x, y = generate_data(d=2)
+    model, y_pred = perform_regression(x, y)
+    plot_regression_and_residuals(x, y, y_pred)
+    ```
+
+    ![이차 관계에서의 잔차](./img/residuals_147.png)
+
+    잔차가 U자를 그린다. 이제 (1)의 분해로 그 U자의 크기를 잰다.
+
+    ```python
+    import numpy as np
+    import statsmodels.api as sm
+
+    xf = x.ravel()
+    e = y - y_pred
+
+    print(f"직선 적합 (절편, 기울기) = ({model.intercept_:.4f}, {model.coef_[0]:.4f})")
+    print(f"모집단 극한값            = (4, 2)")
+    print(f"표본 적률: E[x] = {xf.mean():+.4f}, E[x^2] = {(xf ** 2).mean():.4f}, "
+          f"E[x^3] = {(xf ** 3).mean():+.4f}")
+
+    # 잔차를 두 조각으로 정확히 가른다: 곡률의 몫과 잡음의 몫
+    curv = 3 * xf ** 2
+    curv_part = curv - sm.OLS(curv, sm.add_constant(xf)).fit().fittedvalues
+    noise_part = e - curv_part
+    print(f"\n두 조각의 합이 잔차와 같은가: 최대 오차 {np.abs(e - (curv_part + noise_part)).max():.1e}")
+    print(f"곡률 조각의 표준편차 = {curv_part.std():.4f}")
+    print(f"잡음 조각의 표준편차 = {noise_part.std():.4f}")
+    print(f"잔차의 분산 가운데 곡률이 차지하는 몫 = "
+          f"{np.corrcoef(e, curv_part)[0, 1] ** 2:.4f}")
+    print(f"곡률 조각의 범위 = [{curv_part.min():.3f}, {curv_part.max():.3f}]")
+    ```
+
+    출력:
+
+    ```
+    직선 적합 (절편, 기울기) = (4.6161, 3.2857)
+    모집단 극한값            = (4, 2)
+    표본 적률: E[x] = +0.1406, E[x^2] = 1.2866, E[x^3] = +0.3493
+
+    두 조각의 합이 잔차와 같은가: 최대 오차 0.0e+00
+    곡률 조각의 표준편차 = 4.6361
+    잡음 조각의 표준편차 = 2.4021
+    잔차의 분산 가운데 곡률이 차지하는 몫 = 0.8136
+    곡률 조각의 범위 = [-3.816, 16.768]
+    ```
+
+    **분해가 정확하다.** 두 조각의 합과 잔차의 차이가 **정확히 0**이다. 근사가 아니라 항등식이다.
+
+    **잔차의 $81.4\%$가 곡률이다.** 곡률 조각의 표준편차가 $4.636$으로 잡음 조각의 $2.402$보다 두 배 가까이 크다. 잔차 그림에서 보이는 U자는 "약간의 경향"이 아니라 **잔차를 지배하는 성분**이며, 그래서 $n = 50$뿐인데도 눈에 또렷하다. 곡률 조각이 $-3.82$에서 $+16.77$까지 가는데, 음의 범위가 짧고 양의 범위가 긴 **비대칭 U자**인 것도 그림과 맞는다. $x$가 0 근처일 때 $3x^2$이 바닥에 깔리고 $\lvert x\rvert$가 커지면 급히 치솟기 때문이다.
+
+    **극한값과는 어느 정도만 맞는다.** 적합값이 $(4.616,\ 3.286)$으로 극한값 $(4,\ 2)$에서 꽤 떨어져 있다. 표본 적률을 보면 이유가 보인다. $n = 50$에서 $E[x] = 0.141$, $E[x^3] = 0.349$로 둘 다 0이 아니다. 극한값 유도가 쓴 대칭성이 이 표본에서는 깨져 있고, 그 비대칭이 $\operatorname{Cov}(x, x^2) \ne 0$을 만들어 기울기를 끌어올렸다. **"$x^2$은 기울기를 건드리지 않는다"는 모집단에서만 성립하며, 유한한 표본에서는 그만큼 샌다.**
+
+### 평활선으로 보기
+
+모형 오설정을 더 잘 진단하려면 경쟁 모형들의 잔차를 직접 비교하는 것이 유용하다. 이차 관계를 따르는 자료를 생각하자.
+
+<div class="exbox" markdown>
+
+**보기 7.** <span class="diff easy" title="쉬움"></span> 평활선으로 본 굽은 잔차. 자료는 $x \sim U(-3,3)$, $y = 2 + 0.5x - 1.5x^2 + \varepsilon$, $\varepsilon \sim N(0,1)$이다.
+
+**(1)** 직선 적합의 극한 계수와 **모집단 $R^2$**을 두 모형 각각에 대해 구하시오. $x \sim U(-3,3)$이면 $\operatorname{Var}(x) = 3$, $E[x^4] = 81/5$이다.
+
+**(2)** 두 모형을 적합해 (1)과 맞추시오. 표본 $R^2 = 0.083$이 모집단 값 $0.042$의 두 배인데, 이것을 이상하게 보아야 하는가.
+
+</div>
+
+??? success "풀이"
+
+    **(1) 해석적으로.** $x \sim U(-3,3)$이므로 $E[x] = 0$, $\operatorname{Var}(x) = 6^2/12 = 3$, $E[x^2] = 3$, $E[x^3] = 0$(대칭), $E[x^4] = 3^4/5 = 16.2$다. 따라서
+
+    $$
+    \operatorname{Var}(x^2) = E[x^4] - (E[x^2])^2 = 16.2 - 9 = 7.2
+    $$
+
+    이다. 직선 적합의 극한 기울기는 $\operatorname{Cov}(x, x^2) = E[x^3] = 0$이므로
+
+    $$
+    \beta_1^* = \frac{\operatorname{Cov}(x,\, 0.5x - 1.5x^2)}{\operatorname{Var}(x)} = 0.5
+    $$
+
+    이고 절편은 $\beta_0^* = E[y] = 2 - 1.5 E[x^2] = 2 - 4.5 = -2.5$다.
+
+    모집단 $R^2$에는 $\operatorname{Var}(y)$가 필요하다. $x$와 $x^2$이 무상관이므로 교차항이 없고
+
+    $$
+    \operatorname{Var}(y) = 0.5^2 \operatorname{Var}(x) + 1.5^2 \operatorname{Var}(x^2) + 1
+    = 0.75 + 16.2 + 1 = 17.95
+    $$
+
+    이다. 직선 모형이 설명하는 것은 $0.5x$ 부분뿐이므로
+
+    $$
+    R^2_{\text{직선}} = \frac{0.75}{17.95} = 0.0418,
+    \qquad
+    R^2_{\text{이차}} = \frac{0.75 + 16.2}{17.95} = 0.9443
+    $$
+
+    이다. **직선 모형이 못 잡는 $16.2$가 전부 $x^2$ 항이고, 그것이 $\operatorname{Var}(y)$의 $90\%$다.**
+
+    **(2) 수치적으로.**
+
+    ```python
+    import numpy as np
+    import matplotlib.pyplot as plt
+    import statsmodels.api as sm
+    from statsmodels.nonparametric.smoothers_lowess import lowess
+
+    # 같은 이야기를 평활선까지 얹어 더 또렷하게 본다.
+    np.random.seed(42)
+    x = np.random.uniform(-3, 3, 100)
+    y_true = 2 + 0.5 * x - 1.5 * x**2
+    y = y_true + np.random.normal(0, 1, len(x))
+
+    # 왼쪽에 쓸 선형 모형
+    X_linear = sm.add_constant(x)
+    model_linear = sm.OLS(y, X_linear).fit()
+    residuals_linear = model_linear.resid
+    y_pred_linear = model_linear.fittedvalues
+
+    # 오른쪽에 쓸 이차 모형
+    X_quad = sm.add_constant(np.column_stack([x, x**2]))
+    model_quad = sm.OLS(y, X_quad).fit()
+    residuals_quad = model_quad.resid
+    y_pred_quad = model_quad.fittedvalues
+
+    # 잔차에 평활선을 얹어 그린다
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
+
+    # 선형 모형의 잔차
+    ax1.scatter(y_pred_linear, residuals_linear, alpha=0.6)
+    ax1.axhline(y=0, color='r', linestyle='--', linewidth=2)
+
+    # 평활선이 굽어 있으면 남은 구조가 있다는 신호다.
+    lowess_result = lowess(residuals_linear, y_pred_linear, frac=0.3)
+    ax1.plot(lowess_result[:, 0], lowess_result[:, 1], 'b-', linewidth=2.5,
+             label='LOWESS Trend')
+
+    ax1.set_xlabel('Fitted Values')
+    ax1.set_ylabel('Residuals')
+    ax1.set_title('Linear Model: Clear Non-linearity Pattern')
+    ax1.legend()
+    ax1.grid(True, alpha=0.3)
+
+    # 이차항을 넣고 나면 평활선이 평평해진다. 무늬가 사라진 것이다.
+    ax2.scatter(y_pred_quad, residuals_quad, alpha=0.6)
+    ax2.axhline(y=0, color='r', linestyle='--', linewidth=2)
+
+    # 평활선을 얹는다
+    lowess_result_quad = lowess(residuals_quad, y_pred_quad, frac=0.3)
+    ax2.plot(lowess_result_quad[:, 0], lowess_result_quad[:, 1], 'b-', linewidth=2.5,
+             label='LOWESS Trend')
+
+    ax2.set_xlabel('Fitted Values')
+    ax2.set_ylabel('Residuals')
+    ax2.set_title('Quadratic Model: Non-linearity Removed')
+    ax2.legend()
+    ax2.grid(True, alpha=0.3)
+
+    plt.tight_layout()
+    plt.show()
+
+    # 요약 비교
+    print("Model Comparison:")
+    print(f"Linear Model R²:    {model_linear.rsquared:.4f}")
+    print(f"Quadratic Model R²: {model_quad.rsquared:.4f}")
+    print(f"Linear Model SSE:    {np.sum(residuals_linear**2):.2f}")
+    print(f"Quadratic Model SSE: {np.sum(residuals_quad**2):.2f}")
+    ```
+
+    출력:
+
+    ```
+    Model Comparison:
+    Linear Model R²:    0.0830
+    Quadratic Model R²: 0.9534
+    Linear Model SSE:    1530.56
+    Quadratic Model SSE: 77.72
+    ```
+
+    ![선형 모형과 이차 모형의 잔차와 평활선](./img/residuals_166.png)
+
+    (1)의 극한값과 맞춰 본다.
+
+    ```python
+    import numpy as np
+    import statsmodels.api as sm
+
+    # 모집단 적률 (x ~ U(-3,3))
+    VarX = 36 / 12
+    EX4 = 3 ** 4 / 5
+    VarX2 = EX4 - VarX ** 2
+    VarY = 0.5 ** 2 * VarX + 1.5 ** 2 * VarX2 + 1.0
+    print(f"Var(x) = {VarX:.4f},  Var(x^2) = {VarX2:.4f},  Var(y) = {VarY:.4f}")
+    print(f"직선 적합의 극한 (절편, 기울기) = ({2 - 1.5 * VarX:.4f}, {0.5:.4f})")
+    print(f"실제 적합                      = ({model_linear.params[0]:.4f}, "
+          f"{model_linear.params[1]:.4f})")
+    print(f"\n모집단 R^2:  직선 {0.5 ** 2 * VarX / VarY:.4f},"
+          f"  이차 {(0.5 ** 2 * VarX + 1.5 ** 2 * VarX2) / VarY:.4f}")
+    print(f"표본   R^2:  직선 {model_linear.rsquared:.4f},  이차 {model_quad.rsquared:.4f}")
+
+    # 표본 R^2 이 0.083 인 것이 이상한가. 같은 모형에서 2000번 뽑아 본다.
+    r2s = []
+    for s in range(2000):
+        rng = np.random.default_rng(s)
+        xx = rng.uniform(-3, 3, 100)
+        yy = 2 + 0.5 * xx - 1.5 * xx ** 2 + rng.normal(0, 1, 100)
+        r2s.append(sm.OLS(yy, sm.add_constant(xx)).fit().rsquared)
+    r2s = np.array(r2s)
+    print(f"\n직선 R^2 의 모의분포: 평균 {r2s.mean():.4f}, 표준편차 {r2s.std():.4f}")
+    print(f"0.0830 은 그 분포의 {(r2s < model_linear.rsquared).mean():.1%} 분위")
+    ```
+
+    출력:
+
+    ```
+    Var(x) = 3.0000,  Var(x^2) = 7.2000,  Var(y) = 17.9500
+    직선 적합의 극한 (절편, 기울기) = (-2.5000, 0.5000)
+    실제 적합                      = (-2.7512, 0.6626)
+
+    모집단 R^2:  직선 0.0418,  이차 0.9443
+    표본   R^2:  직선 0.0830,  이차 0.9534
+
+    직선 R^2 의 모의분포: 평균 0.0553, 표준편차 0.0493
+    0.0830 은 그 분포의 75.9% 분위
+    ```
+
+    **유도한 극한값이 맞는다.** 직선 적합이 $(-2.751,\ 0.663)$으로 극한값 $(-2.5,\ 0.5)$ 근처이고, 모집단 $R^2$ $0.0418$과 $0.9443$이 표본값 $0.0830$과 $0.9534$와 같은 자리에 있다.
+
+    **표본 $R^2 = 0.083$이 모집단 값의 두 배인 것은 이상하지 않다.** 같은 모형에서 $2000$번 뽑아 보면 직선 $R^2$의 평균이 $0.0553$, 표준편차가 $0.0493$이고 $0.0830$은 그 분포의 $76$번째 백분위수다. **$R^2$이 0 근처일 때는 표집분포(sampling distribution)가 오른쪽으로 길게 늘어져 평균이 모집단 값보다 위에 놓인다.** 모형에 아무 설명력이 없어도 $R^2$의 기댓값이 $1/(n-1)$만큼 양수인 것과 같은 현상이다. 작은 $R^2$을 보고 "그래도 $4\%$는 설명한다"고 말하기 전에 이 분포를 떠올려야 한다.
+
+    **핵심은 $R^2$이 아니라 잔차의 무늬다.** $R^2 = 0.083$이라는 수는 "얼마나 못 맞히는가"만 말하고 "왜 못 맞히는가"는 말하지 않는다. 그 까닭을 알려 주는 것이 잔차 그림이고, 거기에 얹은 평활선이다.
+
+**핵심 통찰**: 잔차를 지나는 LOWESS(국소가중 산점도 평활) 평활곡선이 위배 패턴을 뚜렷이 드러낸다. 선형모형에서는 이 곡선이 양끝에서 0 아래에, 가운데에서 0 위에 놓이는 뒤집힌 U자를 그린다. 가운데에서는 체계적으로 과소예측하고 양끝에서는 과대예측한다는 뜻이다($-1.5x^2$ 항이 가운데를 올리고 양끝을 내리기 때문이다). 이차 모형의 잔차는 무작위로 흩어져 비선형성의 형태가 제대로 포착되었음을 보여준다. $R^2$가 0.083에서 0.953으로 뛰고 잔차제곱합이 1530.56에서 77.72로 20분의 1 수준이 되는 것이 그 차이를 수치로 보여준다.
+
+### 다항 항으로 고치기
+
+참 자료생성과정에 맞추어 다항 특성을 추가하면 잔차의 패턴이 해소된다.
+
+<div class="exbox" markdown>
+
+**보기 8.** <span class="diff easy" title="쉬움"></span> 다항회귀로 고치기. 보기 6의 자료에 이번에는 $x$와 $x^2$을 모두 넣는다.
+
+**(1)** 보기 6에서 잔차를 $3M\mathbf x^2 + 3M\mathbf u$로 갈랐다. 이제 $\mathbf x^2$까지 설계행렬에 넣으면 **곡률 조각이 정확히 0이 된다**는 것을 보이시오.
+
+**(2)** 두 적합의 잔차를 견주어 (1)을 확인하고, $\hat\sigma$가 참값 $3$에 가까워지는지 보시오.
+
+</div>
+
+??? success "풀이"
+
+    **(1) 해석적으로.** 이제 사영을 빼는 행렬 $M_2$가 $(\mathbf 1, \mathbf x, \mathbf x^2)$ **셋 모두**를 지운다. 그러므로
+
+    $$
+    \mathbf e = M_2 \mathbf y = M_2\big(\mathbf 1 + 2\mathbf x + 3\mathbf x^2 + 3\mathbf u\big) = 3 M_2 \mathbf u
+    $$
+
+    로 **곡률 조각이 통째로 사라지고 잡음의 몫만 남는다.** 보기 6에서 잔차의 $81\%$를 차지하던 성분이 설계행렬 안으로 들어갔기 때문이다. 이것이 "다항회귀도 선형모형"이라는 말의 쓸모다. 설계행렬에 열을 하나 더 쌓는 것만으로 곡률을 완전히 흡수한다.
+
+    따라서 $\hat\sigma^2 = \mathbf e^\top\mathbf e/(n-3)$이 이제 $\sigma^2 = 9$를 겨냥한다. 보기 6의 직선 적합에서는 곡률이 잔차에 남아 있었으므로 $\hat\sigma$가 참값보다 크게 나왔을 것이다. **모형을 잘못 세우면 $\hat\sigma$가 부풀고, 그 부푼 $\hat\sigma$로 계산한 모든 표준오차와 구간이 함께 부푼다.**
+
+    **(2) 수치적으로.**
+
+    ```python
+    def perform_regression(x, y, d=1):
+        """차수 d 의 다항회귀. x, x^2, ... 를 열로 쌓아 넣기만 하면 된다.
+
+        항이 x 의 거듭제곱일 뿐 계수에 대해서는 여전히 선형이므로,
+        최소제곱을 그대로 쓸 수 있다. 다항회귀도 선형모형인 까닭이다.
+        """
+        x_poly = np.concatenate([x**k for k in range(1, d+1)], axis=1)
+        model = LinearRegression()
+        model.fit(x_poly, y)
+        y_pred = model.predict(x_poly)
+        return model, y_pred
+
+    x, y = generate_data(d=2)
+    model, y_pred = perform_regression(x, y, d=2)
+    plot_regression_and_residuals(x, y, y_pred)
+    ```
+
+    ![이차 자료에 이차 적합](./img/residuals_250.png)
+
+    왼쪽 회귀 그림의 곡선이 점구름을 따라 휘고, 오른쪽 잔차 그림에는 보기 6의 U자가 없다. 수로 확인한다.
+
+    ```python
+    import numpy as np
+    import statsmodels.api as sm
+
+    xf = x.ravel()
+    e2 = y - y_pred                                        # 이차 적합의 잔차
+    _, y_lin = perform_regression(x, y, d=1)
+    e1 = y - y_lin                                         # 보기 6 의 직선 적합 잔차
+
+    print(f"이차 적합 계수 = (절편 {model.intercept_:.4f}, "
+          f"x {model.coef_[0]:.4f}, x^2 {model.coef_[1]:.4f})   참값 (1, 2, 3)")
+    print(f"\n{'':>10}{'직선':>12}{'이차':>12}")
+    print(f"{'SSE':>10}{(e1 ** 2).sum():>12.2f}{(e2 ** 2).sum():>12.2f}")
+    print(f"{'sigma_hat':>10}{np.sqrt((e1 ** 2).sum() / 48):>12.4f}"
+          f"{np.sqrt((e2 ** 2).sum() / 47):>12.4f}   (참값 3)")
+
+    # 보기 6 의 곡률 조각이 정말 사라졌는가
+    curv = 3 * xf ** 2
+    print(f"\ncorr(e, x^2):  직선 {np.corrcoef(e1, curv)[0, 1]:+.4f},"
+          f"  이차 {np.corrcoef(e2, curv)[0, 1]:+.2e}")
+    aux1 = sm.OLS(e1, sm.add_constant(np.column_stack([xf, xf ** 2]))).fit()
+    print(f"e 를 (1, x, x^2) 에 회귀한 R^2:  직선 {aux1.rsquared:.4f}")
+    ```
+
+    출력:
+
+    ```
+    이차 적합 계수 = (절편 0.5384, x 2.8580, x^2 3.2162)   참값 (1, 2, 3)
+
+                        직선          이차
+           SSE     1518.09      282.93
+     sigma_hat      5.6238      2.4535   (참값 3)
+
+    corr(e, x^2):  직선 +0.8978,  이차 +4.02e-16
+    e 를 (1, x, x^2) 에 회귀한 R^2:  직선 0.8136
+    ```
+
+    **곡률이 정확히 사라졌다.** $\operatorname{corr}(e, x^2)$이 직선 적합에서 $+0.898$이었던 것이 이차 적합에서 $4 \times 10^{-16}$이 된다. 근사가 아니라 정규방정식이 강제하는 0이다. $\mathbf x^2$이 설계행렬의 열이 된 순간 잔차는 그와 직교할 수밖에 없다.
+
+    **$\hat\sigma$가 제자리로 돌아온다.** 직선 적합의 $\hat\sigma = 5.624$는 참값 $3$의 거의 두 배였는데, 이차 적합에서 $2.454$가 된다. 12.6절 [등분산성 확인](checking_homoscedasticity.md) 보기 7에서 본 대로 이 시드(같은 `seed=0` 이라 잡음이 그 보기와 똑같다)의 잡음이 작게 뽑혀 참값보다 조금 아래이지만, 직선 적합의 $5.62$와는 비교가 되지 않는다. **[SSE](../../glossary.md#sse)도 $1518$에서 $283$으로 다섯 분의 일이 되었고**, 줄어든 $1235$가 바로 곡률이 차지하고 있던 몫이다. 보기 6에서 잰 "잔차의 $81.4\%$가 곡률"과 맞춰 보면 $1518 \times 0.814 = 1236$으로 들어맞는다.
+
+    계수도 참값에 가깝다. $(0.538,\ 2.858,\ 3.216)$ 대 $(1,\ 2,\ 3)$인데, $n = 50$에 $\sigma = 3$이라 이 정도 변동은 자연스럽다.
+
+!!! tip "참고"
+    [Transforming nonlinear data (Khan Academy)](https://www.khanacademy.org/math/ap-statistics/bivariate-data-ap/assessing-fit-least-squares-regression/v/transforming-nonlinear-data)
+
+<div class="storybox" markdown id="storybox-3">
+
+**그림으로 보는 통계학 3.** 가로축을 하나 잘못 고르면
+
+「잔차–적합값 그림」이라는 이름대로 이 진단의 기준 가로축은 **적합값** $\hat y$ 다(이 쪽의 보기 가운데 보기 3 과 보기 7 이 그렇고, 보기 6 과 보기 8 은 설명변수에 대해 그린다 — 아래에서 그 차이를 본다). 그런데 왜 하필 적합값인가. 손에 있는 것 가운데 가장 자연스러워 보이는 것은 오히려 **관측값** $y$ 인데 말이다.
+
+까닭이 식 하나에 있다. 절편이 있는 최소제곱에서 정규방정식은 $\mathbf X^\top \mathbf e = \mathbf 0$ 이고, 그래서
+
+$$
+\operatorname{Cov}(e,\ \hat y) = 0
+$$
+
+이 **언제나 정확히** 성립한다. 잔차 대 적합값 그림에 직선을 맞추면 기울기가 $0$ 이라는 뜻이다. 그러므로 그 그림에 보이는 굽음이나 나팔 모양은 **남김없이 자료가 말하는 것**이다. 가로축이 공짜로 만들어 낸 무늬가 섞여 있지 않다.
+
+관측값을 놓으면 사정이 다르다. $y = \hat y + e$ 이므로
+
+$$
+\operatorname{Cov}(e,\ y) = \operatorname{Cov}(e,\ \hat y) + \operatorname{Var}(e) = \operatorname{Var}(e)
+$$
+
+이고, 따라서 잔차를 관측값에 회귀한 기울기는
+
+$$
+\frac{\operatorname{Var}(e)}{\operatorname{Var}(y)} = 1 - R^2,
+\qquad
+\operatorname{corr}(e,\ y) = \sqrt{1 - R^2}
+$$
+
+다. **$0$ 이 아니다. 그리고 그 값은 자료가 아니라 $R^2$ 이 정한다.**
+
+![같은 적합을 적합값과 관측값에 대해 각각 그린 모습과, 관측값 쪽 기울기가 1-R² 위에 놓이는 모습](./img/residual_vs_observed.png)
+
+왼쪽은 **같은 적합**을 두 가로축으로 그린 것이다. $R^2 = 0.743$ 인 이 적합에서 적합값 쪽 기울기는 $-3.4 \times 10^{-16}$ — 반올림 오차다. 관측값 쪽은 $0.2568$ 이고, $1 - R^2 = 0.2568$ 이다. 소수 넷째 자리까지 같다.
+
+오른쪽이 그것이 우연이 아님을 보인다. 목표 $R^2$ 를 바꿔 가며 자료를 $400$ 번씩 새로 만들어 기울기를 재면
+
+| 잰 $R^2$ | 잔차 대 관측값의 기울기 | $1 - R^2$ |
+|---|---|---|
+| $0.1031$ | $0.8969$ | $0.8969$ |
+| $0.2999$ | $0.7001$ | $0.7001$ |
+| $0.5040$ | $0.4960$ | $0.4960$ |
+| $0.6999$ | $0.3001$ | $0.3001$ |
+| $0.9003$ | $0.0997$ | $0.0997$ |
+
+로 네 자리까지 포개진다.
+
+그래서 이 그림을 잘못 그렸을 때 벌어지는 일이 고약하다. 오른쪽으로 올라가는 띠가 또렷하게 보이고, **「모형이 큰 값을 과소예측한다」**는 읽기가 자연스럽게 따라온다. 그런데 그 띠는 모형의 결함이 아니라 $R^2$ 을 **다시 적은 것**이다. 모형이 완벽히 옳아도 나오고, 나쁜 모형일수록 **더 또렷해지고**($R^2$ 이 작으니까), 모형을 고쳐 $R^2$ 을 올리면 저절로 옅어진다. 곧 그 그림은 **모형에 대해 아무것도 말해 주지 않으면서 말하는 것처럼 보인다.**
+
+덧붙여 둘 것이 있다. 잘못된 가로축은 **관측값 하나뿐**이다. 설명변수에 대해 그리는 것은 괜찮다 — $\mathbf X^\top\mathbf e = \mathbf 0$ 이 $\operatorname{Cov}(e,\ x_j) = 0$ 도 함께 주기 때문이다. 잔차를 설명변수에 대해 그리는 진단(성분+잔차 그림 따위)이 성립하는 까닭이 그것이다. 가로축에 놓아도 되는 것과 안 되는 것을 가르는 것은 취향이 아니라 **정규방정식**이다.
+
+</div>
+---
+
+## 8. 선형성 진단 요약
 
 | 방법 | 유형 | 적합한 상황 | 핵심 지표 |
 |--------|------|----------|---------------|
@@ -754,7 +1266,7 @@ $$
 
 ---
 
-## 8. 비선형성에 대한 대책
+## 9. 비선형성에 대한 대책
 
 - **변수변환:** 로그, 제곱근, 다항 변환 등을 반응변수나 설명변수에 적용해 선형성을 얻는다.
 - **다항 항:** 설명변수의 제곱항이나 세제곱항을 넣어 선형회귀 틀 안에서 곡률을 포착한다.
@@ -1598,7 +2110,7 @@ $X \sim U(0,10)$, $Y = f(X) + \epsilon$, $f(x) = 5 + 3x - 0.30x^2$ 이고 $\epsi
 <div class="drillbox" markdown>
 
 **연습문제 20.** <span class="diff hard" title="어려움"></span>
-8절은 비선형성의 대책으로 변수변환을 먼저 꼽는다. 그런데 1절의 곡선에는 **반응변수** 변환이 통하지 않는다. $h$ 를 순증가(또는 순감소)하는 함수라 할 때, $f(x) = 5 + 3x - 0.30x^2$ 에 대해
+9절은 비선형성의 대책으로 변수변환을 먼저 꼽는다. 그런데 1절의 곡선에는 **반응변수** 변환이 통하지 않는다. $h$ 를 순증가(또는 순감소)하는 함수라 할 때, $f(x) = 5 + 3x - 0.30x^2$ 에 대해
 
 $$
 h(f(x)) = a + bx \quad \text{가 모든 } x \in [0,10] \text{ 에서 성립}
@@ -1621,6 +2133,249 @@ $$
 
     한 줄로 하면, 반응변수 변환은 $y$ 축에 눈금을 다시 매기는 일이어서 $y$ 가 $x$ 에 대해 **오르다 내리는 순서**를 바꾸지 못한다. 그러므로 방향이 도중에 뒤집히는 관계는 $y$ 를 로그로 바꾸든 제곱근으로 바꾸든 직선이 되지 않는다. 반면 설명변수 쪽 변환은 사정이 다르다. $x^2$ 을 변수로 추가하는 것은 단조성에 묶이지 않아서 곡률을 그대로 담아낸다. 본문이 이 그림의 처방으로 로그가 아니라 $x^2$ 항을 든 이유가 여기에 있다.
 
+<div class="drillbox" markdown>
+
+**연습문제 21.** <span class="diff easy" title="쉬움"></span>
+어떤 잔차그림에서 잔차가 뚜렷한 패턴 없이 0 주위에 무작위로 흩어져 있다. 모형 가정에 대해 무엇을 결론지을 수 있는가? 이 그림이 다루지 **못하는** 가정은 무엇인가?
+
+</div>
+
+??? success "풀이"
+    잔차–적합값 그림이 0 주위의 무작위 산포를 보이면 **선형성**(체계적 곡률 없음)과 **등분산성**(일정한 폭) 가정을 뒷받침한다. 잔차 전체의 평균이 0 인 것은 절편이 있으면 항등식이라 정보가 아니다. 뜻이 있는 것은 적합값의 **구간마다** 잔차의 평균이 0 근처라는 것이고, 그것이 곧 선형성이다.
+
+    그러나 이 그림은 다음을 다루지 **못한다**. (1) 잔차의 **정규성**(Q-Q 그림이나 히스토그램이 필요하다), (2) **독립성**(잔차–순서 그림이나 더빈–왓슨 검정이 필요하다), (3) **이상치(outlier)와 영향점**(쿡 거리(Cook's distance)나 지렛값(leverage) 진단이 필요하다. 영향점 하나가 직선을 자기 쪽으로 끌어당겨 "보기 좋은" 잔차그림을 만들 수 있기 때문이다).
+
+<div class="drillbox" markdown>
+
+**연습문제 22.** <span class="diff hard" title="어려움"></span>
+보기 8은 같은 자료에 대한 직선 적합과 이차 적합에서 $\text{SSE}_1 = 1518.09$, $\text{SSE}_2 = 282.93$을 얻고, 직선 적합의 잔차 $\mathbf e_1$을 $(\mathbf 1, \mathbf x, \mathbf x^2)$에 회귀한 보조회귀의 $R^2$이 $0.8136$이라고 출력했다. 이 $0.8136$은 보기 6이 "잔차의 분산 가운데 곡률의 몫"으로 잰 수와 **같은 수**다.
+
+**(1)** $X_1 = (\mathbf 1, \mathbf x)$가 $X_2 = (\mathbf 1, \mathbf x, \mathbf x^2)$에 포개져 있다는 사실만 써서
+
+$$
+R^2_{\text{보조}} = 1 - \frac{\text{SSE}_2}{\text{SSE}_1}
+$$
+
+임을 증명하고, 세 수가 서로 맞는지 확인하시오. 보기 8이 "줄어든 $1235$가 곡률의 몫"이라 한 것이 왜 근사가 아니라 항등식인지도 말하시오.
+
+**(2)** 보기 8은 $\operatorname{corr}(\mathbf e_1, \mathbf x^2) = 0.8978$도 출력했다. 이 값의 제곱은 $0.8061$로 $0.8136$보다 작다. 둘 중 어느 쪽이 항상 크고, 왜 그런가. 이 자료에서 그 차이가 생긴 구체적인 원인은 무엇인가.
+
+</div>
+
+??? success "풀이"
+
+    **(1) 보조회귀의 잔차가 이차 적합의 잔차와 같다.** $P_1, P_2$를 각각 $X_1, X_2$의 열공간 위로의 사영이라 하고 $M_k = I - P_k$라 하자. $\operatorname{col}(X_1) \subset \operatorname{col}(X_2)$이므로
+
+    $$
+    P_2 P_1 = P_1
+    $$
+
+    이다. 이제 $\mathbf e_1 = M_1\mathbf y$를 $X_2$에 회귀하면 적합값이
+
+    $$
+    P_2 \mathbf e_1 = P_2 M_1 \mathbf y = (P_2 - P_2P_1)\mathbf y = (P_2 - P_1)\mathbf y
+    $$
+
+    이고 잔차가
+
+    $$
+    \mathbf e_1 - P_2\mathbf e_1 = M_1\mathbf y - (P_2 - P_1)\mathbf y = (I - P_2)\mathbf y = M_2\mathbf y = \mathbf e_2
+    $$
+
+    다. 한편 $\mathbf 1 \in \operatorname{col}(X_1)$이라 $\bar e_1 = 0$이므로 보조회귀의 총제곱합은 $\lVert \mathbf e_1\rVert^2 = \text{SSE}_1$이고 잔차제곱합은 $\lVert \mathbf e_2\rVert^2 = \text{SSE}_2$다. 따라서
+
+    $$
+    R^2_{\text{보조}} = 1 - \frac{\text{SSE}_2}{\text{SSE}_1}
+    $$
+
+    이다. $\square$
+
+    수로 맞춰 보면
+
+    $$
+    1 - \frac{282.93}{1518.09} = 1 - 0.18638 = 0.81362
+    $$
+
+    로 출력된 $0.8136$과 같다. 또 식을 옮기면 $\text{SSE}_1 - \text{SSE}_2 = \text{SSE}_1 R^2_{\text{보조}}$이므로
+
+    $$
+    1518.09 \times 0.81362 = 1235.16 = 1518.09 - 282.93
+    $$
+
+    이고, **좌변과 우변이 자리까지 같다.** 근사가 아닌 까닭은 둘이 같은 사영의 두 가지 이름이기 때문이다. $\mathbf x^2$을 설계행렬에 넣어 줄어든 SSE와, 직선 잔차 안에 들어 있던 $(\mathbf 1,\mathbf x,\mathbf x^2)$ 설명 가능한 몫은 **같은 벡터 $(P_2-P_1)\mathbf y$의 길이의 제곱**이다.
+
+    **(2) 보조회귀의 $R^2$이 항상 크거나 같다.** 중심화한 $\mathbf x^2$을 $\tilde{\mathbf v}$라 하면 $\tilde{\mathbf v} \in \operatorname{col}(X_2)$이므로 $\tilde{\mathbf v} = P_2\tilde{\mathbf v}$이고, 코시–슈바르츠 부등식으로
+
+    $$
+    \lvert \mathbf e_1^\top \tilde{\mathbf v}\rvert
+    = \lvert (P_2\mathbf e_1)^\top \tilde{\mathbf v}\rvert
+    \le \lVert P_2 \mathbf e_1\rVert \, \lVert \tilde{\mathbf v}\rVert
+    $$
+
+    이다. 양변을 $\lVert \mathbf e_1\rVert \lVert\tilde{\mathbf v}\rVert$로 나누면
+
+    $$
+    \operatorname{corr}(\mathbf e_1, \mathbf x^2)^2
+    \le \frac{\lVert P_2\mathbf e_1\rVert^2}{\lVert \mathbf e_1\rVert^2}
+    = R^2_{\text{보조}}
+    $$
+
+    이고, 등호는 $\tilde{\mathbf v}$가 $P_2\mathbf e_1$과 평행할 때만 성립한다. 실제로 $0.8978^2 = 0.8061 \le 0.8136$이다.
+
+    **차이의 원인은 $\mathbf x^2$ 안에 남아 있는 $\mathbf x$ 성분이다.** $\mathbf e_1$은 $\mathbf 1$과 $\mathbf x$에 직교하므로 설명에 쓰이는 것은 $\mathbf x^2$에서 $(\mathbf 1, \mathbf x)$를 걷어낸 $M_1\mathbf x^2$뿐이다. 보기 6이 `curv_part`로 계산한 바로 그 벡터이고, 그래서 보기 6의 $0.8136$과 보조회귀의 $0.8136$이 같은 수였다. 반면 $\operatorname{corr}(\mathbf e_1, \mathbf x^2)$은 평균만 뺀 $\mathbf x^2$을 쓰므로 $\mathbf x$ 방향 성분이 분모에 그대로 남아 상관을 희석한다. 이 표본에서 그 성분이 0이 아닌 까닭은 보기 6이 지적한 대로 $E[x^3]$의 표본값이 $+0.3493$이어서 $\operatorname{Cov}(x, x^2) \ne 0$이기 때문이다. **대칭이 완벽한 모집단에서라면 두 수가 일치한다.**
+
+<div class="drillbox" markdown>
+
+**연습문제 23.** <span class="diff hard" title="어려움"></span>
+보기 7의 자료는 $x \sim U(-3,3)$, $y = 2 + 0.5x - 1.5x^2 + \varepsilon$, $\varepsilon \sim N(0,1)$이고, 직선 적합의 극한이 $(\beta_0^*, \beta_1^*) = (-2.5,\ 0.5)$, 모집단 $R^2$이 $0.0418$이었다. 기울기가 참 일차항 계수 $0.5$와 똑같이 나온 것은 $x$의 분포가 대칭이어서 $\operatorname{Cov}(x, x^2) = 0$이었기 때문이다.
+
+관측 구간만 $x \sim U(0,3)$으로 옮기고 나머지는 그대로 둔다. $E[x^k] = 3^k/(k+1)$을 쓴다.
+
+**(1)** $\operatorname{Var}(x)$, $\operatorname{Cov}(x, x^2)$, $\operatorname{Var}(x^2)$를 구하시오.
+
+**(2)** 직선 적합의 극한 계수 $(\beta_0^*, \beta_1^*)$와 $\operatorname{Var}(y)$, 그리고 직선·이차 두 모형의 모집단 $R^2$을 구하시오.
+
+**(3)** 두 구간의 결과를 견주어라. 어느 구간에서 직선 모형의 $R^2$이 더 높은가. 그 구간에서 직선 모형이 더 나은 모형인가. 잔차 가운데 곡률이 차지하는 몫까지 계산해 답하시오.
+
+</div>
+
+??? success "풀이"
+
+    **(1) 적률.** $E[x] = 3/2 = 1.5$, $E[x^2] = 9/3 = 3$, $E[x^3] = 27/4 = 6.75$, $E[x^4] = 81/5 = 16.2$이므로
+
+    $$
+    \operatorname{Var}(x) = 3 - 1.5^2 = 0.75
+    $$
+
+    $$
+    \operatorname{Cov}(x, x^2) = E[x^3] - E[x]E[x^2] = 6.75 - 1.5 \times 3 = 2.25
+    $$
+
+    $$
+    \operatorname{Var}(x^2) = E[x^4] - (E[x^2])^2 = 16.2 - 9 = 7.2
+    $$
+
+    이다. $\operatorname{Var}(x^2)$는 두 구간에서 같은데($7.2$), **$\operatorname{Cov}(x,x^2)$가 $0$에서 $2.25$로 바뀐 것이 모든 차이의 뿌리다.**
+
+    **(2) 극한 계수와 $R^2$.**
+
+    $$
+    \beta_1^* = \frac{\operatorname{Cov}(x,\ 0.5x - 1.5x^2)}{\operatorname{Var}(x)}
+    = \frac{0.5 \times 0.75 - 1.5 \times 2.25}{0.75}
+    = \frac{0.375 - 3.375}{0.75} = -4.0
+    $$
+
+    $$
+    \beta_0^* = E[y] - \beta_1^* E[x] = (2 + 0.75 - 4.5) - (-4.0)(1.5) = -1.75 + 6 = 4.25
+    $$
+
+    이다. 반응변수의 분산은 교차항이 살아 있으므로
+
+    $$
+    \operatorname{Var}(y) = 0.5^2(0.75) + 1.5^2(7.2) - 2(0.5)(1.5)(2.25) + 1
+    = 0.1875 + 16.2 - 3.375 + 1 = 14.0125
+    $$
+
+    이고, 직선 모형이 설명하는 몫은 $(\beta_1^*)^2\operatorname{Var}(x) = 16 \times 0.75 = 12$다. 따라서
+
+    $$
+    R^2_{\text{직선}} = \frac{12}{14.0125} = 0.8564,
+    \qquad
+    R^2_{\text{이차}} = \frac{14.0125 - 1}{14.0125} = \frac{13.0125}{14.0125} = 0.9286
+    $$
+
+    이다.
+
+    **(3) $R^2$은 올라가고 모형은 더 나빠진다.**
+
+    | 항목 | $x \sim U(-3,3)$ | $x \sim U(0,3)$ |
+    |---|---|---|
+    | $\operatorname{Cov}(x, x^2)$ | $0$ | $2.25$ |
+    | 극한 기울기 $\beta_1^*$ | $0.5$ | $-4.0$ |
+    | $R^2_{\text{직선}}$ | $0.0418$ | $0.8564$ |
+    | $R^2_{\text{이차}}$ | $0.9443$ | $0.9286$ |
+    | 잔차분산 중 곡률의 몫 | $16.2/17.2 = 0.942$ | $1.0125/2.0125 = 0.503$ |
+
+    오른쪽 구간에서 직선 $R^2$이 $0.042$에서 $0.856$으로 **스무 배**가 된다. 그런데도 직선 모형은 조금도 나아지지 않았다. 자료는 여전히 완전한 이차식이고, 직선은 여전히 틀렸다.
+
+    더 나쁜 것은 **기울기가 쓸모를 잃었다**는 점이다. $U(-3,3)$에서는 $\beta_1^* = 0.5$로 참 일차항 계수와 같았는데, $U(0,3)$에서는 $-4.0$으로 부호까지 뒤집힌다. 이차항이 기울기에 보태는 양이 정확히
+
+    $$
+    -1.5 \times \frac{\operatorname{Cov}(x,x^2)}{\operatorname{Var}(x)} = -1.5 \times \frac{2.25}{0.75} = -4.5
+    $$
+
+    이고, $0.5 + (-4.5) = -4.0$이다. **$R^2$이 높아진 까닭이 바로 기울기가 망가진 까닭이다.** $x^2$의 변동이 $x$와 상관되면서 그 큰 분산($\operatorname{Var}(x^2) = 7.2$)의 대부분이 직선 항으로 빨려 들어갔고, 설명된 분산은 그만큼 늘었다.
+
+    잔차에 남은 곡률의 몫도 $0.942$에서 $0.503$으로 반 토막이 난다. 곧 **$U(0,3)$에서는 잔차그림의 U자가 상대적으로 얕아 눈에 덜 띈다.** 높은 $R^2$과 흐려진 무늬가 겹쳐 "직선으로 충분하다"는 결론을 부르기 쉬운 가장 나쁜 조합이다. 보기 7의 결론 "핵심은 $R^2$이 아니라 잔차의 무늬다"는 이 구간에서 한층 더 들어맞는다. $R^2$은 적합의 좋음이 아니라 **설명변수가 어느 구간에서 관측되었는지**에 먼저 반응한다.
+
+<div class="drillbox" markdown>
+
+**연습문제 24.** <span class="diff hard" title="어려움"></span>
+보기 3은 잔차의 합이 0 이고 적합값과의 상관이 **정확히 0**이므로 잔차 그림에 직선 추세가 "원리상 나타날 수 없다"고 했다. 두 주장은 모두 설계행렬에 **절편 열이 있다**는 조건에 기댄다.
+
+**(1)** 정규방정식에서 나오는 것은 $\sum_i e_i \hat y_i = 0$이다. 이것만으로는 피어슨 상관 $\operatorname{corr}(e, \hat y)$가 0이 되지 않는다. 상관의 분자를 전개해 어느 조건이 더 필요한지 밝히시오.
+
+**(2)** 절편 없이 원점을 지나는 적합 $\hat y_i = b x_i$를 $x = (1, 2, 3)$, $y = (3, 3, 3)$에 대해 하시오. $b$, 잔차, $\sum_i e_i$, $\sum_i e_i \hat y_i$, 그리고 $\operatorname{corr}(e, \hat y)$를 모두 구하시오.
+
+**(3)** (2)의 잔차그림에 나타난 기울기는 **무엇을 알려 주는가.** 절편이 있는 적합에서는 같은 기울기가 아무것도 알려 주지 못하는 것과 견주어 쓰시오.
+
+</div>
+
+??? success "풀이"
+
+    **(1) 잔차의 평균이 0이어야 한다.** 피어슨 상관의 분자는 중심화한 내적이다.
+
+    $$
+    \sum_i (e_i - \bar e)(\hat y_i - \bar{\hat y})
+    = \sum_i e_i \hat y_i - n\,\bar e\,\bar{\hat y}
+    $$
+
+    정규방정식 $X^\top \mathbf e = \mathbf 0$은 $\mathbf e$가 $\operatorname{col}(X)$에 직교한다는 말이고, $\hat{\mathbf y} \in \operatorname{col}(X)$이므로 첫 항 $\sum_i e_i\hat y_i = 0$은 언제나 성립한다. 그러나 둘째 항이 남는다. 분자는
+
+    $$
+    -\,n\,\bar e\,\bar{\hat y}
+    $$
+
+    이므로, 상관이 0이 되려면 $\bar e = 0$(또는 $\bar{\hat y} = 0$)이 필요하다. 그리고 $\bar e = 0$은 $\mathbf 1 \in \operatorname{col}(X)$, 곧 **절편 열이 있을 때** 직교성 $\mathbf 1^\top \mathbf e = 0$으로부터 나온다. **"항등적으로 0"의 진짜 근거는 직교성 하나가 아니라 직교성에 절편이 더해진 것이다.**
+
+    **(2) 반례.** 최소제곱으로 $b$를 구하면
+
+    $$
+    b = \frac{\sum_i x_i y_i}{\sum_i x_i^2} = \frac{3 + 6 + 9}{1 + 4 + 9} = \frac{18}{14} = \frac97 = 1.285714
+    $$
+
+    이고 적합값과 잔차가
+
+    $$
+    \hat{\mathbf y} = \Big(\tfrac97,\ \tfrac{18}{7},\ \tfrac{27}{7}\Big)
+    = (1.2857,\ 2.5714,\ 3.8571),
+    \qquad
+    \mathbf e = \Big(\tfrac{12}{7},\ \tfrac37,\ -\tfrac67\Big)
+    = (1.7143,\ 0.4286,\ -0.8571)
+    $$
+
+    이다. 두 합을 재면
+
+    $$
+    \sum_i e_i = \frac{12 + 3 - 6}{7} = \frac97 = 1.2857 \ne 0
+    $$
+
+    $$
+    \sum_i e_i \hat y_i = \frac{12 \cdot 9 + 3 \cdot 18 + (-6)\cdot 27}{49} = \frac{108 + 54 - 162}{49} = 0
+    $$
+
+    로, **직교성은 멀쩡한데 잔차의 합이 0이 아니다.** 상관은 $e_i = 3 - bx_i$가 $x_i$의 일차함수이고 $\hat y_i = bx_i$이므로 두 벡터가 완전한 음의 일차관계다. 중심화해 보면 $\hat y_i - \bar{\hat y} = b(x_i - \bar x) = \frac97(-1, 0, 1)$이고 $e_i - \bar e = -b(x_i - \bar x) = \frac97(1, 0, -1)$이므로
+
+    $$
+    \operatorname{corr}(e, \hat y) = -1
+    $$
+
+    이다. 항등적으로 0이라던 양이 **가능한 가장 먼 값**을 가진다.
+
+    **(3) 절편이 빠졌다는 신호다.** 이 자료의 참 평균은 $y = 3$으로 일정하다. 곧 옳은 모형은 절편만 있는 모형인데 그 절편을 강제로 0으로 묶었으므로, 적합선이 점구름을 가로질러 왼쪽을 낮게 오른쪽을 높게 지나간다. 그 체계적 불일치가 잔차그림에 **기울기 $-1$의 완전한 직선**으로 찍힌 것이다. 원점 통과 적합에서는 잔차–적합값 그림의 기울기가 **실제 진단 정보**이며, 빠진 절편을 잡아내는 데 쓸 수 있다.
+
+    절편이 있는 적합에서는 사정이 정반대다. 기울기가 모형이 맞든 틀리든 항등적으로 0이므로, 그 기울기를 보고는 아무것도 알 수 없다. 보기 3이 $\sum_i e_i = 4.23\times10^{-13}$ 을 적고 **"이 그림에서 읽을 것은 둘뿐"**이라 한 것이 그 뜻이고, 읽을 것은 세로 폭(등분산성)과 곡률(선형성)뿐이다. **같은 그림의 같은 특징이 설계행렬에 따라 정보일 수도, 아무것도 아닐 수도 있다.**
+
 ---
 
 ## 정리하며
@@ -1628,6 +2383,7 @@ $$
 선형성 확인의 **구체적 도구들**을 모았다.
 
 - **적합값 대 잔차 그림이 첫 단계다.** 무작위 구름이면 좋고, 곡선·U 자 패턴이 보이면 관계가 선형이 아니다.
+- **굽은 자료에서는 잔차가 U자를 그린다.** 직선 적합의 잔차는 곡률 조각과 잡음 조각으로 **정확히** 갈리고, 이차항을 넣으면 곡률 조각이 정확히 $0$ 이 된다(7절). $R^2$ 은 그 무늬를 말해 주지 않는다 — 관측 구간만 옮겨도 직선의 $R^2$ 이 스무 배가 된다(연습문제 23).
 - **부분잔차 그림이 변수별로 본다.** 다중회귀에서 전체 잔차 그림이 깨끗해도 개별 변수와는 곡선 관계일 수 있으며, 이 그림이 그것을 드러낸다.
 - **형식적 검정은 이차항의 $t$ 다.** $6$ 절이 $x^2$ 을 넣어 그 계수가 유의한지 보고, $n$ 이 클 때 $\lvert t\rvert > \sqrt2$ 가 AIC 의 기준과 같은 말임을 보기 5 가 보인다.
 - **처방이 여럿이다.** 다항항, 로그·제곱근 변환, 스플라인, [GAM](../../glossary.md#gam). **변환은 해석의 척도를 바꾸므로** 무엇을 얻고 무엇을 잃는지 따져야 한다.

@@ -79,7 +79,7 @@ rate` 로는 나온다.
 | <span id="umvue"></span>**UMVUE** | 균일최소분산 불편추정량 | uniformly minimum variance unbiased estimator | — |
 | <span id="vc"></span>**VC** ※ | VC 차원 (밥닉–체르보넨키스) | Vapnik-Chervonenkis dimension | — |
 | <span id="vif"></span>**VIF** | 분산팽창인자 | variance inflation factor | [다중공선성과 분산팽창인자](ch12/diagnostics/multicollinearity.md) |
-| <span id="wls"></span>**WLS** | 가중최소제곱 | weighted least squares | [가중최소제곱](ch12/assumptions/weighted_regression.md) |
+| <span id="wls"></span>**WLS** | 가중최소제곱 | weighted least squares | [등분산성](ch12/assumptions/checking_homoscedasticity.md) |
 
 ※ 표시는 이 책 안에서 **뜻이 둘 이상인** 약어다. CV 는 변동계수이기도 하고
 교차검증이기도 하며, VC 는 VC 차원이기도 하고 ToothGrowth 자료의 비타민 C
