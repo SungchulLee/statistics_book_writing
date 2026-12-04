@@ -388,9 +388,9 @@ nav:
             - 12.6 모형 가정 점검:
                 - 가정 점검 (LINE): ch12/assumptions/index.md
                 - 선형성: ch12/assumptions/checking_linearity.md
-                - 독립성: ch12/assumptions/checking_independence.md
-                - 등분산성: ch12/assumptions/checking_homoscedasticity.md
                 - 정규성: ch12/assumptions/checking_normality.md
+                - 등분산성: ch12/assumptions/checking_homoscedasticity.md
+                - 독립성: ch12/assumptions/checking_independence.md
             - 12.7 관측값과 변수 진단:
                 - 다중공선성과 분산팽창인자: ch12/diagnostics/multicollinearity.md
                 - 영향점과 지렛대 (쿡 거리, DFFITS): ch12/diagnostics/influence.md
