@@ -1,4 +1,4 @@
-r"""13.6절 「그림으로 보는 통계학」 — 여섯 가구에 사는 칠천사백예순 명.
+r"""12.7절 「그림으로 보는 통계학」 — 여섯 가구에 사는 칠천사백예순 명.
 
 이 쪽은 California Housing 자료에 설명변수 셋(MedInc, AveRooms, AveOccup)으로
 회귀를 적합하고 쿡 거리를 잰다. 연습문제 $6$ 이 「$D_i > 1$ 을 넘는 점은 세 개뿐」
@@ -28,7 +28,7 @@ r"""13.6절 「그림으로 보는 통계학」 — 여섯 가구에 사는 칠�
 
   ch12/diagnostics/img/six_households.png
 
-실행:  python3 scripts/make_ch13_six_households.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_six_households.py   (저장소 최상위에서)
 필요:  numpy, scikit-learn, matplotlib — 문서 빌드에는 필요하지 않다.
        자료는 scikit-learn 이 내려받아 캐시한다. PNG는 커밋되므로 CI에서
        다시 그리지 않는다.
@@ -139,13 +139,15 @@ def main():
         # 음수 막대의 꼬리표도 0 의 오른쪽에 두어 왼쪽의 계수 글자와 겹치지 않게 한다
         ax.text(c + 2.5 if c > 0 else 2.5, j, f"${c:+.1f}\\%$", va="center",
                 ha="left", fontsize=11.8, color=cols[j], fontweight="bold")
-        ax.text(-80, j, f"${b[j]:.4f} \\to {b2[j]:.4f}$", va="center",
+        # 계수 글자는 가장 긴 막대(-70%)보다 왼쪽에 둔다
+        ax.text(-146, j, f"${b[j]:.4f} \\to {b2[j]:.4f}$", va="center",
                 ha="left", fontsize=10.6, color=INK)
     ax.axvline(0, color=INK, lw=1.2)
     ax.set_yticks(np.arange(k))
     ax.set_yticklabels(NAMES, fontsize=11.6)
     ax.invert_yaxis()
-    ax.set_xlim(-84, 46)
+    ax.set_xlim(-150, 46)
+    ax.set_xticks([-60, -40, -20, 0, 20, 40])
     ax.set_xlabel("세 점을 빼고 다시 적합했을 때 계수의 변화", fontsize=11.5)
     ax.set_title(f"② 관측 ${n:,}$ 개 가운데 셋이 한 일".replace(",", "{,}"),
                  fontsize=12.8, color=INK)

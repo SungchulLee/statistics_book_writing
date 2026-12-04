@@ -1075,7 +1075,7 @@ $\S 5$ 가 `pairwise_tukeyhsd` 가 돌려주는 표를 읽는 법을 적었다. 
 `scipy.stats.tukey_hsd` 도 자료만 받는다. `statsmodels.stats.multicomp` 가 내놓는 것은
 `pairwise_tukeyhsd`·`tukeyhsd`·`MultiComparison` 셋이고, 단계적 범위검정은 거기에 없다.
 
-그런데 같은 꾸러미의 `statsmodels.stats.multitest.multipletests` 에는 방법이 **열하나**
+그런데 같은 패키지의 `statsmodels.stats.multitest.multipletests` 에는 방법이 **열하나**
 있고 그 가운데 홀름·호멜·시메스–호크버그를 비롯한 여럿이 **단계적**이다. 한쪽은 단계적
 절차를 여럿 주고, 한쪽은 하나도 주지 않는다. 이 비대칭이 우연이 아니다.
 

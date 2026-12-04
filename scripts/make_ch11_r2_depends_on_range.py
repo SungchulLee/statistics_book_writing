@@ -1,4 +1,4 @@
-r"""13.7절 「그림으로 보는 통계학」 — R^2 은 모형이 아니라 설계를 잰다.
+r"""12.8절 「그림으로 보는 통계학」 — R^2 은 모형이 아니라 설계를 잰다.
 
 참 모형도 같고 오차도 같은데, 설명변수를 어디서 얼마나 넓게 뽑았느냐만
 바꾸면 R^2 이 0.1 에서 0.99 까지 움직인다. 기울기 추정값은 셋 다 참값
@@ -14,7 +14,7 @@ r"""13.7절 「그림으로 보는 통계학」 — R^2 은 모형이 아니라 
 
   ch12/performance/img/r2_depends_on_range.png
 
-실행:  python3 scripts/make_ch13_r2_depends_on_range.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_r2_depends_on_range.py   (저장소 최상위에서)
 필요:  numpy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """

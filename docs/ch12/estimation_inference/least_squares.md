@@ -32,17 +32,17 @@ _확인한 곳 — 이 쪽 [「사라진 별을 찾아 준 셈법」](#storybox-
 선형회귀 모형을 따르는 자료 $\{(x^{(i)}, y^{(i)}): i = 1, \ldots, m\}$가 주어졌다고 하자.
 
 $$
-y^{(i)} = \alpha + \beta x^{(i)} + \varepsilon^{(i)}
+y^{(i)} = \beta_0 + \beta_1 x^{(i)} + \varepsilon^{(i)}
 $$
 
 여기서 $x^{(i)}$ 는 주어진 수로 보고, 오차 $\varepsilon^{(i)}$ 는 **서로 독립**이며 $\varepsilon^{(i)} \sim N(0, \sigma^2)$이고 $\sigma^2$은 고정되어 있다.
 
 ### 가능도함수
 
-각 $y^{(i)}$가 서로 독립으로 $y^{(i)} \sim N(\alpha + \beta x^{(i)}, \sigma^2)$을 따르므로 가능도함수는 밀도의 곱이다.
+각 $y^{(i)}$가 서로 독립으로 $y^{(i)} \sim N(\beta_0 + \beta_1 x^{(i)}, \sigma^2)$을 따르므로 가능도함수는 밀도의 곱이다.
 
 $$
-L(\alpha, \beta) = \prod_{i=1}^m \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{1}{2\sigma^2} \left(y^{(i)} - \alpha - \beta x^{(i)}\right)^2\right)
+L(\beta_0, \beta_1) = \prod_{i=1}^m \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{1}{2\sigma^2} \left(y^{(i)} - \beta_0 - \beta_1 x^{(i)}\right)^2\right)
 $$
 
 ### 로그가능도함수
@@ -50,7 +50,7 @@ $$
 자연로그를 취하면
 
 $$
-l(\alpha, \beta) = -\frac{1}{2\sigma^2} \sum_{i=1}^m \left(y^{(i)} - \alpha - \beta x^{(i)}\right)^2 + \text{상수}
+l(\beta_0, \beta_1) = -\frac{1}{2\sigma^2} \sum_{i=1}^m \left(y^{(i)} - \beta_0 - \beta_1 x^{(i)}\right)^2 + \text{상수}
 $$
 
 ### 비용함수(제곱손실)
@@ -58,26 +58,26 @@ $$
 비용함수를 다음과 같이 정의한다.
 
 $$
-J(\alpha, \beta) = \frac{1}{m} \sum_{i=1}^m \left(y^{(i)} - \alpha - \beta x^{(i)}\right)^2
+J(\beta_0, \beta_1) = \frac{1}{m} \sum_{i=1}^m \left(y^{(i)} - \beta_0 - \beta_1 x^{(i)}\right)^2
 $$
 
 ### MLE와 OLS의 동등성
 
-상수와 $\sigma^2$이 $\alpha$나 $\beta$에 의존하지 않으므로, 가능도를 최대화하는 것은 제곱손실을 최소화하는 것과 동등하다.
+상수와 $\sigma^2$이 $\beta_0$이나 $\beta_1$에 의존하지 않으므로, 가능도를 최대화하는 것은 제곱손실을 최소화하는 것과 동등하다.
 
 $$
-\text{argmax}_{\alpha, \beta}\ L \quad \Leftrightarrow \quad \text{argmax}_{\alpha, \beta}\ l \quad \Leftrightarrow \quad \text{argmin}_{\alpha, \beta}\ J
+\text{argmax}_{\beta_0, \beta_1}\ L \quad \Leftrightarrow \quad \text{argmax}_{\beta_0, \beta_1}\ l \quad \Leftrightarrow \quad \text{argmin}_{\beta_0, \beta_1}\ J
 $$
 
 이는 기본이 되는 결과이다. **정규오차 가정 아래에서 OLS와 [MLE](../../glossary.md#mle)는 같은 모수 추정값을 준다.**
 
 ![가능도와 잔차제곱합이 정확히 반대로 움직인다](./img/mle_equals_ols.png)
 
-왼쪽 그림이 "가능도"라는 말의 그림판이다. 관측값 $m = 12$개에 $\sigma = 1$인 자료를 놓고, 주황색 후보 직선 하나를 그었다. 이 직선이 옳다면 각 $x^{(i)}$에서 $y^{(i)}$는 직선 위의 점을 중심으로 하는 정규분포를 따라야 하고, 그 분포가 보라색 종 모양으로 옆으로 누워 있다. 실제로 관측된 $y^{(i)}$가 그 종의 어느 높이에 걸리는지가 붉은 선분의 길이다. 가능도 $L(\alpha, \beta)$는 이 높이 12개의 **곱**이다. 관측점이 직선에서 멀수록 종의 꼬리 쪽에 걸려 높이가 짧아지고, 곱은 작아진다. 곧 가능도는 "이 직선이 자료를 얼마나 그럴듯하게 만드는가"를 재는 수다.
+왼쪽 그림이 "가능도"라는 말의 그림판이다. 관측값 $m = 12$개에 $\sigma = 1$인 자료를 놓고, 주황색 후보 직선 하나를 그었다. 이 직선이 옳다면 각 $x^{(i)}$에서 $y^{(i)}$는 직선 위의 점을 중심으로 하는 정규분포를 따라야 하고, 그 분포가 보라색 종 모양으로 옆으로 누워 있다. 실제로 관측된 $y^{(i)}$가 그 종의 어느 높이에 걸리는지가 붉은 선분의 길이다. 가능도 $L(\beta_0, \beta_1)$은 이 높이 12개의 **곱**이다. 관측점이 직선에서 멀수록 종의 꼬리 쪽에 걸려 높이가 짧아지고, 곱은 작아진다. 곧 가능도는 "이 직선이 자료를 얼마나 그럴듯하게 만드는가"를 재는 수다.
 
-오른쪽이 앞 식의 증명을 눈으로 확인한 것이다. $(\alpha, \beta)$를 2500쌍 무작위로 뽑아 각각의 잔차제곱합과 로그가능도를 계산해 찍었다. 점들이 흩어지지 않고 **완벽한 직선** 하나 위에 놓인다. 실제로 두 값의 상관계수는 $-1.000000$이다. 직선의 기울기는 $-1/(2\sigma^2) = -0.50$이며, 이것이 로그가능도 식의 $-\mathrm{SSE}/(2\sigma^2)$ 항 그대로다. [SSE](../../glossary.md#sse)를 줄이는 방향과 $\ln L$을 키우는 방향은 같은 방향이므로, 한쪽의 최적점이 다른 쪽의 최적점이다. 붉은 별이 그 공통 최적점이고 이 자료에서 $\mathrm{SSE} = 4.80$, 적합 직선은 $y = 0.51 + 1.03x$이다.
+오른쪽이 앞 식의 증명을 눈으로 확인한 것이다. $(\beta_0, \beta_1)$을 2500쌍 무작위로 뽑아 각각의 잔차제곱합과 로그가능도를 계산해 찍었다. 점들이 흩어지지 않고 **완벽한 직선** 하나 위에 놓인다. 실제로 두 값의 상관계수는 $-1.000000$이다. 직선의 기울기는 $-1/(2\sigma^2) = -0.50$이며, 이것이 로그가능도 식의 $-\mathrm{SSE}/(2\sigma^2)$ 항 그대로다. [SSE](../../glossary.md#sse)를 줄이는 방향과 $\ln L$을 키우는 방향은 같은 방향이므로, 한쪽의 최적점이 다른 쪽의 최적점이다. 붉은 별이 그 공통 최적점이고 이 자료에서 $\mathrm{SSE} = 4.80$, 적합 직선은 $y = 0.51 + 1.03x$이다.
 
-이 동등성이 **어디까지** 가는지도 그림에서 읽을 수 있다. 직선이 되려면 $\sigma^2$이 $(\alpha, \beta)$에 의존하지 않아야 한다. 오차가 정규가 아니면 로그가능도는 SSE의 선형함수가 아니게 되고 두 방법이 갈라진다. 예컨대 오차가 라플라스분포면 로그가능도는 잔차의 **절댓값 합**에 대한 식이 되어 MLE는 최소제곱이 아니라 최소절대편차(least absolute deviations) 회귀가 된다. 그러니 "제곱을 최소화한다"는 관행은 하늘에서 떨어진 것이 아니라 정규 가정이 준 것이다. 다만 가우스–마르코프 정리(부록 A.4 [표집분포 (일반 최소제곱)](../../ch00/linalg_regression/linalg_statistics/sampling_dist_general_ols.md) 정리 6)는 정규성(normality) 없이도 최소제곱을 따로 정당화해 준다.
+이 동등성이 **어디까지** 가는지도 그림에서 읽을 수 있다. 직선이 되려면 $\sigma^2$이 $(\beta_0, \beta_1)$에 의존하지 않아야 한다. 오차가 정규가 아니면 로그가능도는 SSE의 선형함수가 아니게 되고 두 방법이 갈라진다. 예컨대 오차가 라플라스분포면 로그가능도는 잔차의 **절댓값 합**에 대한 식이 되어 MLE는 최소제곱이 아니라 최소절대편차(least absolute deviations) 회귀가 된다. 그러니 "제곱을 최소화한다"는 관행은 하늘에서 떨어진 것이 아니라 정규 가정이 준 것이다. 다만 가우스–마르코프 정리(부록 A.4 [표집분포 (일반 최소제곱)](../../ch00/linalg_regression/linalg_statistics/sampling_dist_general_ols.md) 정리 6)는 정규성(normality) 없이도 최소제곱을 따로 정당화해 준다.
 
 ---
 
@@ -86,17 +86,17 @@ $$
 L2 손실, 곧 $1$ 절의 제곱손실의 편미분을 0으로 둔다. 이 절에서는 그 손실을 $l$ 로, 자료의 수를 $n$ 으로 적는다($1$ 절의 로그가능도 $l$ 과는 다른 것이다).
 
 $$
-l = \frac{1}{n} \sum_{i=1}^n (\alpha + \beta x_i - y_i)^2
+l = \frac{1}{n} \sum_{i=1}^n (\beta_0 + \beta_1 x_i - y_i)^2
 $$
 
 $$
 \begin{array}{lll}
-\displaystyle \frac{\partial l}{\partial \alpha} = \frac{2}{n} \sum_{i=1}^n \left((\alpha + \beta x_i) - y_i\right) = 0
+\displaystyle \frac{\partial l}{\partial \beta_0} = \frac{2}{n} \sum_{i=1}^n \left((\beta_0 + \beta_1 x_i) - y_i\right) = 0
 & \Rightarrow &
-2\alpha + 2\beta \bar{x} - 2\bar{y} = 0 \\[8pt]
-\displaystyle \frac{\partial l}{\partial \beta} = \frac{2}{n} \sum_{i=1}^n \left((\alpha + \beta x_i) - y_i\right) x_i = 0
+2\beta_0 + 2\beta_1 \bar{x} - 2\bar{y} = 0 \\[8pt]
+\displaystyle \frac{\partial l}{\partial \beta_1} = \frac{2}{n} \sum_{i=1}^n \left((\beta_0 + \beta_1 x_i) - y_i\right) x_i = 0
 & \Rightarrow &
-2\alpha \bar{x} + 2\beta \overline{x^2} - 2\overline{xy} = 0
+2\beta_0 \bar{x} + 2\beta_1 \overline{x^2} - 2\overline{xy} = 0
 \end{array}
 $$
 
@@ -104,15 +104,15 @@ $$
 
 $$
 \begin{array}{lll}
-\beta &=& \displaystyle \frac{\overline{xy} - \bar{x}\bar{y}}{\overline{x^2} - (\bar{x})^2}
+\beta_1 &=& \displaystyle \frac{\overline{xy} - \bar{x}\bar{y}}{\overline{x^2} - (\bar{x})^2}
 = \frac{s_{xy}}{s_x^2}
-= \frac{\rho\, s_x\, s_y}{s_x^2}
-= \rho \frac{s_y}{s_x} \\[8pt]
-\alpha &=& \displaystyle -\rho \frac{s_y}{s_x} \bar{x} + \bar{y}
+= \frac{r\, s_x\, s_y}{s_x^2}
+= r \frac{s_y}{s_x} \\[8pt]
+\beta_0 &=& \displaystyle -r \frac{s_y}{s_x} \bar{x} + \bar{y}
 \end{array}
 $$
 
-여기서 $\overline{x^2}$ 과 $\overline{xy}$ 는 $x_i^2$ 과 $x_i y_i$ 의 표본평균(sample mean)이고, $s_x^2 = \overline{x^2} - (\bar x)^2$ 은 표본분산(sample variance), $s_{xy} = \overline{xy} - \bar x\bar y$ 는 표본공분산, $\rho = s_{xy}/(s_x s_y)$ 는 표본상관계수다. 여기서 $s_x^2$ 과 $s_{xy}$ 는 $n$ 으로 나눈 꼴인데, $n-1$ 로 나누어도 비 $s_{xy}/s_x^2$ 과 $\rho$ 는 그대로다.
+여기서 $\overline{x^2}$ 과 $\overline{xy}$ 는 $x_i^2$ 과 $x_i y_i$ 의 표본평균(sample mean)이고, $s_x^2 = \overline{x^2} - (\bar x)^2$ 은 표본분산(sample variance), $s_{xy} = \overline{xy} - \bar x\bar y$ 는 표본공분산, $r = s_{xy}/(s_x s_y)$ 는 표본상관계수다. 여기서 $s_x^2$ 과 $s_{xy}$ 는 $n$ 으로 나눈 꼴인데, $n-1$ 로 나누어도 비 $s_{xy}/s_x^2$ 과 $r$ 는 그대로다.
 
 ---
 
@@ -140,7 +140,7 @@ $$
 \end{cases}
 $$
 
-§2 가 $\alpha$, $\beta$ 로 푼 그 두 식이다. 한 미지수를 소거하면 나머지 하나가 나오고,
+§2 가 $\beta_0$, $\beta_1$ 로 푼 그 두 식이다. 한 미지수를 소거하면 나머지 하나가 나오고,
 그렇게 해도 되는지는 판정식이 정한다. 다만 글자가 겹치는 것에 조심해야 한다 —
 판정식의 $a$, $b$, $a'$, $b'$ 은 **계수**에 붙인 이름이고, 지금 구하려는 직선의 $a$, $b$ 는
 **미지수**다. 계수를 판정식의 이름으로 읽으면
@@ -276,7 +276,7 @@ $$
 
 ### 벡터 미적분 항등식
 
-유도에 다음 항등식들을 쓴다.
+아래 유도에 쓰는 것은 벡터로 미분하는 (1)과 (2) 둘이다. (3)–(6)은 행렬로 미분할 때의 짝으로, 견주어 보도록 함께 적어 둔다.
 
 $$
 \begin{aligned}
@@ -345,20 +345,20 @@ $$
 설명변수가 하나인 특수한 경우, 예측 공식은 우아한 표준화 형태로 줄어든다.
 
 $$
-\frac{y - \bar{y}}{s_y} = \rho \frac{x - \bar{x}}{s_x}
+\frac{y - \bar{y}}{s_y} = r \frac{x - \bar{x}}{s_x}
 $$
 
-**증명**: 단순한 경우의 정규방정식에서 $\beta = \rho\, s_y / s_x$와 $\alpha = \bar{y} - \beta \bar{x}$를 얻었으므로
+**증명**: 단순한 경우의 정규방정식에서 $\beta_1 = r\, s_y / s_x$와 $\beta_0 = \bar{y} - \beta_1 \bar{x}$를 얻었으므로
 
 $$
 \begin{aligned}
-y &= \alpha + \beta x \\
-  &= \bar{y} - \rho \frac{s_y}{s_x} \bar{x} + \rho \frac{s_y}{s_x} x \\
-  &= \rho \frac{s_y}{s_x}(x - \bar{x}) + \bar{y}
+y &= \beta_0 + \beta_1 x \\
+  &= \bar{y} - r \frac{s_y}{s_x} \bar{x} + r \frac{s_y}{s_x} x \\
+  &= r \frac{s_y}{s_x}(x - \bar{x}) + \bar{y}
 \end{aligned}
 $$
 
-정리하면 $\displaystyle \frac{y - \bar{y}}{s_y} = \rho \frac{x - \bar{x}}{s_x}$이다.
+정리하면 $\displaystyle \frac{y - \bar{y}}{s_y} = r \frac{x - \bar{x}}{s_x}$이다. $\square$
 
 ---
 
@@ -369,26 +369,26 @@ $$
 선형회귀 모형을 따르는 자료 $\{(x^{(i)}, y^{(i)}): i = 1, \ldots, m\}$가 주어졌다고 하자.
 
 $$
-y^{(i)} = \alpha + \beta x^{(i)} + \varepsilon^{(i)}
+y^{(i)} = \beta_0 + \beta_1 x^{(i)} + \varepsilon^{(i)}
 $$
 
 여기서 $\varepsilon^{(i)}$ 는 서로 독립이며 $\varepsilon^{(i)} \sim N(0, \sigma^2)$이고 $\sigma^2$은 고정되어 있다.
 
-**(a)** 이 모형의 가능도함수 $L(\alpha, \beta)$를 유도하라.
+**(a)** 이 모형의 가능도함수 $L(\beta_0, \beta_1)$을 유도하라.
 
-**(b)** 로그가능도함수 $l(\alpha, \beta)$를 유도하라.
+**(b)** 로그가능도함수 $l(\beta_0, \beta_1)$을 유도하라.
 
 **(c)** 비용함수(제곱손실)를 다음과 같이 정의할 때,
 
 $$
-J(\alpha, \beta) = \frac{1}{2} \sum_{i=1}^m \left(y^{(i)} - \alpha - \beta x^{(i)}\right)^2
+J(\beta_0, \beta_1) = \frac{1}{2} \sum_{i=1}^m \left(y^{(i)} - \beta_0 - \beta_1 x^{(i)}\right)^2
 $$
 
 제곱손실을 최소화하는 것과 가능도함수를 최대화하는 것의 관계를 설명하라.
 
-**(d)** 제곱손실을 최소화하는 모수 $\hat{\alpha}$, $\hat{\beta}$가 만족해야 하는 정규방정식을 유도하라.
+**(d)** 제곱손실을 최소화하는 모수 $\hat{\beta}_0$, $\hat{\beta}_1$이 만족해야 하는 정규방정식을 유도하라.
 
-**(e)** 정규방정식을 풀어 $\hat{\alpha}$와 $\hat{\beta}$를 구하라.
+**(e)** 정규방정식을 풀어 $\hat{\beta}_0$과 $\hat{\beta}_1$을 구하라.
 
 **(f)** 설명변수가 $d$개인 다변수 경우로 모형을 확장하라.
 
@@ -402,16 +402,16 @@ $$
 
     **(a) 가능도함수**
 
-    $\varepsilon^{(i)} \sim N(0, \sigma^2)$이라 가정하면 각 $y^{(i)}$는 $y^{(i)} \sim N(\alpha + \beta x^{(i)}, \sigma^2)$을 따른다. 가능도함수는
+    $\varepsilon^{(i)} \sim N(0, \sigma^2)$이라 가정하면 각 $y^{(i)}$는 $y^{(i)} \sim N(\beta_0 + \beta_1 x^{(i)}, \sigma^2)$을 따른다. 가능도함수는
 
     $$
-    L(\alpha, \beta) = \prod_{i=1}^m \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{1}{2\sigma^2} \left(y^{(i)} - \alpha - \beta x^{(i)}\right)^2\right)
+    L(\beta_0, \beta_1) = \prod_{i=1}^m \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{1}{2\sigma^2} \left(y^{(i)} - \beta_0 - \beta_1 x^{(i)}\right)^2\right)
     $$
 
     **(b) 로그가능도함수**
 
     $$
-    l(\alpha, \beta) = \ln L(\alpha, \beta) = -\frac{1}{2\sigma^2} \sum_{i=1}^m \left(y^{(i)} - \alpha - \beta x^{(i)}\right)^2 + \text{상수}
+    l(\beta_0, \beta_1) = \ln L(\beta_0, \beta_1) = -\frac{1}{2\sigma^2} \sum_{i=1}^m \left(y^{(i)} - \beta_0 - \beta_1 x^{(i)}\right)^2 + \text{상수}
     $$
 
     **(c) MLE와 OLS의 동등성**
@@ -419,40 +419,40 @@ $$
     제곱손실함수는
 
     $$
-    J(\alpha, \beta) = \frac{1}{2} \sum_{i=1}^m \left(y^{(i)} - \alpha - \beta x^{(i)}\right)^2
+    J(\beta_0, \beta_1) = \frac{1}{2} \sum_{i=1}^m \left(y^{(i)} - \beta_0 - \beta_1 x^{(i)}\right)^2
     $$
 
-    상수와 $\sigma^2$이 $\alpha$나 $\beta$에 의존하지 않으므로 로그가능도를 최대화하는 것은 잔차제곱합을 최소화하는 것과 동등하다.
+    상수와 $\sigma^2$이 $\beta_0$이나 $\beta_1$에 의존하지 않으므로 로그가능도를 최대화하는 것은 잔차제곱합을 최소화하는 것과 동등하다.
 
     $$
-    \text{argmax}_{\alpha, \beta}\ L(\alpha, \beta) \quad \Leftrightarrow \quad \text{argmax}_{\alpha, \beta}\ l(\alpha, \beta) \quad \Leftrightarrow \quad \text{argmin}_{\alpha, \beta}\ J(\alpha, \beta)
+    \text{argmax}_{\beta_0, \beta_1}\ L(\beta_0, \beta_1) \quad \Leftrightarrow \quad \text{argmax}_{\beta_0, \beta_1}\ l(\beta_0, \beta_1) \quad \Leftrightarrow \quad \text{argmin}_{\beta_0, \beta_1}\ J(\beta_0, \beta_1)
     $$
 
     **(d) 정규방정식**
 
     편미분을 취해 0으로 두면
 
-    1. $\displaystyle \frac{\partial J}{\partial \alpha} = \sum_{i=1}^m \left(\alpha + \beta x^{(i)} - y^{(i)}\right) = 0$
+    1. $\displaystyle \frac{\partial J}{\partial \beta_0} = \sum_{i=1}^m \left(\beta_0 + \beta_1 x^{(i)} - y^{(i)}\right) = 0$
 
-    2. $\displaystyle \frac{\partial J}{\partial \beta} = \sum_{i=1}^m \left(\alpha + \beta x^{(i)} - y^{(i)}\right) x^{(i)} = 0$
+    2. $\displaystyle \frac{\partial J}{\partial \beta_1} = \sum_{i=1}^m \left(\beta_0 + \beta_1 x^{(i)} - y^{(i)}\right) x^{(i)} = 0$
 
     이로부터 정규방정식을 얻는다.
 
     $$
     \begin{aligned}
-    \alpha + \beta \bar{x} &= \bar{y} \\
-    \beta \overline{x^2} + \alpha \bar{x} &= \overline{xy}
+    \beta_0 + \beta_1 \bar{x} &= \bar{y} \\
+    \beta_1 \overline{x^2} + \beta_0 \bar{x} &= \overline{xy}
     \end{aligned}
     $$
 
     **(e) 정규방정식 풀기**
 
     $$
-    \beta = \frac{\overline{xy} - \bar{x}\bar{y}}{\overline{x^2} - (\bar{x})^2} = \frac{s_{xy}}{s_x^2} = \rho \frac{s_y}{s_x}
+    \beta_1 = \frac{\overline{xy} - \bar{x}\bar{y}}{\overline{x^2} - (\bar{x})^2} = \frac{s_{xy}}{s_x^2} = r \frac{s_y}{s_x}
     $$
 
     $$
-    \alpha = \bar{y} - \beta \bar{x}
+    \beta_0 = \bar{y} - \beta_1 \bar{x}
     $$
 
     **(f) 행렬 표현**
@@ -554,11 +554,11 @@ OLS 잔차의 합이 0임을 보여라. 곧 $e_i = y_i - \hat{y}_i$일 때 $\sum
 <div class="drillbox" markdown>
 
 **연습문제 4.** <span class="diff hard" title="어려움"></span>
-1절 그림의 오른쪽 판은 $(\alpha, \beta)$ 2500쌍에 대해 $(\mathrm{SSE}, \ln L)$을 찍은 것이고, 점들이 기울기 $-1/(2\sigma^2) = -0.50$인 직선 위에 정확히 놓인다. 자료는 $m = 12$, $\sigma = 1$이며 최적점에서 $\mathrm{SSE} = 4.80$이다.
+1절 그림의 오른쪽 판은 $(\beta_0, \beta_1)$ 2500쌍에 대해 $(\mathrm{SSE}, \ln L)$을 찍은 것이고, 점들이 기울기 $-1/(2\sigma^2) = -0.50$인 직선 위에 정확히 놓인다. 자료는 $m = 12$, $\sigma = 1$이며 최적점에서 $\mathrm{SSE} = 4.80$이다.
 
-**(a)** 상수를 생략하지 말고 $\ln L(\alpha, \beta)$를 $\mathrm{SSE}$의 함수로 적어라. 그 직선이 $\mathrm{SSE} = 0$에서 가지는 값은 얼마인가?
+**(a)** 상수를 생략하지 말고 $\ln L(\beta_0, \beta_1)$을 $\mathrm{SSE}$의 함수로 적어라. 그 직선이 $\mathrm{SSE} = 0$에서 가지는 값은 얼마인가?
 
-**(b)** 최대 로그가능도 $\ln L(\hat\alpha, \hat\beta)$의 값을 소수 넷째 자리까지 구하라.
+**(b)** 최대 로그가능도 $\ln L(\hat\beta_0, \hat\beta_1)$의 값을 소수 넷째 자리까지 구하라.
 
 **(c)** 이제 $\sigma^2$도 추정해야 하는 모수라고 하자. $\hat\sigma^2$의 MLE와 그때의 최대 로그가능도를 구하라. $\sigma = 1$로 고정했을 때보다 값이 커지는가 작아지는가?
 
@@ -570,8 +570,8 @@ OLS 잔차의 합이 0임을 보여라. 곧 $e_i = y_i - \hat{y}_i$일 때 $\sum
     **(a)** 1절의 가능도함수에 로그를 취하면 상수까지 포함해
 
     $$
-    \ln L(\alpha, \beta) = -\frac{m}{2}\ln(2\pi\sigma^2) - \frac{\mathrm{SSE}(\alpha,\beta)}{2\sigma^2},
-    \qquad \mathrm{SSE}(\alpha,\beta) = \sum_{i=1}^m \left(y^{(i)} - \alpha - \beta x^{(i)}\right)^2
+    \ln L(\beta_0, \beta_1) = -\frac{m}{2}\ln(2\pi\sigma^2) - \frac{\mathrm{SSE}(\beta_0,\beta_1)}{2\sigma^2},
+    \qquad \mathrm{SSE}(\beta_0,\beta_1) = \sum_{i=1}^m \left(y^{(i)} - \beta_0 - \beta_1 x^{(i)}\right)^2
     $$
 
     이다. 이것은 $\mathrm{SSE}$의 **일차함수**이고 기울기가 $-1/(2\sigma^2) = -0.50$이다. $\mathrm{SSE} = 0$에서의 값은 절편
@@ -585,10 +585,10 @@ OLS 잔차의 합이 0임을 보여라. 곧 $e_i = y_i - \hat{y}_i$일 때 $\sum
     **(b)** $\mathrm{SSE} = 4.80$을 넣으면
 
     $$
-    \ln L(\hat\alpha, \hat\beta) = -11.0273 - 0.50 \times 4.80 = -13.4273
+    \ln L(\hat\beta_0, \hat\beta_1) = -11.0273 - 0.50 \times 4.80 = -13.4273
     $$
 
-    **(c)** $\sigma^2$까지 모수로 보면 $(\alpha, \beta)$에 대한 최대화는 $\sigma^2$과 무관하게 여전히 $\mathrm{SSE}$ 최소화이므로 $\hat\alpha, \hat\beta$는 그대로다. $\mathrm{SSE} = 4.80$을 고정한 뒤 $\sigma^2$에 대해 미분하면
+    **(c)** $\sigma^2$까지 모수로 보면 $(\beta_0, \beta_1)$에 대한 최대화는 $\sigma^2$과 무관하게 여전히 $\mathrm{SSE}$ 최소화이므로 $\hat\beta_0, \hat\beta_1$은 그대로다. $\mathrm{SSE} = 4.80$을 고정한 뒤 $\sigma^2$에 대해 미분하면
 
     $$
     \frac{\partial}{\partial \sigma^2}\left(-\frac{m}{2}\ln(2\pi\sigma^2) - \frac{\mathrm{SSE}}{2\sigma^2}\right)
@@ -600,31 +600,31 @@ OLS 잔차의 합이 0임을 보여라. 곧 $e_i = y_i - \hat{y}_i$일 때 $\sum
     이를 되넣으면
 
     $$
-    \ln L(\hat\alpha, \hat\beta, \hat\sigma^2)
+    \ln L(\hat\beta_0, \hat\beta_1, \hat\sigma^2)
     = -\frac{m}{2}\ln\!\left(2\pi \cdot 0.40\right) - \frac{m}{2}
     = -6 \times 0.9216 - 6 = -11.5295
     $$
 
     $-11.5295 > -13.4273$이므로 **커진다**. 자유 모수를 하나 더 풀어 주었으니 최대가능도는 줄어들 수 없다. 여기서는 $\hat\sigma = \sqrt{0.40} = 0.6325$가 참값 $\sigma = 1$보다 작게 나왔고(불편추정값으로 보아도 $\mathrm{SSE}/(m-2) = 0.48$), 가능도는 "자료가 실제보다 더 촘촘하다"고 믿는 쪽에서 더 높아진다.
 
-    **(d)** $\sigma^2$을 프로파일링하면, 곧 $(\alpha,\beta)$ 마다 $\sigma^2$ 자리에 그때의 최댓값 자리 $\mathrm{SSE}/m$ 을 넣으면 로그가능도는
+    **(d)** $\sigma^2$을 프로파일링하면, 곧 $(\beta_0,\beta_1)$ 마다 $\sigma^2$ 자리에 그때의 최댓값 자리 $\mathrm{SSE}/m$ 을 넣으면 로그가능도는
 
     $$
     \ln L_{\text{prof}}(\mathrm{SSE}) = -\frac{m}{2}\ln\!\left(\frac{2\pi\,\mathrm{SSE}}{m}\right) - \frac{m}{2}
     $$
 
-    로 $\mathrm{SSE}$의 **로그함수**가 된다. 따라서 점들은 직선이 아니라 아래로 볼록한(감소하는) 곡선 위에 놓이고 피어슨 상관계수도 $-1$이 아니다. 그러나 이 함수는 $\mathrm{SSE}$에 대해 **엄격하게 감소**하므로 순서는 완전히 뒤집힌 채 보존되어, 가능도를 최대로 만드는 $(\alpha, \beta)$는 여전히 $\mathrm{SSE}$를 최소로 만드는 점이다. 곧 MLE $=$ OLS에 필요한 것은 "직선"이 아니라 "단조"이고, $\sigma^2$이 $(\alpha,\beta)$에 의존하지 않는다는 점이다.
+    로 $\mathrm{SSE}$의 **로그함수**가 된다. 따라서 점들은 직선이 아니라 아래로 볼록한(감소하는) 곡선 위에 놓이고 피어슨 상관계수도 $-1$이 아니다. 그러나 이 함수는 $\mathrm{SSE}$에 대해 **엄격하게 감소**하므로 순서는 완전히 뒤집힌 채 보존되어, 가능도를 최대로 만드는 $(\beta_0, \beta_1)$은 여전히 $\mathrm{SSE}$를 최소로 만드는 점이다. 곧 MLE $=$ OLS에 필요한 것은 "직선"이 아니라 "단조"이고, $\sigma^2$이 $(\beta_0,\beta_1)$에 의존하지 않는다는 점이다.
 
 <div class="drillbox" markdown>
 
 **연습문제 5.** <span class="diff hard" title="어려움"></span>
-4절의 표준화 예측식 $\dfrac{y - \bar y}{s_y} = \rho \dfrac{x - \bar x}{s_x}$를 쓴다.
+4절의 표준화 예측식 $\dfrac{y - \bar y}{s_y} = r \dfrac{x - \bar x}{s_x}$를 쓴다.
 
-**(a)** 같은 자료에서 역할을 바꾸어 $x$를 $y$로 회귀한 직선의 식을 같은 꼴로 적고, 두 직선의 기울기(둘 다 $x$–$y$ 평면에서 재어) $b_{y\mid x}$와 $1/b_{x\mid y}$의 비가 $\rho^2$임을 보여라.
+**(a)** 같은 자료에서 역할을 바꾸어 $x$를 $y$로 회귀한 직선의 식을 같은 꼴로 적고, 두 직선의 기울기(둘 다 $x$–$y$ 평면에서 재어) $b_{y\mid x}$와 $1/b_{x\mid y}$의 비가 $r^2$임을 보여라.
 
-**(b)** $\rho = 0.5$라 하자. $x = \bar x + 2 s_x$에서 $y$를 예측하고, 그 예측값 $y$를 다시 $x$–on–$y$ 직선에 넣어 $x$를 예측하라. 처음의 $x$로 돌아오는가?
+**(b)** $r = 0.5$라 하자. $x = \bar x + 2 s_x$에서 $y$를 예측하고, 그 예측값 $y$를 다시 $x$–on–$y$ 직선에 넣어 $x$를 예측하라. 처음의 $x$로 돌아오는가?
 
-**(c)** (b)가 모순이 아닌 이유를 설명하고, 두 직선이 일치하는 $\rho$를 구하라. $\rho \to 0$일 때 두 직선은 각각 무엇이 되는가?
+**(c)** (b)가 모순이 아닌 이유를 설명하고, 두 직선이 일치하는 $r$을 구하라. $r \to 0$일 때 두 직선은 각각 무엇이 되는가?
 
 </div>
 
@@ -632,25 +632,25 @@ OLS 잔차의 합이 0임을 보여라. 곧 $e_i = y_i - \hat{y}_i$일 때 $\sum
     **(a)** 역할을 바꾸면 같은 유도가 글자만 바꾸어 반복되므로
 
     $$
-    \frac{x - \bar x}{s_x} = \rho \frac{y - \bar y}{s_y}
+    \frac{x - \bar x}{s_x} = r \frac{y - \bar y}{s_y}
     $$
 
     이다. $x$–$y$ 평면에서 두 직선의 기울기는
 
     $$
-    b_{y\mid x} = \rho \frac{s_y}{s_x}, \qquad
-    b_{x\mid y} = \rho \frac{s_x}{s_y} \ \Rightarrow\ \frac{1}{b_{x\mid y}} = \frac{1}{\rho}\frac{s_y}{s_x}
+    b_{y\mid x} = r \frac{s_y}{s_x}, \qquad
+    b_{x\mid y} = r \frac{s_x}{s_y} \ \Rightarrow\ \frac{1}{b_{x\mid y}} = \frac{1}{r}\frac{s_y}{s_x}
     $$
 
     이고, 따라서
 
     $$
-    \frac{b_{y\mid x}}{1/b_{x\mid y}} = b_{y\mid x}\, b_{x\mid y} = \rho^2
+    \frac{b_{y\mid x}}{1/b_{x\mid y}} = b_{y\mid x}\, b_{x\mid y} = r^2
     $$
 
     이다. 두 직선은 모두 $(\bar x, \bar y)$를 지난다(각 식에 $x = \bar x$ 또는 $y = \bar y$를 넣으면 다른 쪽도 평균이 된다).
 
-    **(b)** $\rho = 0.5$, $x = \bar x + 2s_x$이면 표준화 좌표에서 $(x - \bar x)/s_x = 2$이므로
+    **(b)** $r = 0.5$, $x = \bar x + 2s_x$이면 표준화 좌표에서 $(x - \bar x)/s_x = 2$이므로
 
     $$
     \frac{y - \bar y}{s_y} = 0.5 \times 2 = 1
@@ -668,16 +668,16 @@ OLS 잔차의 합이 0임을 보여라. 곧 $e_i = y_i - \hat{y}_i$일 때 $\sum
 
     처음의 $\bar x + 2 s_x$로 돌아오지 **않는다**.
 
-    **(c)** 두 식은 같은 직선을 두 방향으로 푼 것이 아니라, **서로 다른 조건부 평균**을 재는 두 직선이다. 각 회귀는 자기 쪽 반응변수의 평균으로 예측을 끌어당긴다. 표준화 좌표에서 예측은 항상 $\rho$배로 줄어들므로, 두 번 예측하면 $\rho^2 = 0.25$배가 되어 $2 \to 1 \to 0.5$가 된다. 두 직선이 일치하는 것은 기울기의 곱 $\rho^2 = 1$, 곧 $\rho = \pm 1$일 때뿐이고 그때는 점들이 한 직선 위에 놓여 끌어당길 여지가 없다. $\rho \to 0$이면 $y$–on–$x$ 직선은 수평선 $y = \bar y$, $x$–on–$y$ 직선은 수직선 $x = \bar x$가 되어 두 직선이 직각으로 갈라진다. 이것이 "평균으로의 회귀"이며, 되돌아오지 않는 것은 결함이 아니라 $\lvert \rho \rvert < 1$의 필연적 결과다.
+    **(c)** 두 식은 같은 직선을 두 방향으로 푼 것이 아니라, **서로 다른 조건부 평균**을 재는 두 직선이다. 각 회귀는 자기 쪽 반응변수의 평균으로 예측을 끌어당긴다. 표준화 좌표에서 예측은 항상 $r$배로 줄어들므로, 두 번 예측하면 $r^2 = 0.25$배가 되어 $2 \to 1 \to 0.5$가 된다. 두 직선이 일치하는 것은 기울기의 곱 $r^2 = 1$, 곧 $r = \pm 1$일 때뿐이고 그때는 점들이 한 직선 위에 놓여 끌어당길 여지가 없다. $r \to 0$이면 $y$–on–$x$ 직선은 수평선 $y = \bar y$, $x$–on–$y$ 직선은 수직선 $x = \bar x$가 되어 두 직선이 직각으로 갈라진다. 이것이 "평균으로의 회귀"이며, 되돌아오지 않는 것은 결함이 아니라 $\lvert r \rvert < 1$의 필연적 결과다.
 
 <div class="drillbox" markdown>
 
 **연습문제 6.** <span class="diff hard" title="어려움"></span>
 1절 끝에서 "오차가 라플라스분포면 MLE는 최소절대편차 회귀가 된다"고 했다. 이를 확인하고 끝까지 밀어붙여 보자. 오차의 밀도가 $f(\varepsilon) = \dfrac{1}{2b}\exp\!\left(-\dfrac{\lvert \varepsilon \rvert}{b}\right)$라 하자.
 
-**(a)** 로그가능도함수를 적고, MLE가 $\sum_i \lvert y^{(i)} - \alpha - \beta x^{(i)} \rvert$를 최소화하는 것과 같음을 보여라.
+**(a)** 로그가능도함수를 적고, MLE가 $\sum_i \lvert y^{(i)} - \beta_0 - \beta_1 x^{(i)} \rvert$를 최소화하는 것과 같음을 보여라.
 
-**(b)** 설명변수가 없는 모형 $y^{(i)} = \alpha + \varepsilon^{(i)}$, 자료 $y = (0, 1, 10)$에서 정규오차의 MLE(= OLS)와 라플라스오차의 MLE를 각각 구하라. 뒤쪽은 미분 대신 조각마다의 기울기를 세어 구하라.
+**(b)** 설명변수가 없는 모형 $y^{(i)} = \beta_0 + \varepsilon^{(i)}$, 자료 $y = (0, 1, 10)$에서 정규오차의 MLE(= OLS)와 라플라스오차의 MLE를 각각 구하라. 뒤쪽은 미분 대신 조각마다의 기울기를 세어 구하라.
 
 **(c)** 두 추정값을 두 기준에 각각 넣어 네 값을 비교하라.
 
@@ -686,33 +686,33 @@ OLS 잔차의 합이 0임을 보여라. 곧 $e_i = y_i - \hat{y}_i$일 때 $\sum
 </div>
 
 ??? success "풀이"
-    **(a)** $y^{(i)} - \alpha - \beta x^{(i)} = \varepsilon^{(i)}$이 독립이므로
+    **(a)** $y^{(i)} - \beta_0 - \beta_1 x^{(i)} = \varepsilon^{(i)}$이 독립이므로
 
     $$
-    L = \prod_{i=1}^m \frac{1}{2b}\exp\!\left(-\frac{\lvert y^{(i)} - \alpha - \beta x^{(i)} \rvert}{b}\right),
+    L = \prod_{i=1}^m \frac{1}{2b}\exp\!\left(-\frac{\lvert y^{(i)} - \beta_0 - \beta_1 x^{(i)} \rvert}{b}\right),
     \qquad
-    l = -m\ln(2b) - \frac{1}{b}\sum_{i=1}^m \left\lvert y^{(i)} - \alpha - \beta x^{(i)} \right\rvert
+    l = -m\ln(2b) - \frac{1}{b}\sum_{i=1}^m \left\lvert y^{(i)} - \beta_0 - \beta_1 x^{(i)} \right\rvert
     $$
 
-    $b > 0$과 $-m\ln(2b)$는 $(\alpha, \beta)$에 의존하지 않으므로 $l$을 최대화하는 것은 절댓값 합을 최소화하는 것과 같다. 정규오차에서 지수가 제곱이었던 자리에 절댓값이 들어온 것이 전부이며, "제곱"은 정규 가정이 준 것임을 다시 확인한다.
+    $b > 0$과 $-m\ln(2b)$는 $(\beta_0, \beta_1)$에 의존하지 않으므로 $l$을 최대화하는 것은 절댓값 합을 최소화하는 것과 같다. 정규오차에서 지수가 제곱이었던 자리에 절댓값이 들어온 것이 전부이며, "제곱"은 정규 가정이 준 것임을 다시 확인한다.
 
-    **(b)** 정규오차: $J(\alpha) = \sum (y^{(i)} - \alpha)^2$의 미분을 0으로 두면 $\hat\alpha = \bar y = \dfrac{0 + 1 + 10}{3} = \dfrac{11}{3} \approx 3.6667$.
+    **(b)** 정규오차: $J(\beta_0) = \sum (y^{(i)} - \beta_0)^2$의 미분을 0으로 두면 $\hat\beta_0 = \bar y = \dfrac{0 + 1 + 10}{3} = \dfrac{11}{3} \approx 3.6667$.
 
-    라플라스오차: $g(\alpha) = \lvert 0 - \alpha \rvert + \lvert 1 - \alpha \rvert + \lvert 10 - \alpha \rvert$는 조각마다 일차함수이고, 꺾이지 않는 구간에서의 기울기는
+    라플라스오차: $g(\beta_0) = \lvert 0 - \beta_0 \rvert + \lvert 1 - \beta_0 \rvert + \lvert 10 - \beta_0 \rvert$는 조각마다 일차함수이고, 꺾이지 않는 구간에서의 기울기는
 
     $$
-    g'(\alpha) = \#\{i: y^{(i)} < \alpha\} - \#\{i: y^{(i)} > \alpha\}
+    g'(\beta_0) = \#\{i: y^{(i)} < \beta_0\} - \#\{i: y^{(i)} > \beta_0\}
     $$
 
-    이다. $\alpha \in (0, 1)$에서는 $1 - 2 = -1 < 0$, $\alpha \in (1, 10)$에서는 $2 - 1 = +1 > 0$이므로 $g$는 $\alpha = 1$에서 내려오던 것을 멈추고 올라간다. 따라서 유일한 최소점은 **중앙값** $\hat\alpha = 1$이다($\alpha < 0$에서는 기울기 $-3$, $\alpha > 10$에서는 $+3$이므로 바깥은 볼 필요가 없다).
+    이다. $\beta_0 \in (0, 1)$에서는 $1 - 2 = -1 < 0$, $\beta_0 \in (1, 10)$에서는 $2 - 1 = +1 > 0$이므로 $g$는 $\beta_0 = 1$에서 내려오던 것을 멈추고 올라간다. 따라서 유일한 최소점은 **중앙값** $\hat\beta_0 = 1$이다($\beta_0 < 0$에서는 기울기 $-3$, $\beta_0 > 10$에서는 $+3$이므로 바깥은 볼 필요가 없다).
 
     **(c)** 두 기준의 값은 다음과 같다.
 
     $$
     \begin{array}{lcc}
-     & \textstyle\sum (y^{(i)} - \alpha)^2 & \textstyle\sum \lvert y^{(i)} - \alpha \rvert \\
-    \alpha = \bar y = 11/3 & 546/9 \approx 60.67 & 38/3 \approx 12.67 \\
-    \alpha = \text{중앙값} = 1 & 82 & 10
+     & \textstyle\sum (y^{(i)} - \beta_0)^2 & \textstyle\sum \lvert y^{(i)} - \beta_0 \rvert \\
+    \beta_0 = \bar y = 11/3 & 546/9 \approx 60.67 & 38/3 \approx 12.67 \\
+    \beta_0 = \text{중앙값} = 1 & 82 & 10
     \end{array}
     $$
 
@@ -723,9 +723,9 @@ OLS 잔차의 합이 0임을 보여라. 곧 $e_i = y_i - \hat{y}_i$일 때 $\sum
 <div class="drillbox" markdown>
 
 **연습문제 7.** <span class="diff hard" title="어려움"></span>
-연습문제 2는 $\sum_i e_i = 0$을 얻었고 연습문제 3은 $\|Y\|^2 = \|\hat Y\|^2 + \|e\|^2$에서 $\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}$를 읽었다. 두 결론이 어디까지 가는지 절편 없는 모형으로 시험한다. 모형 $y = \beta x$(절편을 0으로 강제)와 자료 $(x, y) = (1, 0), (2, 3)$을 쓴다.
+연습문제 2는 $\sum_i e_i = 0$을 얻었고 연습문제 3은 $\|Y\|^2 = \|\hat Y\|^2 + \|e\|^2$에서 $\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}$를 읽었다. 두 결론이 어디까지 가는지 절편 없는 모형으로 시험한다. 모형 $y = \beta_1 x$(절편을 0으로 강제)와 자료 $(x, y) = (1, 0), (2, 3)$을 쓴다.
 
-**(a)** 정규방정식 $\mathbf X^\top \mathbf X \beta = \mathbf X^\top \mathbf y$에서 $\hat\beta$, 적합값, 잔차를 구하고 $\sum_i e_i \ne 0$임을 확인하라.
+**(a)** 정규방정식 $\mathbf X^\top \mathbf X \beta_1 = \mathbf X^\top \mathbf y$에서 $\hat\beta_1$, 적합값, 잔차를 구하고 $\sum_i e_i \ne 0$임을 확인하라.
 
 **(b)** 그런데도 $\sum_i x_i e_i = 0$과 $\sum_i \hat y_i e_i = 0$, 따라서 $\|y\|^2 = \|\hat y\|^2 + \|e\|^2$은 성립한다. 수치로 확인하고, 행렬로 적은 식 $\mathbf X^\top e = \mathbf 0$으로 (a)와 (b)를 함께 설명하라.
 
@@ -737,7 +737,7 @@ OLS 잔차의 합이 0임을 보여라. 곧 $e_i = y_i - \hat{y}_i$일 때 $\sum
     **(a)** 설계행렬은 열이 하나인 $\mathbf X = \begin{bmatrix} 1 \\ 2 \end{bmatrix}$, $\mathbf y = \begin{bmatrix} 0 \\ 3 \end{bmatrix}$이다. $\mathbf X^\top \mathbf X = 5$, $\mathbf X^\top \mathbf y = 1\cdot 0 + 2 \cdot 3 = 6$이므로
 
     $$
-    \hat\beta = \frac{6}{5} = 1.2, \qquad
+    \hat\beta_1 = \frac{6}{5} = 1.2, \qquad
     \hat y = (1.2,\ 2.4), \qquad
     e = (0 - 1.2,\ 3 - 2.4) = (-1.2,\ 0.6)
     $$
@@ -904,22 +904,22 @@ $$
     \frac{\partial^2 J}{\partial \boldsymbol\theta \, \partial \boldsymbol\theta^\top} = \frac{1}{m}\mathbf X^\top \mathbf X
     $$
 
-    이다. 임의의 $\mathbf u$에 대해 $\mathbf u^\top \mathbf X^\top \mathbf X \mathbf u = \|\mathbf X\mathbf u\|^2 \ge 0$이므로 헤세행렬은 준양정부호이고 $J$는 볼록하다. 완전 열계수이면 $\mathbf u \ne \mathbf 0$에서 $\|\mathbf X \mathbf u\|^2 > 0$이라 양정부호가 되어 강볼록, 최소점이 유일하다. 계수가 모자라면 $\mathbf X^\top \mathbf X$의 고윳값 0에 해당하는 방향이 (b)의 평평한 방향이다. 안장점은 애초에 생길 수 없다.
+    이다. 임의의 $\mathbf u$에 대해 $\mathbf u^\top \mathbf X^\top \mathbf X \mathbf u = \|\mathbf X\mathbf u\|^2 \ge 0$이므로 헤세행렬은 양의 준정부호이고 $J$는 볼록하다. 완전 열계수이면 $\mathbf u \ne \mathbf 0$에서 $\|\mathbf X \mathbf u\|^2 > 0$이라 양의 정부호가 되어 강볼록, 최소점이 유일하다. 계수가 모자라면 $\mathbf X^\top \mathbf X$의 고윳값 0에 해당하는 방향이 (b)의 평평한 방향이다. 안장점은 애초에 생길 수 없다.
 
-    **(d)** 그 그림의 $\mathrm{SSE}(\alpha, \beta) = 2m\,J(\alpha,\beta)$에 (a)를 적용하면
+    **(d)** 그 그림의 $\mathrm{SSE}(\beta_0, \beta_1) = 2m\,J(\beta_0,\beta_1)$에 (a)를 적용하면
 
     $$
-    \mathrm{SSE}(\alpha, \beta) = 4.80 + \left\|\mathbf X\left(\boldsymbol\theta - \hat{\boldsymbol\theta}\right)\right\|^2 \ \ge\ 4.80
+    \mathrm{SSE}(\beta_0, \beta_1) = 4.80 + \left\|\mathbf X\left(\boldsymbol\theta - \hat{\boldsymbol\theta}\right)\right\|^2 \ \ge\ 4.80
     $$
 
-    이다. 무작위로 뽑은 $(\alpha, \beta)$가 무엇이든 $\mathrm{SSE}$는 최적점 값보다 작아질 수 없고, $\ln L = -11.0273 - 0.50\,\mathrm{SSE}$가 $\mathrm{SSE}$의 감소함수이므로 $\ln L \le -13.4273$이다. 붉은 별이 직선의 **오른쪽 아래가 아니라 왼쪽 위 끝**에 놓이는 것이 이 때문이다.
+    이다. 무작위로 뽑은 $(\beta_0, \beta_1)$이 무엇이든 $\mathrm{SSE}$는 최적점 값보다 작아질 수 없고, $\ln L = -11.0273 - 0.50\,\mathrm{SSE}$가 $\mathrm{SSE}$의 감소함수이므로 $\ln L \le -13.4273$이다. 붉은 별이 직선의 **오른쪽 아래가 아니라 왼쪽 위 끝**에 놓이는 것이 이 때문이다.
 
 <div class="drillbox" markdown>
 
 **연습문제 10.** <span class="diff hard" title="어려움"></span>
-1절은 동등성이 "어디까지" 가는지 물으며 $\sigma^2$이 $(\alpha, \beta)$에 의존하지 않아야 한다고 했다. 이번에는 $\sigma^2$이 관측마다 다른 경우를 본다. $\varepsilon^{(i)} \sim N(0, \sigma^2 / w_i)$이고 가중치 $w_i > 0$은 알려져 있으며 서로 독립이라 하자.
+1절은 동등성이 "어디까지" 가는지 물으며 $\sigma^2$이 $(\beta_0, \beta_1)$에 의존하지 않아야 한다고 했다. 이번에는 $\sigma^2$이 관측마다 다른 경우를 본다. $\varepsilon^{(i)} \sim N(0, \sigma^2 / w_i)$이고 가중치 $w_i > 0$은 알려져 있으며 서로 독립이라 하자.
 
-**(a)** 로그가능도함수를 적고, MLE가 **가중** 잔차제곱합 $\sum_i w_i (y^{(i)} - \alpha - \beta x^{(i)})^2$을 최소화하는 것과 같음을 보여라.
+**(a)** 로그가능도함수를 적고, MLE가 **가중** 잔차제곱합 $\sum_i w_i (y^{(i)} - \beta_0 - \beta_1 x^{(i)})^2$을 최소화하는 것과 같음을 보여라.
 
 **(b)** 행렬 표기로 $\mathbf W = \mathrm{diag}(w_1, \ldots, w_m)$을 두고 가중 정규방정식을 유도하라. 모든 $w_i$가 같으면 3절의 결과로 돌아오는가?
 
@@ -930,19 +930,19 @@ $$
 </div>
 
 ??? success "풀이"
-    **(a)** $y^{(i)} \sim N(\alpha + \beta x^{(i)},\ \sigma^2/w_i)$이므로
+    **(a)** $y^{(i)} \sim N(\beta_0 + \beta_1 x^{(i)},\ \sigma^2/w_i)$이므로
 
     $$
     L = \prod_{i=1}^m \sqrt{\frac{w_i}{2\pi\sigma^2}}\,
-    \exp\!\left(-\frac{w_i}{2\sigma^2}\left(y^{(i)} - \alpha - \beta x^{(i)}\right)^2\right)
+    \exp\!\left(-\frac{w_i}{2\sigma^2}\left(y^{(i)} - \beta_0 - \beta_1 x^{(i)}\right)^2\right)
     $$
 
     $$
     l = -\frac{m}{2}\ln(2\pi\sigma^2) + \frac12 \sum_{i=1}^m \ln w_i
-    - \frac{1}{2\sigma^2}\sum_{i=1}^m w_i \left(y^{(i)} - \alpha - \beta x^{(i)}\right)^2
+    - \frac{1}{2\sigma^2}\sum_{i=1}^m w_i \left(y^{(i)} - \beta_0 - \beta_1 x^{(i)}\right)^2
     $$
 
-    앞의 두 항은 $(\alpha, \beta)$에 의존하지 않으므로 $l$의 최대화는 가중 잔차제곱합의 최소화와 같다. 분산이 큰 관측은 $w_i$가 작아 덜 믿어 주는 것이 가능도가 저절로 하는 일이다.
+    앞의 두 항은 $(\beta_0, \beta_1)$에 의존하지 않으므로 $l$의 최대화는 가중 잔차제곱합의 최소화와 같다. 분산이 큰 관측은 $w_i$가 작아 덜 믿어 주는 것이 가능도가 저절로 하는 일이다.
 
     **(b)** 가중 비용함수는
 
@@ -972,7 +972,7 @@ $$
     **(d)** OLS: $\bar x = 1$, $\bar y = 4/3$, $\sum (x_i - \bar x)^2 = 2$, $\sum (x_i - \bar x)(y_i - \bar y) = (-1)(-\tfrac43) + 0 + (1)(\tfrac23) = 2$이므로
 
     $$
-    \hat\beta = 1, \qquad \hat\alpha = \frac43 - 1 = \frac13, \qquad
+    \hat\beta_1 = 1, \qquad \hat\beta_0 = \frac43 - 1 = \frac13, \qquad
     \hat y = \left(\tfrac13,\ \tfrac43,\ \tfrac73\right), \qquad
     e = \left(-\tfrac13,\ \tfrac23,\ -\tfrac13\right)
     $$
@@ -987,8 +987,8 @@ $$
     이므로
 
     $$
-    \hat\beta_{\mathbf W} = \frac{3}{3.5} = \frac67 \approx 0.8571, \qquad
-    \hat\alpha_{\mathbf W} = \frac53 - \frac67 \cdot \frac32 = \frac{35 - 27}{21} = \frac{8}{21} \approx 0.3810
+    \hat\beta_{1,\mathbf W} = \frac{3}{3.5} = \frac67 \approx 0.8571, \qquad
+    \hat\beta_{0,\mathbf W} = \frac53 - \frac67 \cdot \frac32 = \frac{35 - 27}{21} = \frac{8}{21} \approx 0.3810
     $$
 
     $$
@@ -1016,8 +1016,8 @@ $$
 
 - **최소제곱 기준.** 잔차제곱합을 최소화한다. 분포 가정이 전혀 없다.
 - **최대가능도.** 오차가 정규라고 가정하면 로그가능도의 최대화가 잔차제곱합의 최소화와 같아진다. **정규 가정 아래에서 두 원리가 만나는 것**이며, 제곱을 쓰는 관행에 근거를 준다.
-- **정규방정식.** $\mathbf X^\top\mathbf X\hat{\boldsymbol\beta}=\mathbf X^\top\mathbf y$ 이며, 기하적으로는 **잔차가 열공간과 직교**한다는 조건이다.
-- **세 번째 관점이 가장 일반적이다.** 정규성도 필요 없고, 부록 A의 사영 그림으로 곧바로 읽힌다.
+- **정규방정식.** $\mathbf X^\top\mathbf X\hat{\boldsymbol\theta}=\mathbf X^\top\mathbf y$ 이며, 기하적으로는 **잔차가 열공간과 직교**한다는 조건이다.
+- **첫째와 셋째는 같은 조건이다.** 정규방정식은 잔차제곱합의 일차조건이고 그 해가 곧 전역최소점이므로(연습문제 9) 둘 다 정규성이 필요 없다. 셋째 꼴은 부록 A의 사영 그림으로 곧바로 읽힌다.
 - **가우스–마르코프 정리가 최소제곱을 정당화한다.** 선형모형이 옳고 $\mathbf X$ 가 완전 열계수이며 오차가 평균 $0$ 에 무상관·등분산이면(정규성 없이도) 최소제곱이 **선형 불편추정량(unbiased estimator) 중 최소분산**이다(부록 A.4 [표집분포 (일반 최소제곱)](../../ch00/linalg_regression/linalg_statistics/sampling_dist_general_ols.md) 정리 6).
 
 다음 쪽 **[단순 OLS 추정량의 표집분포](sampling_dist_simple.md)**로 넘어간다. 추정값의 불확실성을 다룬다.

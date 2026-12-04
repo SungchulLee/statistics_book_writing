@@ -26,7 +26,7 @@ r"""13.9절 「그림으로 보는 통계학」 — 돌아가며 푸는 셈법.
 
   ch12/splines_gams/img/backfitting_rounds.png
 
-실행:  python3 scripts/make_ch13_backfitting_rounds.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_backfitting_rounds.py   (저장소 최상위에서)
 필요:  numpy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """
@@ -136,7 +136,7 @@ def main():
         ax.plot(np.arange(1, len(hist) + 1), hist, lw=2.4, color=col,
                 label=f"$\\rho = {rho:g}$  (${res[rho][0]}$ 바퀴)")
     ax.axhline(TOL, color=MUTED, lw=1.4, ls="--")
-    ax.text(1000, TOL * 2.6, "멈춤 임계값 $10^{-10}$", ha="right",
+    ax.text(1000, TOL * 2.6, "멈춤 기준 $10^{-10}$", ha="right",
             fontsize=10.8, color=MUTED)
     ax.set_xscale("log")
     ax.set_yscale("log")

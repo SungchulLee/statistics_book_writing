@@ -118,7 +118,7 @@ def fig_eye_sees_funnels():
 
 # ════════════════════════════════════════════════════════════════════
 def fig_precision_not_coefficient():
-    """11.4 영향점 — 무너진 것은 계수가 아니라 정밀도다.
+    """12.7 영향점 — 무너진 것은 계수가 아니라 정밀도다.
 
     쪽의 influence_54 는 자료와 적합을, masking·delete_then_test 상자는
     가림과 걷어낸 뒤의 p 값을 다룬다. 여기서는 들머리의 첫 문단 ---
@@ -189,10 +189,10 @@ def fig_precision_not_coefficient():
     ax2.vlines(PLANT, 0, cook[PLANT], color="tab:red", lw=2.6)
     ax2.plot(PLANT, cook[PLANT], "o", ms=9, color="tab:red", zorder=5)
     ax2.axhline(thr, color="0.2", ls="--", lw=1.8)
-    ax2.text(1, thr * 1.12, f"흔히 쓰는 임계값 $4/n = {thr:.2f}$", fontsize=10.5,
+    ax2.text(1, thr * 1.12, f"흔히 쓰는 기준 $4/n = {thr:.2f}$", fontsize=10.5,
              color="0.2", fontweight="bold")
     fifth = cook[order[4]]
-    ax2.annotate(f"다섯째로 큰 값 {fifth:.4f}\n— 임계값 아래다",
+    ax2.annotate(f"다섯째로 큰 값 {fifth:.4f}\n— 기준 아래다",
                  xy=(order[4], fifth), xytext=(26, 0.17), fontsize=10.5,
                  color="0.25", fontweight="bold",
                  arrowprops=dict(arrowstyle="->", color="0.4", lw=1.6))
@@ -212,13 +212,13 @@ def fig_precision_not_coefficient():
     for nm, b, a in zip(["기울기", "sigma", "R^2", "구간 반폭"],
                         before, after):
         print(f"  {nm:<10s} {b:9.4f} → {a:9.4f}  ({a / b:.3f} 배)")
-    print(f"  쿡 거리 임계값 {thr:.2f} 위: {np.sort(np.where(cook > thr)[0])} "
+    print(f"  쿡 거리 기준 {thr:.2f} 위: {np.sort(np.where(cook > thr)[0])} "
           f"· 다섯째 {fifth:.4f}")
 
 
 # ════════════════════════════════════════════════════════════════════
 def fig_pairwise_misses_it():
-    """11.4 다중공선성 — 상관행렬이 깨끗해도 설계행렬은 특이할 수 있다.
+    """12.7 다중공선성 — 상관행렬이 깨끗해도 설계행렬은 특이할 수 있다.
 
     쪽의 multicollinearity_22 는 주택 자료의 VIF 를, longley 상자는 옛
     계산기 시절을 다룬다. 여기서는 들머리의 둘째·셋째 문단 --- **독립인
@@ -250,7 +250,7 @@ def fig_pairwise_misses_it():
 
     ax1.plot(ms, 1 / np.sqrt(ms), "-", lw=2.8, color="tab:blue",
              label="합과 각 변수의 상관  $1/\\sqrt{m}$")
-    for lv, nm, col in ((0.8, "흔히 쓰는 임계값 0.8", "tab:red"),
+    for lv, nm, col in ((0.8, "흔히 쓰는 기준 0.8", "tab:red"),
                         (0.9, "0.9", "tab:orange")):
         ax1.axhline(lv, color=col, ls="--", lw=1.8)
         ax1.text(99, lv + 0.015, nm, ha="right", va="bottom", fontsize=10.5,
@@ -258,7 +258,7 @@ def fig_pairwise_misses_it():
     ax1.plot([M_PAGE], [1 / np.sqrt(M_PAGE)], "o", ms=13, color="tab:blue",
              zorder=5)
     ax1.annotate(f"$m = {M_PAGE}$ 이면 {1 / np.sqrt(M_PAGE):.3f}\n"
-                 f"— 어떤 임계값도 넘지 않는다",
+                 f"— 어떤 기준도 넘지 않는다",
                  xy=(M_PAGE, 1 / np.sqrt(M_PAGE)), xytext=(56, 0.46),
                  fontsize=11.5, color="tab:blue", fontweight="bold",
                  arrowprops=dict(arrowstyle="->", color="tab:blue", lw=1.8))
@@ -267,7 +267,8 @@ def fig_pairwise_misses_it():
     ax1.set_xlabel("독립인 설명변수의 수 m", fontsize=11)
     ax1.set_ylabel("쌍별 상관의 절댓값", fontsize=11)
     ax1.set_title("독립인 m 개에 그 합을 하나 얹으면", fontsize=12.5)
-    ax1.legend(fontsize=10.5, loc="upper right", framealpha=0.95)
+    # 오른쪽 위에는 0.9 꼬리표가 있으므로 범례는 빈 왼쪽 아래에 둔다
+    ax1.legend(fontsize=10.5, loc="lower left", framealpha=0.95)
     ax1.grid(alpha=0.25)
 
     ax2.hist(vifs, bins=np.logspace(np.log10(vifs.min() * 0.8),
@@ -282,7 +283,8 @@ def fig_pairwise_misses_it():
     ax2.set_title(f"같은 자료의 VIF — 최댓값 {vifs.max():,.0f}",
                   fontsize=12.5)
     ax2.grid(axis="y", alpha=0.25)
-    ax2.text(0.5, 0.95, f"중앙값 {np.median(vifs):,.0f}\n"
+    # 글상자가 막대를 가리지 않게 점선과 막대 사이에 둔다
+    ax2.text(0.33, 0.95, f"중앙값 {np.median(vifs):,.0f}\n"
              f"쌍별 상관의 최댓값은 {pair.max():.3f} 뿐인데\n"
              f"VIF 는 모두 만을 넘는다",
              transform=ax2.transAxes, ha="center", va="top", fontsize=11.5,
@@ -303,7 +305,7 @@ def fig_pairwise_misses_it():
 
 # ════════════════════════════════════════════════════════════════════
 def fig_ceiling_draws_a_line():
-    """11.4 다중회귀 진단 — 천장이 그리는 직선은 항등식이다.
+    """12.7 다중회귀 진단 — 천장이 그리는 직선은 항등식이다.
 
     쪽의 multi_reg_diag_93 은 잔차-적합값 그림을, six_households 상자는
     같은 자료의 다른 이상한 칸을 다룬다. 여기서는 그 둘이 수로 말하지
@@ -353,7 +355,7 @@ def fig_ceiling_draws_a_line():
                      fontsize=12)
         ax.grid(alpha=0.25)
     ax1.set_ylabel("잔차", fontsize=11)
-    ax1.text(0.03, 0.04, f"반응변수가 {cap} 에서 잘려 있다\n"
+    ax1.text(0.03, 0.04, f"반응변수가 {cap} 에서 중도절단되어 있다\n"
              f"그 점이 {at_cap.sum():,} 건 · 전체의 "
              f"{100 * at_cap.mean():.2f}%", transform=ax1.transAxes,
              ha="left", va="bottom", fontsize=11, fontweight="bold",

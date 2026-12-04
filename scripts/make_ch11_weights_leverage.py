@@ -104,14 +104,15 @@ ax = axes[2]
 ax.plot(KS, neff, color=C1, lw=2.2)
 ax.axhline(NPANEL, color="0.45", ls=":", lw=1.2)
 ax.text(1.1, NPANEL * 0.96, f"가중치가 고르면 {NPANEL:,}", color="0.35", fontsize=9)
-for k, col in ((30, C2), (300, C2)):
+# 꼬리표는 곡선 아래 왼쪽에 둔다 — 위에 두면 곡선과 겹친다
+for k, col, dy in ((30, C2, -150), (300, C2, 60)):
     ne = (NPANEL - 1 + k) ** 2 / (NPANEL - 1 + k ** 2)
     ax.plot([k], [ne], "o", color=col, ms=8)
     ax.annotate(f"k = {k} → {ne:,.0f}", xy=(k, ne),
-                xytext=(k * 0.33, ne + 320), color=col, fontsize=9)
+                xytext=(k * 0.12, ne + dy), color=col, fontsize=9)
 ax.set_xscale("log")
 ax.set_xlabel("그 한 사람의 가중치 ÷ 평균 가중치  (k)")
-ax.set_ylabel("유효표본크기  $n_\\mathrm{eff}$")
+ax.set_ylabel("유효 표본크기  $n_\\mathrm{eff}$")
 ax.set_title("③ 한 사람이 깎아 내는 표본", fontsize=11)
 
 fig.tight_layout()

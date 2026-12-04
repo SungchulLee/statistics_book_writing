@@ -258,7 +258,7 @@
       "def": null
     },
     "SVD": {
-      "ko": "특이값분해",
+      "ko": "특잇값분해",
       "en": "singular value decomposition",
       "def": null
     },
@@ -494,7 +494,8 @@
     "확률질량함수": "probability mass function",
     "회귀계수": "regression coefficient",
     "회귀진단": "regression diagnostics",
-    "효과크기": "effect size"
+    "효과크기": "effect size",
+    "가변수": "dummy variable"
   },
   "basic": {
     "계수": "coefficient",

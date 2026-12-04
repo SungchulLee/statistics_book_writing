@@ -1,11 +1,11 @@
-r"""13장 '패키지 사용법' 세 쪽에 들어가는 개념 그림을 만든다.
+r"""12장 '패키지 사용법' 세 쪽에 들어가는 개념 그림을 만든다.
 
 만드는 파일:
   ch12/package_usage/img/no_intercept_trap.png  add_constant 를 빠뜨리면
   ch12/package_usage/img/train_vs_cv.png        훈련 점수와 교차검증 점수
   ch12/package_usage/img/two_libraries.png      두 라이브러리가 주는 것
 
-실행:  python3 scripts/make_ch13_package_figures.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_package_figures.py   (저장소 최상위에서)
 필요:  numpy, statsmodels, scikit-learn, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """
@@ -169,7 +169,7 @@ def fig_train_vs_cv():
     ax.hist(ho, bins=bins, density=True, histtype="step", color=RED, lw=2.0,
             label=f"한 번 분할   평균 {ho.mean():.3f}")
     ax.hist(cv, bins=bins, density=True, histtype="step", color=GREEN, lw=2.2,
-            label=f"5겹 교차검증  평균 {cv.mean():.3f}")
+            label=f"5-겹 교차검증  평균 {cv.mean():.3f}")
     ax.axvline(pop_r2, color=INK, lw=1.8, ls="--")
     ax.annotate(f"실제 표본밖 성능 {pop_r2:.3f}", xy=(pop_r2, 5.5),
                 xytext=(0.455, 8.6), fontsize=9.8, color=INK, ha="left",
@@ -184,7 +184,7 @@ def fig_train_vs_cv():
     clean(ax)
 
     ax = axes[1]
-    names = ["훈련", "한 번 분할", "5겹 교차검증"]
+    names = ["훈련", "한 번 분할", "5-겹 교차검증"]
     arrs = [tr, ho, cv]
     cols = [BLUE, RED, GREEN]
     idx = np.arange(3)
@@ -237,7 +237,7 @@ def fig_two_libraries():
             "잔차 진단과 VIF", "로버스트 · 가중 최소제곱"]
     mid = ["계수 " + r"$\hat\beta$", "적합값과 잔차", r"훈련 $R^2$",
            "같은 정규방정식의 해"]
-    right = ["훈련 · 검정 분할", "교차검증", "파이프라인", "능형 · 라쏘 정칙화",
+    right = ["훈련 · 시험 분할", "교차검증", "파이프라인", "능형 · 라쏘 정칙화",
              "격자탐색"]
     for i, t in enumerate(left):
         ax.text(0.205, 0.70 - i * 0.085, t, fontsize=10.6, color=INK,

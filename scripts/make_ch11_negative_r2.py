@@ -1,4 +1,4 @@
-r"""13.9절 「그림으로 보는 통계학」 — `score()` 가 음수를 돌려줄 때.
+r"""12.11절 「그림으로 보는 통계학」 — `score()` 가 음수를 돌려줄 때.
 
 $R^2 = 1 - \mathrm{SS}_{\text{res}}/\mathrm{SS}_{\text{tot}}$ 에서 분모는 **그 자료의
 평균으로만 맞췄을 때의 오차**다. 그러니 모형이 그 평균보다 못하면 $R^2$ 이 음수가
@@ -17,7 +17,7 @@ $R^2 = 1 - \mathrm{SS}_{\text{res}}/\mathrm{SS}_{\text{tot}}$ 에서 분모는 *
 
   ch12/package_usage/img/negative_r2.png
 
-실행:  python3 scripts/make_ch13_negative_r2.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_negative_r2.py   (저장소 최상위에서)
 필요:  numpy, scikit-learn, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """
@@ -76,13 +76,13 @@ def main():
                             scoring="neg_mean_squared_error")
 
     # 한글은 고정폭에서 두 칸을 차지하므로 자리맞춤은 공백을 직접 적는다
-    print(f"① 훈련 R^2 {r2_train:7.3f}   범위 밖 검정 R^2 {r2_test:8.3f}")
+    print(f"① 훈련 R^2 {r2_train:7.3f}   범위 밖 시험 R^2 {r2_test:8.3f}")
     print(f"   시험자료의 평균만으로 맞췄을 때의 오차합 "
           f"{((yt - yt.mean()) ** 2).sum():8.2f}")
     print(f"   모형으로 맞췄을 때의 오차합              "
           f"{((yt - model.predict(xt[:, None])) ** 2).sum():8.2f}")
     print(f"② 절편 있음 R^2 {r2_yes:7.3f}   fit_intercept=False {r2_no:10.3f}")
-    print(f"③ neg_mean_squared_error 폴드별 {np.round(folds, 2)}")
+    print(f"③ neg_mean_squared_error 겹마다 {np.round(folds, 2)}")
 
     fig, axes = plt.subplots(1, 2, figsize=(12.6, 4.8), constrained_layout=True)
 
@@ -99,7 +99,7 @@ def main():
     ax.axvspan(10, 14.5, color=RED, alpha=0.07)
     ax.text(12.2, 6.5, "훈련자료가\n없던 구간", ha="center", fontsize=10.8,
             color=RED)
-    ax.annotate(f"훈련 $R^2 = {r2_train:.3f}$\n검정 $R^2 = {r2_test:.3f}$",
+    ax.annotate(f"훈련 $R^2 = {r2_train:.3f}$\n시험 $R^2 = {r2_test:.3f}$",
                 xy=(0.3, 25.0), fontsize=12, color=INK, fontweight="bold")
     ax.set_xlim(-0.5, 14.8)
     ax.set_xlabel("$x$", fontsize=11.5)

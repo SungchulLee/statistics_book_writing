@@ -1,6 +1,6 @@
-r"""13.8절 「그림으로 보는 통계학」 — 세 기준이 같은 자리를 가리킬 확률.
+r"""12.9절 「그림으로 보는 통계학」 — 세 기준이 같은 자리를 가리킬 확률.
 
-이 쪽의 「결과」 절은 AIC·BIC·$5$ 겹 교차검증이 모두 크기 $3$ 에서 최소가 된 것을 두고
+이 쪽의 「결과」 절은 AIC·BIC·$5$-겹 교차검증이 모두 크기 $3$ 에서 최소가 된 것을 두고
 **「서로 전혀 다른 출발점에서 온 세 기준이 같은 자리를 가리킨다는 사실이 이 선택에
 대한 가장 강한 근거다」**로 닫는다. 그 자료에서는 맞는 말이다. 자료를 다시 뽑으면
 얼마나 자주 그렇게 되는가.
@@ -14,8 +14,8 @@ r"""13.8절 「그림으로 보는 통계학」 — 세 기준이 같은 자리�
   먼저 들어온 셋이 참 변수 집합인 비율       1.000
   순서까지 x1, x2, x3 인 비율                0.978
 
-  크기 3 을 고른 비율 — AIC 0.408   BIC 0.880   5겹 CV 0.422
-  고른 크기의 평균    — AIC 3.84    BIC 3.13    5겹 CV 3.90
+  크기 3 을 고른 비율 — AIC 0.408   BIC 0.880   5-겹 CV 0.422
+  고른 크기의 평균    — AIC 3.84    BIC 3.13    5-겹 CV 3.90
 
   둘씩 같은 크기를 고른 비율
     AIC = BIC   0.474     AIC = CV   0.568     BIC = CV   0.474
@@ -28,7 +28,7 @@ r"""13.8절 「그림으로 보는 통계학」 — 세 기준이 같은 자리�
 
   ch12/model_selection/img/three_criteria_agree.png
 
-실행:  python3 scripts/make_ch13_three_criteria_agree.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_three_criteria_agree.py   (저장소 최상위에서)
 필요:  numpy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """
@@ -130,7 +130,7 @@ def main():
     print(f"  순서까지 x1, x2, x3 인 비율           {exact:.3f}")
     print("\n  기준     크기 3 을 고른 비율   평균 크기   크기별 분포(2~8)")
     dist = {}
-    for nm, Z in (("AIC", A), ("BIC", B), ("5겹 CV", C)):
+    for nm, Z in (("AIC", A), ("BIC", B), ("5-겹 CV", C)):
         d = np.bincount(Z, minlength=P + 1)[2:P + 1] / REPS
         dist[nm] = d
         print(f"  {nm:7s} {np.mean(Z == 3):16.3f} {Z.mean():12.2f}   "
@@ -150,7 +150,7 @@ def main():
     sizes = np.arange(2, P + 1)
     w = 0.26
     for i, (nm, col) in enumerate((("AIC", RED), ("BIC", TEAL),
-                                   ("5겹 CV", AMBER))):
+                                   ("5-겹 CV", AMBER))):
         ax.bar(sizes + (i - 1) * w, dist[nm], width=w * 0.9, color=col,
                alpha=0.9, label=nm)
     ax.axvline(3, color=INK, lw=1.2, ls=":", zorder=0, alpha=0.45)

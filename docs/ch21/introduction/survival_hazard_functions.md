@@ -161,7 +161,7 @@ rows_k = np.concatenate([np.arange(1, ti + 1) for ti in t])
 y = np.zeros(len(rows_i))
 y[np.cumsum(t) - 1] = d
 D = np.zeros((len(rows_i), K + 1))
-D[np.arange(len(rows_i)), rows_k - 1] = 1.0            # 기간 더미
+D[np.arange(len(rows_i)), rows_k - 1] = 1.0            # 기간 가변수
 D[:, K] = x[rows_i]                                    # 공변량
 fit = minimize(lambda p: float(np.logaddexp(0, D @ p).sum() - (y * (D @ p)).sum()),
                np.r_[np.full(K, -2.0), 0.0], method="L-BFGS-B").x
@@ -211,7 +211,7 @@ x=0 인 사람: 3 기간을 버틸 확률 0.7141,  거기서 넷째 기간에 �
 것은 대개 셋째 열이고, 모형이 한 사람에게 말해 주는 것은 둘째 열이다.
 
 **이 틀이 공짜는 아니다.** 사람–기간 표는 줄 수를 기간만큼 불리고($2$ 만 명이 $9$ 만 줄),
-기간을 잘게 쪼갤수록 더미가 늘어난다. 무엇보다 **기간 안에서 일어난 순서를 버린다** — 같은
+기간을 잘게 쪼갤수록 가변수(dummy variable)가 늘어난다. 무엇보다 **기간 안에서 일어난 순서를 버린다** — 같은
 달에 떠난 두 사람은 구별되지 않는다. 그것이 21.3절 [중도절단 자료의 최대가능도](../parametric/mle_censored.md)
 가 말하는 구간중도절단이고, 기간을 고르는 일이 이미 모형의 일부다.
 

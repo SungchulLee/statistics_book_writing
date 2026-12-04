@@ -1122,7 +1122,7 @@ NumPy는 명시적 반복문 없이 원소별 산술을 수행하며, 이는 순
 
     여기서 `n, k = 50, 3`의 `k`가 **설명변수의 개수**이고 설계행렬의 열은 절편을 더해 $k + 1 = 4$개라는 점에 주의하라. 부록 A의 [선형대수 표기와 관례](../math/linear_algebra.md)에서 $p$는 절편 열을 포함한 열의 개수여서 여기의 $k$보다 $1$만큼 크다.
 
-`np.linalg.inv(X.T @ X) @ X.T @ y`보다 `np.linalg.solve(X.T @ X, X.T @ y)`를 쓰라. 역행렬을 만드는 것보다 방정식을 푸는 편이 수치적으로 더 안정적이고 빠르다. 더 나은 선택은 `np.linalg.lstsq(X, y, rcond=None)`으로, 계수(rank)가 부족한 $\mathbf{X}$ — 열들이 일차종속이라 $\mathbf{X}^\top\mathbf{X}$의 역행렬이 없는 경우 — 도 특이값분해로 처리한다.
+`np.linalg.inv(X.T @ X) @ X.T @ y`보다 `np.linalg.solve(X.T @ X, X.T @ y)`를 쓰라. 역행렬을 만드는 것보다 방정식을 푸는 편이 수치적으로 더 안정적이고 빠르다. 더 나은 선택은 `np.linalg.lstsq(X, y, rcond=None)`으로, 계수(rank)가 부족한 $\mathbf{X}$ — 열들이 일차종속이라 $\mathbf{X}^\top\mathbf{X}$의 역행렬이 없는 경우 — 도 특잇값분해로 처리한다.
 
 ---
 

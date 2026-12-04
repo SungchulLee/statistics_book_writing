@@ -17,7 +17,7 @@ $m = 21$ 이면 $2\sqrt{21} = 9.17$ 이다.
 
   ch12/interaction_polynomial/img/runge_edges.png
 
-실행:  python3 scripts/make_ch13_runge_edges.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_runge_edges.py   (저장소 최상위에서)
 필요:  numpy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """
@@ -79,7 +79,7 @@ def main():
               f"그 자리 x = {grid[err.argmax()]:+.4f}")
 
     xs = np.linspace(-1.0, 1.0, M)
-    print(f"\n② 점 {M} 개에 최소제곱으로 맞출 때의 지렛대")
+    print(f"\n② 점 {M} 개에 최소제곱으로 맞출 때의 지렛값")
     print("   차수   h(가운데)   h(끝)    끝/가운데")
     for d in DEGS_LS:
         h = leverage(xs, d)
@@ -120,7 +120,7 @@ def main():
     ax.set_xlim(-1.06, 1.06)
     ax.set_ylim(0.0, 1.18)
     ax.set_xlabel(f"$x$ — 같은 간격의 점 ${M}$ 개", fontsize=11.5)
-    ax.set_ylabel("지렛대 $h(x)$   ($\\operatorname{Var}\\hat y = \\sigma^2 h$)",
+    ax.set_ylabel("지렛값 $h(x)$   ($\\operatorname{Var}\\hat y = \\sigma^2 h$)",
                   fontsize=11.5)
     ax.set_title("② 최소제곱으로 맞춰도 끝이 비싸다", fontsize=12.8, color=INK)
     ax.grid(alpha=0.22)

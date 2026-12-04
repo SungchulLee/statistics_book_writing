@@ -68,7 +68,7 @@ $$
 !!! warning "「그람 행렬은 양의 정부호다」는 틀린 말이다"
     정리 1 과 정리 2 의 차이를 뭉개면 안 된다. $\mathbf{X}^\top\mathbf{X}$는 **언제나** 양의 준정부호이지만, 양의 정부호인 것은 $\mathbf{X}$의 열이 일차독립일 때에 **한해서**다. 열이 하나라도 다른 열들의 선형결합이면 그 결합계수 $\mathbf{c} \ne \mathbf{0}$에 대해 $\mathbf{X}\mathbf{c} = \mathbf{0}$이므로 $\mathbf{c}^\top(\mathbf{X}^\top\mathbf{X})\mathbf{c} = 0$이고, $\mathbf{X}^\top\mathbf{X}$는 고윳값 0 을 갖는 **특이행렬**이 된다. $\det(\mathbf{X}^\top\mathbf{X}) = 0$이니 역행렬이 없고 정규방정식의 해가 유일하지 않다.
 
-    회귀에서 **완전 공선성**이 치명적인 이유가 정확히 이것이다. 이를테면 $k$개 수준을 갖는 범주형 변수의 모든 수준에 지시변수를 주면서 절편(intercept)까지 넣으면 지시변수들의 합이 절편 열 $\mathbf{1}$과 같아져 열이 종속이 되고($\mathbf{c} = (1, -1, \dots, -1)^\top$가 영공간에 들어간다), $(\mathbf{X}^\top\mathbf{X})^{-1}$이 존재하지 않는다. 이른바 더미변수 함정이다. **거의** 공선인 경우는 역행렬이 존재하기는 하지만 최소고윳값이 0 에 가까워 추정이 불안정해지며, 이것이 아래에서 다루는 다중공선성(multicollinearity)이다.
+    회귀에서 **완전 공선성**이 치명적인 이유가 정확히 이것이다. 이를테면 $k$개 수준을 갖는 범주형 변수의 모든 수준에 지시변수를 주면서 절편(intercept)까지 넣으면 지시변수들의 합이 절편 열 $\mathbf{1}$과 같아져 열이 종속이 되고($\mathbf{c} = (1, -1, \dots, -1)^\top$가 영공간에 들어간다), $(\mathbf{X}^\top\mathbf{X})^{-1}$이 존재하지 않는다. 이른바 가변수(dummy variable) 함정이다. **거의** 공선인 경우는 역행렬이 존재하기는 하지만 최소고윳값이 0 에 가까워 추정이 불안정해지며, 이것이 아래에서 다루는 다중공선성(multicollinearity)이다.
 
 ---
 
@@ -120,7 +120,7 @@ $$
 
 ## 4. 그람 행렬의 고윳값
 
-$\mathbf{G} = \mathbf{X}^\top\mathbf{X}$가 대칭 양의 준정부호이므로 그 고윳값 $\lambda_1 \geq \lambda_2 \geq \cdots \geq \lambda_p \geq 0$은 모두 음이 아니다. 이 고윳값들은 $\mathbf{X}$의 **특이값**의 제곱이다. $n \ge p$라 하고 $\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$가 특이값분해([SVD](../../../glossary.md#svd))라면($\mathbf{U}$와 $\mathbf{V}$는 직교행렬이고 $\boldsymbol{\Sigma}$는 대각 자리에 특이값 $\sigma_1 \ge \cdots \ge \sigma_p \ge 0$을 둔 $n \times p$ 행렬이다)
+$\mathbf{G} = \mathbf{X}^\top\mathbf{X}$가 대칭 양의 준정부호이므로 그 고윳값 $\lambda_1 \geq \lambda_2 \geq \cdots \geq \lambda_p \geq 0$은 모두 음이 아니다. 이 고윳값들은 $\mathbf{X}$의 **특잇값**의 제곱이다. $n \ge p$라 하고 $\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$가 특잇값분해([SVD](../../../glossary.md#svd))라면($\mathbf{U}$와 $\mathbf{V}$는 직교행렬이고 $\boldsymbol{\Sigma}$는 대각 자리에 특잇값 $\sigma_1 \ge \cdots \ge \sigma_p \ge 0$을 둔 $n \times p$ 행렬이다)
 
 $$
 \mathbf{X}^\top\mathbf{X} = \mathbf{V}\boldsymbol{\Sigma}^\top\boldsymbol{\Sigma}\mathbf{V}^\top = \mathbf{V}\operatorname{diag}(\sigma_1^2, \dots, \sigma_p^2)\mathbf{V}^\top
@@ -228,7 +228,7 @@ $u\,\kappa^2$ 으로, 수정 쪽은 $u\,\kappa$ 로 커진다. $\kappa(\mathbf{X
 QR 을 하면 $\kappa$ 와 거의 무관하게 $10^{-15}$ 언저리에 머문다.
 
 **② 그런데 그람 행렬을 만드는 것 자체가 그렇다.** $\S 4$ 가 $\mathbf{X}^\top\mathbf{X}$ 의
-조건수를 다루는데, 특이값분해로 보면
+조건수를 다루는데, 특잇값분해로 보면
 
 $$
 \kappa(\mathbf{X}^\top\mathbf{X}) = \kappa(\mathbf{X})^2
@@ -251,8 +251,8 @@ $\boldsymbol{\beta}$ 를 알고 풀었다.
 | QR — $\mathbf{X}$ 를 그대로 둔다 | $9.6\times10^{-14}$ | $2.8\times10^{-12}$ | $9.0\times10^{-11}$ |
 
 $\kappa = 10^{8}$ 에서 정규방정식의 답은 **유효숫자가 하나도 없고** QR 은 아직 열 자리를
-들고 있다. 통계 꾸러미가 회귀를 풀 때 $(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top
-\mathbf{y}$ 를 **글자 그대로 계산하지 않고** QR 이나 특이값분해로 가는 까닭이다.
+들고 있다. 통계 패키지가 회귀를 풀 때 $(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top
+\mathbf{y}$ 를 **글자 그대로 계산하지 않고** QR 이나 특잇값분해로 가는 까닭이다.
 
 $\S 4$ 는 조건수가 크면 「최소제곱해가 수치적으로 불안정해진다」고 적는다. ②가 그
 문장에 수를 붙인다 — **불안정해지는 것은 자료가 아니라 우리가 고른 계산 경로이고,

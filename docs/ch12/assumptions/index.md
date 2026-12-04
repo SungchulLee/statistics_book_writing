@@ -152,7 +152,7 @@ Kurtosis:                      13.534   Cond. No.                     1.84e+04
 
 흔히 $1.5$–$2.5$ 를 무난하다고 본다. $p$ 값은 찍히지 않는다. 그리고 **행의 순서가 뜻을 가질 때(대개 시간)만** 읽는다.
 
-**Cond. No. 는 설계행렬의 조건수(condition number)로, 역행렬 $(\mathbf X^\top\mathbf X)^{-1}$ 을 셈하는 일이 얼마나 안정한가를 잰다.** 조건수가 $\kappa$ 이면 입력의 작은 상대오차(반올림이든 자료의 작은 변화든)가 $\hat{\boldsymbol\beta}$ 에서 최대 $\kappa(\mathbf X^\top\mathbf X) = \kappa^2$ 배로 부풀 수 있다. 「크면 나쁘다」가 대체로 맞다. 같은 역행렬이 $\operatorname{Var}(\hat{\boldsymbol\beta}) = \sigma^2(\mathbf X^\top\mathbf X)^{-1}$ 에도 들어 있어서, 역행렬을 불안정하게 만드는 작은 특이값이 계수의 분산도 부풀린다 — 다중공선성(multicollinearity)의 경보는 여기서 나온다. 다만 statsmodels 는 열을 **그대로** 둔 채 재므로, 열의 단위가 서로 많이 다르기만 해도 커진다. 공선성은 분산팽창인자([VIF](../../glossary.md#vif))나 척도를 맞춘 행렬의 조건수로 확인한다.
+**Cond. No. 는 설계행렬의 조건수(condition number)로, 역행렬 $(\mathbf X^\top\mathbf X)^{-1}$ 을 셈하는 일이 얼마나 안정한가를 잰다.** 조건수가 $\kappa$ 이면 입력의 작은 상대오차(반올림이든 자료의 작은 변화든)가 $\hat{\boldsymbol\beta}$ 에서 최대 $\kappa(\mathbf X^\top\mathbf X) = \kappa^2$ 배로 부풀 수 있다. 「크면 나쁘다」가 대체로 맞다. 같은 역행렬이 $\operatorname{Var}(\hat{\boldsymbol\beta}) = \sigma^2(\mathbf X^\top\mathbf X)^{-1}$ 에도 들어 있어서, 역행렬을 불안정하게 만드는 작은 특잇값이 계수의 분산도 부풀린다 — 다중공선성(multicollinearity)의 경보는 여기서 나온다. 다만 statsmodels 는 열을 **그대로** 둔 채 재므로, 열의 단위가 서로 많이 다르기만 해도 커진다. 공선성은 분산팽창인자([VIF](../../glossary.md#vif))나 척도를 맞춘 행렬의 조건수로 확인한다.
 
 | 칸 | 정체 | 귀무가설 | 이 표에서 |
 |---|---|---|---|
@@ -175,7 +175,7 @@ Kurtosis:                      13.534   Cond. No.                     1.84e+04
 | Omnibus, Prob(Omnibus) | 다고스티노–피어슨 통계량. 왜도와 첨도를 각각 $z$ 로 바꿔 제곱해 더하고 $\chi^2_2$ 와 견준다 | 정규성 | $p$ 가 크다 | 14장 [다고스티노 K 제곱 검정](../../ch14/descriptive_statistics/dagostino.md) |
 | Jarque-Bera (JB), Prob(JB) | $\frac n6\bigl(S^2 + (K-3)^2/4\bigr)$ 를 $\chi^2_2$ 와 견준다($S$ = Skew, $K$ = Kurtosis) | 정규성 | $p$ 가 크다 | [정규성](checking_normality.md) §7 |
 | Durbin-Watson | $\sum_t (e_t - e_{t-1})^2 / \sum_t e_t^2 \approx 2(1 - \hat\rho_1)$ | 독립성 | $2$ 근처 | [독립성](checking_independence.md) |
-| Cond. No. | 설계행렬 $\mathbf X$ 의 조건수(condition number) — 가장 큰 특이값 ÷ 가장 작은 특이값 | 가정이 아니라 공선성과 수치 안정성 | 단위에 달렸다 | [다중공선성과 분산팽창인자](../diagnostics/multicollinearity.md) |
+| Cond. No. | 설계행렬 $\mathbf X$ 의 조건수(condition number) — 가장 큰 특잇값 ÷ 가장 작은 특잇값 | 가정이 아니라 공선성과 수치 안정성 | 단위에 달렸다 | [다중공선성과 분산팽창인자](../diagnostics/multicollinearity.md) |
 
 **선형성과 등분산성을 보는 칸은 없다.** 1절이 가장 무겁다고 한 선형성을 요약표는 직접 재지 않는다. 그래서 아래에서 보듯 선형성의 문제가 정규성 칸에 엉뚱한 얼굴로 나타나기도 한다. 요약표가 이 둘을 넣지 않는 주된 까닭은 **둘이 그림으로 판정하는 가정**이기 때문이다. 잔차–적합값 그림과 척도–위치 그림([선형성](checking_linearity.md) §4, [등분산성](checking_homoscedasticity.md) §3)은 모형이 **어디서, 어떤 모양으로** 어긋나는지 — 어느 범위에서 휘는지, 산포가 어느 쪽으로 벌어지는지 — 를 보여 주고, 그것이 곧 처방(어떤 항을 넣을지, 무엇으로 가중할지)을 정한다. $p$ 값 하나는 **어긋났다는 것**만 말할 뿐 그 어느 것도 알려 주지 않는다. 1절이 그림부터 보라고 한 까닭이 이것이다. 검정을 곁들일 수는 있다 — 등분산성은 브로이시–페이건, 선형성은 램지 RESET 이다. 다만 둘 다 **무엇에 대해** 볼지를 정해 주어야 해서(분산이 무엇에 따라 변하는지, 어떤 휘어짐을 찾는지) 요약표가 기본값 하나로 찍어 줄 수 없다. 한 줄이면 돌릴 수 있고, 아래 「요약표 밖의 두 검정」에서 이 모형에 돌려 본다.
 
@@ -213,7 +213,7 @@ DW = np.sum(np.diff(e) ** 2) / np.sum(e**2)
 r1 = np.corrcoef(e[:-1], e[1:])[0, 1]
 print(f"DW        {DW:.3f}   2(1 − r1) = {2 * (1 - r1):.3f}   (r1 = {r1:.3f})")
 
-# 조건수 — 설계행렬 X 를 그대로 둔 특이값의 비. 단위에 따라 달라진다
+# 조건수 — 설계행렬 X 를 그대로 둔 특잇값의 비. 단위에 따라 달라진다
 X = fit.model.exog
 print(f"Cond. No. {np.linalg.cond(X):.3g}")
 Xs = X.copy()
@@ -238,7 +238,7 @@ Cond. No. 1.84e+04
 중심화한 뒤 곱하고 표준화 1.12
 ```
 
-여섯 수가 요약표와 끝자리까지 같다. 요약표의 `Prob(Omnibus): 0.000` 은 $4.31 \times 10^{-21}$ 을 셋째 자리에서 반올림한 것이다.
+일곱 수(Skew · Kurtosis · Omnibus · JB · Prob(JB) · Durbin-Watson · Cond. No.)가 요약표와 끝자리까지 같다. 요약표의 `Prob(Omnibus): 0.000` 은 $4.31 \times 10^{-21}$ 을 셋째 자리에서 반올림한 것이다.
 
 ### 자세히 — 왜도와 첨도를 검정으로
 
@@ -295,8 +295,8 @@ $Z_S$ — 왜도에서
 
 1. 표준화한다. $Y = S\big/\sqrt{\operatorname{Var}(S)}$ $(= -11.18)$
 2. $S$ 의 분포의 첨도를 잰다. $\kappa_S = \dfrac{3(n^2 + 27n - 70)(n+1)(n+3)}{(n-2)(n+5)(n+7)(n+9)}$ $(= 3.217)$
-3. 변환의 상수를 정한다. $W^2 = -1 + \sqrt{2(\kappa_S - 1)}$ $(= 1.106)$, $\delta = 1/\sqrt{\ln W}$ $(= 4.460)$, $\alpha = \sqrt{2/(W^2 - 1)}$ $(= 4.349)$
-4. 구부린다. $Z_S = \delta\,\sinh^{-1}(Y/\alpha) = \delta \ln\!\Bigl(Y/\alpha + \sqrt{(Y/\alpha)^2 + 1}\Bigr)$ $(= -7.464)$
+3. 변환의 상수를 정한다. $W^2 = -1 + \sqrt{2(\kappa_S - 1)}$ $(= 1.106)$, $\delta = 1/\sqrt{\ln W}$ $(= 4.460)$, $c = \sqrt{2/(W^2 - 1)}$ $(= 4.349$, 코드의 `alpha`$)$
+4. 구부린다. $Z_S = \delta\,\sinh^{-1}(Y/c) = \delta \ln\!\Bigl(Y/c + \sqrt{(Y/c)^2 + 1}\Bigr)$ $(= -7.464)$
 
 $Z_K$ — 첨도에서
 
@@ -321,7 +321,7 @@ $$
 \left(\frac{S}{\sqrt{6/n}}\right)^2 + \left(\frac{K-3}{\sqrt{24/n}}\right)^2 = \frac n6\left(S^2 + \frac{(K-3)^2}{4}\right) = JB
 $$
 
-다. 한 가지 주의할 것 — 문헌은 다고스티노–피어슨 통계량을 흔히 $K^2$ 이라 부르는데, **첨도 $K$ 의 제곱이 아니다.** Omnibus $= Z_S^2 + Z_K^2 = 93.789$ 이고 $13.534^2 = 183$ 과는 다른 수다. 그래서 이 절은 그 통계량을 기호 없이 Omnibus 라고만 쓴다. 위의 느린 수렴을 고치지 않으므로 작은 표본에서는 $\chi^2_2$ 근사가 나쁘다(14장 [자크–베라 검정](../../ch14/descriptive_statistics/jarque_bera.md)).
+다. JB 는 위의 느린 수렴을 고치지 않으므로 작은 표본에서는 $\chi^2_2$ 근사가 나쁘다(14장 [자크–베라 검정](../../ch14/descriptive_statistics/jarque_bera.md)). 한 가지 주의할 것 — 문헌은 다고스티노–피어슨 통계량을 흔히 $K^2$ 이라 부르는데, **첨도 $K$ 의 제곱이 아니다.** Omnibus $= Z_S^2 + Z_K^2 = 93.789$ 이고 $13.534^2 = 183$ 과는 다른 수다. 그래서 이 절은 그 통계량을 기호 없이 Omnibus 라고만 쓴다.
 
 아래는 변환까지 손으로 셈해 scipy 와 맞대 본 것이다.
 
@@ -378,7 +378,7 @@ scipy        : -7.464 6.171 93.789
 
 ### 자세히 — 조건수는 어떻게 셈하고 왜 보는가
 
-**셈하는 법.** 절편 열을 포함한 설계행렬 $\mathbf X$ 의 특이값을 $s_1 \ge s_2 \ge \cdots \ge s_{\min} > 0$ 이라 하면
+**셈하는 법.** 절편 열을 포함한 설계행렬 $\mathbf X$ 의 특잇값을 $s_1 \ge s_2 \ge \cdots \ge s_{\min} > 0$ 이라 하면
 
 $$
 \kappa(\mathbf X) = \frac{s_1}{s_{\min}} = \sqrt{\frac{\lambda_{\max}(\mathbf X^\top\mathbf X)}{\lambda_{\min}(\mathbf X^\top\mathbf X)}}
@@ -389,11 +389,11 @@ $$
 **왜 보는가 — 본래는 역행렬 계산의 안정성이고, 공선성은 거기서 따라 나온다.**
 
 1. **본뜻 — 역행렬의 안정성.** 연립방정식 $\mathbf A\mathbf x = \mathbf b$ 에서 $\mathbf b$ 를 상대적으로 $\epsilon$ 만큼 흔들면 해는 최대 $\kappa(\mathbf A)\,\epsilon$ 만큼 흔들린다. 정규방정식 $\mathbf X^\top\mathbf X\boldsymbol\beta = \mathbf X^\top\mathbf y$ 를 그대로 풀면 $\kappa(\mathbf X)^2$ 이 걸려 대략 $\log_{10}\kappa(\mathbf X)^2$ 자리의 정밀도를 잃는다. 이 표라면 $\kappa^2 = 3.4 \times 10^8$, 곧 여덟아홉 자리다. 배정도(약 $16$ 자리)라 아직 남고, statsmodels 는 정규방정식 대신 유사역행렬([SVD](../../glossary.md#svd))로 풀어 이 제곱을 피한다.
-2. **따라 나오는 것 — 계수의 분산.** 같은 $(\mathbf X^\top\mathbf X)^{-1}$ 이 분산에도 들어 있다. 가장 작은 특이값의 오른쪽 특이벡터를 $\mathbf v$ 라 하면 $\operatorname{Var}(\hat{\boldsymbol\beta}) = \sigma^2(\mathbf X^\top\mathbf X)^{-1}$ 에서 $\operatorname{Var}(\mathbf v^\top\hat{\boldsymbol\beta}) = \sigma^2/s_{\min}^2$ 이 나온다. 계수들의 $\mathbf v$ 방향 조합을 자료가 거의 정하지 못한다는 뜻이다. 설명변수 몇이 거의 선형종속이면($\mathbf X\mathbf v \approx \mathbf 0$) $s_{\min}$ 이 $0$ 에 다가가 그 조합의 분산이 폭발한다 — 이것이 다중공선성이다. 이론은 18장 [조건이 나쁜 설계행렬](../../ch18/motivation/ill_conditioning.md)에 있다.
+2. **따라 나오는 것 — 계수의 분산.** 같은 $(\mathbf X^\top\mathbf X)^{-1}$ 이 분산에도 들어 있다. 가장 작은 특잇값의 오른쪽 특이벡터를 $\mathbf v$ 라 하면 $\operatorname{Var}(\hat{\boldsymbol\beta}) = \sigma^2(\mathbf X^\top\mathbf X)^{-1}$ 에서 $\operatorname{Var}(\mathbf v^\top\hat{\boldsymbol\beta}) = \sigma^2/s_{\min}^2$ 이 나온다. 계수들의 $\mathbf v$ 방향 조합을 자료가 거의 정하지 못한다는 뜻이다. 설명변수 몇이 거의 선형종속이면($\mathbf X\mathbf v \approx \mathbf 0$) $s_{\min}$ 이 $0$ 에 다가가 그 조합의 분산이 폭발한다 — 이것이 다중공선성이다. 이론은 18장 [조건이 나쁜 설계행렬](../../ch18/motivation/ill_conditioning.md)에 있다.
 
 **얼마나 커야 큰가.** statsmodels 는 $1000$ 을 넘으면 주석 [2] 를 단다. 그 소스에 「무엇이 권장되는가」라는 메모가 그대로 붙어 있을 만큼 근거가 약한 선이고, 무엇보다 **열을 그대로 둔** $\mathbf X$ 에서 잰다. 흔히 인용되는 기준은 벨슬리·쿠·웰시(1980)의 것인데, **열의 길이를 $1$ 로 맞춘**(중심화는 하지 않은) $\mathbf X$ 에서 재어 $30$ 을 넘으면 공선성이 중간 이상, $100$ 을 넘으면 심각하다고 본다. 단위를 맞추지 않은 수를 이 기준에 대면 안 된다.
 
-**단위 탓인지, 공선성인지 가리는 법.** 특이값을 늘어놓고, 가장 작은 특이값의 방향 $\mathbf v$ 가 어느 열들로 이루어졌는지 본다. 여러 설명변수가 함께 큰 성분을 가지면 그 변수들이 얽힌 것이고, 열 하나에 몰려 있으면 그 열의 척도가 문제다.
+**단위 탓인지, 공선성인지 가리는 법.** 특잇값을 늘어놓고, 가장 작은 특잇값의 방향 $\mathbf v$ 가 어느 열들로 이루어졌는지 본다. 여러 설명변수가 함께 큰 성분을 가지면 그 변수들이 얽힌 것이고, 열 하나에 몰려 있으면 그 열의 척도가 문제다.
 
 ```python
 from statsmodels.stats.outliers_influence import variance_inflation_factor
@@ -401,18 +401,18 @@ from statsmodels.stats.outliers_influence import variance_inflation_factor
 X = fit.model.exog
 names = fit.model.exog_names
 
-# (1) 셈하는 법 — X 의 특이값의 비 = X'X 의 고윳값의 비의 제곱근
+# (1) 셈하는 법 — X 의 특잇값의 비 = X'X 의 고윳값의 비의 제곱근
 sv = np.linalg.svd(X, compute_uv=False)
 eig = np.linalg.eigvalsh(X.T @ X)
-print("X 의 특이값         ", np.array2string(sv, precision=3))
+print("X 의 특잇값         ", np.array2string(sv, precision=3))
 print(f"s_max / s_min        = {sv[0] / sv[-1]:.4g}")
 print(f"sqrt(λ_max / λ_min)  = {np.sqrt(eig[-1] / eig[0]):.4g}")
 print(f"statsmodels          = {fit.condition_number:.4g}")
 print(f"X'X 의 조건수        = {np.linalg.cond(X.T @ X):.4g}  (= 위의 제곱)")
 
-# (2) 가장 작은 특이값의 방향 — 어느 열들이 거의 선형종속인가
+# (2) 가장 작은 특잇값의 방향 — 어느 열들이 거의 선형종속인가
 _, _, Vt = np.linalg.svd(X, full_matrices=False)
-print("\n가장 작은 특이값의 오른쪽 특이벡터:", dict(zip(names, np.round(Vt[-1], 4))))
+print("\n가장 작은 특잇값의 오른쪽 특이벡터:", dict(zip(names, np.round(Vt[-1], 4))))
 
 # (3) 척도를 맞춘 조건수 — 벨슬리: 열을 길이 1 로(중심화 없이), 그리고 중심화·표준화
 Xu = X / np.linalg.norm(X, axis=0)
@@ -427,13 +427,13 @@ print("\nVIF:", {nm: round(variance_inflation_factor(X, j), 2) for j, nm in enum
 출력:
 
 ```text
-X 의 특이값          [5.832e+04 9.597e+02 1.752e+02 3.164e+00]
+X 의 특잇값          [5.832e+04 9.597e+02 1.752e+02 3.164e+00]
 s_max / s_min        = 1.843e+04
 sqrt(λ_max / λ_min)  = 1.843e+04
 statsmodels          = 1.843e+04
 X'X 의 조건수        = 3.396e+08  (= 위의 제곱)
 
-가장 작은 특이값의 오른쪽 특이벡터: {'Intercept': -0.9995, 'TV': 0.0054, 'Radio': 0.0297, 'TV:Radio': -0.0002}
+가장 작은 특잇값의 오른쪽 특이벡터: {'Intercept': -0.9995, 'TV': 0.0054, 'Radio': 0.0297, 'TV:Radio': -0.0002}
 
 열 길이를 1 로 맞춘 조건수(벨슬리) = 13.3
 중심화·표준화한 조건수            = 5.13
@@ -441,7 +441,7 @@ X'X 의 조건수        = 3.396e+08  (= 위의 제곱)
 VIF: {'TV': 4.13, 'Radio': 3.62, 'TV:Radio': 7.09}
 ```
 
-세 정의가 모두 $1.843 \times 10^4$ 으로 같다. 그런데 가장 작은 특이값 $3.16$ 의 방향은 **거의 절편 하나**($-0.9995$)다. 설명변수 몇이 서로 얽힌 것이 아니라, 값이 $1$ 인 절편 열이 값이 수천에 이르는 TV:Radio 열 옆에서 너무 작다는 뜻이다. 그래서 열의 길이만 맞춰도 $13.3$ 으로 떨어져 벨슬리의 $30$ 에 못 미치고, VIF 도 셋 다 $10$ 아래다. 남는 $13.3$ 은 중심화하지 않은 곱이 TV·Radio 와 함께 움직여 생긴 것이라, 곱을 만들기 전에 중심화하면 $1.12$ 까지 내려간다(앞의 셈). 이 표의 $1.84 \times 10^4$ 은 경보가 아니라 **척도의 신호**다. 공선성은 VIF 와 함께 12.7절 [다중공선성과 분산팽창인자](../diagnostics/multicollinearity.md)에서 다룬다.
+세 정의가 모두 $1.843 \times 10^4$ 으로 같다. 그런데 가장 작은 특잇값 $3.16$ 의 방향은 **거의 절편 하나**($-0.9995$)다. 설명변수 몇이 서로 얽힌 것이 아니라, 값이 $1$ 인 절편 열이 값이 수천에 이르는 TV:Radio 열 옆에서 너무 작다는 뜻이다. 그래서 열의 길이만 맞춰도 $13.3$ 으로 떨어져 벨슬리의 $30$ 에 못 미치고, VIF 도 셋 다 $10$ 아래다. 남는 $13.3$ 은 중심화하지 않은 곱이 TV·Radio 와 함께 움직여 생긴 것이라, 곱을 만들기 전에 중심화하면 $1.12$ 까지 내려간다(앞의 셈). 이 표의 $1.84 \times 10^4$ 은 경보가 아니라 **척도의 신호**다. 공선성은 VIF 와 함께 12.7절 [다중공선성과 분산팽창인자](../diagnostics/multicollinearity.md)에서 다룬다.
 
 ### 자세히 — 이 표를 읽으면
 
@@ -477,7 +477,7 @@ TV >= 30  : 120 곳, 평균 잔차 +0.226
 
 **더빈–왓슨 $2.227$ 은 이 자료에서 뜻이 없다.** 이 통계량은 행의 **순서**를 쓴다($e_t$ 와 $e_{t-1}$). 시계열이라면 그 순서가 시간이지만, Advertising 의 행은 시장들이고 순서에 의미가 없다. 행을 섞으면 값이 바뀐다. $2$ 에 가깝다는 것은 「파일에 적힌 순서로 이웃한 시장끼리 잔차의 상관이 작다($r_1 = -0.115$)」는 말일 뿐이다. 더 근본적으로, **독립성은 대개 검정이 아니라 자료를 모은 방식으로 정당화한다.** 서로 다른 단위를 무작위로 뽑아 한 번씩 재었다면 오차가 독립이라고 볼 근거가 서고, 반복측정(repeated measures)처럼 같은 단위를 여러 번 재었거나, 군집처럼 묶음째 뽑았거나, 시간·공간 순서로 쌓였다면 종속을 의심해야 한다. 검정은 그 의심이 가리키는 **특정한 순서나 묶음**을 정해 주어야만 종속을 볼 수 있다 — 더빈–왓슨은 시간 순서의 1차 자기상관 하나만 본다. 그래서 독립성은 「어떻게 모았는가」를 먼저 묻고, 검정은 그 답이 가리킨 구조를 확인하는 데 쓴다([독립성](checking_independence.md)).
 
-**조건수 $1.84 \times 10^4$ 와 주석 [2] 는 대부분 단위 탓이다.** 가장 작은 특이값의 방향이 거의 절편 하나여서, 열의 척도만 맞춰도 $13.3$(벨슬리 기준 $30$ 아래), 중심화·표준화하면 $5.13$, 곱을 만들기 전에 중심화하면 $1.12$ 가 된다(위 「조건수」 절). 중심화는 주효과 계수의 뜻을 바꾸지만(중심화 전 TV 의 $0.0183$ 은 Radio $= 0$ 에서의 기울기다) 적합값과 교호작용 계수, 그 $t$ 는 바꾸지 않는다. [교호작용 항](../interaction_polynomial/interaction_terms.md)과 12.11절 [무엇을 언제 쓸 것인가](../package_usage/comparison.md) 보기 4 가 같은 이야기를 다른 자료로 한다.
+**조건수 $1.84 \times 10^4$ 와 주석 [2] 는 대부분 단위 탓이다.** 가장 작은 특잇값의 방향이 거의 절편 하나여서, 열의 척도만 맞춰도 $13.3$(벨슬리 기준 $30$ 아래), 중심화·표준화하면 $5.13$, 곱을 만들기 전에 중심화하면 $1.12$ 가 된다(위 「조건수」 절). 중심화는 주효과 계수의 뜻을 바꾸지만(중심화 전 TV 의 $0.0183$ 은 Radio $= 0$ 에서의 기울기다) 적합값과 교호작용 계수, 그 $t$ 는 바꾸지 않는다. [교호작용 항](../interaction_polynomial/interaction_terms.md)과 12.11절 [무엇을 언제 쓸 것인가](../package_usage/comparison.md) 보기 4 가 같은 이야기를 다른 자료로 한다.
 
 ### 자세히 — 요약표 밖의 두 검정
 
@@ -517,7 +517,7 @@ print(f"손으로 nR²       = {len(fit.resid) * aux.rsquared:.3f}")
 
 **선형성은 압도적으로 기각된다.** RESET 의 $F = 80.0$, $p = 1.4 \times 10^{-23}$ 이다. 앞에서 정규성 칸의 큰 왜도가 TV 예산이 작은 시장의 체계적 과대예측에서 왔다고 읽었는데, 그 읽기를 선형성 쪽에서 확인해 준다. 그러니 이 모형에서 먼저 손볼 것은 오차의 분포가 아니라 **평균 구조**다 — 처방은 변환이 아니라 TV 의 휘어짐을 모형에 넣는 것이다([선형성](checking_linearity.md)). 등분산성의 기각도 그 뒤에 다시 보아야 한다. 평균을 잘못 맞추면 그 어긋남이 잔차 제곱에 실려 이분산처럼 보이기 때문이다.
 
-정리하면, 요약표의 아래 칸은 가정이 지켜졌는지에 대한 판정이 아니라 **어떤 그림을 먼저 그려 볼지** 알려 주는 표지판이다. 넷 가운데 하나는 선형성의 증상이었고, 하나는 이 자료에서 뜻이 없었으며, 하나는 단위의 문제였다. 그리고 요약표가 아예 재지 않는 선형성이 이 모형의 가장 큰 문제였다.
+정리하면, 요약표의 아래 칸은 가정이 지켜졌는지에 대한 판정이 아니라 **어떤 그림을 먼저 그려 볼지** 알려 주는 표지판이다. 정규성 칸의 큰 기각은 선형성의 증상이었고, 더빈–왓슨은 이 자료에서 뜻이 없었으며, 조건수는 단위의 문제였다. 그리고 요약표가 아예 재지 않는 선형성이 이 모형의 가장 큰 문제였다.
 
 **줄기는 여기서 M2 로 간다.** [선형성](checking_linearity.md) 보기 8 이 $\sqrt{\text{TV}}$ 로 휨을 지우면, 머리의 표대로 정규성 칸의 왜도·첨도가 $-0.40$ · $4.55$ 로 돌아오고 남은 꼬리는 시장 130 하나로 좁혀진다([정규성](checking_normality.md) 4절). 위에서 뒤로 미룬 등분산성의 기각은 반대로 남는다 — 브로이시–페이건 쾬커 판의 $p$ 가 $0.0099$ 에서 $2.2 \times 10^{-5}$ 로 더 작아지고, 그 이분산을 다스리는 일을 [등분산성](checking_homoscedasticity.md) 6–7절이 맡는다.
 

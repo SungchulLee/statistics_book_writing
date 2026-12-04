@@ -1,6 +1,6 @@
-r"""13.1절 「그림으로 보는 통계학」 — 기준범주는 OLS 에서만 무해하다.
+r"""12.1절 「그림으로 보는 통계학」 — 기준범주는 OLS 에서만 무해하다.
 
-더미 부호화에서 어느 범주를 기준으로 삼을지는 자유다. 최소제곱에서는
+가변수 부호화에서 어느 범주를 기준으로 삼을지는 자유다. 최소제곱에서는
 그 선택이 **계수의 뜻만 바꾸고 적합값은 그대로** 둔다 — 이 쪽 §2 와
 정리하며가 적은 그대로다.
 
@@ -17,7 +17,7 @@ r"""13.1절 「그림으로 보는 통계학」 — 기준범주는 OLS 에서�
 
   ch12/linear_regression/img/reference_category.png
 
-실행:  python3 scripts/make_ch13_reference_category.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_reference_category.py   (저장소 최상위에서)
 필요:  numpy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """

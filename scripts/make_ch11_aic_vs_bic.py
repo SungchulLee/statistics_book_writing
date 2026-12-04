@@ -1,4 +1,4 @@
-r"""13.6절 「그림으로 보는 통계학」 — 둘은 다른 물음에 답한다.
+r"""12.9절 「그림으로 보는 통계학」 — 둘은 다른 물음에 답한다.
 
 AIC 와 BIC 는 벌점만 2k 와 k ln n 으로 다른데, 그 한 글자가 둘을 서로
 다른 목표로 갈라놓는다. 어느 쪽이 옳은지는 **무엇을 물었느냐**에 달렸고,
@@ -18,7 +18,7 @@ AIC 와 BIC 는 벌점만 2k 와 k ln n 으로 다른데, 그 한 글자가 둘�
 
   ch12/model_selection/img/aic_vs_bic.png
 
-실행:  python3 scripts/make_ch13_aic_vs_bic.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_aic_vs_bic.py   (저장소 최상위에서)
 필요:  numpy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """

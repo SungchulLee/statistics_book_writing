@@ -1,16 +1,16 @@
-r"""13장 '모형선택' 여덟 쪽에 들어가는 개념 그림을 만든다.
+r"""12장 '모형선택' 여덟 쪽에 들어가는 개념 그림을 만든다.
 
 만드는 파일:
   ch12/model_selection/img/criterion_tradeoff.png   적합항과 벌점항의 저울질
   ch12/model_selection/img/aic_decomposition.png    AIC 의 두 조각과 가중치
   ch12/model_selection/img/bic_consistency.png      BIC 의 일치성
   ch12/model_selection/img/cv_k_bias_variance.png   K 를 고르는 트레이드오프
-  ch12/model_selection/img/cv_method_comparison.png 검증집합 대 LOOCV 대 10겹
+  ch12/model_selection/img/cv_method_comparison.png 검증집합 대 LOOCV 대 10-겹
   ch12/model_selection/img/forward_selection_path.png  전진선택의 경로
   ch12/model_selection/img/subset_cost.png          전수탐색의 비용과 탐욕의 대가
   ch12/model_selection/img/three_methods_agree.png  세 선택법의 일치와 불일치
 
-실행:  python3 scripts/make_ch13_selection_figures.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_selection_figures.py   (저장소 최상위에서)
 필요:  numpy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """
@@ -94,12 +94,12 @@ def fig_tradeoff():
     ax.plot(ks, pen_b, color=GREEN, lw=2.6, marker="^", ms=5,
             label=r"BIC 벌점  $k\ln n$")
     ax.axvline(3, color=MUTED, lw=1.4, ls=":")
-    ax.text(3.25, 146, "뚜렷한 변수 3개", fontsize=9.6, color=INK)
+    ax.text(3.25, 163, "뚜렷한 변수 3개", fontsize=9.6, color=INK)
     ax.set_xlabel("모형에 넣은 설명변수 개수 p", fontsize=10.5, color=INK)
     ax.set_ylabel("값", fontsize=10.5, color=INK)
     ax.set_title(r"$n = 100$ — 하나는 내려가고 둘은 올라간다", fontsize=11.5,
                  color=INK, pad=6)
-    ax.legend(fontsize=9.4, loc="center right", frameon=False)
+    ax.legend(fontsize=9.4, loc="upper right", frameon=False)
     clean(ax)
 
     ax = axes[1]
@@ -118,7 +118,7 @@ def fig_tradeoff():
                 xytext=(7.4, 232), fontsize=9.8, color=GREEN,
                 arrowprops=dict(arrowstyle="->", color=GREEN, lw=1.3))
     ax.set_ylim(138, 332)
-    ax.text(0.04, 0.80,
+    ax.text(0.28, 0.80,
             r"모수 하나당 벌점:  AIC $2$,   BIC $\ln 100 = 4.61$",
             transform=ax.transAxes, fontsize=9.8, color=INK)
     ax.set_xlabel("모형에 넣은 설명변수 개수 p", fontsize=10.5, color=INK)
@@ -368,7 +368,7 @@ def fig_cv_k():
         print(f"  K={K:3d}  평균오차={b:+.4f}  표준편차={s:.4f}")
 
 
-# === 5. 검증집합 대 LOOCV 대 10겹 ===
+# === 5. 검증집합 대 LOOCV 대 10-겹 ===
 def fig_cv_methods():
     np.random.seed(42)
     n = 200
@@ -434,7 +434,7 @@ def fig_cv_methods():
 
     ax = axes[1]
     ax.plot(degs, loo, color=BLUE, lw=2.8, marker="o", ms=6, label="LOOCV")
-    ax.plot(degs, kf, color=GREEN, lw=2.8, marker="^", ms=6, label="10겹")
+    ax.plot(degs, kf, color=GREEN, lw=2.8, marker="^", ms=6, label="10-겹")
     ax.axvline(2, color=MUTED, lw=1.4, ls=":")
     ax.text(2.15, 6.4, "참 차수 2", fontsize=9.8, color=INK)
     ax.annotate(f"차수 1 → 2 에서 {loo[0]:.2f} → {loo[1]:.2f}",
@@ -458,7 +458,7 @@ def fig_cv_methods():
           f"{val[:,1].max():.3f}")
     for i, d in enumerate(degs):
         if d <= 4 or d == 10:
-            print(f"   차수 {d:2d}  LOOCV={loo[i]:.4f}  10겹={kf[i]:.4f}")
+            print(f"   차수 {d:2d}  LOOCV={loo[i]:.4f}  10-겹={kf[i]:.4f}")
 
 
 # === 6. 전진선택의 경로 ===
@@ -471,7 +471,7 @@ def fig_forward():
 
     rem, sel = list(range(P)), []
     aic_h, bic_h, cv_h = [], [], []
-    rng = np.random.default_rng(5)
+    designs = []
     for _ in range(P):
         best, bj = np.inf, None
         for j in rem:
@@ -486,14 +486,24 @@ def fig_forward():
         k = len(sel) + 1
         aic_h.append(fit_term(n, rss) + 2 * k)
         bic_h.append(fit_term(n, rss) + k * np.log(n))
-        folds = np.array_split(np.arange(n), 5)      # 섞지 않은 5겹
-        sc = []
-        for f in folds:
-            mk = np.ones(n, bool)
-            mk[f] = False
-            bf = np.linalg.lstsq(A[mk], y[mk], rcond=None)[0]
-            sc.append(((y[f] - A[f] @ bf) ** 2).mean())
-        cv_h.append(np.mean(sc))
+        designs.append(A)
+
+    # 쪽의 결과표와 **같은 돌림**이다 — 쪽의 cv_mse 를 그대로 옮기고
+    # 전진선택이 끝난 뒤 np.random.seed(0) 으로 분할을 고정한다.
+    def cv_mse(Xd, yd, folds=5):
+        idx = np.arange(len(yd))
+        np.random.shuffle(idx)
+        fs = len(yd) // folds
+        ms = []
+        for kk in range(folds):
+            va = idx[kk * fs:(kk + 1) * fs]
+            tr = np.setdiff1d(idx, va)
+            bf = np.linalg.lstsq(Xd[tr], yd[tr], rcond=None)[0]
+            ms.append(np.mean((yd[va] - Xd[va] @ bf) ** 2))
+        return np.mean(ms)
+
+    np.random.seed(0)
+    cv_h = [cv_mse(A, y) for A in designs]
 
     sizes = np.arange(1, P + 1)
     fig, axes = plt.subplots(1, 2, figsize=(11.4, 4.3))
@@ -527,18 +537,23 @@ def fig_forward():
     ax.scatter([sizes[ic]], [cv_h[ic]], s=150, facecolor="none",
                edgecolor=RED, lw=2.4, zorder=6)
     for s, v in zip(sizes, cv_h):
-        ax.text(s, v + 0.13, f"{v:.2f}", ha="center", fontsize=9.4,
-                color=INK)
+        # 큰 값은 점 오른쪽에, 바닥의 값은 점선(4)과 겹치지 않게 점 아래에 적는다
+        if v > 5:
+            ax.text(s + 0.14, v + 0.05, f"{v:.2f}", ha="left", fontsize=9.4,
+                    color=INK)
+        else:
+            ax.text(s, v - 0.56, f"{v:.2f}", ha="center", fontsize=9.4,
+                    color=INK)
     ax.axhline(4.0, color=MUTED, lw=1.4, ls="--")
-    ax.annotate(r"잡음 $\sigma^2 = 4$", xy=(6, 4.0), xytext=(4.6, 5.3),
+    ax.annotate(r"잡음 $\sigma^2 = 4$", xy=(6.5, 4.0), xytext=(5.4, 5.3),
                 fontsize=9.8, color=INK, ha="center",
                 arrowprops=dict(arrowstyle="->", color=INK, lw=1.1))
     ax.set_xticks(sizes)
     ax.set_xlabel("모형 크기", fontsize=10.5, color=INK)
-    ax.set_ylabel("5겹 교차검증 MSE", fontsize=10.5, color=INK)
+    ax.set_ylabel("5-겹 교차검증 MSE", fontsize=10.5, color=INK)
     ax.set_title("교차검증도 같은 곳에서 멈춘다", fontsize=11.5, color=INK,
                  pad=6)
-    ax.set_ylim(3.2, 11.5)
+    ax.set_ylim(2.8, 11.5)
     clean(ax)
 
     fig.tight_layout()

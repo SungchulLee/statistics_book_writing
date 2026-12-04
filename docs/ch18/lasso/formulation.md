@@ -574,7 +574,7 @@ $\lVert\boldsymbol\beta\rVert_1$은 설명변수의 **단위**에 의존한다. 
               f"0 아닌 계수 {4}개  SSE {np.sum((y - Xd @ b) ** 2):.4f}")
 
     print()
-    Za, Zb = Xm / Xm.std(0), Xmm / Xmm.std(0)    # 폴드 안에서 해야 할 표준화
+    Za, Zb = Xm / Xm.std(0), Xmm / Xmm.std(0)    # 겹 안에서 해야 할 표준화
     for tag, Xd, Z, conv in (("미터", Xm, Za, np.ones(4)), ("밀리미터", Xmm, Zb, back)):
         b = Lasso(alpha=alpha, **L).fit(Z, y).coef_ / Xd.std(0)
         print(f"표준화 뒤 라쏘  {tag:5s}  {show(b * conv)}")
@@ -614,7 +614,7 @@ $\lVert\boldsymbol\beta\rVert_1$은 설명변수의 **단위**에 의존한다. 
     - **표준화하면 두 단위가 소수 넷째 자리까지 같은 해를 준다.** 각 열을 자기 표준편차로 나누면 단위가 지워지므로 당연하다.
     - 마지막 줄은 (가)의 뒷부분을 확인한다. 모든 열을 $c$배 하고 $\alpha$를 $c$배 하면 원래 해가 **정확히** 돌아온다(차이 $0$).
 
-    **주의할 점 하나.** 위에서는 설명을 단순하게 하려고 전체 자료로 표준화했지만, 교차검증에서는 표준편차를 **훈련 폴드에서만** 계산해야 한다. 전체 자료의 표준편차를 쓰면 검증 폴드의 정보가 새 나가 오차를 과소평가한다. `sklearn` 에서는 `make_pipeline(StandardScaler(), Lasso(...))` 로 묶어 폴드 안에서 표준화가 일어나게 한다.
+    **주의할 점 하나.** 위에서는 설명을 단순하게 하려고 전체 자료로 표준화했지만, 교차검증에서는 표준편차를 **훈련 겹에서만** 계산해야 한다. 전체 자료의 표준편차를 쓰면 검증 겹의 정보가 새 나가 오차를 과소평가한다. `sklearn` 에서는 `make_pipeline(StandardScaler(), Lasso(...))` 로 묶어 겹 안에서 표준화가 일어나게 한다.
 
 <div class="drillbox" markdown>
 

@@ -35,7 +35,7 @@ r"""13.8절 「그림으로 보는 통계학」 — 갈릴레오의 두 자료.
 
   ch12/model_selection/img/galileo_degree.png
 
-실행:  python3 scripts/make_ch13_galileo_degree.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_galileo_degree.py   (저장소 최상위에서)
 필요:  numpy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """
@@ -166,7 +166,7 @@ def main():
             label=f"$d = c\\sqrt{{h}}$ — 모수 $1$ 개, LOOCV {cv_s2:.1f}")
     ax.plot(H2, D2, "o", ms=10, color=INK, mec="white", mew=1.4, zorder=6,
             label="선반을 덧댄 관측 $5$ 개")
-    ax.annotate(f"$c = {b_s2[0]:.2f}$ 하나로\n최대 불일치 "
+    ax.annotate(f"$c = {b_s2[0]:.2f}$ 하나로\n가장 큰 잔차 "
                 f"${np.abs(res2).max():.0f}$ 푼티",
                 xy=(600, b_s2[0] * np.sqrt(600)), xytext=(660, 700),
                 fontsize=11.2, color=TEAL,

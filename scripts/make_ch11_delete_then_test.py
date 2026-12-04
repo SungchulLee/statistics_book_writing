@@ -1,8 +1,8 @@
-r"""13.6절 「그림으로 보는 통계학」 — 걷어낸 뒤의 p 값은 그 p 값이 아니다.
+r"""12.7절 「그림으로 보는 통계학」 — 걷어낸 뒤의 p 값은 그 p 값이 아니다.
 
 이 쪽의 $2$ 절은 쿡 거리로 **이상치를 걸러 내고 다시 적합하는 코드**를 싣는다. 그
 뒤에 나오는 $t$ 값과 $p$ 값은 어떤 것인가. 걸러 내는 규칙이 $y$ 를 들여다보고
-정해지므로, 그 수는 더 이상 약속한 눈금 위에 있지 않다.
+정해지므로, 그 수는 더 이상 약속한 척도 위에 있지 않다.
 
 참 기울기를 $0$ 으로 두고(정규 오차) 셋을 견준다.
 
@@ -23,14 +23,14 @@ r"""13.6절 「그림으로 보는 통계학」 — 걷어낸 뒤의 p 값은 �
   200   스튜던트화 잔차 2  0.117        9.34        0.047      0.877
   200   쿡 4/n           0.106       10.15        0.051      0.903
 
-곧 **$5\%$ 로 약속한 검정이 $10$–$12\%$ 가 된다.** 그리고 $n$ 이 커져도 사라지지
+곧 **$5\%$ 로 약속한 검정이 $9$–$12\%$ 가 된다.** 그리고 $n$ 이 커져도 사라지지
 않는다 — 규칙이 늘 **같은 비율**(정규표본의 $5\%$ 쯤)을 잘라 내기 때문이다.
 
 만드는 파일:
 
   ch12/diagnostics/img/delete_then_test.png
 
-실행:  python3 scripts/make_ch13_delete_then_test.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_delete_then_test.py   (저장소 최상위에서)
 필요:  numpy, scipy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """
@@ -123,10 +123,14 @@ def main():
         ax.bar(xs + (j - 1) * w, v, width=w * 0.9, color=col, alpha=0.9,
                label=nm)
         for i, u in enumerate(v):
-            ax.text(i + (j - 1) * w, u + 0.007, f"${u:.3f}$", ha="center",
+            # 꼬리표가 0.05 점선에 걸리면 조금 더 올려 적는다
+            dy = 0.012 if abs(u + 0.010 - ALPHA) < 0.007 else 0.007
+            ax.text(i + (j - 1) * w, u + dy, f"${u:.3f}$", ha="center",
                     fontsize=10.2, color=col, fontweight="bold")
     ax.axhline(ALPHA, color=INK, lw=1.8, ls="--", zorder=0, alpha=0.7)
-    ax.text(2.44, ALPHA - 0.011, f"약속한 ${ALPHA}$", ha="right", fontsize=11,
+    # 막대와 겹치지 않게 오른쪽에 여백을 두고 그 자리에 적는다
+    ax.set_xlim(-0.5, 3.12)
+    ax.text(3.08, ALPHA + 0.004, f"약속한 ${ALPHA}$", ha="right", fontsize=11,
             color=INK)
     ax.set_xticks(xs)
     ax.set_xticklabels([f"$n = {n}$" for n in NS], fontsize=11.6)
@@ -167,7 +171,7 @@ def main():
     fig.text(0.5, -0.05,
              f"참 기울기를 ${0}$ 으로 두고 정규 오차로 만든 자료를 "
              f"${REPS}$ 번씩 돌렸다. 계수 추정값은 어느 규칙에서도 불편이고, "
-             f"달라지는 것은 그 곁의 눈금뿐이다. "
+             f"달라지는 것은 그 곁의 척도뿐이다. "
              f"모든 수는 이 스크립트가 계산한 값이다.",
              ha="center", fontsize=10.4, color=INK)
 

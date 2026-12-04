@@ -273,10 +273,10 @@ save(fig, DESC + "higher_moments_cost_more.png")
 # 쪽의 jb_chi2_calibration 이 「n = 50 에서 JB 의 귀무분포와 카이제곱
 # 근사의 불일치」를 이미 그린다. 곧 들머리의 첫 문단(95 백분위가 5.991 이
 # 아니라 4.97)은 그 그림의 것이다. 여기서는 **둘째 문단**만 그린다 —
-# 「꾸러미가 p = 0.001 이라 적어 줄 때 실제 확률은 0.0080 으로 여덟 배다.
+# 「패키지가 p = 0.001 이라 적어 줄 때 실제 확률은 0.0080 으로 여덟 배다.
 # 논문에 그대로 옮겨 적히는 수가 바로 이 자리의 수다.」
 #
-# 그래서 꾸러미가 적어 주는 p 를 가로로, 실제 확률을 세로로 놓는다.
+# 그래서 패키지가 적어 주는 p 를 가로로, 실제 확률을 세로로 놓는다.
 # 45 도선에서 멀어지는 방향이 **증거를 강하게 보이게 하는 쪽**이다.
 # ════════════════════════════════════════════════════════════════════
 NS4 = [30, 50, 100, 500]
@@ -288,10 +288,10 @@ for n in NS4:
     d = r4.standard_normal((REPS4, n))
     s, k = stats.skew(d, axis=1), stats.kurtosis(d, axis=1)
     jb = n / 6 * (s ** 2 + k ** 2 / 4)
-    crit = stats.chi2.isf(PGRID, 2)            # 꾸러미가 쓰는 임계값
+    crit = stats.chi2.isf(PGRID, 2)            # 패키지가 쓰는 임계값
     actual[n] = np.array([(jb >= c).mean() for c in crit])
 
-print("\n[jarque_bera] 꾸러미가 적어 주는 p 와 실제 확률")
+print("\n[jarque_bera] 패키지가 적어 주는 p 와 실제 확률")
 for n in NS4:
     print(f"  n = {n}")
     for pn, pa in zip(PGRID, actual[n]):
@@ -312,7 +312,7 @@ ax1.set_yticks([0.001, 0.005, 0.01, 0.05, 0.1],
                ["0.001", "0.005", "0.01", "0.05", "0.1"])
 ax1.set_xlim(*lim)
 ax1.set_ylim(5e-4, 0.2)
-ax1.set_xlabel("꾸러미가 적어 주는 p 값", fontsize=11.5)
+ax1.set_xlabel("패키지가 적어 주는 p 값", fontsize=11.5)
 ax1.set_ylabel("실제로 그만큼 커질 확률", fontsize=11.5)
 ax1.set_title("점선 위라면 적힌 대로다 — 큰 p 에서는 아래, 작은 p 에서는 위",
               fontsize=12)
@@ -327,7 +327,7 @@ ax2.set_xscale("log")
 ax2.set_xticks([0.0005, 0.001, 0.005, 0.01, 0.05, 0.1],
                ["0.0005", "0.001", "0.005", "0.01", "0.05", "0.1"])
 ax2.invert_xaxis()
-ax2.set_xlabel("꾸러미가 적어 주는 p 값 (오른쪽으로 갈수록 작다)",
+ax2.set_xlabel("패키지가 적어 주는 p 값 (오른쪽으로 갈수록 작다)",
                fontsize=11.5)
 ax2.set_ylabel("실제 확률 ÷ 적어 주는 p 값", fontsize=11.5)
 ax2.set_ylim(0, max(actual[50] / PGRID) * 1.28)

@@ -32,7 +32,7 @@ def save(fig, path):
 
 # ════════════════════════════════════════════════════════════════════
 def fig_standard_units():
-    """11.1 단순회귀 — 표준단위로 보면 3 표준편차가 3r 로 줄어든다.
+    """12.1 단순회귀 — 표준단위로 보면 3 표준편차가 3r 로 줄어든다.
 
     쪽의 simple_318 은 원래 단위에서 회귀직선과 SD 직선을 겹쳐 그리고,
     beta_is_an_estimate 상자는 베타의 표준오차를 다룬다. 여기서는 그 둘이
@@ -83,10 +83,10 @@ def fig_standard_units():
     ax1.plot([3, 3], [reg_pred, sd_pred], "-", lw=2.4, color="0.3")
     ax1.plot([3], [sd_pred], "o", ms=12, color="tab:orange", zorder=5)
     ax1.plot([3], [reg_pred], "o", ms=12, color="tab:blue", zorder=5)
-    ax1.text(2.85, sd_pred, f"{sd_pred:.2f} 표준편차\n= {kg_sd:.1f} kg",
+    ax1.text(2.6, sd_pred + 0.52, f"{sd_pred:.2f} 표준편차\n= {kg_sd:.1f} kg",
              ha="right", va="center", fontsize=10.5, color="tab:orange",
              fontweight="bold")
-    ax1.text(2.85, reg_pred - 0.1, f"{reg_pred:.2f} 표준편차\n= {kg_reg:.1f} kg",
+    ax1.text(3.6, reg_pred - 0.62, f"{reg_pred:.2f} 표준편차\n= {kg_reg:.1f} kg",
              ha="right", va="top", fontsize=10.5, color="tab:blue",
              fontweight="bold")
     ax1.set_xlim(-3.5, 3.7)
@@ -111,9 +111,9 @@ def fig_standard_units():
     ax2.fill_between(t[t > 0], dens[t > 0], color="tab:blue", alpha=0.25)
     ax2.axvline(0, color="0.15", lw=2.0)
     ax2.axvline(reg_pred, color="tab:blue", lw=2.2, ls="--")
-    ax2.text(0.06, dens.max() * 0.93, "평균 몸무게", fontsize=10.5,
-             color="0.15", rotation=90, va="top")
-    ax2.text(reg_pred + 0.08, dens.max() * 1.02,
+    ax2.text(-0.1, dens.max() * 1.16, "평균 몸무게", fontsize=10.5,
+             color="0.15", ha="right", va="top")
+    ax2.text(reg_pred + 0.1, dens.max() * 1.16,
              f"예측값 {reg_pred:.2f}", fontsize=11, color="tab:blue",
              fontweight="bold", va="top")
     ax2.set_xlim(-3.2, 4.4)
@@ -122,7 +122,7 @@ def fig_standard_units():
     ax2.set_ylabel("밀도", fontsize=11)
     ax2.set_title("키가 $3$ 표준편차인 사람들의 실제 몸무게", fontsize=12.5)
     ax2.grid(alpha=0.25)
-    ax2.text(0.5, 0.42, f"그 사람들의 {100 * share_above:.1f}% 는\n"
+    ax2.text(0.205, 0.72, f"그 사람들의 {100 * share_above:.1f}% 는\n"
              f"여전히 평균보다 무겁다\n— 되돌아오는 것은 **예측값**이다"
              .replace("**", ""), transform=ax2.transAxes, ha="center",
              va="top", fontsize=11.5, fontweight="bold", color="0.15",
@@ -147,7 +147,7 @@ def fig_standard_units():
 def fig_coding_order():
     """11.1 범주형 설명변수 — 코드 번호를 어떻게 붙이느냐가 결과를 바꾼다.
 
-    쪽의 categorical_coding 은 정수 코딩과 더미 부호화를 명목형·순서형
+    쪽의 categorical_coding 은 정수 코딩과 가변수 부호화를 명목형·순서형
     두 판에서 견준다. 여기서는 그 그림이 건드리지 않는 것 --- 같은 자료에
     **번호만 다시 붙이면** R^2 가 얼마나 달라지는지, 그리고 정수 코딩이
     건지는 몫이 집단평균의 배치로 **정확히 정해진다**는 것 --- 만 본다.
@@ -182,7 +182,7 @@ def fig_coding_order():
 
     xs = np.arange(len(vals) + 1)
     hs = [v for _, v in vals] + [r2_dummy]
-    labs = [lab for lab, _ in vals] + ["더미 부호화\n(번호를 안 쓴다)"]
+    labs = [lab for lab, _ in vals] + ["가변수 부호화\n(번호를 안 쓴다)"]
     cols = ["tab:red", "tab:orange", "tab:purple", "tab:blue"]
     ax1.bar(xs, hs, width=0.56, color=cols, alpha=0.88)
     for x, h in zip(xs, hs):
@@ -210,7 +210,7 @@ def fig_coding_order():
     share = np.array(share)
     ax2.plot(ms, 100 * share, "-", lw=2.8, color="tab:red")
     ax2.axhline(100, color="0.35", ls="--", lw=1.6)
-    ax2.text(18.8, 97, "더미 부호화가 건지는 몫", ha="right", va="top",
+    ax2.text(18.8, 97, "가변수 부호화가 건지는 몫", ha="right", va="top",
              fontsize=10.5, color="0.3", fontweight="bold")
     i_page = int(np.argmin(np.abs(ms - 16.0)))
     ax2.plot([16.0], [100 * share[i_page]], "o", ms=12, color="tab:red",
@@ -242,7 +242,7 @@ def fig_coding_order():
           " · ".join(f"{c} {m:.4f}" for c, m in zip(CITY, means)))
     for lab, v in vals:
         print(f"  {lab:<24s} R^2 = {v:.4f}")
-    print(f"  {'더미 부호화':<24s} R^2 = {r2_dummy:.4f}")
+    print(f"  {'가변수 부호화':<24s} R^2 = {r2_dummy:.4f}")
     print(f"  가운데가 11 일 때 정수 코딩이 건지는 몫 "
           f"{100 * share[int(np.argmin(np.abs(ms - 11.0)))]:.1f}%")
 

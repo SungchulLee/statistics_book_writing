@@ -1,4 +1,4 @@
-r"""13.9절 「그림으로 보는 통계학」 — 요약표 맨 아래 경고가 실제로 재는 것.
+r"""12.11절 「그림으로 보는 통계학」 — 요약표 맨 아래 경고가 실제로 재는 것.
 
 `statsmodels` 의 OLS 요약표는 조건수가 $1000$ 을 넘으면 각주를 붙인다.
 
@@ -13,7 +13,7 @@ r"""13.9절 「그림으로 보는 통계학」 — 요약표 맨 아래 경고�
   중심화해 되돌리면                     조건수 2.9                 경고 없다
   **상관 0.99 인 두 변수(평균 0)**       조건수 15, VIF = 55.6      경고 없다
 
-곧 이 경고는 **공선성이 아니라 설계행렬의 눈금과 중심**에 반응한다. 공선성이
+곧 이 경고는 **공선성이 아니라 설계행렬의 척도와 중심**에 반응한다. 공선성이
 있을 수 없는 자료(설명변수 하나)에서도 뜨고, VIF 가 $55$ 인 자료에서는 조용하다.
 
 그리는 것:
@@ -26,7 +26,7 @@ r"""13.9절 「그림으로 보는 통계학」 — 요약표 맨 아래 경고�
 
   ch12/package_usage/img/cond_no_warning.png
 
-실행:  python3 scripts/make_ch13_cond_no_warning.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_cond_no_warning.py   (저장소 최상위에서)
 필요:  numpy, statsmodels, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """
@@ -61,7 +61,7 @@ RED = "#D32F2F"
 BLUE = "#1565C0"
 MUTED = "#90A4AE"
 
-THRESH = 1000        # statsmodels 가 각주를 붙이는 임계값
+THRESH = 1000        # statsmodels 가 각주를 붙이는 기준
 N = 100
 SEED = 13
 
@@ -112,7 +112,7 @@ def main():
     ax.bar(xs, conds, width=0.56, color=cols, alpha=0.88)
     ax.set_yscale("log")
     ax.axhline(THRESH, color=INK, lw=1.8, ls="--")
-    ax.text(-0.45, THRESH * 1.5, f"경고가 붙는 임계값 ${THRESH}$", ha="left",
+    ax.text(-0.45, THRESH * 1.5, f"경고가 붙는 기준 ${THRESH}$", ha="left",
             fontsize=10.8, color=INK)
     for i, (name, c, v) in enumerate(rows):
         # 큰 수는 e 표기 대신 10 의 거듭제곱으로 — mathtext 가 e 를 기울여 찍는다

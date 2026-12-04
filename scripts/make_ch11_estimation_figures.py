@@ -1,4 +1,4 @@
-r"""13장 '추정과 추론' 여섯 쪽에 들어가는 개념 그림을 만든다.
+r"""12장 '추정과 추론' 여섯 쪽에 들어가는 개념 그림을 만든다.
 
 만드는 파일:
   ch12/estimation_inference/img/mle_equals_ols.png        가능도 최대화 = 제곱 최소화
@@ -8,7 +8,7 @@ r"""13장 '추정과 추론' 여섯 쪽에 들어가는 개념 그림을 만든�
   ch12/estimation_inference/img/slope_ci_levels.png       신뢰수준을 올리면 결론이 바뀐다
   ch12/estimation_inference/img/joint_vs_marginal_ci.png  결합영역과 개별구간의 불일치
 
-실행:  python3 scripts/make_ch13_estimation_figures.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_estimation_figures.py   (저장소 최상위에서)
 필요:  numpy, scipy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """
@@ -114,10 +114,10 @@ def fig_mle_ols():
             + f"기울기 = {-1/(2*sig**2):.2f}",
             transform=ax.transAxes, fontsize=11, color=INK, ha="right",
             va="top", linespacing=1.8)
-    ax.set_xlabel(r"잔차제곱합 $\mathrm{SSE}(\alpha,\beta)$", fontsize=10.5,
+    ax.set_xlabel(r"잔차제곱합 $\mathrm{SSE}(\beta_0,\beta_1)$", fontsize=10.5,
                   color=INK)
-    ax.set_ylabel(r"로그가능도 $\ln L(\alpha,\beta)$", fontsize=10.5, color=INK)
-    ax.set_title(r"후보 $(\alpha,\beta)$ 2500 개를 찍으면", fontsize=11.5,
+    ax.set_ylabel(r"로그가능도 $\ln L(\beta_0,\beta_1)$", fontsize=10.5, color=INK)
+    ax.set_title(r"후보 $(\beta_0,\beta_1)$ 2500 개를 찍으면", fontsize=11.5,
                  color=INK, pad=6)
     clean(ax)
 

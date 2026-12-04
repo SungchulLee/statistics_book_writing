@@ -38,7 +38,7 @@ temp = rng.normal(22, 7, n1)                       # 기온 (℃)
 ice = 120 + 9.0 * temp + rng.normal(0, 38, n1)     # 아이스크림 판매 (만원)
 drown = 0.6 + 0.09 * temp + rng.normal(0, 0.45, n1)   # 익사 사고 (건)
 r1 = stats.pearsonr(ice, drown).statistic
-# 기온을 통제한 편상관
+# 기온을 통제한 부분상관
 r_id, r_it, r_dt = r1, stats.pearsonr(ice, temp).statistic, \
     stats.pearsonr(drown, temp).statistic
 r1_part = (r_id - r_it * r_dt) / np.sqrt((1 - r_it ** 2) * (1 - r_dt ** 2))

@@ -138,7 +138,7 @@ def fig_penalty_is_the_difference():
 
 # ════════════════════════════════════════════════════════════════════
 def fig_only_differences_matter():
-    """11.9 AIC — 값 자체에는 뜻이 없고 차이만 뜻이 있다.
+    """12.9 AIC — 값 자체에는 뜻이 없고 차이만 뜻이 있다.
 
     쪽의 aic_decomposition 은 적합항과 벌점항의 분해를,
     akaike_weight_calibration 상자는 가중치를 다룬다. 여기서는 들머리의
@@ -165,15 +165,17 @@ def fig_only_differences_matter():
         ax1.bar(xs + (i - 1) * w, v, width=w * 0.92, color=cols[i],
                 alpha=0.9, label=lab)
         for x_, vv in zip(xs + (i - 1) * w, v):
-            ax1.text(x_, vv + 3, f"{vv:.1f}", ha="center", va="bottom",
+            # 음수 막대의 수는 막대 아래에 적는다 (위에 적으면 막대 속에 묻힌다)
+            ax1.text(x_, vv + (3 if vv >= 0 else -5), f"{vv:.1f}", ha="center",
+                     va="bottom" if vv >= 0 else "top",
                      fontsize=9.5, color="0.2", fontweight="bold")
     ax1.axhline(0, color="0.15", lw=1.4)
     ax1.set_xticks(xs, [f"{nm}\n설명변수 {k} 개" for nm, k, _ in CAND],
                    fontsize=11)
-    ax1.set_ylim(-330, 430)
+    ax1.set_ylim(-390, 430)
     ax1.set_ylabel("AIC", fontsize=11)
     ax1.set_title(f"$n = {n}$ — 같은 세 후보, 단위만 바꿨다", fontsize=12.5)
-    ax1.legend(fontsize=10, loc="upper left", framealpha=0.95)
+    ax1.legend(fontsize=10, loc="upper center", ncol=3, framealpha=0.95)
     ax1.grid(axis="y", alpha=0.25)
     base = [aic(r, k) for _, k, r in CAND]
     ax1.text(0.5, 0.04, f"세 막대가 통째로 오르내려도\n"
@@ -219,7 +221,7 @@ def fig_only_differences_matter():
 
 # ════════════════════════════════════════════════════════════════════
 def fig_noise_still_gets_in():
-    """11.9 BIC — 잡음 변수 하나가 들어올 확률.
+    """12.9 BIC — 잡음 변수 하나가 들어올 확률.
 
     쪽의 bic_consistency 는 표본을 키울 때의 집어내는 비율을,
     aic_vs_bic 상자는 둘이 다른 물음에 답한다는 것을 다룬다. 여기서는
@@ -236,9 +238,9 @@ def fig_noise_still_gets_in():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 4.9))
 
     ax1.plot(ns, 100 * p_aic, "-", lw=2.8, color="tab:blue",
-             label="AIC — 임계값이 늘 $2$")
+             label="AIC — 경계값이 늘 $2$")
     ax1.plot(ns, 100 * p_bic, "-", lw=2.8, color="tab:red",
-             label="BIC — 임계값이 $\\ln n$")
+             label="BIC — 경계값이 $\\ln n$")
     for nn, col in ((200, "0.35"), (40_000, "0.35")):
         ax1.axvline(nn, color=col, ls=":", lw=1.6)
         ax1.text(nn * 1.2, 14.0, f"n = {nn:,}\nBIC "
@@ -278,7 +280,7 @@ def fig_noise_still_gets_in():
     print(f"\n[BIC] 잡음 변수 하나가 들어올 확률")
     print(f"  AIC — n 과 무관하게 {100 * stats.chi2.sf(2, 1):.2f}%")
     for nn in (50, 200, 1000, 40_000, 10 ** 6):
-        print(f"  BIC · n = {nn:>9,}  임계값 ln n = {np.log(nn):5.2f}  "
+        print(f"  BIC · n = {nn:>9,}  경계값 ln n = {np.log(nn):5.2f}  "
               f"{100 * stats.chi2.sf(np.log(nn), 1):6.3f}%")
 
 
@@ -307,7 +309,7 @@ def fig_ruler_wobbles_more():
             out.append(np.mean((y[te] - np.polyval(c, x[te])) ** 2))
         return np.array(out)
 
-    # 쪽의 보기 3 과 **같은 난수 흐름** — 시드 하나에서 열 번 뽑는다
+    # 쪽의 보기 2 와 **같은 난수 흐름** — 시드 하나에서 열 번 뽑는다
     g10 = np.random.default_rng(7)
     curves = np.array([holdout(g10) for _ in range(SPLITS)])
     picked = DEG[curves.argmin(axis=1)]
@@ -337,17 +339,17 @@ def fig_ruler_wobbles_more():
                   fontsize=12.5)
     ax1.legend(fontsize=10.5, loc="upper left", framealpha=0.95)
     ax1.grid(alpha=0.25)
-    ax1.text(0.97, 0.05, f"붉은 점이 그 분할이 고른 차수다\n"
+    ax1.text(0.97, 0.95, f"붉은 점이 그 분할이 고른 차수다\n"
              f"{picked.tolist()} — 표준편차 "
              f"{picked.std():.4f}", transform=ax1.transAxes,
-             ha="right", va="bottom", fontsize=10.5, fontweight="bold",
+             ha="right", va="top", fontsize=10.5, fontweight="bold",
              color="tab:red",
              bbox=dict(boxstyle="round,pad=0.35", facecolor="white",
                        alpha=0.94, edgecolor="tab:red", lw=1.0))
 
     ax2.plot(reps, sd_pick, "o-", ms=9, lw=2.6, color="tab:purple")
     ax2.axhline(0.5, color="0.3", ls="--", lw=1.8)
-    ax2.text(100, 0.56, "차수 한 칸의 절반", ha="right", va="bottom",
+    ax2.text(1, 0.54, "차수 한 칸의 절반", ha="left", va="bottom",
              fontsize=10.5, color="0.3", fontweight="bold")
     for m, v in zip(reps, sd_pick):
         ax2.text(m, v + 0.08, f"{v:.2f}", ha="center", va="bottom",

@@ -1,4 +1,4 @@
-r"""13장 '성능 척도' 네 쪽에 들어가는 개념 그림을 만든다.
+r"""12장 '성능 척도' 네 쪽에 들어가는 개념 그림을 만든다.
 
 만드는 파일:
   ch12/performance/img/r2_inflation.png        잡음 변수를 넣으면 R^2 가 오른다
@@ -6,7 +6,7 @@ r"""13장 '성능 척도' 네 쪽에 들어가는 개념 그림을 만든다.
   ch12/performance/img/metric_disagreement.png MAE 와 RMSE 가 다른 모형을 고른다
   ch12/performance/img/mape_asymmetry.png      MAPE 는 과소예측을 편든다
 
-실행:  python3 scripts/make_ch13_performance_figures.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_performance_figures.py   (저장소 최상위에서)
 필요:  numpy, scipy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """

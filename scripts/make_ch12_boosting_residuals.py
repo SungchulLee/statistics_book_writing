@@ -70,7 +70,7 @@ def boost_stages(Xa, ya, Xb):
 pred_tr = boost_stages(Xtr, ytr, Xtr)      # (ROUNDS, N)
 pred_te = boost_stages(Xtr, ytr, Xte)      # (ROUNDS, NTEST)
 
-# 교차검증 잔차 — 폴드마다 따로 학습해 남겨 둔 쪽을 예측한다
+# 교차검증 잔차 — 겹마다 따로 학습해 남겨 둔 쪽을 예측한다
 oof = np.zeros((ROUNDS, N))
 for itr, iva in KFold(5, shuffle=True, random_state=0).split(Xtr):
     oof[:, iva] = boost_stages(Xtr[itr], ytr[itr], Xtr[iva])

@@ -1,4 +1,4 @@
-"""13.7절 GAM — 같은 자료에서 잰 R² 로 줄을 세우면 모수 세기가 된다.
+"""12.10절 GAM — 같은 자료에서 잰 R² 로 줄을 세우면 모수 세기가 된다.
 
 선형(모수 6) · 이차 다항(7) · GAM(18) 의 훈련 R² 가 0.7954 → 0.8058 → 0.8305 로
 좋아진다. 그런데 훈련 R² 는 모수를 더하면 오르기만 하므로 이 순서는 모수 개수의
@@ -61,10 +61,14 @@ ax1.fill_between(ks, null_lo, null_hi, color="0.75", alpha=0.45,
 ax1.plot(ks, null_mean, "-", color="0.45", lw=2.0)
 for name, k, r2, c in MODELS:
     ax1.scatter([k], [r2], s=180, c=c, zorder=5, edgecolor="white", lw=1.8)
-    # 왼쪽 끝 점은 가운데 맞춤이면 잘린다
-    dx, ha = ((14, "left") if k == MODELS[0][1] else (0, "center"))
+    # 왼쪽 끝 점은 가운데 맞춤이면 잘리고, 위에 두면 「이차 다항」 꼬리표와
+    # 점선에 겹친다. 그래서 점의 오른쪽 아래에 둔다
+    if k == MODELS[0][1]:
+        dx, dy, ha, va = 12, -8, "left", "top"
+    else:
+        dx, dy, ha, va = 0, 14, "center", "bottom"
     ax1.annotate(f"{name}\n모수 {k} · R² {r2:.4f}", (k, r2),
-                 textcoords="offset points", xytext=(dx, 14), ha=ha,
+                 textcoords="offset points", xytext=(dx, dy), ha=ha, va=va,
                  fontsize=10.5, color=c, fontweight="bold")
 ax1.plot([m[1] for m in MODELS], [m[2] for m in MODELS], "--", color="0.6",
          lw=1.4, zorder=3)

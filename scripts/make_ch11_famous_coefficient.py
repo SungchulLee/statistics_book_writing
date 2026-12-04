@@ -1,10 +1,10 @@
-r"""13.2절 「그림으로 보는 통계학」 — 아래 끝이 $0$ 에 닿은 구간.
+r"""12.3절 [계수의 신뢰구간] 「그림으로 보는 통계학」 — 아래 끝이 $0$ 에 닿은 구간.
 
 카드와 크루거가 $1994$ 년 『American Economic Review』에 실은 표 $4$ 의 첫 줄이
-**뉴저지 더미 $2.33$ $(1.19)$** 다. 가게 $357$ 곳, 종속변수는 FTE 고용의 변화이고
+**뉴저지 가변수 $2.33$ $(1.19)$** 다. 가게 $357$ 곳, 반응변수는 FTE 고용의 변화이고
 그 표준편차가 $8.825$ 라고 같은 표의 주석이 적는다.
 
-그 둘로 이 쪽 $1$ 절의 식을 그대로 돌려 볼 수 있다. 설명변수가 $0/1$ 더미이면
+그 둘로 이 쪽 $1$ 절의 식을 그대로 돌려 볼 수 있다. 설명변수가 $0/1$ 가변수이면
 
     sum (x_i - xbar)^2 = n p (1 - p)        p = 처치군의 비율
 
@@ -14,7 +14,7 @@ r"""13.2절 「그림으로 보는 통계학」 — 아래 끝이 $0$ 에 닿은
 
 으로 논문이 적은 $1.19$ 와 맞는다. **폭이 어디서 왔는지가 이것으로 드러난다** —
 표본이 작아서가 아니라 **한쪽이 작아서**다. 반반이었다면 $0.93$ 으로 $21\%$ 좁고,
-$80{:}20$ 인 채로 같은 폭을 얻으려면 가게가 $573$ 곳 필요하다.
+$80{:}20$ 인 채로 같은 폭을 얻으려면 가게가 $574$ 곳 필요하다.
 
 그리는 것:
 
@@ -26,7 +26,7 @@ $80{:}20$ 인 채로 같은 폭을 얻으려면 가게가 $573$ 곳 필요하다
 
   ch12/estimation_inference/img/famous_coefficient.png
 
-실행:  python3 scripts/make_ch13_famous_coefficient.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_famous_coefficient.py   (저장소 최상위에서)
 필요:  numpy, scipy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """
@@ -56,16 +56,16 @@ RED = "#D32F2F"
 BLUE = "#1565C0"
 MUTED = "#90A4AE"
 
-# 논문 표 4 — 가게 357 곳, 종속변수(FTE 변화)의 표준편차 8.825
+# 논문 표 4 — 가게 357 곳, 반응변수(FTE 변화)의 표준편차 8.825
 N = 357
 S = 8.825
 P_NJ = 331 / 410          # 1 차 조사에서 뉴저지 331 곳, 펜실베이니아 79 곳
-EST = [("더미만 넣은 모형", 2.33, 1.19),
+EST = [("가변수만 넣은 모형", 2.33, 1.19),
        ("체인·소유 형태를 통제", 2.30, 1.20)]
 
 
 def se_of_dummy(p, n=N, s=S):
-    """0/1 더미의 표준오차 — sum (x-xbar)^2 = n p (1-p) 이므로."""
+    """0/1 가변수의 표준오차 — sum (x-xbar)^2 = n p (1-p) 이므로."""
     return s / np.sqrt(n * p * (1.0 - p))
 
 
@@ -104,8 +104,8 @@ def main():
         ax.text(hi + 0.12, y, f"${hi:.2f}$", ha="left", va="center",
                 fontsize=10.6, color=INK)
         ax.text(-5.3, y, name, ha="left", va="center", fontsize=11.2, color=INK)
-    ax.annotate("고전 이론이 가리킨 쪽", xy=(-1.6, 1.62), xytext=(-0.25, 1.62),
-                ha="left", va="center", fontsize=11.4, color=RED,
+    ax.annotate("고전 이론이 가리킨 쪽", xy=(-4.9, 1.62), xytext=(-0.35, 1.62),
+                ha="right", va="center", fontsize=11.4, color=RED,
                 arrowprops=dict(arrowstyle="->", color=RED, lw=1.8))
     ax.text(2.33, -0.52, "구간의 아래 끝이 $0$ 에 닿는다", ha="center",
             fontsize=11.6, color=AMBER, fontweight="bold")
@@ -133,7 +133,7 @@ def main():
                 arrowprops=dict(arrowstyle="->", color=RED, lw=1.4))
     ax.annotate(f"반반으로 모았다면\n$\\mathrm{{SE}} = {se_bal:.2f}$ — "
                 f"구간이 ${100 * (1 - se_bal / se_hat):.0f}\\%$ 좁다",
-                xy=(0.5, se_bal), xytext=(0.13, 1.30),
+                xy=(0.5, se_bal), xytext=(0.23, 1.30),
                 fontsize=11, color=BLUE,
                 arrowprops=dict(arrowstyle="->", color=BLUE, lw=1.4))
     ax.set_xlim(0.0, 1.0)
@@ -147,8 +147,8 @@ def main():
     fig.suptitle("표본이 작아서가 아니라 한쪽이 작아서 넓다", fontsize=14.5)
     fig.text(0.5, -0.05,
              f"두 판 모두 논문이 적은 세 수 — 계수 $2.33$ 과 $2.30$, 그 표준오차, "
-             f"가게 ${N}$ 곳과 종속변수의 표준편차 ${S}$ — 에서 나온 것이다. "
-             "오른쪽 곡선은 이 쪽 $1$ 절의 식을 더미에 쓴 것뿐이다.",
+             f"가게 ${N}$ 곳과 반응변수의 표준편차 ${S}$ — 에서 나온 것이다. "
+             "오른쪽 곡선은 이 쪽 $1$ 절의 식을 가변수에 쓴 것뿐이다.",
              ha="center", fontsize=10.4, color=INK)
 
     os.makedirs(OUT, exist_ok=True)

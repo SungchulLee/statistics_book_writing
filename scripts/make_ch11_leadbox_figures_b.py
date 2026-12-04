@@ -286,18 +286,18 @@ def fig_effective_sample_size():
 
     ax1.plot(rr, neff, "-", lw=2.8, color="tab:purple")
     ax1.axhline(N_PAGE, color="0.4", ls=":", lw=1.8)
-    ax1.text(0.02, N_PAGE - 2.5, f"실제로 모은 관측 {N_PAGE} 개",
-             fontsize=10.5, color="0.35", fontweight="bold", va="top")
+    ax1.text(0.30, N_PAGE + 0.8, f"실제로 모은 관측 {N_PAGE} 개",
+             fontsize=10.5, color="0.35", fontweight="bold", va="bottom")
     v = N_PAGE * (1 - RHO_PAGE) / (1 + RHO_PAGE)
     ax1.plot([RHO_PAGE], [v], "o", ms=13, color="tab:purple", zorder=5)
-    ax1.annotate(f"이 쪽의 자료 ρ = {RHO_PAGE}\n유효표본크기 {v:.2f} 개",
+    ax1.annotate(f"이 쪽의 자료 ρ = {RHO_PAGE}\n유효 표본크기 {v:.2f} 개",
                  xy=(RHO_PAGE, v), xytext=(0.48, 24), fontsize=11.5,
                  color="tab:purple", fontweight="bold",
                  arrowprops=dict(arrowstyle="->", color="tab:purple", lw=1.8))
     ax1.set_xlim(0, 0.97)
     ax1.set_ylim(0, 66)
     ax1.set_xlabel("오차의 자기상관 ρ", fontsize=11)
-    ax1.set_ylabel("유효표본크기  $n(1-\\rho)/(1+\\rho)$", fontsize=11)
+    ax1.set_ylabel("유효 표본크기  $n(1-\\rho)/(1+\\rho)$", fontsize=11)
     ax1.set_title(f"관측 {N_PAGE} 개가 몇 개 값어치인가", fontsize=12.5)
     ax1.grid(alpha=0.25)
 

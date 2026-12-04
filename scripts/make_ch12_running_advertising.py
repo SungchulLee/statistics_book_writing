@@ -515,10 +515,11 @@ def independence_order(d, fits):
     fig, axes = plt.subplots(1, 3, figsize=(14, 3.9),
                              gridspec_kw=dict(width_ratios=[1, 1, 1.05]))
     ax = axes[0]
-    ax.plot(np.arange(1, n + 1), e, color=MUTED, lw=0.7)
-    ax.scatter(np.arange(1, n + 1), e, s=11, color=BLUE, lw=0, zorder=3)
+    # 가로축은 0 부터 센 색인이다 — 쪽이 「시장 130」이라 부르는 점이 130 에 찍힌다
+    ax.plot(np.arange(n), e, color=MUTED, lw=0.7)
+    ax.scatter(np.arange(n), e, s=11, color=BLUE, lw=0, zorder=3)
     ax.axhline(0, color=INK, lw=0.8, ls="--")
-    ax.set_xlabel("파일의 행 번호", fontsize=10, color=INK)
+    ax.set_xlabel("시장의 색인 (파일 순서, 0 부터)", fontsize=10, color=INK)
     ax.set_ylabel("M2 의 잔차 (천 개)", fontsize=10, color=INK)
     ax.set_title(f"파일 순서   DW = {dw_file:.3f}", fontsize=11, color=INK)
     clean(ax)

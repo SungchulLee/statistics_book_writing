@@ -312,7 +312,7 @@ save(fig, FT + "wrong_constant_misses_it.png")
 # 「n = 20 의 5% 임계값이 0.692 로 n = 1000 의 0.784 보다 12% 낮다.
 # 표본이 작은데 기준이 느슨해지는 셈이다.」
 #
-# 임계값은 내가 모의실험으로 다시 재지 않고 **꾸러미가 돌려주는 것**을
+# 임계값은 내가 모의실험으로 다시 재지 않고 **패키지가 돌려주는 것**을
 # 쓴다. 쪽이 적는 다섯 수가 그것이고(n = 1000 에서 0.574 · 0.653 ·
 # 0.784 · 0.914 · 1.088), 독자가 자기 자리에서 보는 것도 그것이다.
 # 오른쪽은 그 표를 쓰면 검정이 실제로 어떤 크기로 굴러가는지를 잰다.
@@ -340,7 +340,7 @@ for n in NS4:
     a_ = ad_stat(r4.standard_normal((REPS4, n)))
     size_pkg.append((a_ > cv).mean())
     size_asym.append((a_ > 0.787).mean())
-print("\n[anderson_darling] 꾸러미가 돌려주는 5% 임계값과 그 실제 크기")
+print("\n[anderson_darling] 패키지가 돌려주는 5% 임계값과 그 실제 크기")
 for n, c, s_, sa in zip(NS4, c5_pkg, size_pkg, size_asym):
     print(f"  n = {n:5d}:  5% 임계값 {c:.4f} → 실제 크기 {s_:.4f}"
           f"   (점근값 0.787 을 쓰면 {sa:.4f})")
@@ -351,7 +351,7 @@ print(f"  n = 20 의 {c5_pkg[i20]:.3f} 이 n = 1000 의 {c5_pkg[i1000]:.3f} 보�
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.0))
 ax1.plot(NS4, c5_pkg, "o-", color="tab:blue", lw=3.0, ms=11,
-         label="꾸러미가 돌려주는 5% 임계값")
+         label="패키지가 돌려주는 5% 임계값")
 ax1.axhline(0.787, color="tab:red", lw=2.2, ls="--")
 ax1.text(2050, 0.792, "점근값 0.787", ha="right", va="bottom",
          fontsize=11.5, color="tab:red", fontweight="bold")
@@ -375,7 +375,7 @@ ax1.annotate(f"n = 1000 에서 {c5_pkg[i1000]:.3f} —\n"
              arrowprops=dict(arrowstyle="->", color="0.25", lw=1.8))
 
 ax2.plot(NS4, size_pkg, "o-", color="tab:blue", lw=3.0, ms=11,
-         label="꾸러미의 표를 쓸 때")
+         label="패키지의 표를 쓸 때")
 ax2.plot(NS4, size_asym, "s--", color="tab:red", lw=2.6, ms=9,
          label="보정을 생략하고 점근값 0.787 을 쓸 때")
 ax2.axhline(0.05, color="0.3", lw=2.0, ls="--")

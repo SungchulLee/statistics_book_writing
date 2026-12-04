@@ -10,25 +10,25 @@ $1857$ 년 에든버러의 물리학자 제임스 D. 포브스가 알프스의 $
 
 이 스크립트가 재는 값:
 
-  원 눈금   pres ~ bp          R^2 0.99443
-  로그 눈금 100 log10(pres)~bp R^2 0.99496
+  원 척도   pres ~ bp          R^2 0.99443
+  로그 척도 100 log10(pres)~bp R^2 0.99496
 
-  잔차에 이차항을 넣어 굽음을 검정하면
-    원 눈금  12 번 빼고 t = +7.87 (p < 0.0001) · 전부 쓰면 t = +1.55 (p = 0.143)
-    로그 눈금 12 번 빼고 t = -1.04 (p = 0.318)  · 전부 쓰면 t = -1.33 (p = 0.204)
+  잔차에 이차항을 넣어 곡률을 검정하면
+    원 척도  12 번 빼고 t = +7.87 (p < 0.0001) · 전부 쓰면 t = +1.55 (p = 0.143)
+    로그 척도 12 번 빼고 t = -1.04 (p = 0.318)  · 전부 쓰면 t = -1.33 (p = 0.204)
 
-곧 **이상치 하나가 굽음을 가린다.** $12$ 번을 넣은 채로 검정하면 원 눈금에서도
-굽음이 유의하지 않다.
+곧 **이상치 하나가 곡률을 가린다.** $12$ 번을 넣은 채로 검정하면 원 척도에서도
+곡률이 유의하지 않다.
 
 자료는 R 의 `MASS::forbes`(= `alr4::Forbes`)로 전해지는 포브스의 관측 열일곱 개를
-그대로 적어 넣었다. 로그 눈금 $100\log_{10}(\text{pres})$ 는 `alr4` 가 `lpres` 라는
+그대로 적어 넣었다. 로그 척도 $100\log_{10}(\text{pres})$ 는 `alr4` 가 `lpres` 라는
 이름으로 함께 싣는 바로 그 열이다.
 
 만드는 파일:
 
   ch12/testing_coefficients/img/forbes_residuals.png
 
-실행:  python3 scripts/make_ch13_forbes_residuals.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_forbes_residuals.py   (저장소 최상위에서)
 필요:  numpy, scipy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """
@@ -75,7 +75,7 @@ def ols(x, y):
 
 
 def quad_t(x, r):
-    """잔차 r 을 x 의 이차식에 맞춰 굽음을 재고, 그릴 계수까지 돌려준다."""
+    """잔차 r 을 x 의 이차식에 맞춰 곡률을 재고, 그릴 계수까지 돌려준다."""
     xc = x - x.mean()
     X = np.column_stack([np.ones(len(x)), xc, xc ** 2])
     b = np.linalg.lstsq(X, r, rcond=None)[0]
@@ -92,20 +92,20 @@ def main():
     keep[ODD] = False
     lpres = 100 * np.log10(PRES)
 
-    scales = [("원 눈금 — 기압 그대로", PRES, RED),
-              ("로그 눈금 — $100\\log_{10}$(기압)", lpres, TEAL)]
+    scales = [("원 척도 — 기압 그대로", PRES, RED),
+              ("로그 척도 — $100\\log_{10}$(기압)", lpres, TEAL)]
 
     # 한글은 고정폭에서 두 칸을 차지하므로 자리맞춤은 공백을 직접 적는다
     print("포브스의 관측 17 개")
     info = []
     for name, y, col in scales:
         b, r, r2 = ols(BP, y)
-        t_all, p_all, _ = quad_t(BP, r)            # 잔차의 굽음 (전부)
-        t_keep, p_keep, bq = quad_t(BP[keep], r[keep])   # 12 번을 뺀 잔차의 굽음
+        t_all, p_all, _ = quad_t(BP, r)            # 잔차의 곡률 (전부)
+        t_keep, p_keep, bq = quad_t(BP[keep], r[keep])   # 12 번을 뺀 잔차의 곡률
         info.append((name, y, col, b, r, r2, t_all, p_all, t_keep, p_keep, bq))
         flat = name.replace("$", "").replace("\\log_{10}", "log10")
         print(f"  {flat:34s} R^2 {r2:.5f}")
-        print(f"      굽음 검정 — 전부 t {t_all:+5.2f} (p {p_all:.4f}) · "
+        print(f"      곡률 검정 — 전부 t {t_all:+5.2f} (p {p_all:.4f}) · "
               f"12 번 빼고 t {t_keep:+5.2f} (p {p_keep:.4f})")
     print(f"  12 번 관측의 잔차 — 원 {info[0][4][ODD]:+.3f}  "
           f"로그 {info[1][4][ODD]:+.3f}  "
@@ -115,7 +115,7 @@ def main():
     fig, axes = plt.subplots(1, 2, figsize=(12.6, 4.7), constrained_layout=True)
     grid = np.linspace(BP.min() - 0.6, BP.max() + 0.6, 200)
 
-    notes = ["가운데가 꺼지고 양끝이 들린다", "굽음이 사라졌다"]
+    notes = ["가운데가 꺼지고 양끝이 들린다", "곡률이 사라졌다"]
 
     for ax, (name, y, col, b, r, r2, t_all, p_all, t_keep, p_keep, bq), note in zip(
             axes, info, notes):

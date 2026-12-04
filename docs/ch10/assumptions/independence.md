@@ -128,7 +128,7 @@ $\rho=0$ 이면 $k$ 를 네 배 할 때마다 분산이 넷으로 나뉘어 $64$
     X^\top e = X^\top\bigl(y - X\hat\beta\bigr) = 0
     $$
 
-    이다. `response ~ C(group)`의 설계행렬은 절편(intercept) $\mathbf 1$과 더미 $\mathbf 1_B$, $\mathbf 1_C$ 세 열이고, 이들이 지시벡터 $\mathbf 1_A, \mathbf 1_B, \mathbf 1_C$와 같은 공간을 펼친다($\mathbf 1 = \mathbf 1_A + \mathbf 1_B + \mathbf 1_C$). 그러므로
+    이다. `response ~ C(group)`의 설계행렬은 절편(intercept) $\mathbf 1$과 가변수(dummy variable) $\mathbf 1_B$, $\mathbf 1_C$ 세 열이고, 이들이 지시벡터 $\mathbf 1_A, \mathbf 1_B, \mathbf 1_C$와 같은 공간을 펼친다($\mathbf 1 = \mathbf 1_A + \mathbf 1_B + \mathbf 1_C$). 그러므로
 
     $$
     \sum_{i \in A} e_i = \sum_{i \in B} e_i = \sum_{i \in C} e_i = 0

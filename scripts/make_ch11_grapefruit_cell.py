@@ -26,7 +26,7 @@ $1989$ 년에 베일리의 연구진이 그 상황에 놓였다. 알코올이 �
 
   ch12/interaction_polynomial/img/grapefruit_cell.png
 
-실행:  python3 scripts/make_ch13_grapefruit_cell.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_grapefruit_cell.py   (저장소 최상위에서)
 필요:  numpy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """
@@ -128,7 +128,7 @@ def main():
     # ── ② 같은 3 배, 다른 읽기 ──
     ax = axes[1]
     ax.axhline(1.0, color=MUTED, lw=1.2, ls=":")
-    ax.text(2.35, 0.52, "문헌이 말하던 농도", ha="center", fontsize=10.6,
+    ax.text(2.2, 1.08, "문헌이 말하던 농도", ha="center", fontsize=10.6,
             color=MUTED)
 
     ax.bar([0.6, 1.4], [FOLD, FOLD], width=0.55, color=RED, alpha=0.5,

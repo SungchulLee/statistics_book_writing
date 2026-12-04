@@ -1,6 +1,6 @@
-r"""13.1절 「그림으로 보는 통계학」 — 베타는 수가 아니라 추정값이다.
+r"""12.3절 [계수의 신뢰구간] 「그림으로 보는 통계학」 — 베타는 수가 아니라 추정값이다.
 
-이 쪽의 $4$ 절은 시장 기준지수에 대한 개별 자산의 회귀 기울기를 **시장 베타**라
+12.1절 [단순선형회귀]의 $4$ 절은 시장 기준지수에 대한 개별 자산의 회귀 기울기를 **시장 베타**라
 부르고, 보기 $11$ 은 그것을 $100$ 일로 적합한다. 그 기울기에 표준오차가 붙는다는
 사실은 적지 않는다. 얼마나 되는지 재어 본다.
 
@@ -29,7 +29,7 @@ $1.20$ 으로 두었다(그 조합이 주는 회귀의 결정계수가 $0.48$ �
 
   ch12/estimation_inference/img/beta_is_an_estimate.png
 
-실행:  python3 scripts/make_ch13_beta_is_an_estimate.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_beta_is_an_estimate.py   (저장소 최상위에서)
 필요:  numpy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """
@@ -108,11 +108,11 @@ def main():
     ax.plot(g, SIG_E / (SIG_M * np.sqrt(g)), lw=2.6, color=INK,
             label="$\\sigma_\\varepsilon / (\\sigma_m \\sqrt{n})$ — 식")
     ax.plot([r[0] for r in rows], [r[1] for r in rows], "o", ms=12,
-            color=AMBER, mec="white", mew=1.5, label="모의실험으로 잰 흩어짐")
+            color=AMBER, mec="white", mew=1.5, label="모의실험으로 잰 산포")
     ax.axvline(MAIN, color=MUTED, lw=1.2, ls=":")
     r100 = [r for r in rows if r[0] == MAIN][0]
     ax.annotate(f"보기 $11$ 의 ${MAIN}$ 일 창\nSE $= {r100[2]:.3f}$",
-                xy=(MAIN, r100[2]), xytext=(230, 0.142),
+                xy=(MAIN, r100[2]), xytext=(230, 0.134),
                 fontsize=11.4, color=RED, fontweight="bold",
                 arrowprops=dict(arrowstyle="->", color=RED, lw=1.5))
     ax.set_xscale("log")
@@ -144,8 +144,8 @@ def main():
     ax.axvline(1.0, color=INK, lw=1.4, ls="--")
     ax.text(0.985, top * 0.60, "시장 $1.0$", fontsize=11.2, color=INK,
             ha="right")
-    ax.annotate(f"$\\hat\\beta$ 가 $1.0$ 아래로 내려간 때가 ${100 * below:.1f}\\%$",
-                xy=(0.95, top * 0.08), xytext=(0.72, top * 0.46),
+    ax.annotate(f"$\\hat\\beta$ 가 $1.0$ 아래로\n내려간 때가 ${100 * below:.1f}\\%$",
+                xy=(0.95, top * 0.08), xytext=(0.70, top * 0.34),
                 fontsize=11, color=INK,
                 arrowprops=dict(arrowstyle="->", color=INK, lw=1.4))
     ax.set_xlabel("$\\hat\\beta$", fontsize=11.5)

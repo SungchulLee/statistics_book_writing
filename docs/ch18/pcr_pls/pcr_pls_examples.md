@@ -593,7 +593,7 @@ JSTOR 스캔본으로 읽었다 — 요약의 차례 문장(「연구한 모든 
     # 표준화. 주성분회귀에서는 필수다
     X_s = StandardScaler().fit_transform(X)
 
-    # 특이값분해로 직접 구현한 주성분회귀
+    # 특잇값분해로 직접 구현한 주성분회귀
     U, D, Vt = np.linalg.svd(X_s, full_matrices=False)
     M = 3  # number of components
     Z = U[:, :M] * D[:M]  # first M principal components

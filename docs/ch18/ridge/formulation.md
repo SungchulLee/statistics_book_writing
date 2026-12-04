@@ -59,7 +59,7 @@ $$
 
 ## 4. SVD 해석
 
-특이값분해 $\mathbf{X} = \mathbf{U}\mathbf{D}\mathbf{V}^\top$은 능형회귀가 OLS를 어떻게 바꾸는지 보여준다. 여기서 $\mathbf{U} = [\mathbf{u}_1, \ldots, \mathbf{u}_p]$ 는 정규직교 열을 가진 $n \times p$ 행렬, $\mathbf{V} = [\mathbf{v}_1, \ldots, \mathbf{v}_p]$ 는 $p \times p$ 직교행렬, $\mathbf{D} = \operatorname{diag}(d_1, \ldots, d_p)$, $d_1 \ge \cdots \ge d_p \ge 0$ 이다($n \ge p$ 인 얇은 분해). $\mathbf{X}^\top\mathbf{X} = \mathbf{V}\mathbf{D}^2\mathbf{V}^\top$ 이므로 $d_j^2$ 이 $\mathbf{X}^\top\mathbf{X}$ 의 고윳값이다. $\mathbf{X}$ 가 열계수 $p$ 이면(모든 $d_j > 0$) OLS 해는
+특잇값분해 $\mathbf{X} = \mathbf{U}\mathbf{D}\mathbf{V}^\top$은 능형회귀가 OLS를 어떻게 바꾸는지 보여준다. 여기서 $\mathbf{U} = [\mathbf{u}_1, \ldots, \mathbf{u}_p]$ 는 정규직교 열을 가진 $n \times p$ 행렬, $\mathbf{V} = [\mathbf{v}_1, \ldots, \mathbf{v}_p]$ 는 $p \times p$ 직교행렬, $\mathbf{D} = \operatorname{diag}(d_1, \ldots, d_p)$, $d_1 \ge \cdots \ge d_p \ge 0$ 이다($n \ge p$ 인 얇은 분해). $\mathbf{X}^\top\mathbf{X} = \mathbf{V}\mathbf{D}^2\mathbf{V}^\top$ 이므로 $d_j^2$ 이 $\mathbf{X}^\top\mathbf{X}$ 의 고윳값이다. $\mathbf{X}$ 가 열계수 $p$ 이면(모든 $d_j > 0$) OLS 해는
 
 $$
 \hat{\boldsymbol{\beta}}_{\text{OLS}} = \sum_{j=1}^p \frac{\mathbf{u}_j^\top\mathbf{y}}{d_j}\,\mathbf{v}_j
@@ -71,7 +71,7 @@ $$
 \hat{\boldsymbol{\beta}}_{\text{ridge}} = \sum_{j=1}^p \frac{d_j^2}{d_j^2 + \lambda}\cdot\frac{\mathbf{u}_j^\top\mathbf{y}}{d_j}\,\mathbf{v}_j
 $$
 
-인자 $d_j^2/(d_j^2 + \lambda)$가 $j$번째 주성분의 **축소인자**다. 0과 1 사이의 값을 가지며, 특이값이 작은 성분(선형종속의 영향을 가장 크게 받는 방향)이 가장 많이 축소된다. 이 선택적 축소가 능형회귀가 가장 불안정한 방향의 분산을 줄이는 기제다.
+인자 $d_j^2/(d_j^2 + \lambda)$가 $j$번째 주성분의 **축소인자**다. 0과 1 사이의 값을 가지며, 특잇값이 작은 성분(선형종속의 영향을 가장 크게 받는 방향)이 가장 많이 축소된다. 이 선택적 축소가 능형회귀가 가장 불안정한 방향의 분산을 줄이는 기제다.
 
 ![주성분별 축소인자 곡선과 유효자유도가 λ에 따라 줄어드는 모습](./img/svd_shrinkage.png)
 
@@ -292,7 +292,7 @@ $$
 <div class="drillbox" markdown>
 
 **연습문제 3.** <span class="diff hard" title="어려움"></span>
-능형회귀의 유효자유도는 $\text{df}(\lambda) = \sum_{j=1}^p \frac{d_j^2}{d_j^2 + \lambda}$이며 $d_j$는 $\mathbf{X}$의 특이값이다.
+능형회귀의 유효자유도는 $\text{df}(\lambda) = \sum_{j=1}^p \frac{d_j^2}{d_j^2 + \lambda}$이며 $d_j$는 $\mathbf{X}$의 특잇값이다.
 
 **(a)** $\text{df}(0) = p$이고 $\text{df}(\infty) = 0$임을 보여라.
 
@@ -404,7 +404,7 @@ $$
     이고($\mathbf{Q}^\top\mathbf{A}\mathbf{Q} + \lambda\mathbf{I} = \mathbf{Q}^\top(\mathbf{A}+\lambda\mathbf{I})\mathbf{Q}$를 썼다) 적합값은 $\tilde{\mathbf{X}}\mathbf{Q}^\top\hat{\boldsymbol{\beta}}_{\text{ridge}} = \mathbf{X}\hat{\boldsymbol{\beta}}_{\text{ridge}}$로 같다. L2 노름이 회전에 불변($\lVert\mathbf{Q}^\top\boldsymbol{\beta}\rVert = \lVert\boldsymbol{\beta}\rVert$)이기 때문이다. **능형은 회전에는 등변이고 척도에는 아니다.** $\square$
 
     !!! warning "sklearn 에서의 함정"
-        `Ridge`와 `Lasso`는 표준화를 해 주지 않는다(`normalize` 인수는 1.2에서 없어졌다). `fit_intercept=True`로 중심화만 한다. 반드시 `make_pipeline(StandardScaler(), Ridge(alpha=lam))`처럼 묶어야 하고, 교차검증에 넣을 때는 **파이프라인 전체**를 넣어 표준화가 폴드 안에서 일어나게 해야 한다. 전체 자료로 먼저 표준화하면 검증 폴드의 평균과 분산이 새 나간다.
+        `Ridge`와 `Lasso`는 표준화를 해 주지 않는다(`normalize` 인수는 1.2에서 없어졌다). `fit_intercept=True`로 중심화만 한다. 반드시 `make_pipeline(StandardScaler(), Ridge(alpha=lam))`처럼 묶어야 하고, 교차검증에 넣을 때는 **파이프라인 전체**를 넣어 표준화가 겹 안에서 일어나게 해야 한다. 전체 자료로 먼저 표준화하면 검증 겹의 평균과 분산이 새 나간다.
 
 ---
 
@@ -639,7 +639,7 @@ $$
     \lambda\,\operatorname{tr}\bigl[(\mathbf{X}^\top\mathbf{X}+\lambda\mathbf{I})^{-1}\bigr] = p - \text{df}(\lambda)
     $$
 
-    이다. 특이값으로 쓰면 왼쪽은 $\sum_j \lambda/(d_j^2+\lambda)$이고 오른쪽은 $\sum_j\bigl[1 - d_j^2/(d_j^2+\lambda)\bigr]$로 항별로 같다.
+    이다. 특잇값으로 쓰면 왼쪽은 $\sum_j \lambda/(d_j^2+\lambda)$이고 오른쪽은 $\sum_j\bigl[1 - d_j^2/(d_j^2+\lambda)\bigr]$로 항별로 같다.
 
     **두 주장은 모순이 아니다.** 늘린 문제는 정말로 $p$개의 자유도를 쓰지만, 그 가운데 $\text{df}(\lambda)$만이 **실제 관측값** $n$개를 적합하는 데 쓰이고 나머지 $p - \text{df}(\lambda)$는 가상 관측값 쪽에서 소모된다. $\lambda$가 커지면 가상 관측값의 발언권이 커져 실제 자료에 쓰이는 자유도가 줄어든다.
 
@@ -658,7 +658,7 @@ $$
 **연습문제 8.** <span class="diff hard" title="어려움"></span>
 3절은 벌점 형태와 제약 형태가 "KKT 조건에 의해 일대일로 대응한다"고만 말했다. 이를 엄밀하게 다듬는다. $\mathbf{X}^\top\mathbf{y} \ne \mathbf{0}$이라고 가정하고 $t(\lambda) := \lVert\hat{\boldsymbol{\beta}}_{\text{ridge}}(\lambda)\rVert^2$로 둔다.
 
-**(a)** SVD를 써서 $t(\lambda)$를 특이값으로 적고, $[0,\infty)$에서 **순감소**(strictly decreasing)하며 $t(0) = \lVert\hat{\boldsymbol{\beta}}_{\text{OLS}}\rVert^2$, $t(\infty) = 0$임을 보여라($\mathbf{X}$는 열계수 $p$라고 하자).
+**(a)** SVD를 써서 $t(\lambda)$를 특잇값으로 적고, $[0,\infty)$에서 **순감소**(strictly decreasing)하며 $t(0) = \lVert\hat{\boldsymbol{\beta}}_{\text{OLS}}\rVert^2$, $t(\infty) = 0$임을 보여라($\mathbf{X}$는 열계수 $p$라고 하자).
 
 **(b)** (a)로부터 제약 $\lVert\boldsymbol{\beta}\rVert_2^2 \le t$와 벌점 $\lambda$의 대응이 성립하는 $t$의 범위를 정하라. 범위를 벗어난 $t$에서는 무슨 일이 일어나는가?
 

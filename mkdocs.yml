@@ -393,7 +393,7 @@ nav:
                 - 독립성: ch12/assumptions/checking_independence.md
             - 12.7 관측값과 변수 진단:
                 - 다중공선성과 분산팽창인자: ch12/diagnostics/multicollinearity.md
-                - 영향점과 지렛대 (쿡 거리, DFFITS): ch12/diagnostics/influence.md
+                - 영향점과 지렛값 (쿡 거리, DFFITS): ch12/diagnostics/influence.md
                 - 다중회귀 진단: ch12/diagnostics/multi_reg_diag.md
                 - 회귀 진단 (주택): ch12/diagnostics/regression_diagnostics_housing.md
             - 12.8 성능 척도:

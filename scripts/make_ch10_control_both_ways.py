@@ -36,7 +36,7 @@ Zk = Xk + Yk + rng.normal(0, 1, N)
 
 
 def partial(x, y, z):
-    """z 를 통제했을 때의 편상관."""
+    """z 를 통제했을 때의 부분상관."""
     rxy, rxz, ryz = (stats.pearsonr(x, y)[0], stats.pearsonr(x, z)[0],
                      stats.pearsonr(y, z)[0])
     return (rxy - rxz * ryz) / np.sqrt((1 - rxz**2) * (1 - ryz**2))
@@ -49,7 +49,7 @@ CASES = [("교란   X ← Z → Y", Xc, Yc, Z, "통제하면 상관이 지워진
           0.0, -0.5)]
 
 def resid(v, z):
-    """v 에서 z 로 설명되는 몫을 뺀 나머지. 두 잔차의 상관이 곧 편상관이다."""
+    """v 에서 z 로 설명되는 몫을 뺀 나머지. 두 잔차의 상관이 곧 부분상관이다."""
     b, a = np.polyfit(z, v, 1)
     return v - (a + b * z)
 

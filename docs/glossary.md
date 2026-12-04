@@ -26,7 +26,7 @@ rate` 로는 나온다.
 | <span id="crlb"></span>**CRLB** | 크라메르–라오 하한 | Cramér–Rao lower bound | [효율성과 크라메르–라오 하한](ch07/theory/efficiency_crlb.md) |
 | <span id="cv"></span>**CV** ※ | 변동계수 / 교차검증 | coefficient of variation / cross-validation | — |
 | <span id="dag"></span>**DAG** | 유향비순환그래프 | directed acyclic graph | [인과 추론의 기준](ch13/causation/causal_criteria.md) |
-| <span id="dffits"></span>**DFFITS** | 적합값 변화량 | difference in fits | [영향점과 지렛대 (쿡 거리, DFFITS)](ch12/diagnostics/influence.md) |
+| <span id="dffits"></span>**DFFITS** | 적합값 변화량 | difference in fits | [영향점과 지렛값 (쿡 거리, DFFITS)](ch12/diagnostics/influence.md) |
 | <span id="ecdf"></span>**ECDF** | 경험누적분포함수 | empirical cumulative distribution function | [히스토그램과 밀도 그림](ch02/exploration/histograms.md) |
 | <span id="em"></span>**EM** | 기댓값–최대화 알고리즘 | expectation-maximization algorithm | — |
 | <span id="f1"></span>**F1** | F₁ 점수 | F1 score | [혼동행렬·ROC·분류 지표](ch19/evaluation/metrics.md) |
@@ -75,7 +75,7 @@ rate` 로는 나온다.
 | <span id="sse"></span>**SSE** | 오차제곱합(잔차제곱합) | error sum of squares | [F 검정 절차](ch10/anova_one_way/f_test.md) |
 | <span id="ssr"></span>**SSR** | 회귀제곱합 | regression sum of squares | [결정계수와 수정 결정계수](ch12/performance/r_squared.md) |
 | <span id="sst"></span>**SST** | 총제곱합 | total sum of squares | [F 검정 절차](ch10/anova_one_way/f_test.md) |
-| <span id="svd"></span>**SVD** | 특이값분해 | singular value decomposition | — |
+| <span id="svd"></span>**SVD** | 특잇값분해 | singular value decomposition | — |
 | <span id="umvue"></span>**UMVUE** | 균일최소분산 불편추정량 | uniformly minimum variance unbiased estimator | — |
 | <span id="vc"></span>**VC** ※ | VC 차원 (밥닉–체르보넨키스) | Vapnik-Chervonenkis dimension | — |
 | <span id="vif"></span>**VIF** | 분산팽창인자 | variance inflation factor | [다중공선성과 분산팽창인자](ch12/diagnostics/multicollinearity.md) |
@@ -92,6 +92,7 @@ rate` 로는 나온다.
 | 우리말 | 영어 |
 |---|---|
 | 가능도비 | likelihood ratio |
+| 가변수 | dummy variable |
 | 가족단위 오류율 | familywise error rate |
 | 거짓발견율 | false discovery rate |
 | 검정통계량 | test statistic |

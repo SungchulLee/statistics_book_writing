@@ -1,8 +1,8 @@
-r"""13.6절 「그림으로 보는 통계학」 — 2 는 어디서 왔는가.
+r"""12.9절 「그림으로 보는 통계학」 — 2 는 어디서 왔는가.
 
-아카이케 히로츠구는 1973 년 부다페스트에서 열린 제2회 국제 정보이론
-심포지엄에서 「정보이론과 최대가능도 원리의 확장」을 발표했다. 거기에
-지금 AIC 라 부르는 식이 들어 있다.
+아카이케 히로쓰구는 1971 년 아르메니아 차흐카조르에서 열린 제2회 국제
+정보이론심포지엄에서 「정보이론과 최대가능도 원리의 확장」을 발표했다
+(논문집은 1973 년에 나왔다). 거기에 지금 AIC 라 부르는 식이 들어 있다.
 
   AIC = -2 (로그가능도) + 2k
 
@@ -14,7 +14,7 @@ r"""13.6절 「그림으로 보는 통계학」 — 2 는 어디서 왔는가.
 
 훈련자료로 맞춘 모형은 그 훈련자료에서 실제보다 잘 맞는다. 모수를
 자료에 맞추느라 자료의 잡음까지 조금 빨아들였기 때문이다. 이 「낙관」의
-크기를 정규선형모형(분산을 아는 경우)에서 적어 보면
+크기를 정규 선형모형(분산을 아는 경우)에서 적어 보면
 
   E[훈련 이탈도] = n - k        E[시험 이탈도] = n + k
 
@@ -32,13 +32,13 @@ n = 60, 후보 25 개, sigma = 1, 4000 번으로 재면
     25     34.9      85.1     50.2     50      84.9
 
 시험 이탈도의 최소점이 k = 9 이고 AIC 가 고른 곳이 k = 8 이다.
-차이와 2k 의 불일치는 어디서도 0.41 을 넘지 않는다.
+차이와 2k 의 간격은 어디서도 0.41 을 넘지 않는다.
 
 만드는 파일:
 
   ch12/model_selection/img/aic_optimism.png
 
-실행:  python3 scripts/make_ch13_aic_optimism.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_aic_optimism.py   (저장소 최상위에서)
 필요:  numpy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """
@@ -94,7 +94,7 @@ def main():
                   f"{2*k:>6}{aic[j]:>10.1f}")
     kt, ka = int(KS[te.argmin()]), int(KS[aic.argmin()])
     print(f"\n  시험 이탈도의 최소점 k = {kt},  AIC 의 최소점 k = {ka}")
-    print(f"  차이 - 2k 의 최대 불일치 {np.abs((te - tr) - 2 * KS).max():.3f}")
+    print(f"  차이 - 2k 의 최대 간격 {np.abs((te - tr) - 2 * KS).max():.3f}")
 
     fig, axes = plt.subplots(1, 2, figsize=(13.2, 5.1), constrained_layout=True)
 
@@ -107,7 +107,7 @@ def main():
     ax.plot([kt], [te[kt - 1]], marker="o", ms=13, color=INK, zorder=5,
             mec="white", mew=1.7)
     ax.annotate(f"시험 이탈도가 가장 작은 곳 $k = {kt}$\n"
-                f"AIC 가 고른 곳도 $k = {ka}$",
+                f"AIC 가 고른 곳은 $k = {ka}$",
                 xy=(kt, te[kt - 1]), xytext=(16.5, 58.0), fontsize=10.8,
                 color=INK, ha="center",
                 arrowprops=dict(arrowstyle="->", color=INK, lw=1.5))
@@ -130,7 +130,7 @@ def main():
     ax.plot(KS, 2 * KS, lw=4.4, color=MUTED, label="$2k$ — 벌점이 더하는 수")
     ax.plot(KS, te - tr, lw=0, marker="o", ms=10, mfc="none", mec=RED,
             mew=2.4, label="재어 본 낙관 (시험 $-$ 훈련)")
-    ax.annotate(f"불일치가 어디서나 "
+    ax.annotate(f"$2k$ 와의 간격이 어디서나 "
                 f"${np.abs((te-tr)-2*KS).max():.2f}$ 를 넘지 않는다",
                 xy=(18, 2 * 18), xytext=(7.4, 40.0), fontsize=10.8,
                 color=RED, ha="center",

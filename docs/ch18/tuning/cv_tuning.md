@@ -641,7 +641,7 @@ $\text{CV}_{\text{LOO}}/(\text{SSE}/n)$을 수로 구하고 $\lambda = 0$과 견
     \text{CV}_{\text{LOO}} = \frac{1}{n}\sum_{i=1}^n \frac{r_i^2}{(1-h_{ii})^2} \;\ge\; \frac{1}{n}\sum_{i=1}^n r_i^2 = \frac{\text{SSE}(\lambda)}{n}
     $$
 
-    이다($r_i = y_i - \hat{y}_i$). **등호는 $r_i \ne 0$인 모든 $i$에서 $h_{ii} = 0$일 때만 성립한다.** 그런데 $h_{ii} = x_i^\top(X^\top X + \lambda I)^{-1}x_i$이고 괄호 안은 양정부호이므로 $h_{ii} = 0 \iff x_i = 0$이다. 즉 등호는 설명변수가 전부 0인 행만 잔차를 남기는 퇴화된 경우뿐이고, **실제로는 표본 내 [SSE](../../glossary.md#sse) 가 LOOCV 를 늘 과소평가한다.** 이것이 표본 내 손실로 $\lambda$를 고를 수 없는 이유다.
+    이다($r_i = y_i - \hat{y}_i$). **등호는 $r_i \ne 0$인 모든 $i$에서 $h_{ii} = 0$일 때만 성립한다.** 그런데 $h_{ii} = x_i^\top(X^\top X + \lambda I)^{-1}x_i$이고 괄호 안은 양의 정부호이므로 $h_{ii} = 0 \iff x_i = 0$이다. 즉 등호는 설명변수가 전부 0인 행만 잔차를 남기는 퇴화된 경우뿐이고, **실제로는 표본 내 [SSE](../../glossary.md#sse) 가 LOOCV 를 늘 과소평가한다.** 이것이 표본 내 손실로 $\lambda$를 고를 수 없는 이유다.
 
     **(2)** $\operatorname{tr}(AB) = \operatorname{tr}(BA)$를 쓰면
 
@@ -757,7 +757,7 @@ $\text{CV}_{\text{LOO}}/(\text{SSE}/n)$을 수로 구하고 $\lambda = 0$과 견
     print(f"(A) 밖에서 고른 CV MSE  = {np.mean(mse_leak):.4f}")
     print(f"(B) 안에서 고른 CV MSE  = {np.mean(mse_hon):.4f}")
     print(f"과소평가의 크기         = {np.mean(mse_hon) - np.mean(mse_leak):.4f}")
-    print(f"폴드마다 다시 고른 열이 전체 선택과 겹친 개수: {overlap}")
+    print(f"겹마다 다시 고른 열이 전체 선택과 겹친 개수: {overlap}")
     ```
 
     출력:
@@ -767,7 +767,7 @@ $\text{CV}_{\text{LOO}}/(\text{SSE}/n)$을 수로 구하고 $\lambda = 0$과 견
     (A) 밖에서 고른 CV MSE  = 0.6400
     (B) 안에서 고른 CV MSE  = 1.1118
     과소평가의 크기         = 0.4718
-    폴드마다 다시 고른 열이 전체 선택과 겹친 개수: [8, 7, 5, 9, 4]
+    겹마다 다시 고른 열이 전체 선택과 겹친 개수: [8, 7, 5, 9, 4]
     ```
 
     **새는 방식은 설명력이 없는 자료에서 분산의 42%를 설명했다고 보고한다.** $\operatorname{Var}(y) = 1.0945$인데 CV MSE 가 $0.6400$이다. $y$는 $X$와 독립이므로 $R^2$의 참값은 0이고, 이 $0.6400$은 전부 허구다. 정직한 방식은 $1.1118$로 $\operatorname{Var}(y)$보다 오히려 조금 크다 — 쓸모없는 변수 10개를 넣느라 모수를 낭비했으니 당연한 결과이며, 이것이 옳은 보고다. 누설의 크기는 $0.4718$, 즉 정직한 오차의 42%다.

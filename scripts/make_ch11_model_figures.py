@@ -5,9 +5,9 @@ r"""13장의 회귀 모형화 다섯 쪽에 들어가는 개념 그림을 만든
   ch12/linear_regression/img/coef_scale_vs_effect.png     계수 크기는 단위의 문제다
   ch12/interaction_polynomial/img/interaction_slopes.png  기울기가 상대에 따라 달라진다
   ch12/interaction_polynomial/img/polynomial_degree.png   차수를 올리면 어디까지
-  ch12/diagnostics/img/leverage_residual_cook.png         지렛대와 잔차와 영향력
+  ch12/diagnostics/img/leverage_residual_cook.png         지렛값과 잔차와 영향력
 
-실행:  python3 scripts/make_ch13_model_figures.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_model_figures.py   (저장소 최상위에서)
 필요:  numpy, scipy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """
@@ -100,7 +100,7 @@ def fig_categorical():
     ax.scatter(xs, bi[0] + bi[1] * xs, s=120, color=RED, marker="s", zorder=6,
                label=f"정수 코딩  ($R^2$ = {r2(y, fi):.3f})")
     ax.scatter(xs, means, s=150, color=BLUE, marker="D", zorder=6,
-               label=f"더미 부호화  ($R^2$ = {r2(y, fd):.3f})")
+               label=f"가변수 부호화  ($R^2$ = {r2(y, fd):.3f})")
     for k in range(3):
         ax.annotate("", xy=(xs[k], means[k]), xytext=(xs[k], bi[0] + bi[1] * xs[k]),
                     arrowprops=dict(arrowstyle="<->", color=INK, lw=1.2))
@@ -123,7 +123,7 @@ def fig_categorical():
             label=f"정수 코딩  기울기 {be[1]:.3f}  ($R^2$ = {r2(ye, Xe@be):.3f})")
     ax.scatter(ls, be[0] + be[1] * ls, s=110, color=RED, marker="s", zorder=6)
     ax.plot(ls, emeans, color=BLUE, lw=2.4, marker="D", ms=10, zorder=5,
-            label=f"원-핫  ($R^2$ = {r2(ye, Xh@bh):.3f})")
+            label=f"원–핫  ($R^2$ = {r2(ye, Xh@bh):.3f})")
     ax.annotate("2단계와 3단계 사이의 도약", xy=(2.5, 1.75), xytext=(2.3, 0.12),
                 fontsize=9.8, color=BLUE, ha="left",
                 arrowprops=dict(arrowstyle="->", color=BLUE, lw=1.3))
@@ -141,10 +141,10 @@ def fig_categorical():
     save(fig, LIN + "categorical_coding.png")
     print(f"  집단평균 {means.round(4)}, 정수코딩 예측 "
           f"{(bi[0]+bi[1]*xs).round(4)}")
-    print(f"  R2: 정수 {r2(y, fi):.4f}, 더미 {r2(y, fd):.4f}")
+    print(f"  R2: 정수 {r2(y, fi):.4f}, 가변수 {r2(y, fd):.4f}")
     print(f"  순서형: 정수 기울기 {be[1]:.4f}, R2 {r2(ye, Xe@be):.4f} / "
-          f"원-핫 R2 {r2(ye, Xh@bh):.4f}")
-    print(f"  원-핫 계수 {bh[1:].round(3)}  참값 {(tedu - tedu[0]).round(3)}")
+          f"원–핫 R2 {r2(ye, Xh@bh):.4f}")
+    print(f"  원–핫 계수 {bh[1:].round(3)}  참값 {(tedu - tedu[0]).round(3)}")
 
 
 # === 2. 계수 크기 대 1표준편차 효과 ===
@@ -272,7 +272,9 @@ def fig_interaction():
     ax.axhline(0, color=RED, lw=1.6, ls="--")
     zero = -bi[1] / bi[3]
     ax.axvline(zero, color=MUTED, lw=1.4, ls=":")
-    ax.annotate(f"$x_2$ = {zero:.1f} 을 넘으면\n" + r"$x_1$ 의 효과가 음수가 된다",
+    # 조사는 마지막 숫자의 받침으로 고른다(0·1·3·6·7·8 은 「을」, 나머지는 「를」)
+    josa = "을" if f"{zero:.1f}"[-1] in "013678" else "를"
+    ax.annotate(f"$x_2$ = {zero:.1f} {josa} 넘으면\n" + r"$x_1$ 의 효과가 음수가 된다",
                 xy=(zero, 0), xytext=(2.3, -0.95), fontsize=9.8, color=RED,
                 linespacing=1.6,
                 arrowprops=dict(arrowstyle="->", color=RED, lw=1.3))
@@ -359,7 +361,7 @@ def fig_polynomial():
     ax.set_ylim(0.7, 3000)
     ax.set_xlabel("다항식의 차수", fontsize=10.5, color=INK)
     ax.set_ylabel("RMSE (로그 척도)", fontsize=10.5, color=INK)
-    ax.set_title("훈련은 계속 좋아지고 검정은 돌아선다", fontsize=11.5,
+    ax.set_title("훈련은 계속 좋아지고 시험은 돌아선다", fontsize=11.5,
                  color=INK, pad=6)
     ax.legend(fontsize=9.6, loc="upper left", frameon=False)
     clean(ax)
@@ -373,7 +375,7 @@ def fig_polynomial():
     print(f"  최적 차수 = {best}")
 
 
-# === 5. 지렛대와 잔차와 영향력 ===
+# === 5. 지렛값과 잔차와 영향력 ===
 def fig_influence():
     rng = np.random.default_rng(6)
     n = 28
@@ -381,9 +383,9 @@ def fig_influence():
     y0 = 2 + 1.1 * x0 + rng.normal(0, 0.8, n)
 
     cases = [
-        ("지렛대 낮고 잔차 큼", 4.0, 2 + 1.1 * 4.0 + 4.2, ORANGE),
-        ("지렛대 높고 잔차 작음", 14.0, 2 + 1.1 * 14.0 + 0.4, GREEN),
-        ("지렛대 높고 잔차 큼", 14.0, 2 + 1.1 * 14.0 - 6.5, RED),
+        ("지렛값 작고 잔차 큼", 4.0, 2 + 1.1 * 4.0 + 4.2, ORANGE),
+        ("지렛값 크고 잔차 작음", 14.0, 2 + 1.1 * 14.0 + 0.4, GREEN),
+        ("지렛값 크고 잔차 큼", 14.0, 2 + 1.1 * 14.0 - 6.5, RED),
     ]
 
     fig = plt.figure(figsize=(12.0, 7.4))
@@ -443,7 +445,9 @@ def fig_influence():
     for hh, rr, cc, col, ttl in diag:
         ax.scatter([hh], [rr], s=80 + 300 * np.sqrt(cc), color=col, alpha=0.6,
                    edgecolor=col, lw=1.6)
-        ax.annotate(ttl, xy=(hh, rr), xytext=(hh + 0.045, rr + 1.15),
+        # 가운데 경우의 꼬리표는 등고선과 겹치지 않게 왼쪽 아래로 뺀다
+        off = (-0.17, -2.7) if abs(rr) < 1 else (0.045, 1.15)
+        ax.annotate(ttl, xy=(hh, rr), xytext=(hh + off[0], rr + off[1]),
                     fontsize=9.8, color=col,
                     arrowprops=dict(arrowstyle="->", color=col, lw=1.2))
     ax.set_xlim(0, 0.78)
@@ -453,7 +457,7 @@ def fig_influence():
     ax.set_title(r"Cook 거리 = 지렛값과 잔차의 곱  "
                  r"$D_i = \dfrac{r_i^2}{p}\cdot\dfrac{h_i}{1-h_i}$",
                  fontsize=12, color=INK, pad=8)
-    ax.text(0.02, -5.6, "원이 클수록 Cook 거리가 크다", fontsize=9.6,
+    ax.text(0.45, 5.3, "원이 클수록 Cook 거리가 크다", fontsize=9.6,
             color=INK)
     clean(ax)
 

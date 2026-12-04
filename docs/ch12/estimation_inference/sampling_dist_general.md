@@ -61,7 +61,7 @@ $$
 \hat{\beta} = (\mathbf{X}^\top \mathbf{X})^{-1} \mathbf{X}^\top \mathbf{y}
 $$
 
-이다. 역행렬이 있으려면 $\mathbf{X}$ 의 열들이 일차독립이어야 하며, 이 쪽은 줄곧 그렇다고 가정한다.
+이다. 역행렬이 있으려면 $\mathbf{X}$ 의 열들이 일차독립이어야 하며, 이 쪽은 줄곧 그렇다고 가정한다. 또 $\mathbf{X}$ 는 확률변수가 아닌 **고정된 행렬**로 본다. 설명변수가 확률적으로 관측되는 자료라면 아래 결과는 모두 $\mathbf{X}$ 가 주어졌을 때의 조건부분포로 읽는다.
 
 ---
 
@@ -71,7 +71,7 @@ $$
 
 ### 정리 1. 회귀계수 추정량의 표집분포 { .thm }
 
-선형회귀(linear regression) 모형의 가정 아래에서
+선형회귀(linear regression) 모형의 가정, 곧 $1$ 절의 모형($\varepsilon \sim N(\mathbf 0, \sigma^2 I_n)$, $\mathbf X$ 의 열은 일차독립) 아래에서
 
 $$
 \hat{\beta} \sim N\!\left(\beta,\; \sigma^2 (\mathbf{X}^\top \mathbf{X})^{-1}\right)
@@ -118,6 +118,8 @@ $$
 ### 함의
 
 이 결과는 다중회귀(multiple regression)의 모든 추론의 토대가 된다. 개별 계수의 신뢰구간, 결합 신뢰영역, 가설검정, 예측구간(prediction interval)이 모두 이 분포 결과에서 따라 나온다.
+
+증명의 세 토막은 서로 다른 가정을 쓴다. 불편성에는 $E(\varepsilon) = \mathbf 0$ 만, 공분산 공식에는 $\text{Var}(\varepsilon) = \sigma^2 I_n$(등분산·무상관)까지, 정규성에는 오차의 정규성까지 쓰였다. 그러므로 오차가 정규가 아니어도 앞의 둘은 그대로 성립하고, 정규성에 기대는 것은 $\hat\beta$ 의 **정확한** 정규분포와 아래 정리 2–5 의 정확한 $\chi^2$·$t$ 분포다.
 
 <div class="aibox" markdown id="aibox-1">
 
@@ -180,7 +182,7 @@ _확인한 곳 — 실험 전 기간의 자료를 공변량으로 쓰는 방법�
 
 ### 정리 2. 잔차분산 추정량의 표집분포 { .thm }
 
-잔차분산 추정량
+$1$ 절의 모형에서 잔차분산 추정량
 
 $$
 s^2 = \frac{1}{n - p - 1} \sum_{i=1}^n (y^{(i)} - \hat{y}^{(i)})^2
@@ -203,10 +205,10 @@ $$
 ??? proof "증명"
 
 
-    **1단계: 잔차를 사영으로 표현.** 모자행렬 $\mathbf{P} = \mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top$와 잔차생성행렬 $\mathbf{M} = I_n - \mathbf{P}$를 정의하자. 잔차벡터는
+    **1단계: 잔차를 사영으로 표현.** 모자행렬(hat matrix) $\mathbf{H} = \mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top$와 잔차생성행렬 $\mathbf{M} = I_n - \mathbf{H}$를 정의하자. 잔차벡터는
 
     $$
-    \mathbf{e} = \mathbf{y} - \mathbf{X}\hat{\beta} = (I_n - \mathbf{P})\mathbf{y} = \mathbf{M}\varepsilon
+    \mathbf{e} = \mathbf{y} - \mathbf{X}\hat{\beta} = (I_n - \mathbf{H})\mathbf{y} = \mathbf{M}\varepsilon
     $$
 
     마지막 등식에는 $\mathbf{M}\mathbf{X} = \mathbf{0}$을 썼다.
@@ -255,7 +257,7 @@ $$
 t_j = \frac{\hat{\beta}_j}{s\sqrt{v_j}} \sim t_{n-p-1}
 $$
 
-이다. 여기서 $v_j = \left((\mathbf{X}^\top\mathbf{X})^{-1}\right)_{jj}$는 $(\mathbf{X}^\top\mathbf{X})^{-1}$의 $j$번째 대각원소이다.
+이다. 여기서 $v_j = \left((\mathbf{X}^\top\mathbf{X})^{-1}\right)_{jj}$는 $(\mathbf{X}^\top\mathbf{X})^{-1}$의 $j$번째 대각원소이다. 첨자는 절편을 $0$ 번으로 세어 $j = 0, 1, \ldots, p$ 로 매긴다.
 
 </div>
 
@@ -280,7 +282,7 @@ $$
     \frac{(n-p-1)s^2}{\sigma^2} \sim \chi^2_{n-p-1}
     $$
 
-    이고 이는 $\hat{\beta}_j$와 독립이다($\hat{\beta}$는 $\mathbf{P}\varepsilon$에, $s^2$은 $\mathbf{M}\varepsilon$에 의존하며 $\mathbf{PM} = \mathbf{0}$이기 때문이다. 두 벡터가 함께 정규분포를 따르므로 공분산이 $\mathbf 0$ 이면 독립이다 — 연습문제 8이 이를 증명한다).
+    이고 이는 $\hat{\beta}_j$와 독립이다($\hat{\beta}$는 $\mathbf{H}\varepsilon$에, $s^2$은 $\mathbf{M}\varepsilon$에 의존하며 $\mathbf{HM} = \mathbf{0}$이기 때문이다. 두 벡터가 함께 정규분포를 따르므로 공분산이 $\mathbf 0$ 이면 독립이다 — 연습문제 8이 이를 증명한다).
 
     **3단계: $t$ 비 만들기.** $t$ 분포의 정의에 따라
 
@@ -776,7 +778,7 @@ Advertising 자료를 써서 모형 $\text{Sales} \sim \text{TV} + \text{Radio} 
 <div class="drillbox" markdown>
 
 **연습문제 6.** <span class="diff hard" title="어려움"></span>
-12.3절 [계수의 신뢰구간](ci_coeff.md) $1$ 절 그림의 주황 점선 네모는 두 개별 95% 신뢰구간을 곱해 만든 직사각형이다. 이것을 $(\beta_1, \beta_2)$에 대한 결합영역으로 읽으면 신뢰수준이 얼마인지 따진다. 계산을 깔끔하게 하려고 $\sigma$를 안다고 보고 구간을 정규분위수 $z_{0.975} = 1.96$으로 만든다고 하자.
+12.3절 [계수의 신뢰구간](ci_coeff.md) $1$ 절 「개별 구간이 놓치는 것」 그림의 주황 점선 네모는 두 개별 95% 신뢰구간을 곱해 만든 직사각형이다. 이것을 $(\beta_1, \beta_2)$에 대한 결합영역으로 읽으면 신뢰수준이 얼마인지 따진다. 계산을 깔끔하게 하려고 $\sigma$를 안다고 보고 구간을 정규분위수 $z_{0.975} = 1.96$으로 만든다고 하자.
 
 (a) 오른쪽 패널처럼 $(\mathbf X^\top\mathbf X)^{-1}$의 비대각 원소가 0이어서 $\hat\beta_1$과 $\hat\beta_2$가 독립이면, 직사각형이 참점 $(\beta_1, \beta_2)$를 담을 확률은 얼마인가.
 
@@ -811,7 +813,7 @@ Advertising 자료를 써서 모형 $\text{Sales} \sim \text{TV} + \text{Radio} 
 
     이고 확률은 $\lvert \rho \rvert$에만 달려 있다. $\lvert \rho \rvert \to 1$이면 $Z_2 \approx \pm Z_1$이어서 두 사건이 같은 사건으로 붙고 확률은 $0.95$로 올라간다. 중간값을 수치로 보면 $\lvert \rho \rvert = 0.95$에서 $0.9354$, $\lvert \rho \rvert = 0.5$에서 $0.9093$으로 $0.9025$와 $0.95$ 사이를 메운다. 그러므로 직사각형의 실제 신뢰수준은 $0.9025$ 이상 $0.95$ 미만이고, 공선이 심할수록 $0.95$에 가까워진다. 포함확률은 그렇게 비슷해지는데도 **영역의 모양**은 전혀 달라서(네모는 축에 평행하고 타원은 기울어 있다) 붉은 X가 네모 안이면서 타원 밖인 일이 생긴다.
 
-    **(c)** 본페로니는 전체 오류확률 $0.05$를 둘로 쪼개 각 구간에 $\alpha/2 = 0.025$씩 준다. 곧 각 구간을 $97.5\%$ 신뢰수준으로 만들어야 하고, 양쪽꼬리 구간이므로 분위수(quantile)는 $t_{1 - 0.025/2,\,57} = t_{0.9875,\,57} = 2.3022$를 쓴다. 길이는
+    **(c)** 본페로니는 전체 오류확률 $0.05$를 둘로 쪼개 각 구간에 $\alpha/2 = 0.025$씩 준다. 곧 각 구간을 $97.5\%$ 신뢰수준으로 만들어야 하고, 양쪽 꼬리를 쓰는 구간이므로 분위수(quantile)는 $t_{1 - 0.025/2,\,57} = t_{0.9875,\,57} = 2.3022$를 쓴다. 길이는
 
     $$
     \frac{2.3022}{2.0025} = 1.150
@@ -822,7 +824,7 @@ Advertising 자료를 써서 모형 $\text{Sales} \sim \text{TV} + \text{Radio} 
 <div class="drillbox" markdown>
 
 **연습문제 7.** <span class="diff hard" title="어려움"></span>
-12.3절 [계수의 신뢰구간](ci_coeff.md) $1$ 절 그림의 왼쪽 패널에서 개별 $t$는 $t_1 = 1.49$, $t_2 = 1.33$으로 둘 다 작은데 결합 $F$는 크다. 이 불일치를 식으로 확인한다. 절편과 두 설명변수만 있는 모형에서 $\hat\beta_{1:2} = (\hat\beta_1, \hat\beta_2)^\top$의 추정 공분산행렬을 $s^2 \mathbf V$($\mathbf V$는 $(\mathbf X^\top\mathbf X)^{-1}$의 해당 $2 \times 2$ 블록)라 하고, $H_0: \beta_1 = \beta_2 = 0$의 검정통계량을
+12.3절 [계수의 신뢰구간](ci_coeff.md) $1$ 절 「개별 구간이 놓치는 것」 그림의 왼쪽 패널에서 개별 $t$는 $t_1 = 1.49$, $t_2 = 1.33$으로 둘 다 작은데 결합 $F$는 크다. 이 불일치를 식으로 확인한다. 절편과 두 설명변수만 있는 모형에서 $\hat\beta_{1:2} = (\hat\beta_1, \hat\beta_2)^\top$의 추정 공분산행렬을 $s^2 \mathbf V$($\mathbf V$는 $(\mathbf X^\top\mathbf X)^{-1}$의 해당 $2 \times 2$ 블록)라 하고, $H_0: \beta_1 = \beta_2 = 0$의 검정통계량을
 
 $$
 F = \frac{1}{2}\,\hat\beta_{1:2}^\top (s^2\mathbf V)^{-1} \hat\beta_{1:2}
@@ -889,7 +891,7 @@ $$
 <div class="drillbox" markdown>
 
 **연습문제 8.** <span class="diff hard" title="어려움"></span>
-정리 2의 "주요 성질" 마지막 항목은 $\hat\beta$와 $s^2$이 독립이라고만 말하고 넘어간다. 이를 증명한다. $\mathbf A = (\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top$, $\mathbf M = I_n - \mathbf P$라 하자.
+정리 2의 "주요 성질" 마지막 항목은 $\hat\beta$와 $s^2$이 독립이라고만 말하고 넘어간다. 이를 증명한다. $\mathbf A = (\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top$, $\mathbf M = I_n - \mathbf H$라 하자($\mathbf H = \mathbf X(\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top$ 는 모자행렬이다).
 
 (a) $\mathrm{Cov}(\hat\beta - \beta,\ \mathbf e) = \mathbf 0$임을 보여라. 어디서 $\mathbf M$의 대칭성과 $\mathbf X^\top \mathbf M = \mathbf 0$을 쓰는지 밝혀라.
 
@@ -909,7 +911,7 @@ $$
     마지막 등식에 $\mathbf M^\top = \mathbf M$(대칭)을 썼다. 이제
 
     $$
-    \mathbf A \mathbf M = (\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top (I_n - \mathbf P)
+    \mathbf A \mathbf M = (\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top (I_n - \mathbf H)
     = (\mathbf X^\top\mathbf X)^{-1}\bigl(\mathbf X^\top - \mathbf X^\top \mathbf X (\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top\bigr) = \mathbf 0
     $$
 

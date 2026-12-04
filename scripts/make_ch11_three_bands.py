@@ -1,4 +1,4 @@
-r"""13.4절 「그림으로 보는 통계학」 — 대가 셋인데 묻는 것이 다 다르다.
+r"""12.3절 [신뢰대와 예측대] 「그림으로 보는 통계학」 — 대가 셋인데 묻는 것이 다 다르다.
 
 회귀직선 둘레에 그릴 수 있는 대가 하나가 아니다. 무엇을 95% 로 담고
 싶으냐에 따라 폭이 달라진다.
@@ -15,7 +15,7 @@ P(F(2, n-2) <= t^2/2) 다.
 
   ch12/estimation_inference/img/three_bands.png
 
-실행:  python3 scripts/make_ch13_three_bands.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_three_bands.py   (저장소 최상위에서)
 필요:  numpy, scipy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """

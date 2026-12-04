@@ -19,7 +19,7 @@
 
 다만 이것이 「키 큰 사람은 생각보다 가볍다」는 뜻은 아니다. 평균 쪽으로 되돌아오는 것은 **예측값**이고, 그 사람들의 실제 몸무게는 여전히 평균보다 한참 무겁다. 점구름에 직선 하나를 긋는다고 할 때 그 직선은 무엇을 가장 작게 하는 직선이고, 왜 평균 쪽으로 되돌아오는가. 아래 상자가 그 뒷이야기를 따라간다 — 스물넉 점에 그은 가장 유명한 직선이다.
 
-_확인한 곳 — 이 쪽 [「스물넉 점에 그은 두 직선」](#storybox-1) 상자와 그 출처 줄_
+_확인한 곳 — 베타의 구간 $(0.95,\ 1.45)$ 와 $6.2\%$ 는 12.3절 [계수의 신뢰구간](../estimation_inference/ci_coeff.md)의 「베타는 수가 아니라 추정값이다」 상자가 셈한 값이다. 키와 몸무게의 수는 이 쪽 보기 5·7 의 출력이고, 그림의 $97.1\%$ 는 이변량정규 모형에서 직접 계산한 값이다_
 
 </div>
 
@@ -44,15 +44,15 @@ $$
 
 추론에 쓰는 가정은 선형성에 셋이 더 붙는다 — 오차가 서로 **독립**이고, **정규분포**를 따르며, 분산이 $X$ 에 상관없이 **같다**. 네 머리글자를 따서 **LINE**(Linear · Independent · Normal · Equal variance)이라 부르고, 하나씩 점검하는 법은 12.6절 [가정 점검 (LINE)](../assumptions/index.md)에 있다.
 
-**같은 모형을 다르게 적는 두 관습이 있다.** 통계학 교과서는 대개 $\beta_0,\ \beta_1$ 로 적고, 경제·금융 쪽은 $\alpha,\ \beta$ 로 적는 일이 많다 — 위 들머리의 종목 「베타」가 바로 그 $\beta$ 다. 오차도 $\varepsilon \sim N(0, \sigma^2)$ 대신 표준정규 $\varepsilon$ 에 크기 $\sigma$ 를 곱해 적기도 한다.
+**같은 모형을 다르게 적는 관습이 있다.** 경제·금융 쪽은 절편과 기울기를 $\alpha,\ \beta$ 로 적는 일이 많다 — 위 들머리의 종목 「베타」가 바로 그 $\beta$ 이고, 이 책의 $\beta_1$ 이다. 이 장은 절편을 $\beta_0$, 기울기를 $\beta_1$ 로 적는다($\alpha$ 는 이 책에서 유의수준에 쓰는 글자다). 오차도 $\varepsilon \sim N(0, \sigma^2)$ 대신 표준정규 $\varepsilon$ 에 크기 $\sigma$ 를 곱해 적기도 한다.
 
 $$
 Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i,\ \ \varepsilon_i \overset{\text{iid}}{\sim} N(0, \sigma^2)
 \qquad\Longleftrightarrow\qquad
-Y_i = \alpha + \beta X_i + \sigma\varepsilon_i,\ \ \varepsilon_i \overset{\text{iid}}{\sim} N(0, 1)
+Y_i = \beta_0 + \beta_1 X_i + \sigma\varepsilon_i,\ \ \varepsilon_i \overset{\text{iid}}{\sim} N(0, 1)
 $$
 
-둘은 같은 모형이다($\sigma\varepsilon_i \sim N(0, \sigma^2)$). 뒤의 꼴은 오차의 **크기** $\sigma$ 가 모수로 따로 드러난다는 이점이 있다. 이 장도 두 표기를 섞어 쓴다 — 12.2절 [최소제곱 추정](../estimation_inference/least_squares.md)은 $\alpha,\ \beta$ 를 쓴다.
+둘은 같은 모형이다($\sigma\varepsilon_i \sim N(0, \sigma^2)$). 뒤의 꼴은 오차의 **크기** $\sigma$ 가 모수로 따로 드러난다는 이점이 있다.
 
 자료는 짝 $(x_i,\ y_i)$ 이고 $y_i$ 는 $x_i$ 에 대한 **정답**이다. 정답이 붙은 자료로 직선을 맞추어 두면, 정답을 모르는 새 $x$ 에 대해 $y$ 를 **예측**할 수 있다. 기계학습에서 지도학습(supervised learning)이라 부르는 일의 가장 작은 꼴이 이것이다.
 
@@ -208,7 +208,7 @@ _확인한 곳 — [Internet Archive 「A Relation between Distance and Radial V
 
     **역은 성립하지 않는다.** 위 유도는 두 정규방정식 가운데 **첫째만** 썼다. $a$ 방향의 조건은 절편 하나만 묶으므로, 기울기 $b$를 아무것으로 잡고 $a = \bar y - b\bar x$로 두면 그 직선은 평균점을 지나고 잔차합도 $0$이다. 최소제곱직선이 되려면 **둘째 정규방정식**($\partial l/\partial b = 0$, 곧 $\sum_i e_i x_i = 0$)까지 만족해야 한다. 평균점을 지나는 직선은 기울기 $b$ 하나로 매겨지는 직선족(1-모수 족)을 이루고, 그 가운데 **하나**만 최소제곱직선이다.
 
-    **(2) 수치적으로.** 아래에서 기울기는 3절에 적을 닫힌 꼴 $b = r\,\sigma_y/\sigma_x$를 미리 쓴다(유도는 12.2절의 몫이다).
+    **(2) 수치적으로.** 아래에서 기울기는 3절에 적을 닫힌 꼴 $b = r\,s_y/s_x$를 미리 쓴다(유도는 12.2절의 몫이다).
 
     ```python
     import matplotlib.pyplot as plt
@@ -284,7 +284,7 @@ _확인한 곳 — [Internet Archive 「A Relation between Distance and Radial V
 
 ### 표준편차 띠
 
-**2 SD 띠**는 구간 $[\bar{x} - 2\sigma_x,\; \bar{x} + 2\sigma_x]$ 또는 $[\bar{y} - 2\sigma_y,\; \bar{y} + 2\sigma_y]$를 표시한다. 정규성(normality) 아래에서는 자료의 약 95%가 이 띠 안에 들어온다.
+**2 SD 띠**는 구간 $[\bar{x} - 2s_x,\; \bar{x} + 2s_x]$ 또는 $[\bar{y} - 2s_y,\; \bar{y} + 2s_y]$를 표시한다. 정규성(normality) 아래에서는 자료의 약 95%가 이 띠 안에 들어온다.
 
 #### 2 SD x-띠(키)
 
@@ -294,7 +294,7 @@ _확인한 곳 — [Internet Archive 「A Relation between Distance and Radial V
 
 **(1)** 이 띠 안에 들어오는 자료의 비율에 대해 **체비쇼프 부등식**(Chebyshev's inequality)이 주는 하한과 **정규근사**가 주는 값은 각각 얼마인가. 둘 중 어느 쪽이 가정을 더 많이 쓰는가.
 
-**(2)** 실제 자료에서 그 비율을 세어 두 예측과 견주시오. 어긋난다면 몬테카를로(Monte Carlo) 오차로 설명되는 크기인가.
+**(2)** 실제 자료에서 그 비율을 세어 두 예측과 견주시오. 어긋난다면 표본추출 변동으로 설명되는 크기인가.
 
 </div>
 
@@ -365,6 +365,10 @@ _확인한 곳 — [Internet Archive 「A Relation between Distance and Radial V
     print(f"정규 근사     Phi(2)-Phi(-2) = {stats.norm.cdf(2) - stats.norm.cdf(-2):.4f}")
     print(f"  이항 표준오차 = {np.sqrt(0.9545 * 0.0455 / n):.4f}")
     print(f"키의 왜도 {heights.skew():.4f},  초과첨도 {heights.kurt():.4f}")
+    # 띠를 같은 자료로 추정해 그을 때 정규자료의 기대 포함 비율 (베타분포로 정확히 셈한다)
+    for size in (20, 50, 247):
+        expected = stats.beta.cdf(4 * size / (size - 1) ** 2, 0.5, (size - 2) / 2)
+        print(f"추정한 띠의 기대 포함 비율  n = {size:3d}: {expected:.4f}")
 
     fig, axis = plt.subplots(figsize=(6, 6))
     axis.plot(male_height_weight_data.Height, male_height_weight_data.Weight, '.k', label="Data Points")
@@ -395,6 +399,9 @@ _확인한 곳 — [Internet Archive 「A Relation between Distance and Radial V
     정규 근사     Phi(2)-Phi(-2) = 0.9545
       이항 표준오차 = 0.0133
     키의 왜도 0.1042,  초과첨도 -0.1143
+    추정한 띠의 기대 포함 비율  n =  20: 0.9638
+    추정한 띠의 기대 포함 비율  n =  50: 0.9579
+    추정한 띠의 기대 포함 비율  n = 247: 0.9552
     ```
 
     ![2 SD x-띠](./img/simple_113.png)
@@ -411,7 +418,7 @@ _확인한 곳 — [Internet Archive 「A Relation between Distance and Radial V
 
     이므로 차이는 **표준오차 한 개 분량**이다. $z = 0.0131/0.0133 = 0.99$이니 표본추출 변동으로 완전히 설명된다. 정규성을 의심할 근거가 아니다. 왜도(skewness) $0.1042$, 초과첨도 $-0.1143$도 둘 다 $0$에 가까워 성인 남성 키가 정규에 가깝다는 통상의 관찰과 맞는다.
 
-    한 가지는 분명히 해 두어야 한다. 여기서 쓴 $\bar x$와 $s_x$는 **모수가 아니라 추정값**이다. $0.9545$는 $\mu$와 $\sigma$를 알 때의 값이고, 띠를 같은 자료로 추정해 그으면 띠가 자료에 맞춰 당겨지므로 포함 비율이 체계적으로 **약간 높아진다.** 참 정규자료라면 $\bar x \pm 2s$ 안에 드는 비율의 기댓값을 정확히 셈할 수 있다 — $n(x_i-\bar x)^2/\bigl((n-1)^2 s^2\bigr)$ 이 베타분포 $\text{Beta}\bigl(\tfrac12, \tfrac{n-2}{2}\bigr)$ 를 따르므로, 그 값이 $4n/(n-1)^2$ 이하일 확률이 $n = 20$에서 $0.9638$, $n = 50$에서 $0.9579$, $n = 247$에서 $0.9552$다(정규자료를 $20$만 번 뽑아 재어도 소수 넷째 자리까지 거의 같다). $n = 247$에서 편향이 $0.0007$이라 위 비교를 흔들지 않지만, 표본이 작을 때는 이 구별이 중요해진다.
+    한 가지는 분명히 해 두어야 한다. 여기서 쓴 $\bar x$와 $s_x$는 **모수가 아니라 추정값**이다. $0.9545$는 $\mu$와 $\sigma$를 알 때의 값이고, 띠를 같은 자료로 추정해 그으면 띠가 자료에 맞춰 당겨지므로 포함 비율이 체계적으로 **약간 높아진다.** 참 정규자료라면 $\bar x \pm 2s$ 안에 드는 비율의 기댓값을 정확히 셈할 수 있다 — $n(x_i-\bar x)^2/\bigl((n-1)^2 s^2\bigr)$ 이 베타분포 $\text{Beta}\bigl(\tfrac12, \tfrac{n-2}{2}\bigr)$ 를 따르므로, 그 값이 $4n/(n-1)^2$ 이하일 확률이 $n = 20$에서 $0.9638$, $n = 50$에서 $0.9579$, $n = 247$에서 $0.9552$다(출력의 마지막 세 줄). $n = 247$에서 편향이 $0.0007$이라 위 비교를 흔들지 않지만, 표본이 작을 때는 이 구별이 중요해진다.
 
 #### 2 SD y-띠(몸무게)
 
@@ -520,11 +527,11 @@ _확인한 곳 — [Internet Archive 「A Relation between Distance and Radial V
 
 ### SD 직선
 
-**SD 직선**은 평균점을 지나며 기울기가 $\pm \sigma_y / \sigma_x$인 직선이다. 두 변수 모두에서 평균으로부터 같은 표준편차 배수만큼 떨어진 점들을 잇는다. 상관이 양수이면 양의 SD 직선이, 음수이면 음의 SD 직선이 의미를 갖는다.
+**SD 직선**은 평균점을 지나며 기울기가 $\pm s_y / s_x$인 직선이다. 두 변수 모두에서 평균으로부터 같은 표준편차 배수만큼 떨어진 점들을 잇는다. 상관이 양수이면 양의 SD 직선이, 음수이면 음의 SD 직선이 의미를 갖는다.
 
 #### 양의 SD 직선
 
-양의 SD 직선은 기울기가 $+\sigma_y / \sigma_x$이다. 키가 $\sigma_x$만큼 늘어날 때마다 몸무게가 $\sigma_y$만큼 늘어난다.
+양의 SD 직선은 기울기가 $+s_y / s_x$이다. 키가 $s_x$만큼 늘어날 때마다 몸무게가 $s_y$만큼 늘어난다.
 
 <div class="exbox" markdown>
 
@@ -652,10 +659,10 @@ $$
     axis.plot([mean_height, mean_height + std_dev_height],
               [mean_weight, mean_weight + std_dev_weight], '-r')
 
-    axis.annotate("$\\sigma_x$",
+    axis.annotate("$s_x$",
         [mean_height + 0.4 * std_dev_height, mean_weight - 0.3 * std_dev_weight],
         fontsize=35, color="red")
-    axis.annotate("$\\sigma_y$",
+    axis.annotate("$s_y$",
         [mean_height + 1.1 * std_dev_height, mean_weight + 0.3 * std_dev_weight],
         fontsize=35, color="red")
 
@@ -687,13 +694,13 @@ $$
 
     **세 줄 모두 유도한 값과 소수 여섯째 자리까지 맞는다.** 최소제곱의 $\text{SSE}/S_{yy}$가 $0.714051$이고 $1 - r^2 = 0.714051$이다. SD 직선은 $0.930516$이고 $2(1-r) = 0.930516$이다. 비는 $1.303151$로 $2/(1+r) = 1.303151$과 같다.
 
-    **SD 직선은 최소제곱직선이 아니다.** 그림에서 삼각형의 세로변이 온전히 $\sigma_y$인데, 점구름의 기울기와 견주면 점선이 분명히 과하게 서 있다. 수치로는 잔차제곱합이 $30.3\%$ 더 크다. 그래도 **평균만 쓰는 수평선보다는 낫다**($0.9305 < 1$). 이 자료에 한해서다. SD 직선이 수평선을 이기려면 $2(1-r) < 1$, 곧 $r > 1/2$이어야 하는데 이 자료의 $r = 0.5347$이 그 경계를 간신히 넘기 때문이다. $r$이 양수인 것만으로는 모자란다(연습문제 3).
+    **SD 직선은 최소제곱직선이 아니다.** 그림에서 삼각형의 세로변이 온전히 $s_y$인데, 점구름의 기울기와 견주면 점선이 분명히 과하게 서 있다. 수치로는 잔차제곱합이 $30.3\%$ 더 크다. 그래도 **평균만 쓰는 수평선보다는 낫다**($0.9305 < 1$). 이 자료에 한해서다. SD 직선이 수평선을 이기려면 $2(1-r) < 1$, 곧 $r > 1/2$이어야 하는데 이 자료의 $r = 0.5347$이 그 경계를 간신히 넘기 때문이다. $r$이 양수인 것만으로는 모자란다(연습문제 3).
 
     유도한 비 $2/(1+r)$이 **$r$에만 의존한다**는 것도 되새길 만하다. 단위를 바꾸거나 자료를 늘려도 이 비는 바뀌지 않는다. $r$이 $1$에 가까울수록 SD 직선이 최소제곱직선에 가까워지고, $r$이 $0$에 가까우면 손실이 두 배까지 벌어진다.
 
 #### 음의 SD 직선
 
-음의 SD 직선은 기울기가 $-\sigma_y / \sigma_x$이다. 키가 $\sigma_x$만큼 늘어날 때마다 몸무게가 $\sigma_y$만큼 *줄어든다*.
+음의 SD 직선은 기울기가 $-s_y / s_x$이다. 키가 $s_x$만큼 늘어날 때마다 몸무게가 $s_y$만큼 *줄어든다*.
 
 <div class="exbox" markdown>
 
@@ -789,10 +796,10 @@ $$
     axis.plot([mean_height, mean_height + std_dev_height],
               [mean_weight, mean_weight - std_dev_weight], '-r')
 
-    axis.annotate("$\\sigma_x$",
+    axis.annotate("$s_x$",
         [mean_height + 0.3 * std_dev_height, mean_weight + 0.2 * std_dev_weight],
         fontsize=35, color="red")
-    axis.annotate("$\\sigma_y$",
+    axis.annotate("$s_y$",
         [mean_height + 1.1 * std_dev_height, mean_weight - 0.5 * std_dev_weight],
         fontsize=35, color="red")
 
@@ -829,11 +836,11 @@ $$
 
 ### 회귀직선과 SD 직선
 
-**회귀직선**의 기울기는 $r \cdot \sigma_y / \sigma_x$로, SD 직선의 기울기에 상관계수 $r$를 곱한 것이다. $|r| \leq 1$이므로 회귀직선은 항상 SD 직선보다 완만하거나 같다. 이 완만해짐이 곧 **회귀 효과**(regression effect)이며, 예측값이 평균 쪽으로 되돌아간다는 뜻이다.
+**회귀직선**의 기울기는 $r \cdot s_y / s_x$로, SD 직선의 기울기에 상관계수 $r$를 곱한 것이다. $|r| \leq 1$이므로 회귀직선은 항상 SD 직선보다 완만하거나 같다. 이 완만해짐이 곧 **회귀 효과**(regression effect)이며, 예측값이 평균 쪽으로 되돌아간다는 뜻이다.
 
 <div class="exbox" markdown>
 
-**보기 7.** <span class="diff easy" title="쉬움"></span> 회귀직선과 SD 직선. 같은 평균점에서 두 직선을 함께 그리고 회귀 삼각형의 세로변이 $r\sigma_y$임을 표시한다.
+**보기 7.** <span class="diff easy" title="쉬움"></span> 회귀직선과 SD 직선. 같은 평균점에서 두 직선을 함께 그리고 회귀 삼각형의 세로변이 $rs_y$임을 표시한다.
 
 **(1)** 두 기울기의 **비**가 $r$임을 보이고, $x = \bar x + k s_x$에서 두 직선의 예측값 차이가 $k\,s_y(1-r)$임을 유도하시오. $x$가 $\bar x$에서 멀어질수록 이 차이는 어떻게 되는가.
 
@@ -934,10 +941,10 @@ $$
     axis.plot([mean_height, mean_height + std_dev_height],
               [mean_weight, mean_weight + correlation_coefficient * std_dev_weight], '-b')
 
-    axis.annotate("$\\sigma_x$",
+    axis.annotate("$s_x$",
         [mean_height + 0.4 * std_dev_height, mean_weight - 0.3 * std_dev_weight],
         fontsize=35, color="b")
-    axis.annotate("$r\\ \\sigma_y$",
+    axis.annotate("$r\\ s_y$",
         [mean_height + 1.1 * std_dev_height, mean_weight + 0.3 * std_dev_weight],
         fontsize=35, color="b")
 
@@ -970,7 +977,7 @@ $$
 
     **기울기의 비가 $0.534742$로 $r$과 소수 여섯째 자리까지 같다.** 차이 열과 $k s_y(1-r)$ 열도 $k = 1, 2, 3$에서 각각 $4.8912$, $9.7824$, $14.6736$으로 완전히 일치한다. $k$가 하나 늘 때마다 차이가 $4.8912 = s_y(1-r)$씩 **같은 양으로** 늘어난다. 선형이라는 유도가 수치로 확인된다.
 
-    그림에서 읽을 것은 **삼각형의 세로변**이다. 보기 5의 빨간 삼각형은 세로가 $\sigma_y$였는데 여기 파란 삼각형은 $r\sigma_y$로 줄어 있다. 줄어든 양이 정확히 $(1-r)\sigma_y = 4.89\,\text{kg}$이고, 그것이 위 표 첫 줄의 차이다.
+    그림에서 읽을 것은 **삼각형의 세로변**이다. 보기 5의 빨간 삼각형은 세로가 $s_y$였는데 여기 파란 삼각형은 $rs_y$로 줄어 있다. 줄어든 양이 정확히 $(1-r)s_y = 4.89\,\text{kg}$이고, 그것이 위 표 첫 줄의 차이다.
 
     해석의 요점은 이렇다. 키가 평균보다 $3$ SD, 곧 $199.3\,\text{cm}$인 사람에게 SD 직선은 $109.7\,\text{kg}$을 주고 회귀직선은 $95.0\,\text{kg}$을 준다. **$14.7\,\text{kg}$ 차이다.** 표준단위로 보면 키에서 $3$ SD 극단인 사람의 예측 몸무게가 $1.60$ SD 극단에 지나지 않는다. $3$에서 $1.6$으로 **절반 가까이 되돌아온 것**이 평균으로의 회귀이며, 되돌아오지 않고 남는 비율이 바로 $r = 0.53$이다($3 \times 0.5347 = 1.60$).
 
@@ -982,8 +989,8 @@ $$
 
 어느 변수를 예측하느냐에 따라 서로 다른 두 개의 회귀직선이 있다.
 
-- **$Y$를 $X$에 회귀**(키로 몸무게 예측): $y = \alpha + \beta x$
-- **$X$를 $Y$에 회귀**(몸무게로 키 예측): $x = \alpha' + \beta' y$
+- **$Y$를 $X$에 회귀**(키로 몸무게 예측): $y = \beta_0 + \beta_1 x$
+- **$X$를 $Y$에 회귀**(몸무게로 키 예측): $x = \beta_0' + \beta_1' y$
 
 두 직선은 $|r| = 1$(완전상관)일 때만 일치한다. 그렇지 않으면 평균점 주위로 벌어지는 "V" 모양을 이룬다.
 
@@ -1099,32 +1106,32 @@ $$
     axis.plot(male_height_weight_data.Height, male_height_weight_data.Weight, '.k', label="Data Points")
 
     # Y 의 X 에 대한 회귀직선(파랑)
-    axis.plot(heights, predicted_weights, '-b', label="y = alpha + beta * x")
+    axis.plot(heights, predicted_weights, '-b', label="$y = \\hat\\beta_0 + \\hat\\beta_1 x$")
     axis.plot([mean_height, mean_height + std_dev_height], [mean_weight, mean_weight], '-b')
     axis.plot([mean_height + std_dev_height, mean_height + std_dev_height],
               [mean_weight, mean_weight + correlation_coefficient * std_dev_weight], '-b')
     axis.plot([mean_height, mean_height + std_dev_height],
               [mean_weight, mean_weight + correlation_coefficient * std_dev_weight], '-b')
 
-    axis.annotate("$\\sigma_x$",
+    axis.annotate("$s_x$",
         [mean_height + 0.4 * std_dev_height, mean_weight - 0.3 * std_dev_weight],
         fontsize=35, color="b")
-    axis.annotate("$r\\ \\sigma_y$",
+    axis.annotate("$r\\ s_y$",
         [mean_height + 1.1 * std_dev_height, mean_weight + 0.3 * std_dev_weight],
         fontsize=35, color="b")
 
     # X 의 Y 에 대한 회귀직선(빨강)
-    axis.plot(predicted_heights, weights, '-r', label="x = alpha + beta * y")
+    axis.plot(predicted_heights, weights, '-r', label="$x = \\hat\\beta_0' + \\hat\\beta_1' y$")
     axis.plot([mean_height, mean_height], [mean_weight, mean_weight + std_dev_weight], '-r')
     axis.plot([mean_height, mean_height + correlation_coefficient * std_dev_height],
               [mean_weight + std_dev_weight, mean_weight + std_dev_weight], '-r')
     axis.plot([mean_height, mean_height + correlation_coefficient * std_dev_height],
               [mean_weight, mean_weight + std_dev_weight], '-r')
 
-    axis.annotate("$\\sigma_y$",
+    axis.annotate("$s_y$",
         [mean_height - 0.3 * std_dev_height, mean_weight + 0.4 * std_dev_weight],
         fontsize=35, color="r")
-    axis.annotate("$r\\ \\sigma_x$",
+    axis.annotate("$r\\ s_x$",
         [mean_height + 0.1 * std_dev_height, mean_weight + 1.2 * std_dev_weight],
         fontsize=35, color="r")
 
@@ -1157,7 +1164,7 @@ $$
 
     **곱이 $0.285949$로 $r^2$과 소수 여섯째 자리까지 같다.** 대칭이라면 $1$이어야 할 값이 $0.29$에 지나지 않으니, 이 자료에서 두 회귀는 **전혀 대칭이 아니다.**
 
-    기하평균도 $1.463451$로 SD 직선의 기울기와 정확히 같다. 그림에서 파란 직선($0.7826$)과 빨간 직선($2.7367$)이 평균점에서 만나 벌어지는 모습이 "V"이고, SD 직선은 늘 그 안쪽을 지난다. 두 삼각형이 이 비대칭의 정체를 보여 준다. **파란 삼각형은 가로가 $\sigma_x$인데 세로가 $r\sigma_y$로 줄었고, 빨간 삼각형은 세로가 $\sigma_y$인데 가로가 $r\sigma_x$로 줄었다.** 각자 자기 쪽 예측값을 평균으로 끌어당기는 것이다.
+    기하평균도 $1.463451$로 SD 직선의 기울기와 정확히 같다. 그림에서 파란 직선($0.7826$)과 빨간 직선($2.7367$)이 평균점에서 만나 벌어지는 모습이 "V"이고, SD 직선은 늘 그 안쪽을 지난다. 두 삼각형이 이 비대칭의 정체를 보여 준다. **파란 삼각형은 가로가 $s_x$인데 세로가 $rs_y$로 줄었고, 빨간 삼각형은 세로가 $s_y$인데 가로가 $rs_x$로 줄었다.** 각자 자기 쪽 예측값을 평균으로 끌어당기는 것이다.
 
     **(2)의 두 값이 $9.59\,\text{cm}$ 벌어진다.** 몸무게 $88.66\,\text{kg}$인 사람의 평균 키를 묻는다면 답은 $181.59\,\text{cm}$다. 같은 질문에 $Y|X$ 직선을 거꾸로 풀어 답하면 $191.18\,\text{cm}$가 나오는데, 이는 표본 최댓값 $198.1$에 가까운 극단값이다. 평균에서의 편차로 재면 $3.84$ 대 $13.43$으로 비가 $3.4971 = 1/r^2$이다.
 
@@ -1265,10 +1272,10 @@ $$
     axis.plot([mean_height, mean_height + std_dev_height],
               [mean_weight, mean_weight + correlation_coefficient * std_dev_weight], '-b')
 
-    axis.annotate("$\\sigma_x$",
+    axis.annotate("$s_x$",
         [mean_height + 0.4 * std_dev_height, mean_weight - 0.3 * std_dev_weight],
         fontsize=35, color="b")
-    axis.annotate("$r\\ \\sigma_y$",
+    axis.annotate("$r\\ s_y$",
         [mean_height + 1.1 * std_dev_height, mean_weight + 0.3 * std_dev_weight],
         fontsize=35, color="b")
 
@@ -1390,6 +1397,8 @@ $$
     print()
     print(f"조건부 표준편차 s_x sqrt(1-r^2) = {conditional_sd:.4f}")
     print(f"평균의 표준오차 = {standard_error:.4f}")
+    print(f"키가 {pred_inverted:.2f} 을 넘는 사람 = "
+          f"{(male_height_weight_data.Height > pred_inverted).sum()} / {len(male_height_weight_data)}")
 
     heights = np.array(male_height_weight_data.Height)
     predicted_weights = mean_weight + correlation_coefficient * (std_dev_weight / std_dev_height) * (heights - mean_height)
@@ -1408,17 +1417,17 @@ $$
         [male_height_weight_data.Height.min(), male_height_weight_data.Height.max()],
         [mean_weight + 1.1 * std_dev_weight, mean_weight + 1.1 * std_dev_weight], '--r')
 
-    axis.plot(predicted_heights, weights, '-r', label="x = alpha + beta * y")
+    axis.plot(predicted_heights, weights, '-r', label="$x = \\hat\\beta_0' + \\hat\\beta_1' y$")
     axis.plot([mean_height, mean_height], [mean_weight, mean_weight + std_dev_weight], '-r')
     axis.plot([mean_height, mean_height + correlation_coefficient * std_dev_height],
               [mean_weight + std_dev_weight, mean_weight + std_dev_weight], '-r')
     axis.plot([mean_height, mean_height + correlation_coefficient * std_dev_height],
               [mean_weight, mean_weight + std_dev_weight], '-r')
 
-    axis.annotate("$\\sigma_y$",
+    axis.annotate("$s_y$",
         [mean_height - 0.3 * std_dev_height, mean_weight + 0.4 * std_dev_weight],
         fontsize=35, color="r")
-    axis.annotate("$r\\ \\sigma_x$",
+    axis.annotate("$r\\ s_x$",
         [mean_height + 0.1 * std_dev_height, mean_weight + 1.2 * std_dev_weight],
         fontsize=35, color="r")
 
@@ -1442,6 +1451,7 @@ $$
 
     조건부 표준편차 s_x sqrt(1-r^2) = 6.0703
     평균의 표준오차 = 1.8303
+    키가 191.18 을 넘는 사람 = 8 / 247
     ```
 
     ![가로 띠로 본 X의 Y에 대한 회귀](./img/simple_518.png)
@@ -1450,7 +1460,7 @@ $$
 
     **보기 8의 $1/r^2$ 과장이 자료에서 그대로 드러난다.** 평균에서의 편차로 재면 $3.84$ 대 $13.43$으로 $3.50$배이고, $1/r^2 = 3.4971$이다. 과장의 크기가 $r$ 하나로 예언된 셈이다.
 
-    이 보기와 보기 9 를 나란히 놓으면 **두 직선이 각각 무엇의 평균인지**가 분명해진다. 세로 띠는 $x$를 고정하므로 파란 직선이 맞고, 가로 띠는 $y$를 고정하므로 빨간 직선이 맞다. 빨간 삼각형이 세로 $\sigma_y$에 가로 $r\sigma_x$인 것이 바로 "몸무게가 $1$ SD 크면 키는 $r$ SD 크다"를 그린 것이다.
+    이 보기와 보기 9 를 나란히 놓으면 **두 직선이 각각 무엇의 평균인지**가 분명해진다. 세로 띠는 $x$를 고정하므로 파란 직선이 맞고, 가로 띠는 $y$를 고정하므로 빨간 직선이 맞다. 빨간 삼각형이 세로 $s_y$에 가로 $rs_x$인 것이 바로 "몸무게가 $1$ SD 크면 키는 $r$ SD 크다"를 그린 것이다.
 
     다만 **띠로 확인하는 일의 한계**도 같이 봐야 한다. 띠 안이 $10$명, $11$명이라 표준오차가 각각 $2.81$, $1.83$으로 크다. 이 정밀도로는 "옳은 직선이 맞는다"까지만 말할 수 있고 "얼마나 정확히 맞는다"는 말할 수 없다. 반면 **틀린 직선은 $5.91$ SE 밖이라 이 정밀도로도 확실히 걸러진다.** 느슨한 자료로도 큰 오류는 잡힌다는 것이 이 확인의 값이다.
 
@@ -1463,18 +1473,18 @@ $$
 이 절은 **어떤 직선을 긋는가**만 묻는다. 제곱오차
 
 $$
-l = \frac{1}{n}\sum_{i=1}^{n}(\alpha + \beta x_i - y_i)^2
+l = \frac{1}{n}\sum_{i=1}^{n}(\beta_0 + \beta_1 x_i - y_i)^2
 $$
 
-를 최소로 만드는 $(\alpha, \beta)$ 는 편미분을 $0$ 으로 두어 얻는다. 그 유도는 12.2절 [최소제곱 추정](../estimation_inference/least_squares.md)이 세 관점(제곱 기준·최대가능도·벡터 미적분)에서 하므로 여기서는 **답만** 가져온다.
+를 최소로 만드는 $(\hat\beta_0, \hat\beta_1)$ 은 편미분을 $0$ 으로 두어 얻는다. 그 유도는 12.2절 [최소제곱 추정](../estimation_inference/least_squares.md)이 세 관점(제곱 기준·최대가능도·벡터 미적분)에서 하므로 여기서는 **답만** 가져온다.
 
 $$
-\beta = \frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)} = \rho\,\frac{\sigma_y}{\sigma_x},
+\hat\beta_1 = \frac{s_{xy}}{s_x^2} = r\,\frac{s_y}{s_x},
 \qquad
-\alpha = \bar y - \beta\bar x
+\hat\beta_0 = \bar y - \hat\beta_1\bar x
 $$
 
-여기서 $\operatorname{Cov}$·$\operatorname{Var}$·$\rho$·$\sigma_x$·$\sigma_y$ 는 모두 **표본의 것**으로, 1·2절이 $r$, $s_x$, $s_y$ 라 적은 수와 같다(분자와 분모를 같은 수로 나누기만 하면 $n$ 으로 나누든 $n-1$ 로 나누든 $\beta$ 는 같다). 중요한 것은 이 두 수가 아니라 **이것을 직선의 식으로 다시 적었을 때 보이는 것**이다.
+여기서 $s_{xy}$ 는 표본공분산, $s_x^2$ 은 표본분산이고 $r$, $s_x$, $s_y$ 는 1·2절이 쓴 표본상관과 두 표본표준편차다(분자와 분모를 같은 수로 나누기만 하면 $n$ 으로 나누든 $n-1$ 로 나누든 $\hat\beta_1$ 은 같다). 중요한 것은 이 두 수가 아니라 **이것을 직선의 식으로 다시 적었을 때 보이는 것**이다.
 
 ### 회귀직선의 식
 
@@ -1482,21 +1492,21 @@ $$
 
 $$
 \begin{array}{lll}
-y &=& \alpha + \beta x \\[4pt]
-  &=& \displaystyle -\rho \frac{\sigma_y}{\sigma_x}\bar{x} + \bar{y} + \rho \frac{\sigma_y}{\sigma_x} x \\[4pt]
-  &=& \displaystyle \rho \frac{\sigma_y}{\sigma_x}(x - \bar{x}) + \bar{y}
+\hat y &=& \hat\beta_0 + \hat\beta_1 x \\[4pt]
+  &=& \displaystyle -r \frac{s_y}{s_x}\bar{x} + \bar{y} + r \frac{s_y}{s_x} x \\[4pt]
+  &=& \displaystyle r \frac{s_y}{s_x}(x - \bar{x}) + \bar{y}
 \end{array}
 $$
 
 표준화된 형태로 쓰면
 
 $$
-\frac{\hat y - \bar{y}}{\sigma_y} = \rho\,\frac{x - \bar{x}}{\sigma_x}
+\frac{\hat y - \bar{y}}{s_y} = r\,\frac{x - \bar{x}}{s_x}
 $$
 
-이 우아한 결과가 말하는 바는 이렇다. **표준단위로 잰 $y$ 의 예측값은 표준단위로 잰 $x$ 의 관측값에 $\rho$ 를 곱한 것과 같다.**
+이 우아한 결과가 말하는 바는 이렇다. **표준단위로 잰 $y$ 의 예측값은 표준단위로 잰 $x$ 의 관측값에 $r$ 을 곱한 것과 같다.**
 
-**왼쪽이 $y$ 가 아니라 $\hat y$ 라는 것이 중요하다.** 이 식은 자료가 만족하는 관계가 아니라 **직선이 내놓는 예측**에 관한 것이다. $|\rho| < 1$ 이므로 왼쪽($\hat y$ 의 표준단위)의 크기가 $x$ 의 표준단위 $(x - \bar x)/\sigma_x$ 의 크기보다 늘 작고, 곧 **$x$ 가 평균에서 $k$ SD 떨어져 있으면 예측값은 $\rho k$ SD 밖에 떨어지지 않는다.** 그 되돌아옴이 **평균으로의 회귀**다. $\S 1$ 이 이미 그것을 수로 보였다 — 키가 평균보다 $3$ SD 큰 사람의 예측 몸무게가 $1.6042$ SD 에 지나지 않았던 자리이고, 그 $3 \to 1.6042$ 의 비가 바로 $\rho = 0.5347$ 이다.
+**왼쪽이 $y$ 가 아니라 $\hat y$ 라는 것이 중요하다.** 이 식은 자료가 만족하는 관계가 아니라 **직선이 내놓는 예측**에 관한 것이다. $|r| < 1$ 이면 왼쪽($\hat y$ 의 표준단위)의 크기가 $x$ 의 표준단위 $(x - \bar x)/s_x$ 의 크기보다 늘 작고, 곧 **$x$ 가 평균에서 $k$ SD 떨어져 있으면 예측값은 $rk$ SD 밖에 떨어지지 않는다.** 그 되돌아옴이 **평균으로의 회귀**다. $\S 1$ 이 이미 그것을 수로 보였다 — 키가 평균보다 $3$ SD 큰 사람의 예측 몸무게가 $1.6042$ SD 에 지나지 않았던 자리이고, 그 $3 \to 1.6042$ 의 비가 바로 $r = 0.5347$ 이다.
 
 관측된 $y$ 는 그렇게 되돌아오지 않는다. 되돌아오는 것은 **예측**뿐이고, 실제 값은 그 예측 둘레에 잔차만큼 흩어진다.
 
@@ -1504,7 +1514,7 @@ $$
 
 ## 4. 응용: 금융에서의 선형회귀
 
-금융에서는 개별 자산의 수익률과 시장 기준지수 수익률의 관계를 모형화하는 데 단순선형회귀를 널리 쓴다. 이 맥락에서 기울기 계수 $\beta$는 **시장 베타**로, 체계적 위험의 측도이다.
+금융에서는 개별 자산의 수익률과 시장 기준지수 수익률의 관계를 모형화하는 데 단순선형회귀를 널리 쓴다. 이 맥락에서 기울기 계수 $\beta_1$ 은 **시장 베타**로, 체계적 위험의 측도이다.
 
 베타는 **이 쪽에서 내내 $\hat\beta_1$ 이라 부르던 수**이고, 종목마다 한 수로 적혀 돌아다닌다. 그런데 그 수는 추정값이라 표준오차가 붙고, $100$ 일로 재면 $95\%$ 구간의 반폭이 값의 $5$ 분의 $1$ 이나 된다. 그 셈과 업계의 **조정 베타**가 거기서 나오는 사정은 12.3절 [계수의 신뢰구간](../estimation_inference/ci_coeff.md)의 상자에 있다.
 
@@ -1560,6 +1570,8 @@ $$
     print(f"sklearn  coef_      = {model.coef_[0]:.10f}")
     print(f"S_xy / S_xx         = {Sxy / Sxx:.10f}")
     print(f"r * s_y / s_x       = {np.corrcoef(x, y)[0, 1] * y.std(ddof=1) / x.std(ddof=1):.10f}")
+    slopes = [model.coef_[0], Sxy / Sxx, np.corrcoef(x, y)[0, 1] * y.std(ddof=1) / x.std(ddof=1)]
+    print(f"세 값의 최대 차     = {max(slopes) - min(slopes):.1e}")
     print(f"sklearn  intercept_ = {model.intercept_:.10f}")
     print(f"y-bar - b * x-bar   = {y.mean() - (Sxy / Sxx) * x.mean():.10f}")
     ```
@@ -1570,11 +1582,12 @@ $$
     sklearn  coef_      = 0.7825684506
     S_xy / S_xx         = 0.7825684506
     r * s_y / s_x       = 0.7825684506
+    세 값의 최대 차     = 8.9e-16
     sklearn  intercept_ = -60.9533641420
     y-bar - b * x-bar   = -60.9533641420
     ```
 
-    **세 식이 소수 열째 자리까지 같다.** 실제 차이는 가장 큰 것도 $8.9 \times 10^{-16}$으로 부동소수점 한계다. 절편도 $\bar y - \hat b\bar x$와 같다. 그러므로 아래 블록이 찍는 `Slope (Beta)`는 `SPY` 와 `AAPL` 수익률로 계산한 $S_{xy}/S_{xx}$이고, `Intercept (Alpha)`는 $\bar y - \hat\beta\bar x$다.
+    **세 식이 소수 열째 자리까지 같다.** 실제 차이는 가장 큰 것도 $8.9 \times 10^{-16}$으로 부동소수점 한계다. 절편도 $\bar y - \hat b\bar x$와 같다. 그러므로 아래 블록이 찍는 `Slope (Beta)`는 `SPY` 와 `AAPL` 수익률로 계산한 $S_{xy}/S_{xx}$이고, `Intercept (Alpha)`는 $\bar y - \hat\beta_1\bar x$다.
 
     **(2) 시험 칸의 직선은 시험자료를 쓰지 않았다.** `model.fit`은 훈련자료에서 한 번만 호출되고, 시험 칸에서는 `model.predict(x_test)`로 **같은 계수**를 그대로 쓴다. 이것을 "시험자료에 적합한 직선"으로 읽으면 두 가지를 놓친다.
 
@@ -1583,7 +1596,7 @@ $$
     둘째, **베타는 기간마다 변한다.** 시험 칸에서 점구름의 기울기가 직선과 눈에 띄게 다르면 그것은 모형이 나쁘다는 뜻이 아니라 **그 100일 동안 종목의 체계적 위험이 달라졌다**는 뜻일 수 있다. 시험자료에 다시 적합해 버리면 이 변화가 계수에 흡수되어 보이지 않는다.
 
     !!! note "이 블록의 출력을 싣지 못한 사정"
-        기간을 $2020$-$01$-$02$부터 $2023$-$12$-$30$까지로 고정하고 `auto_adjust=False`를 주었으므로 내려받은 자료 자체는 언제 실행해도 같고, **추정된 베타와 알파도 재현된다.** 다만 이 책을 쓰는 환경에서는 `yfinance` 가 요청 한도(`YFRateLimitError`)에 걸려 출력을 확보하지 못했다. 그래서 고정된 출력과 그림을 싣지 않았다. (1)에서 확인한 대로 찍히는 값은 $S_{xy}/S_{xx}$와 $\bar y - \hat\beta\bar x$이므로, 직접 실행해 얻은 두 수를 그 식으로 읽으면 된다.
+        기간을 $2020$-$01$-$02$부터 $2023$-$12$-$30$까지로 고정하고 `auto_adjust=False`를 주었으므로 내려받은 자료 자체는 언제 실행해도 같고, **추정된 베타와 알파도 재현된다.** 다만 이 책을 쓰는 환경에서는 `yfinance` 가 요청 한도(`YFRateLimitError`)에 걸려 출력을 확보하지 못했다. 그래서 고정된 출력과 그림을 싣지 않았다. (1)에서 확인한 대로 찍히는 값은 $S_{xy}/S_{xx}$와 $\bar y - \hat\beta_1\bar x$이므로, 직접 실행해 얻은 두 수를 그 식으로 읽으면 된다.
 
         처음 코드는 `period='max'`였는데, 그러면 마지막 $200$일이 실행하는 날마다 달라져 결과가 매번 바뀐다. 모의실험에서 난수 시드를 고정하는 것과 같은 이유로 **외부 자료에서는 기간을 고정한다.**
 
@@ -1826,10 +1839,10 @@ $$
 
     **(a)** 키 179 cm에 대한 몸무게 예측은 이렇다.
 
-    $179 = 173 + 6$이므로 $X = \mu_X + \sigma_X$, 곧 표준단위로 $z_x = 1$이다. 표준화된 회귀식 $z_{\hat{y}} = r z_x$에서
+    $179 = 173 + 6$이므로 $X = \bar X + s_X$, 곧 표준단위로 $z_x = 1$이다. 표준화된 회귀식 $z_{\hat{y}} = r z_x$에서
 
     $$
-    X = \mu_X + \sigma_X \quad \rightarrow \quad \hat{Y} = \mu_Y + r\sigma_Y = 70 + 0.59 \times 7 = 74.13
+    X = \bar X + s_X \quad \rightarrow \quad \hat{Y} = \bar Y + rs_Y = 70 + 0.59 \times 7 = 74.13
     $$
 
     **(b)** 몸무게 74.13 kg에 대한 키 예측은 이렇다.
@@ -1837,20 +1850,20 @@ $$
     이제 $z_y = r = 0.59$이므로 $X$를 $Y$에 회귀시키면 $z_{\hat{x}} = r z_y = r^2$이다.
 
     $$
-    Y = \mu_Y + r\sigma_Y \quad \rightarrow \quad \hat{X} = \mu_X + r^2\sigma_X = 173 + 0.59^2 \times 6 = 175.09
+    Y = \bar Y + rs_Y \quad \rightarrow \quad \hat{X} = \bar X + r^2s_X = 173 + 0.59^2 \times 6 = 175.09
     $$
 
     출발점인 179 cm로 돌아오지 못하고 평균 쪽으로 되돌아온다는 점에 주목하라. 이것이 회귀 효과이다.
 
     **(c)** 키가 179 cm인 남성들의 평균 몸무게에 대한 95% 신뢰구간은 이렇다.
 
-    먼저 잔차 표준편차(회귀의 표준오차)를 구한다. 엄밀히는 $\sqrt{\text{SSE}/(n-2)}$ 이므로 아래 값에 $\sqrt{(n-1)/(n-2)} = \sqrt{99/98} = 1.005$ 를 곱해야 하지만(연습문제 7), $n = 100$ 에서는 두 구간의 끝이 $0.06$ kg 안쪽으로만 움직이므로 무시한다.
+    먼저 잔차 표준오차(회귀의 표준오차)를 구한다. 엄밀히는 $\sqrt{\text{SSE}/(n-2)}$ 이므로 아래 값에 $\sqrt{(n-1)/(n-2)} = \sqrt{99/98} = 1.005$ 를 곱해야 하지만(연습문제 7), $n = 100$ 에서는 두 구간의 끝이 $0.06$ kg 안쪽으로만 움직이므로 무시한다.
 
     $$
-    s_{Y \mid X} = \sigma_Y \sqrt{1 - r^2} = 7\sqrt{1 - 0.59^2} = 7 \times 0.8074 = 5.6518
+    s_{Y \mid X} = s_Y \sqrt{1 - r^2} = 7\sqrt{1 - 0.59^2} = 7 \times 0.8074 = 5.6518
     $$
 
-    다음으로 지렛값(leverage) $h$ 를 구한다. $\sum (X_i - \bar{X})^2 = (n-1)\sigma_X^2 = 99 \times 36 = 3564$이고 $(X - \bar{X})^2 = 36$이므로
+    다음으로 지렛값(leverage) $h$ 를 구한다. $\sum (X_i - \bar{X})^2 = (n-1)s_X^2 = 99 \times 36 = 3564$이고 $(X - \bar{X})^2 = 36$이므로
 
     $$
     h = \frac{1}{n} + \frac{(X - \bar{X})^2}{\sum (X_i - \bar{X})^2} = \frac{1}{100} + \frac{36}{3564} = 0.020101
@@ -1891,7 +1904,9 @@ $$
 import os
 import tarfile
 import urllib.request   # urllib 만 가져오면 urllib.request 가 없다
-from sklearn import metrics
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
 from sklearn.linear_model import LinearRegression
 
 DOWNLOAD_ROOT = "https://raw.githubusercontent.com/ageron/handson-ml2/7b7e23e7267356f8355580877eff98c43cda1bd0/"
@@ -2075,7 +2090,7 @@ if __name__ == "__main__":
     | $\text{SSE}$ | $1/c_y^2$ |
     | $\text{SSE}/S_{yy}$ | $1$ |
 
-    **$x$ 쪽 단위는 $r$, $\text{SSE}$, $R^2$에 아예 들어오지 않는다.** 들어오는 것은 기울기와 절편뿐이다.
+    **$x$ 쪽 단위는 $r$, 절편, $\text{SSE}$, $R^2 = 1 - \text{SSE}/S_{yy}$ 에 아예 들어오지 않는다.** 들어오는 것은 기울기뿐이다. $y$ 쪽 단위는 기울기·절편·$\text{SSE}$ 에 모두 들어온다.
 
     **(b) 원점을 옮기면 기울기는 그대로, 절편만 움직인다.** $x'' = x - 170$이면 $s_{x''} = s_x$이고 $\bar x'' = \bar x - 170$이므로 $\hat b'' = r\,s_y/s_x = \hat b$다. 적합값도 하나하나 그대로이므로 잔차와 $\text{SSE}$도 변하지 않는다. 바뀌는 것은 절편뿐이다.
 
@@ -2175,9 +2190,9 @@ if __name__ == "__main__":
 <div class="drillbox" markdown>
 
 **연습문제 5.** <span class="diff med" title="중간"></span>
-연습문제 1의 **(a)** 와 **(b)** 를 번갈아 반복한다. 키 $179\,\text{cm}$에서 몸무게 $74.13\,\text{kg}$을 얻고, 그 몸무게에서 키 $175.09\,\text{cm}$를 얻고, 그 키에서 다시 몸무게를 얻는 식이다. 자료는 그대로 $\mu_x = 173$, $\sigma_x = 6$, $\mu_y = 70$, $\sigma_y = 7$, $r = 0.59$를 쓴다.
+연습문제 1의 **(a)** 와 **(b)** 를 번갈아 반복한다. 키 $179\,\text{cm}$에서 몸무게 $74.13\,\text{kg}$을 얻고, 그 몸무게에서 키 $175.09\,\text{cm}$를 얻고, 그 키에서 다시 몸무게를 얻는 식이다. 자료는 그대로 $\bar x = 173$, $s_x = 6$, $\bar y = 70$, $s_y = 7$, $r = 0.59$를 쓴다.
 
-**(a)** $k$번 왕복한 뒤의 예측 키를 $\mu_x$, $\sigma_x$, $r$, $k$로 쓰고 $k = 0, 1, 2, 3, 4$의 값을 적으시오.
+**(a)** $k$번 왕복한 뒤의 예측 키를 $\bar x$, $s_x$, $r$, $k$로 쓰고 $k = 0, 1, 2, 3, 4$의 값을 적으시오.
 
 **(b)** 평균에서의 편차가 처음 편차 $6\,\text{cm}$의 $10\%$ 아래로 내려오는 최소의 $k$를 구하시오.
 
@@ -2190,10 +2205,10 @@ if __name__ == "__main__":
     **(a) 왕복 한 번이 $r^2$을 곱하는 일이다.** 표준단위로 쓰면 한 방향의 예측이 $z \mapsto r z$다(3절). 키에서 몸무게로 갔다가 몸무게에서 키로 돌아오는 것은 이 사상을 두 번 쓰는 것이므로 $z \mapsto r^2 z$다. 출발점이 $z_x^{(0)} = (179-173)/6 = 1$이므로
 
     $$
-    z_x^{(k)} = r^{2k}, \qquad \hat x^{(k)} = \mu_x + \sigma_x\,r^{2k} = 173 + 6\,(0.59)^{2k}
+    z_x^{(k)} = r^{2k}, \qquad \hat x^{(k)} = \bar x + s_x\,r^{2k} = 173 + 6\,(0.59)^{2k}
     $$
 
-    이고, 중간에 지나는 몸무게는 $\hat y^{(k)} = \mu_y + \sigma_y r^{2k+1} = 70 + 7\,(0.59)^{2k+1}$이다. 값을 적으면
+    이고, 중간에 지나는 몸무게는 $\hat y^{(k)} = \bar y + s_y r^{2k+1} = 70 + 7\,(0.59)^{2k+1}$이다. 값을 적으면
 
     | $k$ | $r^{2k}$ | 예측 키 $\hat x^{(k)}$ | 다음 예측 몸무게 $\hat y^{(k)}$ |
     |---|---|---|---|
@@ -2215,7 +2230,7 @@ if __name__ == "__main__":
 
     **(c) 따라오지 않는다.** 반복의 각 단계는 **서로 다른 질문에 대한 답**이다. 첫 단계는 "키가 $179$인 사람들의 평균 몸무게는?"이고, 둘째 단계는 "몸무게가 $74.13$인 사람들의 평균 키는?"이다. 둘째 단계의 입력은 **관측값이 아니라 첫 단계가 내놓은 평균**이다. 평균의 평균을 또 평균하는 연산이므로 중심으로 모이는 것이 당연하고, 수렴하는 것은 수열이지 사람이 아니다.
 
-    자료는 한 번도 바뀌지 않았다. 키 분포의 표준편차는 처음부터 끝까지 $6\,\text{cm}$이고 몸무게의 표준편차는 $7\,\text{kg}$이다. 조건부 평균이 평균 쪽으로 당겨진다는 사실과 분포가 좁아진다는 주장은 전혀 다른 말이며, 보기 7이 조건부 표준편차 $\sigma_y\sqrt{1-r^2}$로 같은 구별을 한다. 이 반복이 말하는 것은 "조건부 평균을 다시 조건으로 삼아 묻기를 반복하면 $r^2$씩 수축한다"뿐이고, "집단의 산포가 줄어든다"는 말은 아니다. **추정값을 관측값처럼 되먹이면 안 된다**는 경고로 읽는 것이 맞다.
+    자료는 한 번도 바뀌지 않았다. 키 분포의 표준편차는 처음부터 끝까지 $6\,\text{cm}$이고 몸무게의 표준편차는 $7\,\text{kg}$이다. 조건부 평균이 평균 쪽으로 당겨진다는 사실과 분포가 좁아진다는 주장은 전혀 다른 말이며, 보기 7이 조건부 표준편차 $s_y\sqrt{1-r^2}$로 같은 구별을 한다. 이 반복이 말하는 것은 "조건부 평균을 다시 조건으로 삼아 묻기를 반복하면 $r^2$씩 수축한다"뿐이고, "집단의 산포가 줄어든다"는 말은 아니다. **추정값을 관측값처럼 되먹이면 안 된다**는 경고로 읽는 것이 맞다.
 
     **$\lvert r \rvert = 1$이면 제자리다.** $r^{2k} = 1$이므로 $\hat x^{(k)} = 179$가 영원히 유지된다. $179 \to$ 예측 몸무게 $\to$ 정확히 $179$로 돌아온다. 왕복이 항등사상이 되는 것은 두 회귀직선이 하나로 겹치는 때뿐이며(보기 8), 되돌아오는 양 $1 - r^2$가 바로 두 직선이 벌어진 정도다. 보기 8의 $bb' = r^2$이 이 수축률을 그대로 적은 식이다.
 
@@ -2380,7 +2395,7 @@ if __name__ == "__main__":
 **연습문제 8.** <span class="diff hard" title="어려움"></span>
 보기 12는 주변분포를 고정한 채 짝만 다시 맺으면 $r$가 크게 변한다는 것을 보였고, 무작위로 섞은 한 번의 결과가 $r = 0.0012$였다.
 
-**(a)** 짝을 무작위로 다시 맺었을 때 $r$의 기댓값이 $0$이고 표준편차가 $1/\sqrt{n-1}$임을 쓰고, $n = 247$에서의 값을 구하시오. 이 분포가 근사적으로 정규라면 $\mathbb E\lvert r \rvert$는 얼마인가.
+**(a)** 짝을 무작위로 다시 맺었을 때 $r$의 기댓값이 $0$이고 표준편차가 $1/\sqrt{n-1}$임을 쓰고, $n = 247$에서의 값을 구하시오. 이 분포가 근사적으로 정규라면 $E\lvert r \rvert$는 얼마인가.
 
 **(b)** $20000$번 섞어 (a)를 확인하시오.
 
@@ -2472,7 +2487,7 @@ if __name__ == "__main__":
       |r_섞기| 의 95 분위        = 0.122844
     ```
 
-    표준편차가 $0.063388$로 이론값 $0.063758$과 $0.6\%$ 안에서 맞는다. $20000$번으로 표준편차를 재는 몬테카를로 오차가 $\sigma/\sqrt{2B} = 0.0638/\sqrt{40000} = 0.00032$이므로 차이 $0.00037$은 그 한 배 남짓이다. $E\lvert r\rvert$도 $0.050830$ 대 $0.050871$로 맞는다.
+    표준편차가 $0.063388$로 이론값 $0.063758$과 $0.6\%$ 안에서 맞는다. $20000$번으로 표준편차를 재는 몬테카를로(Monte Carlo) 오차가 $\sigma/\sqrt{2B} = 0.0638/\sqrt{40000} = 0.00032$이므로 차이 $0.00037$은 그 한 배 남짓이다. $E\lvert r\rvert$도 $0.050830$ 대 $0.050871$로 맞는다.
 
     **(c) 증거로 읽으면 안 된다.** $0.0012$는 **한 번 뽑은 값**이다. 섞기 분포의 표준편차가 $0.0638$이고 $\lvert r \rvert$의 중앙값이 $0.0434$, $95$ 분위가 $0.1228$이니, 섞어서 나오는 $r$는 보통 이 정도 크기다. $\lvert r_\pi \rvert \le 0.0012$가 될 확률은 $0.0124$로 **$80$번에 한 번쯤**이므로, 보기 12가 얻은 값은 오히려 운 좋게 작았던 쪽이다. 시드를 바꾸면 $0.0012$ 자리에 $0.08$이 들어올 수도 있다.
 
@@ -2491,13 +2506,13 @@ $$
 h = \frac{1}{n} + \frac{(x-\bar x)^2}{\sum_i (x_i - \bar x)^2}
 $$
 
-였다. 자료는 그대로 $n = 100$, $\bar x = 173$, $\sigma_x = 6$, $\sum_i (x_i - \bar x)^2 = 3564$, $s_{Y\mid X} = 5.6518$을 쓴다.
+였다. 자료는 그대로 $n = 100$, $\bar x = 173$, $s_x = 6$, $\sum_i (x_i - \bar x)^2 = 3564$, $s_{Y\mid X} = 5.6518$을 쓴다.
 
 **(a)** 두 폭의 비를 $h$ 하나로 쓰고 $x = 179$와 $x = \bar x$에서의 값을 구하시오. 비가 가장 큰 자리는 어디인가.
 
-**(b)** 이 비가 $2$가 되는 $x$를 구하시오. 그 자리는 평균에서 몇 $\sigma_x$ 떨어져 있는가.
+**(b)** 이 비가 $2$가 되는 $x$를 구하시오. 그 자리는 평균에서 몇 $s_x$ 떨어져 있는가.
 
-**(c)** $\bar x \pm 3\sigma_x$ 안에서 비의 최솟값을 구하시오. $n \to \infty$에서 두 구간은 각각 어떻게 되는가. 이로부터 "자료를 더 모으면 예측이 정확해진다"는 말을 어떻게 고쳐 써야 하는가.
+**(c)** $\bar x \pm 3s_x$ 안에서 비의 최솟값을 구하시오. $n \to \infty$에서 두 구간은 각각 어떻게 되는가. 이로부터 "자료를 더 모으면 예측이 정확해진다"는 말을 어떻게 고쳐 써야 하는가.
 
 </div>
 
@@ -2529,9 +2544,9 @@ $$
     \quad \Longrightarrow \quad x = 139.05 \ \text{또는}\ 206.95
     $$
 
-    표준단위로는 $33.9464/6 = 5.6577\,\sigma_x$다. 키가 $1.39\,\text{m}$나 $2.07\,\text{m}$인 자리이고, $100$명 표본에 그런 사람이 있을 리 없다. **두 구간의 폭이 두 배 안으로 가까워지는 자리는 자료 범위를 한참 벗어난 곳이다.** 거기서는 애초에 외삽이므로 어느 구간도 믿을 수 없다.
+    표준단위로는 $33.9464/6 = 5.6577\,s_x$다. 키가 $1.39\,\text{m}$나 $2.07\,\text{m}$인 자리이고, $100$명 표본에 그런 사람이 있을 리 없다. **두 구간의 폭이 두 배 안으로 가까워지는 자리는 자료 범위를 한참 벗어난 곳이다.** 거기서는 애초에 외삽이므로 어느 구간도 믿을 수 없다.
 
-    **(c) $\pm 3\sigma_x$ 안에서 최솟값은 $3.3030$이다.** $h$가 $\lvert x - \bar x\rvert$에 대해 증가하므로 비의 최솟값은 가장 먼 자리 $x = 173 \pm 18$에서 나온다.
+    **(c) $\pm 3s_x$ 안에서 최솟값은 $3.3030$이다.** $h$가 $\lvert x - \bar x\rvert$에 대해 증가하므로 비의 최솟값은 가장 먼 자리 $x = 173 \pm 18$에서 나온다.
 
     $$
     h = 0.01 + \frac{324}{3564} = 0.100909,
@@ -2548,7 +2563,7 @@ $$
 
     으로 남고 비는 $\infty$로 간다. 신뢰구간은 $\sqrt{h} \sim 1/\sqrt n$으로 줄어드는데 예측구간에는 $1$이라는 바닥이 있기 때문이다.
 
-    그러므로 고쳐 쓸 말은 이것이다. 자료를 더 모아 정확해지는 것은 **회귀직선의 위치**이고 **개별 관측값의 예측**이 아니다. 후자의 한계는 $s_{Y\mid X} = \sigma_Y\sqrt{1-r^2}$, 곧 $X$가 설명하지 못하는 몫이 정하며 **표본크기와 무관하다.** 보기 7이 "예측구간이 좁아지지 않는 까닭"이라 한 것, 보기 9가 조건부 표준편차가 $15.5\%$만 줄었다고 한 것이 모두 같은 말이다. 예측구간을 좁히려면 자료를 늘리는 대신 $r$를 키울 설명변수를 더해야 하고, 그것이 다음 절 다중선형회귀가 하는 일이다.
+    그러므로 고쳐 쓸 말은 이것이다. 자료를 더 모아 정확해지는 것은 **회귀직선의 위치**이고 **개별 관측값의 예측**이 아니다. 후자의 한계는 $s_{Y\mid X} = s_Y\sqrt{1-r^2}$, 곧 $X$가 설명하지 못하는 몫이 정하며 **표본크기와 무관하다.** 보기 7이 "예측구간이 좁아지지 않는 까닭"이라 한 것, 보기 9가 조건부 표준편차가 $15.5\%$만 줄었다고 한 것이 모두 같은 말이다. 예측구간을 좁히려면 자료를 늘리는 대신 $r$를 키울 설명변수를 더해야 하고, 그것이 다음 쪽 [다중선형회귀](multiple.md)가 하는 일이다.
 
 <div class="drillbox" markdown>
 
@@ -2684,4 +2699,4 @@ $$
 - **적합이 곧 인과가 아니다.** 계수를 "효과"로 읽으려면 13장의 조건들이 필요하다.
 - **외삽을 조심한다.** 자료의 범위 밖에서는 직선이 성립한다는 근거가 없다.
 
-다음 절 **[다중선형회귀](multiple.md)**로 넘어간다.
+다음 쪽 **[다중선형회귀](multiple.md)**로 넘어간다.

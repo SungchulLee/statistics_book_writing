@@ -41,7 +41,7 @@ _확인한 곳 — 12.6절 [선형성](assumptions/checking_linearity.md)의 필
 - **[피어슨 상관계수](linear_regression/pearson.md)** — 두 연속형 변수 사이 선형관계의 강도와 방향을 $-1$에서 $+1$까지의 값으로 수치화한다. 단위가 사라지는 까닭, $r$ 이 끄떡없는 변환과 무너지는 변환, 그리고 $r^2$ 이 설명된 분산의 비율이라는 것까지다. **회귀직선의 기울기가 이 $r$ 로 적힌다.**
 - **[단순선형회귀](linear_regression/simple.md)** — 하나의 설명변수 $X$와 반응변수 $Y$의 관계를 직선 $Y = \beta_0 + \beta_1 X + \varepsilon$으로 모형화하며, 산점도(scatter plot)와 적합된 직선에서 얻는 기하적 직관을 함께 다룬다.
 - **[다중선형회귀](linear_regression/multiple.md)** — 행렬 표기 $\mathbf{y} = X\boldsymbol{\beta} + \boldsymbol{\varepsilon}$을 써서 설명변수가 여럿인 경우로 확장한다. 회귀**평면**의 기하, 같은 자료에 다른 면을 맞추면 계수가 달라진다는 것, 계수의 크기와 중요도의 구별, scikit-learn 구현을 다룬다.
-- **[범주형 설명변수](linear_regression/categorical_predictors.md)** — 명목형에 정수를 매기면 자료에 없는 순서와 등간격을 선언하게 된다. 더미 부호화와 기준범주, 더미변수 함정, 순서형의 처리를 다룬다.
+- **[범주형 설명변수](linear_regression/categorical_predictors.md)** — 명목형에 정수를 매기면 자료에 없는 순서와 등간격을 선언하게 된다. 가변수(dummy variable) 부호화와 기준범주, 가변수 함정, 순서형의 처리를 다룬다.
 
 ### 12.2 추정과 표집분포
 
@@ -93,7 +93,7 @@ _확인한 곳 — 12.6절 [선형성](assumptions/checking_linearity.md)의 필
 적합된 모형에서 문제가 되는 변수와 관측값을 찾아낸다.
 
 - **[다중공선성과 VIF](diagnostics/multicollinearity.md)** — 분산팽창인자(variance inflation factor)로 강하게 상관된 설명변수를 탐지하고, 계수의 안정성과 해석에 미치는 영향을 논한다.
-- **[영향점과 지렛대(쿡 거리, DFFITS)](diagnostics/influence.md)** — 쿡 거리(Cook's distance), 지렛값(leverage), [DFFITS](../glossary.md#dffits)를 써서 회귀 결과에 지나치게 큰 영향을 주는 관측값을 찾아낸다.
+- **[영향점과 지렛값(쿡 거리, DFFITS)](diagnostics/influence.md)** — 쿡 거리(Cook's distance), 지렛값(leverage), [DFFITS](../glossary.md#dffits)를 써서 회귀 결과에 지나치게 큰 영향을 주는 관측값을 찾아낸다.
 - **[다중회귀 진단](diagnostics/multi_reg_diag.md)** — California Housing 자료에 이 절의 도구를 한 흐름으로 건다. [VIF](../glossary.md#vif)·잔차·쿡 거리·[AIC](../glossary.md#aic)·[BIC](../glossary.md#bic) 를 차례로 보고, **공선성이 계수를 흔들고 표준오차를 부풀리는** 모습을 수로 잡는다.
 - **[회귀 진단 (주택)](diagnostics/regression_diagnostics_housing.md)** — King County 자료로 같은 일을 다시 한다. 스튜던트화 잔차·쿡 거리·지렛값·브로이시–페이건·부분잔차 그림이 **각각 무엇을 잡아내는지**를 가르고, 영향점을 빼면 추정이 얼마나 움직이는지 본다.
 
@@ -112,10 +112,10 @@ _확인한 곳 — 12.6절 [선형성](assumptions/checking_linearity.md)의 필
 
 - **[AIC(Akaike 정보기준)](model_selection/aic.md)** — 적합도(goodness of fit)와 모형 복잡도를 저울질하여 표본 밖 예측을 잘하는 모형을 선호한다.
 - **[BIC(베이즈 정보기준)](model_selection/bic.md)** — AIC와 비슷하지만 모수 추가에 더 강한 벌점을 주어 더 단순한 모형을 고르는 경향이 있다.
-- **[모형선택을 위한 교차검증](model_selection/cross_validation.md)** — 홀드아웃이나 $k$-겹 방식으로 표본 밖 예측오차를 직접 추정한다.
+- **[모형선택을 위한 교차검증](model_selection/cross_validation.md)** — 홀드아웃이나 $K$-겹 방식으로 표본 밖 예측오차를 직접 추정한다.
 - **[AIC와 BIC: 모형선택 기준](model_selection/aic_bic.md)** — 두 기준을 한 쪽에서 맞대어, **예측을 겨냥하는가 참 모형을 겨냥하는가**로 갈라 읽는다.
 - **[모형선택 비교](model_selection/model_selection.md)** — 설명변수 여덟 가운데 셋만 참인 자료에 AIC·BIC·교차검증(cross-validation) 셋을 돌려, **벌점의 세기가 모형의 크기를 정하는** 것을 본다.
-- **[교차검증 다항 모형선택](model_selection/cv_polynomial_model_selection.md)** — 참 차수가 후보 안에 있는 자리에서 검증집합·[LOOCV](../glossary.md#loocv)·$k$-겹이 그 차수를 찾아내는지 겨룬다. **검증집합 하나로는 믿을 수 없다**는 것이 결론이다.
+- **[교차검증 다항 모형선택](model_selection/cv_polynomial_model_selection.md)** — 참 차수가 후보 안에 있는 자리에서 검증집합·[LOOCV](../glossary.md#loocv)·$K$-겹이 그 차수를 찾아내는지 겨룬다. **검증집합 하나로는 믿을 수 없다**는 것이 결론이다.
 - **[부분집합 선택과 단계적 선택](model_selection/subset_stepwise_selection.md)** — 설명변수 부분집합의 공간을 훑는 절차들. 2ᵖ 가 금방 불가능해지는 셈과 그 대가(억제 효과), 세 방법과 혼합 접근, 선택 기준, 그리고 고른 뒤의 $t$ 통계량과 $p$ 값이 왜 타당하지 않은지(선택 뒤 추론)까지 다룬다.
 
 ### 12.10 스플라인과 일반화가법모형
@@ -130,7 +130,7 @@ _확인한 곳 — 12.6절 [선형성](assumptions/checking_linearity.md)의 필
 
 ### 12.11 패키지 사용법
 
-Python 에서 회귀를 적합하는 두 꾸러미의 쓰임을 정리한다.
+Python 에서 회귀를 적합하는 두 패키지의 쓰임을 정리한다.
 
 - **[statsmodels OLS 인터페이스](package_usage/statsmodels.md)** — 통계적 추론의 표준 라이브러리로, $p$ 값, 신뢰구간, 진단검정을 담은 상세한 요약을 제공한다.
 - **[sklearn LinearRegression 인터페이스](package_usage/sklearn.md)** — 예측 작업의 표준 라이브러리로, 교차검증, 파이프라인, 정칙화를 내장하고 있다.
@@ -151,7 +151,7 @@ Python 에서 회귀를 적합하는 두 꾸러미의 쓰임을 정리한다.
 - **9장**(가설검정) — 귀무가설(null hypothesis)과 대립가설(alternative hypothesis)의 설정, $p$ 값 계산, 주어진 유의수준에서의 판정.
 - **3장**(확률의 기초) — [공분산과 상관계수](../ch03/rv/variance_covariance.md). 12.1절이 표본 피어슨 상관을 거기서 이어받아 세우고, 단순선형회귀가 그 위에 선다.
 - **1장** — 1.1절 [상관관계와 인과관계](../ch01/classical/confounding_causation.md)가 세운 연관과 인과의 구분. 계수를 **효과**라 부를 수 있는지는 이 장이 아니라 [13장](../ch13/index.md)이 다룬다.
-- **10장**(분산분석) — **선수 지식은 아니지만** 이 장이 되짚는 자리다. 범주형 설명변수 하나뿐인 회귀가 곧 일원배치 분산분석(one-way analysis of variance)이고 $F$ 도 $R^2$ 도 같은 수여서, 12.1절이 그 항등식을 수로 보인다.
+- **10장**(분산분석) — **선행 지식은 아니지만** 이 장이 되짚는 자리다. 범주형 설명변수 하나뿐인 회귀가 곧 일원배치 분산분석(one-way analysis of variance)이고 $F$ 도 $R^2$ 도 같은 수여서, 12.1절이 그 항등식을 수로 보인다.
 
 ---
 

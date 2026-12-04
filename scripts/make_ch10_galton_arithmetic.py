@@ -1,4 +1,4 @@
-r"""12.2절 「그림으로 보는 통계학」 — 상관 0.46 이 할 수 있는 일.
+r"""12.1절 [상관의 이해] 「그림으로 보는 통계학」 — 상관 0.46 이 할 수 있는 일.
 
 이 쪽이 쓰는 말 셋의 출처가 한 연구 계획이다.
 
@@ -27,7 +27,7 @@ r"""12.2절 「그림으로 보는 통계학」 — 상관 0.46 이 할 수 있�
 
   ch12/linear_regression/img/galton_arithmetic.png
 
-실행:  python3 scripts/make_ch12_galton_arithmetic.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch10_galton_arithmetic.py   (저장소 최상위에서)
 필요:  numpy, scipy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """
@@ -96,10 +96,10 @@ def main():
     ax.plot(gx, gx, lw=2.0, color=GREY, ls=":", zorder=4)
     ax.axhline(0, color=MUTED, lw=1.0)
     ax.annotate(f"기울기 ${R_GALTON}$ — 자식은 부모만큼\n극단으로 가지 않는다",
-                xy=(2.4, R_GALTON * 2.4), xytext=(-1.5, 2.95), fontsize=10.6,
+                xy=(2.4, R_GALTON * 2.4), xytext=(-1.6, 3.35), fontsize=10.6,
                 color=INK, ha="center",
                 arrowprops=dict(arrowstyle="->", color=INK, lw=1.4))
-    ax.text(3.95, 3.55, "$y = x$", fontsize=10.6, color=GREY, ha="right")
+    ax.text(3.15, 3.62, "$y = x$", fontsize=10.6, color=GREY, ha="right")
     ax.text(a + 0.12, -3.5, f"위쪽 ${TOP*100:.0f}\\%$ 의 부모", fontsize=10.6,
             color=AMBER)
     ax.set_xlabel("중간부모의 키 (표준편차 단위)", fontsize=11.5)
@@ -129,9 +129,9 @@ def main():
                 xy=(R_GALTON, below), xytext=(0.785, 0.245), fontsize=10.6,
                 color=RED, ha="center",
                 arrowprops=dict(arrowstyle="->", color=RED, lw=1.5))
-    ax.annotate(f"평균은 ${mu:.2f}$ 표준편차만 옮겨 간다",
-                xy=(R_GALTON, mu / 3.0), xytext=(0.99, 0.045), fontsize=10.6,
-                color=TEAL, ha="right",
+    ax.annotate(f"평균은 ${mu:.2f}$ 표준편차만\n옮겨 간다",
+                xy=(R_GALTON, mu / 3.0), xytext=(0.17, 0.235), fontsize=10.6,
+                color=TEAL, ha="center",
                 arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.4))
     ax.set_xlabel("부모와 자식의 상관 $r$", fontsize=11.5)
     ax.set_ylabel("비율", fontsize=11.5)

@@ -276,7 +276,7 @@ $1.2\%$** 다. 그림 ②가 로그 척도라 오른쪽 아래에 보이지만, 
     - **한 번 받은 자료를 `datasets/stocks/`에 저장한다.** 두 번째 실행부터는 네트워크를 쓰지 않는다.
     - 아래 출력은 모두 **실제로 실행해 얻은 값**이다.
 
-    그래도 야후 파이낸스가 요청을 거절하면(`YFRateLimitError`) 잠시 뒤 다시 시도해야 한다. `pip install yfinance curl_cffi`로 두 꾸러미를 함께 설치해 두면 차단을 덜 받는다.
+    그래도 야후 파이낸스가 요청을 거절하면(`YFRateLimitError`) 잠시 뒤 다시 시도해야 한다. `pip install yfinance curl_cffi`로 두 패키지를 함께 설치해 두면 차단을 덜 받는다.
 
     **자료를 받지 못해도 이 절의 내용은 따라갈 수 있다.** 중요한 것은 특정 종목의 수치가 아니라 **관측과 모형을 겹쳐 보는 방법**이다.
 
@@ -481,7 +481,7 @@ $1.2\%$** 다. 그림 ②가 로그 척도라 오른쪽 아래에 보이지만, 
     \Sigma^{-1}\sum_{i=1}^{n}(\mathbf x_i - \boldsymbol\mu) = \mathbf 0
     $$
 
-    이고 $\Sigma$ 가 양정부호라 $\Sigma^{-1}$ 이 가역이므로 $\sum_i (\mathbf x_i - \boldsymbol\mu) = \mathbf 0$, 곧 $\hat{\boldsymbol\mu} = \bar{\mathbf x}$ 다. 그리고 $\Sigma$ 의 최대가능도추정값은
+    이고 $\Sigma$ 가 양의 정부호라 $\Sigma^{-1}$ 이 가역이므로 $\sum_i (\mathbf x_i - \boldsymbol\mu) = \mathbf 0$, 곧 $\hat{\boldsymbol\mu} = \bar{\mathbf x}$ 다. 그리고 $\Sigma$ 의 최대가능도추정값은
 
     $$
     \hat\Sigma = \frac1n \sum_{i=1}^{n} (\mathbf x_i - \bar{\mathbf x})(\mathbf x_i - \bar{\mathbf x})^{\mathsf T}

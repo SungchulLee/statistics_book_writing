@@ -304,7 +304,7 @@ sklearn이 보정 엘라스틱넷을 적용하는지 직접 확인하라.
 
     **(d)** 2절의 "상관된 변수에 비슷한 계수를 준다"는 주장은 **열들의 척도가 같을 때만** 뜻이 있다. 같은 양을 미터와 센티미터로 적은 두 열은 상관이 1인데도 계수가 100배 차이난다. 그래서 그룹 효과를 점검하기 전에 반드시 표준화해야 한다.
 
-    sklearn의 `Ridge`·`Lasso`·`ElasticNet`은 표준화를 해 주지 않는다(1.2부터 `normalize` 인수도 사라졌다). 연습문제 2의 코드가 `X = (X - X.mean(0)) / X.std(0)`로 손수 표준화한 까닭이 이것이다. 실무에서는 `StandardScaler`를 `Pipeline`으로 묶어 **교차검증 폴드 안에서** 표준화해야 한다. 전체 자료로 먼저 표준화하면 검증 폴드의 평균·표준편차가 새 나가 오차를 과소평가한다. 절편(intercept)은 벌점에서 빼야 하며 `fit_intercept=True`가 그 일을 한다.
+    sklearn의 `Ridge`·`Lasso`·`ElasticNet`은 표준화를 해 주지 않는다(1.2부터 `normalize` 인수도 사라졌다). 연습문제 2의 코드가 `X = (X - X.mean(0)) / X.std(0)`로 손수 표준화한 까닭이 이것이다. 실무에서는 `StandardScaler`를 `Pipeline`으로 묶어 **교차검증 겹 안에서** 표준화해야 한다. 전체 자료로 먼저 표준화하면 검증 겹의 평균·표준편차가 새 나가 오차를 과소평가한다. 절편(intercept)은 벌점에서 빼야 하며 `fit_intercept=True`가 그 일을 한다.
 
 <div class="drillbox" markdown>
 
@@ -552,9 +552,9 @@ sklearn이 보정 엘라스틱넷을 적용하는지 직접 확인하라.
 <div class="drillbox" markdown>
 
 **연습문제 9.** <span class="diff hard" title="어려움"></span>
-5절의 표는 능형의 계산 비용을 "낮음(닫힌 형태)"이라 적었다. 한 걸음 더 가 보자. $\mathbf{X} = \mathbf{U}\mathbf{D}\mathbf{V}^\top$를 특이값분해라 하고 $d_j$를 특잇값이라 한다.
+5절의 표는 능형의 계산 비용을 "낮음(닫힌 형태)"이라 적었다. 한 걸음 더 가 보자. $\mathbf{X} = \mathbf{U}\mathbf{D}\mathbf{V}^\top$를 특잇값분해라 하고 $d_j$를 특잇값이라 한다.
 
-**(a)** $\hat{\boldsymbol\beta}^{\text{ridge}}(\lambda) = \sum_j \frac{d_j}{d_j^2+\lambda}(\mathbf{u}_j^\top\mathbf{y})\,\mathbf{v}_j$를 유도하고, $\lambda$ 격자 **전체**의 경로가 특이값분해 한 번으로 끝남을 설명하라.
+**(a)** $\hat{\boldsymbol\beta}^{\text{ridge}}(\lambda) = \sum_j \frac{d_j}{d_j^2+\lambda}(\mathbf{u}_j^\top\mathbf{y})\,\mathbf{v}_j$를 유도하고, $\lambda$ 격자 **전체**의 경로가 특잇값분해 한 번으로 끝남을 설명하라.
 
 **(b)** 모자행렬의 대각합이 $\sum_j d_j^2/(d_j^2+\lambda)$임을 보이고 $\lambda \to 0$, $\lambda \to \infty$의 극한을 말하라.
 

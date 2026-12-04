@@ -1,4 +1,4 @@
-r"""13.6절 「그림으로 보는 통계학」 — 스튜던트화 잔차 24.
+r"""12.7절 「그림으로 보는 통계학」 — 스튜던트화 잔차 24.
 
 $2000$ 년 미국 대통령 선거에서 플로리다의 $67$ 개 군이 낸 표를 군마다 하나의 점으로
 놓는다. 가로축은 부시가 받은 표, 세로축은 **팻 뷰캐넌**이 받은 표다. 팜비치 군만
@@ -7,9 +7,9 @@ $2000$ 년 미국 대통령 선거에서 플로리다의 $67$ 개 군이 낸 표
 
 이 스크립트가 재는 값:
 
-  원 눈금  Buchanan ~ Bush ($67$ 군)
-    팜비치 — 스튜던트화 잔차 24.08, 지렛값 0.0709, 쿡 거리 2.23
-    나머지 $66$ 군의 최대 — |t| 3.28, 쿡 거리 1.981
+  원 척도  Buchanan ~ Bush ($67$ 군)
+    팜비치 — 외부 스튜던트화 잔차 24.08, 내부 7.65, 지렛값 0.0709, 쿡 거리 2.23
+    나머지 $66$ 군의 최대 — |t| 3.28, |r| 3.06, 쿡 거리 1.981
     기울기 0.004917 -> (팜비치를 빼면) 0.003482   곧 29% 가 그 한 점이었다
     팜비치를 뺀 적합이 예측하는 팜비치 = 598표 (실제 3407표)
 
@@ -20,13 +20,13 @@ $2000$ 년 미국 대통령 선거에서 플로리다의 $67$ 개 군이 낸 표
 부시가 플로리다에서 이긴 표차는 $537$ 표였다.
 
 자료는 R 의 `Stat2Data::PalmBeach`($67$ 군의 뷰캐넌 표와 부시 표)를 그대로 적어
-넣었다. 그 꾸러미가 밝힌 출처는 플로리다 주 선거국의 결과 보관소다.
+넣었다. 그 패키지가 밝힌 출처는 플로리다 주 선거국의 결과 보관소다.
 
 만드는 파일:
 
   ch12/diagnostics/img/palm_beach.png
 
-실행:  python3 scripts/make_ch13_palm_beach.py   (저장소 최상위에서)
+실행:  python3 scripts/make_ch11_palm_beach.py   (저장소 최상위에서)
 필요:  numpy, scipy, matplotlib — 문서 빌드에는 필요하지 않다.
        PNG는 커밋되므로 CI에서 다시 그리지 않는다.
 """
@@ -78,7 +78,7 @@ MARGIN = 537       # 부시의 플로리다 표차
 
 
 def diag(x, y):
-    """계수, 잔차, 지렛값, 외부 스튜던트화 잔차, 쿡 거리."""
+    """계수, 잔차, 지렛값, 외부·내부 스튜던트화 잔차, 쿡 거리."""
     X = np.column_stack([np.ones(len(x)), x])
     b = np.linalg.lstsq(X, y, rcond=None)[0]
     r = y - X @ b
@@ -87,8 +87,9 @@ def diag(x, y):
     s2 = (r ** 2).sum() / (n - p)
     s2_i = ((r ** 2).sum() - r ** 2 / (1 - h)) / (n - p - 1)   # i 를 뺀 분산
     t = r / np.sqrt(s2_i * (1 - h))
+    r_int = r / np.sqrt(s2 * (1 - h))                          # 내부 스튜던트화 잔차
     D = r ** 2 * h / (p * s2 * (1 - h) ** 2)
-    return b, r, h, t, D
+    return b, r, h, t, D, r_int
 
 
 def fit_wo(x, y, drop):
@@ -104,15 +105,16 @@ def fit_wo(x, y, drop):
 def main():
     keep = np.arange(len(BUSH)) != PB
 
-    # ── 원 눈금 ──
-    b, r, h, t, D = diag(BUSH, BUCHANAN)
+    # ── 원 척도 ──
+    b, r, h, t, D, r_int = diag(BUSH, BUCHANAN)
     b_wo, _, _, _, _ = fit_wo(BUSH, BUCHANAN, PB)
     pred_raw = b_wo[0] + b_wo[1] * BUSH[PB]
     # 한글은 고정폭에서 두 칸을 차지하므로 자리맞춤은 공백을 직접 적는다
-    print("원 눈금  Buchanan ~ Bush (67 군)")
-    print(f"  팜비치 — 스튜던트화 잔차 {t[PB]:.2f}  지렛값 {h[PB]:.4f}  "
-          f"쿡 거리 {D[PB]:.2f}")
+    print("원 척도  Buchanan ~ Bush (67 군)")
+    print(f"  팜비치 — 외부 스튜던트화 잔차 {t[PB]:.2f}  내부 {r_int[PB]:.2f}  "
+          f"지렛값 {h[PB]:.4f}  쿡 거리 {D[PB]:.2f}")
     print(f"  나머지 66 군의 최대 — |t| {np.abs(t[keep]).max():.2f}  "
+          f"|r| {np.abs(r_int[keep]).max():.2f}  "
           f"쿡 거리 {D[keep].max():.3f}")
     print(f"  기울기 {b[1]:.6f} -> 팜비치를 빼면 {b_wo[1]:.6f}  "
           f"({100 * (b[1] - b_wo[1]) / b[1]:.0f}% 가 그 한 점이었다)")
@@ -126,7 +128,7 @@ def main():
     tc = stats.t.ppf(0.975, m.sum() - 2)
 
     def band(xx):
-        """팜비치를 뺀 적합의 95% 예측구간 (로그 눈금에서 계산해 되돌린다)."""
+        """팜비치를 뺀 적합의 95% 예측구간 (로그 척도에서 계산해 되돌린다)."""
         c = lb[0] + lb[1] * xx
         v = s * np.sqrt(1 + np.array([[1, u] @ XtXi @ [1, u] for u in xx]))
         return np.exp(c), np.exp(c - tc * v), np.exp(c + tc * v)
@@ -140,7 +142,7 @@ def main():
 
     fig, axes = plt.subplots(1, 2, figsize=(12.8, 5.0), constrained_layout=True)
 
-    # ── ① 원 눈금 — 한 점이 기울기를 끌어올린다 ──
+    # ── ① 원 척도 — 한 점이 기울기를 끌어올린다 ──
     ax = axes[0]
     g = np.linspace(0, 300000, 200)
     ax.plot(BUSH[keep], BUCHANAN[keep], "o", ms=7, color=MUTED, alpha=0.85,
@@ -157,7 +159,7 @@ def main():
                 xy=(BUSH[PB], pred_raw), xytext=(188000, 1250),
                 fontsize=11, color=TEAL,
                 arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.5))
-    ax.annotate(f"실제 ${BUCHANAN[PB]}$ 표\n스튜던트화 잔차 ${t[PB]:.1f}$",
+    ax.annotate(f"실제 ${BUCHANAN[PB]}$ 표\n외부 스튜던트화 잔차 ${t[PB]:.1f}$",
                 xy=(BUSH[PB], BUCHANAN[PB]), xytext=(55000, 2850),
                 fontsize=11.4, color=RED, fontweight="bold",
                 arrowprops=dict(arrowstyle="->", color=RED, lw=1.6))
@@ -201,7 +203,7 @@ def main():
     fig.suptitle("뺄 것인가 말 것인가 — 스튜던트화 잔차 $24$", fontsize=14.5)
     fig.text(0.5, -0.04,
              "$2000$ 년 플로리다 $67$ 개 군의 득표다"
-             "(R 의 Stat2Data 꾸러미가 싣고 있는 그 표). "
+             "(R 의 Stat2Data 패키지가 싣고 있는 그 표). "
              "기울기·잔차·예측구간은 모두 이 스크립트가 계산한 값이다.",
              ha="center", fontsize=10.4, color=INK)
 

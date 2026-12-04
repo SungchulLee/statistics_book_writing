@@ -214,7 +214,7 @@ def fig_two_residuals():
 
 # ════════════════════════════════════════════════════════════════════
 def fig_ratio_tells_the_shape():
-    """11.7 MAE·MSE·RMSE — 둘의 비가 잔차의 모양을 말해 준다.
+    """12.8 MAE·MSE·RMSE — 둘의 비가 잔차의 모양을 말해 준다.
 
     쪽의 mae_vs_mse·mae_vs_rmse 는 두 자의 모양과 최솟값을 그린다.
     여기서는 들머리의 마지막 문단 --- **RMSE/MAE 비가 잔차가 고른지
@@ -248,17 +248,22 @@ def fig_ratio_tells_the_shape():
     cols = ["tab:green", "tab:cyan", "tab:blue", "tab:orange", "tab:red"]
     ax1.bar(xs, [v for _, v in vals], width=0.56, color=cols, alpha=0.88)
     for x_, (nm, v) in zip(xs, vals):
-        ax1.text(x_, v + 0.1, f"{v:.3f}", ha="center", va="bottom",
+        # 낮은 막대의 수는 보라 점선(1.333) 위로 올려 적는다 (선과 겹치지 않게)
+        ax1.text(x_, max(v, rmse0 / mae0 + 0.35) + 0.1, f"{v:.3f}",
+                 ha="center", va="bottom",
                  fontsize=11.5, fontweight="bold", color="0.15")
     ax1.axhline(1, color="0.2", lw=1.8)
     ax1.axhline(rmse0 / mae0, color="tab:purple", ls="--", lw=2.0)
-    ax1.text(4.44, rmse0 / mae0 + 0.08,
-             f"쪽의 다섯 잔차 {rmse0 / mae0:.3f}", ha="right", va="bottom",
-             fontsize=10.5, color="tab:purple", fontweight="bold")
+    ax1.annotate(f"쪽의 다섯 잔차 {rmse0 / mae0:.3f} (점선)",
+                 xy=(1.5, rmse0 / mae0), xytext=(1.5, 4.6), ha="center",
+                 va="bottom", fontsize=10.5, color="tab:purple",
+                 fontweight="bold",
+                 arrowprops=dict(arrowstyle="->", color="tab:purple",
+                                 lw=1.6))
     ax1.set_xticks(xs, [nm for nm, _ in vals], fontsize=10.5)
     ax1.set_ylim(0, 15.5)
     ax1.set_ylabel("RMSE ÷ MAE", fontsize=11)
-    ax1.set_title("잔차의 모양마다 비가 다르다 (관측 200 개 기준)",
+    ax1.set_title("잔차의 모양마다 비가 다르다 (마지막 막대는 관측 200 개)",
                   fontsize=12.5)
     ax1.grid(axis="y", alpha=0.25)
 
@@ -271,7 +276,7 @@ def fig_ratio_tells_the_shape():
     ax2.plot([5], [rmse0 / mae0], "o", ms=13, color="tab:purple", zorder=5)
     ax2.annotate(f"쪽의 다섯 잔차\n$-1,\\ 1,\\ 2,\\ -1,\\ 6$\n"
                  f"{rmse0:.2f} / {mae0:.1f} = {rmse0 / mae0:.3f}",
-                 xy=(5, rmse0 / mae0), xytext=(16, 4.6), fontsize=11,
+                 xy=(5, rmse0 / mae0), xytext=(27, 1.75), fontsize=11,
                  color="tab:purple", fontweight="bold",
                  arrowprops=dict(arrowstyle="->", color="tab:purple",
                                  lw=1.8))
@@ -300,46 +305,56 @@ def fig_ratio_tells_the_shape():
 
 # ════════════════════════════════════════════════════════════════════
 def fig_mape_picks_low():
-    """11.7 상대 척도 — MAPE 가 고르는 상수는 왜 낮은가.
+    """12.8 상대 척도 — MAPE 가 고르는 상수는 왜 낮은가.
 
     쪽의 mape_asymmetry 는 과소예측과 과대예측의 벌점이 어긋나는 것을,
     metric_decides_winner 상자는 순위가 뒤집히는 자리를 다룬다. 여기서는
     들머리의 셋째 문단 --- **MAPE 를 가장 작게 하는 상수가 평균도
     중앙값도 아닌 0.37 이라는 것** --- 만 본다.
+
+    곡선은 표본으로 재지 않고 **로그정규의 닫힌 식**으로 그린다. 표본
+    40 만 개로 재면 평균이 1.6411 로 나와 본문의 e^0.5 = 1.6487 과 둘째
+    자리에서 갈렸다 (2026-12-04 에 이론값으로 바꿨다).
+      E(Y-c)^2 = e^{2s^2} - 2c e^{s^2/2} + c^2
+      E|Y-c|   = c(2F(c)-1) + e^{s^2/2}(1 - 2 Phi((ln c - s^2)/s))
+      E|Y-c|/Y = c E|W - 1/c|,  W = 1/Y 도 LN(0, s^2)
+    최소점은 차례로 e^{s^2/2}, 1, e^{-s^2} 이다 (쪽의 연습문제 10).
     """
     SIG = 1.0                        # 로그정규 LN(0, SIG^2)
-    rng = np.random.default_rng(1173)
-    y = rng.lognormal(0, SIG, 400_000)
     c = np.linspace(0.05, 4.0, 500)
 
-    mse = np.array([((y - v) ** 2).mean() for v in c])
-    mae = np.array([np.abs(y - v).mean() for v in c])
-    mape = np.array([(np.abs(y - v) / y).mean() for v in c])
-    best = [c[int(np.argmin(m))] for m in (mse, mae, mape)]
+    def abs_dev(v, s):
+        """Y ~ LN(0, s^2) 일 때 E|Y - v|."""
+        return (v * (2 * stats.norm.cdf(np.log(v) / s) - 1)
+                + np.exp(s ** 2 / 2)
+                * (1 - 2 * stats.norm.cdf((np.log(v) - s ** 2) / s)))
+
+    mse = np.exp(2 * SIG ** 2) - 2 * c * np.exp(SIG ** 2 / 2) + c ** 2
+    mae = abs_dev(c, SIG)
+    mape = c * abs_dev(1 / c, SIG)
+    best = [np.exp(SIG ** 2 / 2), 1.0, np.exp(-SIG ** 2)]
+    mins = [np.exp(2 * SIG ** 2) - np.exp(SIG ** 2), abs_dev(1.0, SIG),
+            best[2] * abs_dev(1 / best[2], SIG)]
 
     sigs = np.linspace(0.2, 1.6, 40)
-    opt = []
-    for s in sigs:
-        yy = rng.lognormal(0, s, 120_000)
-        cc = np.linspace(0.02, 2.0, 300)
-        mp = np.array([(np.abs(yy - v) / yy).mean() for v in cc])
-        opt.append(cc[int(np.argmin(mp))])
+    opt = np.exp(-sigs ** 2)
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 4.9))
 
-    for m, nm, col in ((mse / mse.min(), "MSE", "tab:blue"),
-                       (mae / mae.min(), "MAE", "tab:green"),
-                       (mape / mape.min(), "MAPE", "tab:red")):
+    for m, nm, col in ((mse / mins[0], "MSE", "tab:blue"),
+                       (mae / mins[1], "MAE", "tab:green"),
+                       (mape / mins[2], "MAPE", "tab:red")):
         ax1.plot(c, m, "-", lw=2.8, color=col, label=nm)
     for v, nm, col in zip(best, ("평균", "중앙값", "그 아래"),
                           ("tab:blue", "tab:green", "tab:red")):
         ax1.axvline(v, color=col, ls="--", lw=1.8)
-        ax1.text(v, 2.47, f"{v:.2f}\n{nm}", ha="center", va="top",
+        # 글자를 점선 오른쪽에 둔다 (가운데 맞추면 점선이 글자를 가른다)
+        ax1.text(v + 0.04, 2.47, f"{v:.2f}\n{nm}", ha="left", va="top",
                  fontsize=11, color=col, fontweight="bold")
     ax1.set_xlim(0, 4)
     ax1.set_ylim(0.95, 2.6)
     ax1.set_xlabel("상수 하나로 예측한다면 그 상수 c", fontsize=11)
-    ax1.set_ylabel("각 자의 값 (최솟값을 1 로 맞췄다)", fontsize=11)
+    ax1.set_ylabel("각 척도의 값 (최솟값을 1 로 맞췄다)", fontsize=11)
     ax1.set_title(f"반응이 로그정규 LN(0, {SIG:.0f}) 일 때", fontsize=12.5)
     ax1.legend(fontsize=10.5, loc="upper right", framealpha=0.95)
     ax1.grid(alpha=0.25)
@@ -355,7 +370,7 @@ def fig_mape_picks_low():
     ax2.set_xlim(0.2, 1.6)
     ax2.set_ylim(0, 3.6)
     ax2.set_xlabel("로그정규의 σ — 오른쪽으로 갈수록 치우친 자료", fontsize=11)
-    ax2.set_ylabel("자가 고르는 상수", fontsize=11)
+    ax2.set_ylabel("척도가 고르는 상수", fontsize=11)
     ax2.set_title("치우칠수록 MAPE 는 더 낮게 찍는다", fontsize=12.5)
     ax2.legend(fontsize=10.5, loc="upper left", framealpha=0.95)
     ax2.grid(alpha=0.25)
@@ -368,7 +383,7 @@ def fig_mape_picks_low():
     print(f"\n[상대 척도] LN(0, {SIG}) 에서 상수 하나로 예측하면")
     for v, nm in zip(best, ("MSE", "MAE", "MAPE")):
         print(f"  {nm:<5s} 가 고르는 상수 {v:.4f}")
-    print(f"  이론값: 평균 {np.exp(SIG ** 2 / 2):.4f} · 중앙값 1.0000")
+    print("  (닫힌 식으로 구한 값이다 — 평균 e^{s^2/2}, 중앙값 1, e^{-s^2})")
 
 
 # ════════════════════════════════════════════════════════════════════

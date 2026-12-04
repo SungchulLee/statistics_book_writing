@@ -8,7 +8,7 @@
 
 ## 1. 조건수
 
-행렬 $\mathbf{A}$의 **조건수**(condition number)는 $\mathbf{A}\mathbf{x} = \mathbf{b}$의 해가 $\mathbf{b}$의 교란에 얼마나 민감한지를 정량화한다. 이 쪽에서는 스펙트럼 노름으로 정의한다. 가역행렬이면 $\kappa(\mathbf{A}) = \lVert\mathbf{A}\rVert_2\,\lVert\mathbf{A}^{-1}\rVert_2 = \sigma_{\max}(\mathbf{A})/\sigma_{\min}(\mathbf{A})$($\sigma$ 는 특이값)이고, 특이행렬이면 $\kappa(\mathbf{A}) = \infty$ 로 둔다. $\mathbf{X}^\top\mathbf{X}$처럼 대칭 양의 준정부호 행렬에서는 특이값이 곧 고윳값이므로
+행렬 $\mathbf{A}$의 **조건수**(condition number)는 $\mathbf{A}\mathbf{x} = \mathbf{b}$의 해가 $\mathbf{b}$의 교란에 얼마나 민감한지를 정량화한다. 이 쪽에서는 스펙트럼 노름으로 정의한다. 가역행렬이면 $\kappa(\mathbf{A}) = \lVert\mathbf{A}\rVert_2\,\lVert\mathbf{A}^{-1}\rVert_2 = \sigma_{\max}(\mathbf{A})/\sigma_{\min}(\mathbf{A})$($\sigma$ 는 특잇값)이고, 특이행렬이면 $\kappa(\mathbf{A}) = \infty$ 로 둔다. $\mathbf{X}^\top\mathbf{X}$처럼 대칭 양의 준정부호 행렬에서는 특잇값이 곧 고윳값이므로
 
 $$
 \kappa(\mathbf{X}^\top\mathbf{X}) = \frac{\lambda_{\max}(\mathbf{X}^\top\mathbf{X})}{\lambda_{\min}(\mathbf{X}^\top\mathbf{X})}
@@ -16,7 +16,7 @@ $$
 
 이며 $\lambda_{\max}$와 $\lambda_{\min}$은 각각 최대·최소 고윳값이다.
 
-$\mathbf{X}$의 특이값이 $d_1 \geq d_2 \geq \cdots \geq d_p \geq 0$이면 $\mathbf{X}^\top\mathbf{X}$의 고윳값은 $d_1^2, \ldots, d_p^2$이므로
+$\mathbf{X}$의 특잇값이 $d_1 \geq d_2 \geq \cdots \geq d_p \geq 0$이면 $\mathbf{X}^\top\mathbf{X}$의 고윳값은 $d_1^2, \ldots, d_p^2$이므로
 
 $$
 \kappa(\mathbf{X}^\top\mathbf{X}) = \frac{d_1^2}{d_p^2} = \left(\frac{d_1}{d_p}\right)^2
@@ -156,7 +156,7 @@ $$
 \text{rank}_\tau(\mathbf{X}) = \#\{j : d_j > \tau \cdot d_1\}
 $$
 
-로 정의한다. 가장 큰 특이값 $d_1$의 $\tau$배를 넘는 특이값의 개수이고, 여기서 「계수」는 회귀계수(regression coefficient)가 아니라 행렬의 계수(rank)다. 유효계수가 $p$보다 훨씬 작으면 계수공간의 많은 방향이 자료로 잘 결정되지 않는다. 능형회귀는 [SVD](../../glossary.md#svd) 축소인자 $d_j^2/(d_j^2 + \lambda)$가 말하는 대로 이렇게 잘 결정되지 않는 방향을 가장 강하게 축소한다.
+로 정의한다. 가장 큰 특잇값 $d_1$의 $\tau$배를 넘는 특잇값의 개수이고, 여기서 「계수」는 회귀계수(regression coefficient)가 아니라 행렬의 계수(rank)다. 유효계수가 $p$보다 훨씬 작으면 계수공간의 많은 방향이 자료로 잘 결정되지 않는다. 능형회귀는 [SVD](../../glossary.md#svd) 축소인자 $d_j^2/(d_j^2 + \lambda)$가 말하는 대로 이렇게 잘 결정되지 않는 방향을 가장 강하게 축소한다.
 
 ---
 
@@ -354,7 +354,7 @@ $$
 
     !!! tip "실무 절차"
         1. 설명변수를 표준화한다(척도 불일치를 먼저 제거한다).
-        2. $\mathbf{X}$의 특이값 $d_j$를 계산한다. `np.linalg.svd(X, compute_uv=False)`.
+        2. $\mathbf{X}$의 특잇값 $d_j$를 계산한다. `np.linalg.svd(X, compute_uv=False)`.
         3. $d_p^2$를 본다. $\lambda$의 후보 범위를 $d_p^2$의 $0.1$배에서 $d_1^2$ 사이로 잡는다.
         4. 그 범위에서 교차검증(cross-validation)으로 $\lambda$를 고른다.
 
@@ -491,7 +491,7 @@ $$
 
     **(라)** 표준화하면 두 계수가 소수 넷째 자리까지 같고 적합값 차이도 $0$이다. $\mathbf{Z} = \mathbf{X}\operatorname{diag}(1/\hat\sigma_j)$가 단위에 무관하므로, 표준화는 척도조정의 자유를 아예 지워 능형을 단위 불변으로 만든다.
 
-    **교훈.** sklearn의 `Ridge(alpha=1.0)`은 $\lVert\mathbf{y} - \mathbf{X}\boldsymbol\beta\rVert^2 + \alpha\lVert\boldsymbol\beta\rVert^2$를 최소화하며, **설명변수를 표준화해 주지 않는다.** 위 (다)가 바로 그 상황이다. 표준화를 빼먹으면 단위를 바꾸는 것만으로 모형이 달라지고, 척도가 큰 변수가 벌점을 피해 간다. 그러므로 `StandardScaler`를 **파이프라인 안에** 넣어야 한다 — 전체 자료로 먼저 표준화하면 교차검증 폴드로 정보가 새 나간다. 절편(intercept)은 벌점에서 빼야 하므로 $\mathbf{X}$와 $\mathbf{y}$를 중심화하거나 `fit_intercept=True`를 쓴다.
+    **교훈.** sklearn의 `Ridge(alpha=1.0)`은 $\lVert\mathbf{y} - \mathbf{X}\boldsymbol\beta\rVert^2 + \alpha\lVert\boldsymbol\beta\rVert^2$를 최소화하며, **설명변수를 표준화해 주지 않는다.** 위 (다)가 바로 그 상황이다. 표준화를 빼먹으면 단위를 바꾸는 것만으로 모형이 달라지고, 척도가 큰 변수가 벌점을 피해 간다. 그러므로 `StandardScaler`를 **파이프라인 안에** 넣어야 한다 — 전체 자료로 먼저 표준화하면 교차검증 겹으로 정보가 새 나간다. 절편(intercept)은 벌점에서 빼야 하므로 $\mathbf{X}$와 $\mathbf{y}$를 중심화하거나 `fit_intercept=True`를 쓴다.
 
 <div class="drillbox" markdown>
 

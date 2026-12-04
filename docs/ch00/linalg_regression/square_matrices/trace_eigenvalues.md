@@ -470,7 +470,7 @@ $\mathbf{z} \sim N(\mathbf{0}, \mathbf{I}_n)$이고 $\mathbf{A}$가 계수 $r$�
 <div class="drillbox" markdown>
 
 **연습문제 6.** <span class="diff med" title="중간"></span>
-$\operatorname{tr}(\mathbf{A}^\top\mathbf{A}) = \sum_{i,j} a_{ij}^2 = \lVert\mathbf{A}\rVert_F^2$임을 보이고, 이것이 특이값의 제곱합과 같음을 확인하라.
+$\operatorname{tr}(\mathbf{A}^\top\mathbf{A}) = \sum_{i,j} a_{ij}^2 = \lVert\mathbf{A}\rVert_F^2$임을 보이고, 이것이 특잇값의 제곱합과 같음을 확인하라.
 
 </div>
 
@@ -481,7 +481,7 @@ $\operatorname{tr}(\mathbf{A}^\top\mathbf{A}) = \sum_{i,j} a_{ij}^2 = \lVert\mat
     \operatorname{tr}(\mathbf{A}^\top\mathbf{A}) = \sum_j \sum_i a_{ij}^2 = \lVert\mathbf{A}\rVert_F^2
     $$
 
-    이다. 한편 $\mathbf{A}^\top\mathbf{A}$의 고윳값은 특이값의 제곱 $\sigma_i^2$이고 대각합은 고윳값의 합이므로
+    이다. 한편 $\mathbf{A}^\top\mathbf{A}$의 고윳값은 특잇값의 제곱 $\sigma_i^2$이고 대각합은 고윳값의 합이므로
 
     $$
     \lVert\mathbf{A}\rVert_F^2 = \sum_i \sigma_i^2
@@ -498,7 +498,7 @@ $\operatorname{tr}(\mathbf{A}^\top\mathbf{A}) = \sum_{i,j} a_{ij}^2 = \lVert\mat
 
     print("tr(A^T A)   =", round(np.trace(A.T @ A), 6))
     print("성분 제곱합 =", round((A ** 2).sum(), 6))
-    print("특이값 제곱합 =", round((sv ** 2).sum(), 6))
+    print("특잇값 제곱합 =", round((sv ** 2).sum(), 6))
     ```
 
     출력:
@@ -506,10 +506,10 @@ $\operatorname{tr}(\mathbf{A}^\top\mathbf{A}) = \sum_{i,j} a_{ij}^2 = \lVert\mat
     ```
     tr(A^T A)   = 13.498337
     성분 제곱합 = 13.498337
-    특이값 제곱합 = 13.498337
+    특잇값 제곱합 = 13.498337
     ```
 
-    **통계적 의미.** $\mathbf{A}$가 중심화된 자료행렬이면 $\operatorname{tr}(\mathbf{A}^\top\mathbf{A})$는 총제곱합이고, 특이값 제곱은 각 주성분이 설명하는 몫이다. "첫 $k$개 성분이 설명하는 비율"이 $\sum_{i \le k}\sigma_i^2 / \sum_i \sigma_i^2$인 것이 이 등식에서 나온다.
+    **통계적 의미.** $\mathbf{A}$가 중심화된 자료행렬이면 $\operatorname{tr}(\mathbf{A}^\top\mathbf{A})$는 총제곱합이고, 특잇값 제곱은 각 주성분이 설명하는 몫이다. "첫 $k$개 성분이 설명하는 비율"이 $\sum_{i \le k}\sigma_i^2 / \sum_i \sigma_i^2$인 것이 이 등식에서 나온다.
 
 ---
 
@@ -640,12 +640,12 @@ $\mathbf{Y} = \mathbf{A}\mathbf{X}$일 때 $\operatorname{tr}(\operatorname{Var}
 <div class="drillbox" markdown>
 
 **연습문제 10.** <span class="diff med" title="중간"></span>
-능형회귀(ridge regression)의 모자 행렬은 $\mathbf{H}_\lambda = \mathbf{X}(\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I})^{-1}\mathbf{X}^\top$이다. $\operatorname{tr}(\mathbf{H}_\lambda) = \sum_j \frac{d_j^2}{d_j^2 + \lambda}$($d_j$는 $\mathbf{X}$의 특이값)임을 보이고, 이 값이 $\lambda$에 따라 어떻게 변하는지 확인하라.
+능형회귀(ridge regression)의 모자 행렬은 $\mathbf{H}_\lambda = \mathbf{X}(\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I})^{-1}\mathbf{X}^\top$이다. $\operatorname{tr}(\mathbf{H}_\lambda) = \sum_j \frac{d_j^2}{d_j^2 + \lambda}$($d_j$는 $\mathbf{X}$의 특잇값)임을 보이고, 이 값이 $\lambda$에 따라 어떻게 변하는지 확인하라.
 
 </div>
 
 ??? success "풀이"
-    특이값분해 $\mathbf{X} = \mathbf{U}\mathbf{D}\mathbf{V}^\top$($\mathbf{U}$ 는 $n \times p$, $\mathbf{D}$ 와 $\mathbf{V}$ 는 $p \times p$)를 넣으면 $\mathbf{U}^\top\mathbf{U} = \mathbf{I}$ 에서 $\mathbf{X}^\top\mathbf{X} = \mathbf{V}\mathbf{D}^2\mathbf{V}^\top$이고, $\mathbf{V}$ 가 정사각 직교행렬이라 $\lambda\mathbf{I} = \lambda\mathbf{V}\mathbf{V}^\top$이므로
+    특잇값분해 $\mathbf{X} = \mathbf{U}\mathbf{D}\mathbf{V}^\top$($\mathbf{U}$ 는 $n \times p$, $\mathbf{D}$ 와 $\mathbf{V}$ 는 $p \times p$)를 넣으면 $\mathbf{U}^\top\mathbf{U} = \mathbf{I}$ 에서 $\mathbf{X}^\top\mathbf{X} = \mathbf{V}\mathbf{D}^2\mathbf{V}^\top$이고, $\mathbf{V}$ 가 정사각 직교행렬이라 $\lambda\mathbf{I} = \lambda\mathbf{V}\mathbf{V}^\top$이므로
 
     $$
     \mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I} = \mathbf{V}(\mathbf{D}^2 + \lambda\mathbf{I})\mathbf{V}^\top
@@ -690,7 +690,7 @@ $\mathbf{Y} = \mathbf{A}\mathbf{X}$일 때 $\operatorname{tr}(\operatorname{Var}
 
     $\lambda = 0$이면 $\operatorname{tr} = p = 5$로 보통최소제곱과 같고, $\lambda$가 커질수록 값이 줄어 $\lambda \to \infty$에서 0으로 간다.
 
-    이 값을 **유효자유도**라 부른다. 능형회귀는 모수를 $5$개 그대로 두지만 벌점이 각 방향을 $d_j^2/(d_j^2+\lambda)$만큼 축소하므로, 모형이 실제로 쓰는 자유도는 그보다 작다. 특이값이 작은 방향(공선성이 심한 방향)일수록 더 강하게 축소된다는 점도 식에서 바로 읽힌다. 18장 [능형 자취와 λ 선택](../../../ch18/ridge/lambda_selection.md)에서 이 양이 $\lambda$를 고르는 기준에 쓰인다.
+    이 값을 **유효자유도**라 부른다. 능형회귀는 모수를 $5$개 그대로 두지만 벌점이 각 방향을 $d_j^2/(d_j^2+\lambda)$만큼 축소하므로, 모형이 실제로 쓰는 자유도는 그보다 작다. 특잇값이 작은 방향(공선성이 심한 방향)일수록 더 강하게 축소된다는 점도 식에서 바로 읽힌다. 18장 [능형 자취와 λ 선택](../../../ch18/ridge/lambda_selection.md)에서 이 양이 $\lambda$를 고르는 기준에 쓰인다.
 
 ---
 
