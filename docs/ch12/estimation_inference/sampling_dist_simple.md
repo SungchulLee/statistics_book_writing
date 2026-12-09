@@ -21,7 +21,7 @@
 
 </div>
 
-단순선형회귀에서 핵심 추론 결과는 추정된 계수와 예측값의 **표집분포**(sampling distribution)를 아는 데 달려 있다. 고전적 가정 — 선형성, 독립성(independence), 등분산성(homoscedasticity), 오차의 정규성(normality) — 아래에서 이 분포들은 $t$ 분포에 기초한 우아한 닫힌 형태를 갖는다. 이 절은 세 가지 기본 양, 곧 기울기 추정량, 주어진 점에서의 기대반응, 개별 예측반응의 표집분포를 유도한다. 절편 추정량은 둘째 것의 특수한 경우($x_0 = 0$)로 함께 얻는다. 셋이 **같은 한 걸음에서 갈린다** — $\sigma$ 를 모르니 $s$ 로 바꾸는 걸음이고, 그것이 정규를 $t$ 로 만든다. 그 걸음이 왜 허용되는지를 $1$ 절에서 먼저 증명해 두고 셋이 함께 쓴다.
+단순선형회귀에서 핵심 추론 결과는 추정된 계수와 예측값의 **표집분포**(sampling distribution)를 아는 데 달려 있다. 고전적 가정 — 선형성, 독립성(independence), 등분산성(homoscedasticity), 오차의 정규성(normality) — 아래에서 이 분포들은 $t$ 분포에 기초한 우아한 닫힌 형태를 갖는다. 이 절은 세 가지 기본 양, 곧 기울기 추정량, 주어진 점에서의 기대반응, 개별 예측반응의 표집분포를 유도한다. 절편 추정량은 둘째 것의 특수한 경우($x_0 = 0$)로 함께 얻는다. 셋이 **같은 한 걸음에서 갈린다** — $\sigma$ 를 모르니 $s$ 로 바꾸는 걸음이고, 그것이 정규를 $t$ 로 만든다. 그 걸음이 왜 허용되는지를 $1$ 절에서 먼저 증명해 두고 셋이 함께 쓴다. 마지막 $6$ 절은 기울기의 검정을 변동의 분해로 다시 적어, 회귀 출력의 $F$ 검정이 그 $t$ 검정과 같은 검정임을 보인다.
 
 ---
 
@@ -540,6 +540,182 @@ _확인한 곳 — 표와 그림의 수는 모두 직접 모의실험해 얻은 
 
 ---
 
+## 6. 기울기의 검정을 분산분석으로 다시 읽기
+
+정리 1 의 $t$ 검정은 「기울기가 $0$ 인가」를 물었다. 같은 물음을 **변동을 가르는 말**로 적을 수 있고, 그렇게 적은 것이 회귀 출력 위쪽의 `F-statistic` 과 `Prob (F-statistic)` 이다. 10장의 분산분석(analysis of variance, [ANOVA](../../glossary.md#anova))이 집단평균으로 하던 일을 여기서는 직선이 한다.
+
+### 변동을 둘로 가른다
+
+기울기가 $0$ 이면 모형은 $y_i = \beta_0 + \varepsilon_i$ 가 된다. 모든 관측값이 **하나의 공통 평균**을 갖는다는 말이다. 그 평균 $\beta_0$ 은 모르는 값이고 $\bar y$ 로 추정한다. 이 모형이 남기는 변동이 총제곱합(total sum of squares, [SST](../../glossary.md#sst))이고, 직선을 넣으면 그것이 둘로 갈린다.
+
+$$
+\underbrace{\sum_{i=1}^n (y_i - \bar y)^2}_{SST}
+= \underbrace{\sum_{i=1}^n (\hat y_i - \bar y)^2}_{SSR}
++ \underbrace{\sum_{i=1}^n (y_i - \hat y_i)^2}_{SSE}
+$$
+
+$SSR$ 은 회귀제곱합(regression sum of squares)으로 직선이 설명한 변동이고, $SSE$ 는 오차제곱합(error sum of squares)으로 보조정리 1 의 그 $SSE$ 다. 교차항이 사라지는 것은 잔차가 적합값과 직교하기 때문이다(보조정리 1 의 증명에서 잔차벡터가 $\mathbf 1$ 과 $\mathbf x$ 에 모두 직교했다). 적합값은 $\hat y_i = \bar y + \hat\beta_1(x_i - \bar x)$ 이므로 설명한 변동은 기울기 하나로 적힌다.
+
+$$
+SSR = \sum_{i=1}^n \hat\beta_1^2 (x_i - \bar x)^2 = \hat\beta_1^2 S_{xx}
+$$
+
+<div class="thmbox" markdown>
+
+### 정리 4. 기울기의 F 통계량 { .thm }
+
+정규오차 단순선형회귀 모형에서 $H_0: \beta_1 = 0$ 이 참이면
+
+$$
+F = \frac{SSR/1}{SSE/(n-2)} \sim F_{1,\,n-2}
+$$
+
+이다. 이 $F$ 는 정리 1 의 통계량에 $\beta_1 = 0$ 을 넣은 $t = \hat\beta_1 \big/ \bigl(s/\sqrt{S_{xx}}\bigr)$ 의 제곱이고($F = t^2$), 두 검정의 $p$ 값은 같은 수다.
+
+</div>
+
+??? proof "증명"
+
+    **1단계: $F = t^2$.** $s^2 = SSE/(n-2)$ 이고 $SSR = \hat\beta_1^2 S_{xx}$ 이므로
+
+    $$
+    t^2 = \frac{\hat\beta_1^2 S_{xx}}{s^2} = \frac{SSR}{SSE/(n-2)} = F
+    $$
+
+    이다.
+
+    **2단계: 분자의 분포.** 정리 1 의 증명에서 $\hat\beta_1 \sim N(\beta_1,\ \sigma^2/S_{xx})$ 였다. $H_0$ 아래에서는 $\hat\beta_1\sqrt{S_{xx}}/\sigma \sim N(0, 1)$ 이므로 그 제곱인
+
+    $$
+    \frac{SSR}{\sigma^2} = \frac{\hat\beta_1^2 S_{xx}}{\sigma^2} \sim \chi^2_1
+    $$
+
+    이다.
+
+    **3단계: 분모의 분포와 독립성.** 보조정리 1 이 $SSE/\sigma^2 \sim \chi^2_{n-2}$ 이고 $SSE$ 가 $\hat\beta_1$ 과 독립임을 준다. $SSR$ 은 $\hat\beta_1$ 의 함수이므로 $SSR$ 과 $SSE$ 도 독립이다.
+
+    **4단계: 비.** 서로 독립인 두 카이제곱을 각각 자유도로 나눈 비가 [F 분포](../../ch04/continuous_distributions/f_distribution.md)의 정의이므로
+
+    $$
+    F = \frac{(SSR/\sigma^2)/1}{(SSE/\sigma^2)/(n-2)} \sim F_{1,\,n-2}
+    $$
+
+    이다. 모르는 $\sigma^2$ 이 약분되어 사라진다.
+
+    **5단계: 두 $p$ 값.** $T \sim t_{n-2}$ 이면 $T^2 \sim F_{1,\,n-2}$ 이다. 따라서 관측값 $t$ 에 대해
+
+    $$
+    P\bigl(F_{1,\,n-2} \ge t^2\bigr) = P\bigl(\lvert T \rvert \ge \lvert t \rvert\bigr)
+    $$
+
+    이고, 왼쪽이 $F$ 검정의 $p$ 값, 오른쪽이 양측 $t$ 검정의 $p$ 값이다. $\square$
+
+### 분산분석표
+
+세 제곱합과 자유도를 표로 모은 것이 회귀의 분산분석표다.
+
+| 요인 | 제곱합 | 자유도 | 평균제곱 | $F$ |
+|:---|:---|:---|:---|:---|
+| 회귀 | $SSR$ | $1$ | $MSR = SSR/1$ | $MSR/MSE$ |
+| 오차 | $SSE$ | $n-2$ | $MSE = SSE/(n-2) = s^2$ | |
+| 전체 | $SST$ | $n-1$ | | |
+
+전체의 자유도가 $n$ 이 아니라 $n - 1$ 인 것은 공통 평균을 $\bar y$ 로 추정하느라 하나를 썼기 때문이다. 남은 $n - 1$ 이 기울기 몫 $1$ 과 잔차 몫 $n - 2$ 로 갈린다.
+
+10.1절 [F 검정 절차](../../ch10/anova_one_way/f_test.md)의 일원배치 분산분석(one-way analysis of variance) 표와 나란히 놓으면 같은 표다. 두 검정은 귀무가설(null hypothesis)이 같다. 어느 쪽이든 「모든 관측값의 평균이 하나다」이고, 그 하나를 $\bar y$ 로 추정한다. 다른 것은 평균이 하나가 아닐 때 그것을 무엇으로 설명하는가뿐이다.
+
+| | 일원배치 분산분석 | 단순선형회귀 |
+|:---|:---|:---|
+| 귀무가설 | 집단평균이 모두 같다 | 기울기가 $0$ 이다 |
+| 평균을 설명하는 것 | 집단평균 $k$ 개 | 직선 하나 |
+| 설명한 변동 | $SSB$, 자유도 $k - 1$ | $SSR$, 자유도 $1$ |
+| 남은 변동 | $SSW$, 자유도 $N - k$ | $SSE$, 자유도 $n - 2$ |
+| 통계량 | $MSB/MSW$ | $MSR/MSE$ |
+
+10장의 $SST = SSB + SSW$ 와 여기의 $SST = SSR + SSE$ 는 같은 분해다. 설명변수가 여럿인 경우와, 집단을 설명변수로 넣으면 두 $F$ 가 같은 수가 된다는 것은 다음 쪽 [일반 OLS 추정량의 표집분포](sampling_dist_general.md) $6$ 절에서 본다.
+
+!!! note "공통 평균을 이미 안다면 다른 검정이 된다"
+    귀무가설이 「평균이 **알려진 값** $\mu_0$ 이다」라면 기준이 되는 변동은 $\sum_i (y_i - \mu_0)^2$ 이고 자유도는 $n$ 이다. 추정한 것이 없으니 잃는 자유도도 없다. 이 변동은
+
+    $$
+    \sum_{i=1}^n (y_i - \mu_0)^2 = n(\bar y - \mu_0)^2 + SSR + SSE
+    $$
+
+    로 셋으로 갈리고, 앞의 둘을 합쳐 $\bigl(n(\bar y - \mu_0)^2 + SSR\bigr)/2$ 를 $MSE$ 로 나눈 것이 $F_{2,\,n-2}$ 를 따른다. 그것은 「절편이 $\mu_0$ 이고 기울기가 $0$ 이다」를 **함께** 검정하는 다른 검정이다. 회귀 출력의 `F-statistic` 은 이것이 아니다. 출력의 $F$ 는 공통 평균이 얼마인지는 묻지 않고 $\bar y$ 로 추정해 둔 채, 평균이 $x$ 에 따라 달라지는지만 묻는다.
+
+### 출력에서 읽는 법
+
+<div class="exbox" markdown>
+
+**보기 1.** <span class="diff easy" title="쉬움"></span> F 검정과 t 검정이 같은 검정인지 수로 확인하기. 열 사람의 공부 시간 $x$ 와 시험 점수 $y$ 로 직선을 적합한다.
+
+**(1)** $SST = SSR + SSE$ 와 $SSR = \hat\beta_1^2 S_{xx}$ 를 확인하시오.
+
+**(2)** $F$ 와 $t^2$ 이 같은지, 두 $p$ 값이 같은지 확인하시오.
+
+**(3)** `statsmodels` 의 `F-statistic` 과 `Prob (F-statistic)` 이 무엇과 같은지 밝히시오.
+
+</div>
+
+??? success "풀이"
+    ```python
+    import numpy as np
+    from scipy import stats
+    import statsmodels.api as sm
+
+    # 공부 시간(시간)과 시험 점수
+    x = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], dtype=float)
+    y = np.array([52, 55, 61, 60, 68, 70, 69, 77, 80, 83], dtype=float)
+    n = len(y)
+
+    # 최소제곱 적합
+    Sxx = np.sum((x - x.mean())**2)
+    b1 = np.sum((x - x.mean()) * (y - y.mean())) / Sxx
+    b0 = y.mean() - b1 * x.mean()
+    fitted = b0 + b1 * x
+
+    # 변동의 분해
+    SST = np.sum((y - y.mean())**2)
+    SSR = np.sum((fitted - y.mean())**2)
+    SSE = np.sum((y - fitted)**2)
+    MSE = SSE / (n - 2)
+
+    # 두 통계량과 두 p 값
+    F = (SSR / 1) / MSE
+    t = b1 / np.sqrt(MSE / Sxx)
+    p_F = stats.f.sf(F, 1, n - 2)
+    p_t = 2 * stats.t.sf(abs(t), n - 2)
+
+    print(f"SST = {SST:.4f}, SSR = {SSR:.4f}, SSE = {SSE:.4f}, SSR + SSE = {SSR + SSE:.4f}")
+    print(f"SSR = b1^2 * Sxx = {b1**2 * Sxx:.4f}")
+    print(f"F = {F:.4f}, t = {t:.4f}, t^2 = {t**2:.4f}")
+    print(f"p(F) = {p_F:.6e}, p(t) = {p_t:.6e}")
+
+    # statsmodels 가 같은 수를 주는지 맞대어 본다
+    res = sm.OLS(y, sm.add_constant(x)).fit()
+    print(f"statsmodels: F-statistic = {res.fvalue:.4f}, Prob (F-statistic) = {res.f_pvalue:.6e}")
+    print(f"statsmodels: t = {res.tvalues[1]:.4f}, P>|t| = {res.pvalues[1]:.6e}")
+    ```
+
+    출력:
+
+    ```
+    SST = 990.5000, SSR = 960.5121, SSE = 29.9879, SSR + SSE = 990.5000
+    SSR = b1^2 * Sxx = 960.5121
+    F = 256.2401, t = 16.0075, t^2 = 256.2401
+    p(F) = 2.325688e-07, p(t) = 2.325688e-07
+    statsmodels: F-statistic = 256.2401, Prob (F-statistic) = 2.325688e-07
+    statsmodels: t = 16.0075, P>|t| = 2.325688e-07
+    ```
+
+    **(1)** $960.5121 + 29.9879 = 990.5000$ 으로 분해가 맞고, $\hat\beta_1^2 S_{xx}$ 도 $960.5121$ 이다.
+
+    **(2)** $F = 256.2401 = 16.0075^2$ 이고 두 $p$ 값이 $2.325688 \times 10^{-7}$ 으로 끝자리까지 같다.
+
+    **(3)** `F-statistic` 은 기울기의 $t$ 값을 제곱한 것이고, `Prob (F-statistic)` 은 기울기 줄의 `P>|t|` 와 같은 수다. **요약표에서는 두 수가 달라 보인다.** 위 패널은 `2.33e-07` 로 찍는데 계수 표는 소수 셋째 자리까지만 찍어 `0.000` 이 되기 때문이다. 찍힌 꼴이 다를 뿐 같은 값이다. 설명변수가 하나인 회귀에서 `F-statistic` 줄은 계수 표에 없는 새 정보를 주지 않는다.
+
+---
+
 ## 연습문제
 
 <div class="drillbox" markdown>
@@ -892,6 +1068,7 @@ $$
 - **$S_{xx}=\sum(x_i-\bar x)^2$ 이 분모에 있다.** **설명변수가 넓게 퍼져 있을수록 기울기가 정밀하게 추정된다**는 뜻이다. 다만 $x$ 를 양 끝에만 몰면 직선 가정을 검사할 수 없게 되므로 중간 수준을 몇 개 남겨 둔다(연습문제 10).
 - **세 가지 분포를 구별해야 한다.** 계수의 분포, 주어진 점에서 **기대반응**의 분포, 그리고 **개별 예측값**의 분포. 마지막 것이 오차항(error term)의 분산만큼 더 넓다.
 - **그래서 예측구간이 신뢰구간보다 넓다.** 평균을 맞히는 것과 다음 관측 하나를 맞히는 것은 다른 일이다.
+- **기울기의 $F$ 검정은 $t$ 검정의 제곱이다.** $SST = SSR + SSE$ 로 변동을 가르면 $F = MSR/MSE = t^2 \sim F_{1,\,n-2}$ 이고 두 $p$ 값이 같다. 귀무가설은 「모든 관측값의 평균이 하나다」이고, 그 하나를 $\bar y$ 로 추정하므로 전체 자유도가 $n-1$ 이다(정리 4). 일원배치 분산분석의 표와 같은 표다.
 - **정규성이 필요한 곳이 여기다.** $t$ 분포가 정확히 나오려면 오차가 정규여야 하며, 아니면 대표본 근사다. 다만 그 근사가 구해 주는 것은 계수와 평균반응까지다 — 개별반응의 예측구간은 새 오차 $\varepsilon$ 의 분포 자체에 기대므로 표본이 커져도 정규성이 필요하다.
 
 다음 절 **[일반 OLS 추정량의 표집분포](sampling_dist_general.md)**로 넘어간다. 거기서는 계수의 공분산 행렬 $\sigma^2(\mathbf X^\top\mathbf X)^{-1}$ 하나에서 이 쪽의 네 결과(기울기·절편·평균반응·새 관측값)가 한꺼번에 다시 나온다.

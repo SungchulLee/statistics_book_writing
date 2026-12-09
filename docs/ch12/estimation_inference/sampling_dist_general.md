@@ -25,7 +25,7 @@ _확인한 곳 — 이 쪽 [「실험 전 기간을 열 하나로 넣으면」](
 
 </div>
 
-이 절은 단순선형회귀의 추론 결과를 행렬 표기를 써서 **다중선형회귀** 상황으로 확장한다. [OLS](../../glossary.md#ols) 계수벡터 $\hat{\beta}$, 잔차분산 추정량 $s^2$, 개별 계수를 검정하는 $t$ 통계량의 표집분포(sampling distribution)를 유도한다. 이어서 계수의 일차결합(주어진 점에서의 평균반응)과 새 관측값의 예측오차로 넓히고, 단순선형회귀의 결과가 그 특수한 경우임을 확인한다.
+이 절은 단순선형회귀의 추론 결과를 행렬 표기를 써서 **다중선형회귀** 상황으로 확장한다. [OLS](../../glossary.md#ols) 계수벡터 $\hat{\beta}$, 잔차분산 추정량 $s^2$, 개별 계수를 검정하는 $t$ 통계량의 표집분포(sampling distribution)를 유도한다. 이어서 계수의 일차결합(주어진 점에서의 평균반응)과 새 관측값의 예측오차로 넓히고, 단순선형회귀의 결과가 그 특수한 경우임을 확인한다. 마지막 $6$ 절은 기울기 전부를 함께 묻는 $F$ 검정을 유도하고, 일원배치 분산분석(one-way analysis of variance)이 그 한 경우임을 보인다.
 
 ---
 
@@ -649,6 +649,194 @@ Advertising 자료를 써서 모형 $\text{Sales} \sim \text{TV} + \text{Radio} 
 
 ---
 
+## 6. 모든 기울기를 함께 묻는 F 검정
+
+정리 3 의 $t$ 검정은 계수 **하나**를 묻는다. 「설명변수들이 **통틀어** 쓸모가 있는가」는 다른 물음이고, 귀무가설은
+
+$$
+H_0: \beta_1 = \beta_2 = \cdots = \beta_p = 0
+$$
+
+이다. 절편 $\beta_0$ 은 여기 들어 있지 않다. 이 가설을 검정하는 통계량이 회귀 출력 위쪽 패널의 `F-statistic` 이고, 그 $p$ 값이 `Prob (F-statistic)` 이다.
+
+### 총제곱합을 둘로 가른다
+
+$H_0$ 이 참이면 모형은 $y^{(i)} = \beta_0 + \varepsilon^{(i)}$ 로, 모든 관측값이 **하나의 공통 평균**을 갖는다. 그 평균은 모르는 값이고 $\bar y$ 로 추정한다. 이 모형이 남기는 변동이 총제곱합(total sum of squares, [SST](../../glossary.md#sst))이고, 설명변수를 넣으면 회귀제곱합(regression sum of squares, [SSR](../../glossary.md#ssr))과 오차제곱합(error sum of squares, SSE)으로 갈린다.
+
+$$
+\underbrace{\sum_{i=1}^n (y^{(i)} - \bar y)^2}_{SST}
+= \underbrace{\sum_{i=1}^n (\hat y^{(i)} - \bar y)^2}_{SSR}
++ \underbrace{\sum_{i=1}^n (y^{(i)} - \hat y^{(i)})^2}_{SSE}
+$$
+
+행렬로 적으면 세 제곱합이 모두 이차형식이다. 모든 원소가 $1/n$ 인 행렬을 $\mathbf J = \mathbf 1\mathbf 1^\top/n$ 이라 하면 $\mathbf J\mathbf y = \bar y\,\mathbf 1$ 이고, 정리 2 의 증명에서 쓴 모자행렬 $\mathbf H$ 로
+
+$$
+SST = \mathbf y^\top(I_n - \mathbf J)\mathbf y,
+\qquad
+SSR = \mathbf y^\top(\mathbf H - \mathbf J)\mathbf y,
+\qquad
+SSE = \mathbf y^\top(I_n - \mathbf H)\mathbf y
+$$
+
+이다. $(I_n - \mathbf J) = (\mathbf H - \mathbf J) + (I_n - \mathbf H)$ 이므로 분해는 저절로 성립한다. 같은 분해를 성분으로 유도한 것과 그것으로 결정계수를 세우는 일은 12.8절 [결정계수와 수정 결정계수](../performance/r_squared.md) $1$ 절에 있다.
+
+<div class="thmbox" markdown>
+
+### 정리 6. 전체 유의성의 F 통계량 { .thm }
+
+$1$ 절의 모형에서 $H_0: \beta_1 = \cdots = \beta_p = 0$ 이 참이면
+
+$$
+F = \frac{SSR/p}{SSE/(n-p-1)} \sim F_{p,\,n-p-1}
+$$
+
+이다.
+
+</div>
+
+??? proof "증명"
+
+    **1단계: $\mathbf H - \mathbf J$ 는 계수 $p$ 인 대칭 멱등행렬이다.** 설계행렬에 절편 열 $\mathbf 1$ 이 있으므로 $\mathbf H\mathbf 1 = \mathbf 1$ 이고, 따라서 $\mathbf H\mathbf J = \mathbf J\mathbf H = \mathbf J$ 다. 그러면
+
+    $$
+    (\mathbf H - \mathbf J)^2 = \mathbf H - \mathbf H\mathbf J - \mathbf J\mathbf H + \mathbf J = \mathbf H - \mathbf J
+    $$
+
+    이고 대칭인 것은 분명하다. 계수는 $\text{tr}(\mathbf H) - \text{tr}(\mathbf J) = (p + 1) - 1 = p$ 다.
+
+    **2단계: $H_0$ 아래에서 $SSR$ 은 오차만의 이차형식이다.** $H_0$ 이 참이면 $\mathbf y = \beta_0\mathbf 1 + \varepsilon$ 이고 $(\mathbf H - \mathbf J)\mathbf 1 = \mathbf 1 - \mathbf 1 = \mathbf 0$ 이므로
+
+    $$
+    SSR = \varepsilon^\top(\mathbf H - \mathbf J)\,\varepsilon
+    $$
+
+    이다. 정리 2 의 증명 3단계와 같은 까닭으로 $SSR/\sigma^2 \sim \chi^2_p$ 다.
+
+    **3단계: $SSR$ 과 $SSE$ 는 독립이다.** $\mathbf M = I_n - \mathbf H$ 라 하면
+
+    $$
+    \mathbf M(\mathbf H - \mathbf J) = \mathbf H - \mathbf J - \mathbf H + \mathbf H\mathbf J = \mathbf 0
+    $$
+
+    이다. $\mathbf M\varepsilon$ 과 $(\mathbf H - \mathbf J)\varepsilon$ 은 결합정규이고 공분산이 $\sigma^2\mathbf M(\mathbf H - \mathbf J) = \mathbf 0$ 이므로 독립이다. $SSE = \lVert\mathbf M\varepsilon\rVert^2$ 과 $SSR = \lVert(\mathbf H - \mathbf J)\varepsilon\rVert^2$ 은 그 둘의 함수이므로 역시 독립이다.
+
+    **4단계: 비.** 정리 2 가 $SSE/\sigma^2 \sim \chi^2_{n-p-1}$ 을 준다. 서로 독립인 두 카이제곱을 각각 자유도로 나눈 비가 [F 분포](../../ch04/continuous_distributions/f_distribution.md)의 정의이므로
+
+    $$
+    F = \frac{(SSR/\sigma^2)/p}{(SSE/\sigma^2)/(n-p-1)} \sim F_{p,\,n-p-1} \qquad \square
+    $$
+
+$H_0$ 이 거짓이면 $SSR$ 이 커져 $F$ 가 큰 쪽으로 밀린다. 그래서 검정은 **오른쪽 꼬리**만 쓰고, $p$ 값은 $P(F_{p,\,n-p-1} \ge F_{\text{관측}})$ 다.
+
+### 분산분석표와 결정계수
+
+| 요인 | 제곱합 | 자유도 | 평균제곱 | $F$ |
+|:---|:---|:---|:---|:---|
+| 회귀 | $SSR$ | $p$ | $MSR = SSR/p$ | $MSR/MSE$ |
+| 오차 | $SSE$ | $n-p-1$ | $MSE = SSE/(n-p-1) = s^2$ | |
+| 전체 | $SST$ | $n-1$ | | |
+
+전체의 자유도 $n - 1$ 은 공통 평균을 $\bar y$ 로 추정하느라 하나를 쓴 것이고, 그것이 기울기 $p$ 개의 몫과 잔차의 몫으로 갈린다. 결정계수(coefficient of determination) $R^2 = SSR/SST$ 로 적으면 분자와 분모를 $SST$ 로 나누어
+
+$$
+F = \frac{R^2/p}{(1 - R^2)/(n-p-1)}
+$$
+
+이다. $R^2$ 이 「얼마나 설명했는가」를 재고 $F$ 는 「그만큼이 우연으로 나올 수 있는가」를 잰다. 같은 $R^2$ 이라도 $n$ 이 크면 $F$ 가 커진다.
+
+### 일원배치 분산분석은 이 검정의 한 경우다
+
+집단이 $k$ 개인 자료에서 집단을 가변수(dummy variable) $k - 1$ 개로 넣어 회귀하면, 적합값은 각 관측값이 속한 집단의 평균이 된다. 그러면 $SSR$ 은 집단평균이 전체 평균에서 벗어난 정도, 곧 10.1절 [F 검정 절차](../../ch10/anova_one_way/f_test.md)의 $SSB$ 이고, $SSE$ 는 $SSW$ 다. 자유도도 $p = k - 1$, $n - p - 1 = N - k$ 로 맞는다.
+
+| | 일원배치 분산분석 | 회귀의 F 검정 |
+|:---|:---|:---|
+| 귀무가설 | 집단평균이 모두 같다 | 기울기가 모두 $0$ 이다 |
+| 설명한 변동 | $SSB$, 자유도 $k - 1$ | $SSR$, 자유도 $p$ |
+| 남은 변동 | $SSW$, 자유도 $N - k$ | $SSE$, 자유도 $n - p - 1$ |
+| 통계량 | $MSB/MSW$ | $MSR/MSE$ |
+
+두 귀무가설은 같은 말이다. 어느 쪽이든 「모든 관측값의 평균이 하나다」이고, 그 하나를 모르는 채 $\bar y$ 로 추정한다. 분산분석이 따로 있는 검정이 아니라 **설명변수가 가변수뿐인 회귀의 F 검정**이라는 것을 아래 보기가 수로 확인한다.
+
+설명변수가 하나($p = 1$)이면 이 $F$ 는 그 기울기의 $t$ 값을 제곱한 것이 되어 $t$ 검정과 같은 검정이다. 앞 쪽 [단순 OLS 추정량의 표집분포](sampling_dist_simple.md) $6$ 절의 정리 4 가 그것이다. $p \ge 2$ 이면 사정이 다르다. $F$ 는 기울기 전부를 함께 묻고 $t$ 는 하나씩 묻는 **다른 물음**이므로, $F$ 가 크게 유의한데 어느 $t$ 는 유의하지 않은 일이 생긴다(연습문제 3).
+
+!!! note "공통 평균을 이미 안다면 다른 검정이 된다"
+    귀무가설이 「평균이 **알려진 값** $\mu_0$ 이다」라면 기준이 되는 변동은 $\sum_i (y^{(i)} - \mu_0)^2$ 이고 자유도는 $n$ 이다. 추정한 것이 없으니 잃는 자유도도 없다. 이 변동은 $n(\bar y - \mu_0)^2 + SSR + SSE$ 로 갈리고, $\bigl(n(\bar y - \mu_0)^2 + SSR\bigr)/(p + 1)$ 을 $MSE$ 로 나눈 것이 $F_{p+1,\,n-p-1}$ 을 따른다. 그것은 「절편이 $\mu_0$ 이고 기울기가 모두 $0$ 이다」를 함께 검정하는 다른 검정이다. 회귀 출력의 `F-statistic` 과 분산분석의 $F$ 는 둘 다 공통 평균이 얼마인지는 묻지 않는다.
+
+<div class="exbox" markdown>
+
+**보기 1.** <span class="diff med" title="중간"></span> 출력의 F 를 제곱합에서 되살리고, 분산분석과 맞대기.
+
+**(1)** 문제 1 의 광고 자료(앞 $140$ 개 시장)에서 $SST$, $SSR$, $SSE$ 를 구해 `F-statistic` 과 `Prob (F-statistic)` 을 되살리시오. $R^2$ 으로 적은 식도 같은 값을 주는지 확인하시오.
+
+**(2)** 세 집단의 점수 자료에 일원배치 분산분석을 한 결과와, 집단을 가변수로 넣은 회귀의 $F$ 검정이 같은지 확인하시오.
+
+</div>
+
+??? success "풀이"
+    ```python
+    import numpy as np
+    import pandas as pd
+    from scipy import stats
+    import statsmodels.formula.api as smf
+
+    # 5 절 문제 1 과 같은 자료(앞 140 개 시장)
+    dataset_url = (
+        'https://raw.githubusercontent.com/justmarkham/'
+        'scikit-learn-videos/8545c74961398def7724501648fd504dbf061b41/data/Advertising.csv'
+    )
+    advertising_data = pd.read_csv(dataset_url, usecols=[1, 2, 3, 4])
+    training_data = advertising_data.iloc[:140]
+
+    res = smf.ols('Sales ~ TV + Radio + Newspaper', data=training_data).fit()
+    y = training_data.Sales.to_numpy()
+    n, p = len(y), 3
+
+    # 변동의 분해
+    SST = np.sum((y - y.mean())**2)
+    SSE = np.sum(res.resid**2)
+    SSR = SST - SSE
+    F = (SSR / p) / (SSE / (n - p - 1))
+    p_F = stats.f.sf(F, p, n - p - 1)
+    R2 = SSR / SST
+
+    print(f"SST = {SST:.3f}, SSR = {SSR:.3f}, SSE = {SSE:.3f}")
+    print(f"F = (SSR/{p}) / (SSE/{n - p - 1}) = {F:.1f},  p = {p_F:.2e}")
+    print(f"R^2 = {R2:.3f},  F from R^2 = {(R2 / p) / ((1 - R2) / (n - p - 1)):.1f}")
+    print(f"statsmodels: F-statistic = {res.fvalue:.1f}, Prob (F-statistic) = {res.f_pvalue:.2e}")
+
+    # 일원배치 분산분석은 가변수 회귀의 F 검정이다
+    scores = pd.DataFrame({
+        'group': ['A'] * 5 + ['B'] * 5 + ['C'] * 5,
+        'score': [85, 88, 90, 87, 93, 78, 80, 77, 82, 80, 92, 95, 94, 96, 94],
+    })
+    groups = [g.score.to_numpy() for _, g in scores.groupby('group')]
+    F_anova, p_anova = stats.f_oneway(*groups)
+    res_dummy = smf.ols('score ~ C(group)', data=scores).fit()
+
+    print(f"f_oneway:        F = {F_anova:.4f}, p = {p_anova:.3e}")
+    print(f"가변수 회귀:     F = {res_dummy.fvalue:.4f}, p = {res_dummy.f_pvalue:.3e}")
+    print(f"자유도: ({res_dummy.df_model:.0f}, {res_dummy.df_resid:.0f})")
+    ```
+
+    출력:
+
+    ```
+    SST = 3858.369, SSR = 3448.264, SSE = 410.105
+    F = (SSR/3) / (SSE/136) = 381.2,  p = 5.60e-66
+    R^2 = 0.894,  F from R^2 = 381.2
+    statsmodels: F-statistic = 381.2, Prob (F-statistic) = 5.60e-66
+    f_oneway:        F = 54.7451, p = 9.286e-07
+    가변수 회귀:     F = 54.7451, p = 9.286e-07
+    자유도: (2, 12)
+    ```
+
+    **(1)** $F = (3448.264/3)/(410.105/136) = 381.2$ 이고 $p$ 값은 $5.60 \times 10^{-66}$ 으로, 요약표의 두 줄과 같다. $R^2 = 0.894$ 로 적은 식도 $381.2$ 를 준다. 귀무가설 「TV·라디오·신문 광고비가 **모두** 매출과 무관하다」를 기각한다. 같은 표에서 신문의 $t$ 검정은 $p = 0.669$ 로 유의하지 않았는데, 모순이 아니다. $F$ 는 셋을 함께 물었고 $t$ 는 「TV와 라디오를 넣은 뒤에도 신문이 더 필요한가」를 물었다.
+
+    **(2)** 두 $F$ 가 $54.7451$ 로 같고 $p$ 값도 같다. 자유도 $(2,\ 12)$ 는 분산분석의 $(k - 1,\ N - k) = (3 - 1,\ 15 - 3)$ 이자 회귀의 $(p,\ n - p - 1) = (2,\ 15 - 2 - 1)$ 이다. 집단이 셋이면 가변수가 둘이라 $p = 2$ 다.
+
+---
+
 ## 연습문제
 
 <div class="drillbox" markdown>
@@ -1046,7 +1234,7 @@ $$
 - **$s^2=\text{SSE}/(n-p-1)$ 이 $\sigma^2$ 의 불편추정량이다.** 자유도가 추정한 모수 수만큼 줄어든다.
 - **개별 $t$ 검정은 "다른 변수를 모두 넣은 상태에서" 그 변수가 필요한가를 묻는다.** 그래서 변수들이 공선이면 **둘 다 개별적으로는 유의하지 않은데 함께 넣으면 $F$ 가 유의한** 일이 생긴다.
 - **계수의 일차결합도 같은 꼴이다.** $\mathbf a^\top\hat\beta$ 의 표준오차는 $s\sqrt{\mathbf a^\top(\mathbf X^\top\mathbf X)^{-1}\mathbf a}$ 이고, $\mathbf a = \mathbf x_0$ 이면 평균반응의 신뢰구간이, 근호 안에 $1$ 을 더하면 새 관측값의 예측구간이 된다(정리 4·5). 단순선형회귀의 네 결과는 $p = 1$ 인 경우다.
-- **$F$ 검정과 $t$ 검정은 다른 물음이다.** $F$ 는 전체 모형, $t$ 는 개별 계수다.
+- **$F$ 검정과 $t$ 검정은 다른 물음이다.** $F$ 는 전체 모형, $t$ 는 개별 계수다. $H_0: \beta_1 = \cdots = \beta_p = 0$ 아래에서 $F = (SSR/p)\big/\bigl(SSE/(n-p-1)\bigr) \sim F_{p,\,n-p-1}$ 이고, 일원배치 분산분석은 설명변수가 가변수뿐인 경우다(정리 6).
 - **다중검정 문제가 여기에도 있다.** 계수 $p$ 개를 각각 검정하면 9장의 논의가 그대로 적용된다.
 
 다음 절 **[잔차제곱합 곡면 시각화](rss_surface_visualization.md)**로 넘어간다. 여기까지 계수마다 따로 세운 추론을 잠시 내려놓고, 최소제곱이 푸는 문제를 $(\beta_0, \beta_1)$ 평면 위의 곡면으로 본다.
