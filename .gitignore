@@ -38,6 +38,8 @@ model/
 # main 에 올리면 GitHub Pages 로 자동 배포되므로 시험 전에 새어 나간다.
 # 앞의 / 를 빼서 어느 깊이에 있든 걸리게 한다.
 exam_papers_do_not_push/
+# 폴더를 묶은 압축 파일도 막는다 (exam_papers_do_not_push_stat.zip)
+exam_papers_do_not_push*
 *_exam*.pdf
 *exam_solutions*.pdf
 *_solutions.pdf
