@@ -2,7 +2,9 @@
 
 ## 개요
 
-표본이 서른이면 정규근사를 써도 된다고들 한다. 그 서른에서 오차 상한을 실제로 계산해 보면 베르누이$(0.5)$ 는 $0.0867$ 이고 지수분포(exponential distribution)는 $0.2093$ 이다. 같은 표본크기인데 지수분포 쪽은 누적분포함수(cumulative distribution function)의 불일치가 $20\%$ 를 넘어도 보장을 어기지 않는다는 뜻이다. 「서른」은 분포를 보지 않고 정해진 수이고, 분포를 보는 자리가 이 쪽이다. 같은 $n$ 에서 두 분포의 보장을 이만큼 갈라놓는 양은 무엇인가.
+「표본이 서른이면 정규근사를 써도 된다」는 말을 흔히 듣는다. 앞 쪽의 중심극한정리(central limit theorem)는 표본을 늘리면 정규분포에 가까워진다고 말해 주지만, 서른에서 얼마나 가까운지는 말해 주지 않는다.
+
+**표본이 서른일 때 정규근사는 실제로 얼마나 틀리는가? 그 한도를 미리 말할 수 있는가?**
 
 중심극한정리(central limit theorem)는 $n \to \infty$일 때 정규분포로 수렴한다고 말할 뿐, 유한한 $n$에서 근사가 **얼마나 정확한지**는 말해 주지 않는다. 그래서 "$n \ge 30$이면 충분하다"는 관례가 생겼고, 그 관례에는 근거가 없다.
 
@@ -22,7 +24,7 @@
 
 $X_1, \ldots, X_n$이 i.i.d.이고 평균 $\mu$, 분산 $\sigma^2 > 0$, **3차 절대적률** $\rho = E\big[|X_i - \mu|^3\big] < \infty$를 가진다고 하자.
 
-$F_n(x) = P\!\left(\dfrac{\bar X - \mu}{\sigma/\sqrt n} \le x\right)$을 표준화된 표본평균(sample mean)의 누적분포함수, $\mathcal N(x)$를 표준정규분포의 누적분포함수라 하면
+$F_n(x) = P\!\left(\dfrac{\bar X - \mu}{\sigma/\sqrt n} \le x\right)$을 표준화된 표본평균(sample mean)의 누적분포함수(cumulative distribution function), $\mathcal N(x)$를 표준정규분포의 누적분포함수라 하면
 
 $$
 \sup_{x \in \mathbb{R}} \big|F_n(x) - \mathcal N(x)\big| \;\le\; \frac{C\,\rho}{\sigma^3 \sqrt n}
@@ -109,7 +111,7 @@ $n$ 을 얼마로 잡을지 정하는 데 쓰고, 실제 오차를 가늠하는 
 
 ## 2. 무엇이 상한의 크기를 정하는가
 
-상한의 형태 $\dfrac{C\rho}{\sigma^3\sqrt n}$을 뜯어보면 두 부분으로 나뉜다. $n$에 의존하는 부분과 분포에 의존하는 부분이다.
+서른이라는 수만으로는 답할 수 없는 까닭이 이 절에 있다. 상한의 형태 $\dfrac{C\rho}{\sigma^3\sqrt n}$을 뜯어보면 두 부분으로 나뉜다. $n$에 의존하는 부분과 분포에 의존하는 부분이다.
 
 <div class="defn" markdown>
 
@@ -142,7 +144,7 @@ $\rho/\sigma^3$은 왜도(skewness)의 사촌이다. 왜도가 $E[(X-\mu)^3]/\si
 
 <div class="exbox" markdown>
 
-**보기 2.** <span class="diff easy" title="쉬움"></span> 지수분포. $X_i \sim \text{Exponential}(1)$이면 $\mu = 1$, $\sigma^2 = 1$, $\rho = 12e^{-1} - 2 \approx 2.4146$이다. 베리–에센 상한을 $n$ 의 함수로 적고 $n = 100$ 에서 보기 1 과 견주시오.
+**보기 2.** <span class="diff easy" title="쉬움"></span> 지수분포(exponential distribution). $X_i \sim \text{Exponential}(1)$이면 $\mu = 1$, $\sigma^2 = 1$, $\rho = 12e^{-1} - 2 \approx 2.4146$이다. 베리–에센 상한을 $n$ 의 함수로 적고 $n = 100$ 에서 보기 1 과 견주시오.
 
 </div>
 
@@ -968,6 +970,8 @@ $\mu = 1$, $\sigma = 1$, $\rho = E[|X-1|^3] = 12e^{-1} - 2 \approx 2.4146$인 Ex
 ---
 
 ## 정리하며
+
+**표본이 서른일 때 얼마나 틀리는가?** 모집단에 따라 다르다. 오차가 넘을 수 없는 한도가 베르누이 $(0.5)$ 에서는 $0.087$ 이고, 치우친 지수분포에서는 $0.209$ 다. 지수분포에서 실제로 잰 오차는 $0.024$ 로 한도보다 훨씬 작다. **미리 말할 수 있는가?** 있다. 한도는 $\sqrt n$ 에 반비례하고, 분포가 치우치고 꼬리가 길수록 커진다. 「서른이면 된다」는 말에는 분포가 빠져 있다.
 
 베리–에센 정리는 중심극한정리에 척도를 붙인다.
 
