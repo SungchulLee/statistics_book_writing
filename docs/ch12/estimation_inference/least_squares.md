@@ -143,107 +143,7 @@ $$
 
 이다. 민서의 직선은 $y = 47 + 6x$ 다. 공부를 한 시간 더 할 때마다 점수가 $6$ 점씩 높아진다.
 
----
-
-<div class="aibox" markdown>
-
-**AI로 보는 통계학 1.** 가장 잘 맞는 직선은 연립방정식 하나로 끝난다
-
-미지수가 둘인 일차연립방정식 $ax+by=c$, $a'x+b'y=c'$ 은 판정식 $D=ab'-a'b$ 가 $0$ 이
-아닐 때에만 답을 하나로 준다. 기계가 자료에서 무언가를 배우는 가장 작은 보기 —
-**점들에 가장 잘 맞는 직선을 찾는 일** — 이 바로 그 판정 위에 서 있다. 자료
-$(x_1,\ y_1),\ \dots,\ (x_n,\ y_n)$ 이 있을 때 $y=ax+b$ 가 얼마나 어긋나는지를
-
-$$
-E(a,\ b)=\sum_{i=1}^{n}\left(y_i-ax_i-b\right)^2
-$$
-
-으로 재고, 이 값을 가장 작게 하는 $a$ 와 $b$ 를 고른다. 흔히 「조금씩 고쳐 가며 찾는다」고
-말하지만, 적어도 이 꼴에서는 그럴 것 없이 **답이 두 미지수 연립일차방정식의 해로 딱 떨어진다.**
-그 두 식이 바로 위 §3 의 정규방정식이고, 기울기를 $a$, 절편(intercept)을 $b$ 라 쓰면 이렇게 적힌다.
-
-$$
-\begin{cases}
-\left(\sum x_i^2\right)a+\left(\sum x_i\right)b=\sum x_iy_i\\
-\left(\sum x_i\right)a+n\,b=\sum y_i
-\end{cases}
-$$
-
-§3 이 $\beta_0$, $\beta_1$ 로 푼 그 두 식이다. 한 미지수를 소거하면 나머지 하나가 나오고,
-그렇게 해도 되는지는 판정식이 정한다. 다만 글자가 겹치는 것에 조심해야 한다 —
-판정식의 $a$, $b$, $a'$, $b'$ 은 **계수**에 붙인 이름이고, 지금 구하려는 직선의 $a$, $b$ 는
-**미지수**다. 계수를 판정식의 이름으로 읽으면
-
-$$
-ab'-a'b=n\sum x_i^2-\left(\sum x_i\right)^2
-$$
-
-인데, 이 값은 $n\sum\left(x_i-\bar x\right)^2$ 과 같으므로 $x_i$ 들이 **모두 같을 때에만** $0$ 이다. 같은 자리에서 몇 번을 재든 직선의
-기울기는 정해지지 않는다는 당연한 말이, 「$D=0$ 이면 해가 하나로 정해지지 않는다」와
-같은 말이 된다. 그리고 이 $D$ 는 다음 절 §4 의 $\det\left(\mathbf{X}^\top\mathbf{X}\right)$
-바로 그것이다 — 설계행렬이 $\mathbf{X}=\left[\mathbf{1}\ \ \mathbf{x}\right]$ 이면
-$\mathbf{X}^\top\mathbf{X}$ 의 행렬식이 $n\sum x_i^2-\left(\sum x_i\right)^2$ 이다.
-
-```python
-import numpy as np
-
-x = np.array([1., 2., 3., 4., 5., 6.])
-y = np.array([2.1, 3.9, 6.2, 7.8, 10.1, 12.2])      # 대체로 y = 2x 에 가깝다
-n = float(len(x))
-
-# 정규방정식 — 오차제곱합을 가장 작게 하는 a, b 가 반드시 만족하는 두 일차식
-a1, b1, c1 = (x * x).sum(), x.sum(), (x * y).sum()  # a1*a + b1*b = c1
-a2, b2, c2 = x.sum(), n, y.sum()                    # a2*a + b2*b = c2
-print(f"  {a1:5.0f} a + {b1:4.0f} b = {c1:7.2f}")
-print(f"  {a2:5.0f} a + {b2:4.0f} b = {c2:7.2f}")
-
-det = a1 * b2 - a2 * b1                 # 판정식 ab' - a'b = det(XᵀX)
-print(f"\nab' - a'b = {det:.0f}  →  0 이 아니므로 해가 꼭 하나")
-
-a = (c1 * b2 - c2 * b1) / det           # b 를 없애고 a 를 얻는다 (소거)
-b = (a1 * c2 - a2 * c1) / det           # a 를 없애고 b 를 얻는다
-print(f"소거로 푼 답   a = {a:.6f},  b = {b:.6f}")
-
-fit = np.polyfit(x, y, 1)               # 널리 쓰는 도구의 답과 맞추어 본다
-print(f"np.polyfit    a = {fit[0]:.6f},  b = {fit[1]:.6f}")
-
-# x 들이 서로 가까우면 어떻게 되는가 — 판정식이 말한 「갈림」의 경계다
-for xs in (x, np.array([100., 100.2, 100.4, 100.6, 100.8, 101.])):
-    d = (xs * xs).sum() * len(xs) - xs.sum() ** 2
-    print(f"x 가 {xs[0]:.1f}~{xs[-1]:.1f} 일 때   ab' - a'b = {d:.2f}")
-```
-
-출력:
-
-```text
-     91 a +   21 b =  183.40
-     21 a +    6 b =   42.30
-
-ab' - a'b = 105  →  0 이 아니므로 해가 꼭 하나
-소거로 푼 답   a = 2.020000,  b = -0.020000
-np.polyfit    a = 2.020000,  b = -0.020000
-x 가 1.0~6.0 일 때   ab' - a'b = 105.00
-x 가 100.0~101.0 일 때   ab' - a'b = 4.20
-```
-
-손으로 소거해 얻은 두 수가 널리 쓰이는 도구의 답과 소수 여섯째 자리까지 같다. 도구가 내놓는
-답이 **§3 의 정규방정식의 해**라는 뜻이다. 자료가 $y=2x$ 에서 조금씩 흔들렸으므로 기울기가
-$2$ 가 아니라 $2.02$ 로 나온 것도 그럴듯하다.
-
-마지막 두 줄이 이 방법이 어디서 위태로워지는지를 보여 준다. $x$ 들을 $100$ 에서 $101$ 사이의 좁은 구간에 모아 놓기만
-했는데 $ab'-a'b$ 가 $105$ 에서 $4.2$ 로 떨어졌다. $0$ 은 아니니 「해가 하나」는
-그대로지만, 나누는 수가 작아진 만큼 **자료의 작은 변동이 답에서는 크게 벌어진다**. 미지수가
-수백만 개인 요즘 모형에서 $\left(\mathbf{X}^\top\mathbf{X}\right)^{-1}$ 을 그대로 쓰지 않는
-까닭이 여기에 있다.
-
-</div>
-
-$x$ 를 좁게 재면 직선이 얼마나 흔들리는지 그림으로 보면 이렇다. 같은 참 직선에서 잡음만 $400$ 번 다시 뽑아 적합선을 겹쳐 그렸다.
-
-<figure markdown>
-  ![세 판에 각각 적합선 400 개를 겹쳐 그린 그림. x 가 1 에서 6 인 판과 x 를 100 에서 105 로 통째로 옮긴 판은 부채의 폭이 같고 기울기의 표준오차가 둘 다 0.2390 이다. x 를 100 에서 101 사이로 좁혀 모은 판만 선들이 크게 벌어지고 표준오차가 1.1952 로 다섯 배다](./img/spread_of_x.png){ width=940 }
-  <figcaption markdown>**가운데 판이 요점이다.** $x$ 를 통째로 $100$ 쪽으로 옮겼는데 첫 판과 구별되지 않는다 — $\sum(x_i-\bar x)^2$ 은 평행이동에 꿈쩍하지 않으므로 판정식도 $105.00$ 그대로다. 셋째 판만 다른데, 거기서 바뀐 것은 자리가 아니라 **산포**이다($17.5 \to 0.7$). 기울기의 표준오차가 $\sigma/\sqrt{\sum(x_i-\bar x)^2}$ 이므로 판정식이 $25$ 분의 $1$ 이 되면 표준오차는 $\sqrt{25} = 5$ 배가 된다. 「$x$ 가 $100$ 쯤이면 위태롭다」가 아니라 **「$x$ 를 좁게 재면 위태롭다」**다. 실험을 설계할 때 $x$ 를 넓은 범위에서 재라는 조언이 여기서 나온다.</figcaption>
-</figure>
+답이 이렇게 하나로 정해지지 않는 경우는 $\beta_1$ 의 분모 $\overline{x^2} - (\bar x)^2$ 이 $0$ 일 때, 곧 $x$ 가 모두 같은 값일 때뿐이다. 여섯 학생이 모두 $3$ 시간씩 공부했다면, 공부 시간이 점수를 얼마나 바꾸는지 알 길이 없다.
 
 ---
 
@@ -300,7 +200,26 @@ _확인한 곳 — 피아치가 $1801$ 년 $1$ 월 $1$ 일 세레스를 발견�
 
 ## 4. 정규방정식(행렬 형태)
 
-설명변수(explanatory variable)가 $d$개인 일반적인 경우를 행렬로 적는다. $\mathbf X$ 는 $i$ 행이 $(1,\ x_1^{(i)},\ \ldots,\ x_d^{(i)})$ 인 $m \times (d+1)$ 설계행렬(design matrix), $\boldsymbol\theta = (\beta_0, \beta_1, \ldots, \beta_d)^\top$ 는 모수벡터, $\mathbf y = (y^{(1)}, \ldots, y^{(m)})^\top$ 는 반응벡터다(6절 (f) 가 풀어 적는다). 마지막 화살표는 $\mathbf X^\top\mathbf X$ 가 가역일 때의 것이다.
+설명변수(explanatory variable)가 $d$개인 일반적인 경우를 행렬로 적는다. 설계행렬(design matrix) $\mathbf X$, 모수벡터 $\boldsymbol\theta$, 반응벡터 $\mathbf y$ 를 다음과 같이 둔다.
+
+$$
+\mathbf{X} =
+\begin{bmatrix}
+1 & x_1^{(1)} & \cdots & x_d^{(1)} \\
+\vdots & \vdots & \ddots & \vdots \\
+1 & x_1^{(m)} & \cdots & x_d^{(m)}
+\end{bmatrix}, \quad
+\boldsymbol{\theta} =
+\begin{bmatrix}
+\beta_0 \\ \beta_1 \\ \vdots \\ \beta_d
+\end{bmatrix}, \quad
+\mathbf{y} =
+\begin{bmatrix}
+y^{(1)} \\ \vdots \\ y^{(m)}
+\end{bmatrix}
+$$
+
+$\mathbf X$ 는 $m \times (d+1)$ 행렬이고, 행 하나가 관측 하나다. 첫 열의 $1$ 은 절편(intercept) 몫이다. 그러면 $\mathbf X\boldsymbol\theta$ 가 예측값을 모은 벡터가 되고, 잔차제곱합은 $\|\mathbf X\boldsymbol\theta - \mathbf y\|^2$ 이다. 이것을 가장 작게 하는 $\boldsymbol\theta$ 는 아래와 같이 구해진다. 마지막 화살표는 $\mathbf X^\top\mathbf X$ 가 가역일 때의 것이다.
 
 $$
 \text{argmin}_{\boldsymbol{\theta}} \; J(\boldsymbol{\theta})
@@ -327,7 +246,7 @@ $$
 
 ### 정규방정식의 증명
 
-비용함수에서 출발한다. 여기서는 미분이 깔끔해지도록 2절의 $J$ 에 $\tfrac12$ 을 곱한 $\tfrac{1}{2m}$ 꼴을 쓴다. 양의 상수배는 최소점을 바꾸지 않으므로 어느 꼴로 두어도 같은 $\hat{\boldsymbol\theta}$ 가 나온다(6절 (c) 의 $\tfrac12$ 꼴도 마찬가지다).
+비용함수에서 출발한다. 여기서는 미분이 깔끔해지도록 2절의 $J$ 에 $\tfrac12$ 을 곱한 $\tfrac{1}{2m}$ 꼴을 쓴다. 양의 상수배는 최소점을 바꾸지 않으므로 어느 꼴로 두어도 같은 $\hat{\boldsymbol\theta}$ 가 나온다.
 
 $$
 \begin{aligned}
@@ -364,161 +283,15 @@ $$
 
 ## 5. 예측
 
-### 일반적인 경우
+직선을 구했으면 예측은 $x$ 를 넣기만 하면 된다. 들머리의 $7$ 시간 공부한 학생이라면 민서의 직선에서 $\hat y = 47 + 6 \times 7 = 89$ 점이다. 다만 자료는 $6$ 시간까지뿐이라, 그 너머에서도 같은 직선이 이어진다고 믿을 때의 예측이다. 설명변수가 여럿이어도 같다. 새 입력 앞에 절편 몫의 $1$ 을 붙여 $\hat y = [1,\ \mathbf x]\,\hat{\boldsymbol\theta}$ 로 계산한다.
 
-새 입력 $\mathbf{x}$가 주어지면 절편을 위해 1을 앞에 붙인 뒤 계수벡터와 곱한다.
-
-$$
-\mathbf{x}
-\quad \Rightarrow \quad
-\tilde{\mathbf{x}} = [1, \mathbf{x}]
-\quad \Rightarrow \quad
-\hat{y} = \tilde{\mathbf{x}} \hat{\boldsymbol{\theta}}
-$$
-
-### 단순선형회귀
-
-설명변수가 하나인 특수한 경우, 예측 공식은 우아한 표준화 형태로 줄어든다.
+설명변수가 하나일 때는 3절의 $\beta_1 = r\,s_y/s_x$ 와 $\beta_0 = \bar y - \beta_1\bar x$ 를 $\hat y = \beta_0 + \beta_1 x$ 에 넣어 다음과 같이 적을 수도 있다.
 
 $$
-\frac{y - \bar{y}}{s_y} = r \frac{x - \bar{x}}{s_x}
+\frac{\hat y - \bar{y}}{s_y} = r\, \frac{x - \bar{x}}{s_x}
 $$
 
-**증명**: 단순한 경우의 정규방정식에서 $\beta_1 = r\, s_y / s_x$와 $\beta_0 = \bar{y} - \beta_1 \bar{x}$를 얻었으므로
-
-$$
-\begin{aligned}
-y &= \beta_0 + \beta_1 x \\
-  &= \bar{y} - r \frac{s_y}{s_x} \bar{x} + r \frac{s_y}{s_x} x \\
-  &= r \frac{s_y}{s_x}(x - \bar{x}) + \bar{y}
-\end{aligned}
-$$
-
-정리하면 $\displaystyle \frac{y - \bar{y}}{s_y} = r \frac{x - \bar{x}}{s_x}$이다. $\square$
-
-들머리의 $7$ 시간 공부한 학생이라면 민서의 직선에 $x = 7$ 을 넣어 $\hat y = 47 + 6 \times 7 = 89$ 점으로 예측한다. 다만 자료는 $6$ 시간까지뿐이라, 그 너머에서도 같은 직선이 이어진다고 믿을 때의 예측이다.
-
----
-
-## 6. 종합 보기: 최대가능도에서 행렬 표현까지
-
-앞의 내용을 하나로 꿰는 완결된 유도 보기이다.
-
-선형회귀 모형을 따르는 자료 $\{(x^{(i)}, y^{(i)}): i = 1, \ldots, m\}$가 주어졌다고 하자.
-
-$$
-y^{(i)} = \beta_0 + \beta_1 x^{(i)} + \varepsilon^{(i)}
-$$
-
-여기서 $\varepsilon^{(i)}$ 는 서로 독립이며 $\varepsilon^{(i)} \sim N(0, \sigma^2)$이고 $\sigma^2$은 고정되어 있다.
-
-**(a)** 이 모형의 가능도함수 $L(\beta_0, \beta_1)$을 유도하라.
-
-**(b)** 로그가능도함수 $l(\beta_0, \beta_1)$을 유도하라.
-
-**(c)** 비용함수(제곱손실)를 다음과 같이 정의할 때,
-
-$$
-J(\beta_0, \beta_1) = \frac{1}{2} \sum_{i=1}^m \left(y^{(i)} - \beta_0 - \beta_1 x^{(i)}\right)^2
-$$
-
-제곱손실을 최소화하는 것과 가능도함수를 최대화하는 것의 관계를 설명하라.
-
-**(d)** 제곱손실을 최소화하는 모수 $\hat{\beta}_0$, $\hat{\beta}_1$이 만족해야 하는 정규방정식을 유도하라.
-
-**(e)** 정규방정식을 풀어 $\hat{\beta}_0$과 $\hat{\beta}_1$을 구하라.
-
-**(f)** 설명변수가 $d$개인 다변수 경우로 모형을 확장하라.
-
-$$
-\mathbf{x}^{(i)} = (x_1^{(i)}, x_2^{(i)}, \ldots, x_d^{(i)}), \quad 1 \leq i \leq m
-$$
-
-설계행렬 $\mathbf{X}$, 모수벡터 $\boldsymbol{\theta}$, 반응벡터 $\mathbf{y}$를 써서 제곱손실함수를 행렬 연산으로 나타내라.
-
-??? success "풀이"
-
-    **(a) 가능도함수**
-
-    $\varepsilon^{(i)} \sim N(0, \sigma^2)$이라 가정하면 각 $y^{(i)}$는 $y^{(i)} \sim N(\beta_0 + \beta_1 x^{(i)}, \sigma^2)$을 따른다. 가능도함수는
-
-    $$
-    L(\beta_0, \beta_1) = \prod_{i=1}^m \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{1}{2\sigma^2} \left(y^{(i)} - \beta_0 - \beta_1 x^{(i)}\right)^2\right)
-    $$
-
-    **(b) 로그가능도함수**
-
-    $$
-    l(\beta_0, \beta_1) = \ln L(\beta_0, \beta_1) = -\frac{1}{2\sigma^2} \sum_{i=1}^m \left(y^{(i)} - \beta_0 - \beta_1 x^{(i)}\right)^2 + \text{상수}
-    $$
-
-    **(c) MLE와 OLS의 동등성**
-
-    제곱손실함수는
-
-    $$
-    J(\beta_0, \beta_1) = \frac{1}{2} \sum_{i=1}^m \left(y^{(i)} - \beta_0 - \beta_1 x^{(i)}\right)^2
-    $$
-
-    상수와 $\sigma^2$이 $\beta_0$이나 $\beta_1$에 의존하지 않으므로 로그가능도를 최대화하는 것은 잔차제곱합을 최소화하는 것과 동등하다.
-
-    $$
-    \text{argmax}_{\beta_0, \beta_1}\ L(\beta_0, \beta_1) \quad \Leftrightarrow \quad \text{argmax}_{\beta_0, \beta_1}\ l(\beta_0, \beta_1) \quad \Leftrightarrow \quad \text{argmin}_{\beta_0, \beta_1}\ J(\beta_0, \beta_1)
-    $$
-
-    **(d) 정규방정식**
-
-    편미분을 취해 0으로 두면
-
-    1. $\displaystyle \frac{\partial J}{\partial \beta_0} = \sum_{i=1}^m \left(\beta_0 + \beta_1 x^{(i)} - y^{(i)}\right) = 0$
-
-    2. $\displaystyle \frac{\partial J}{\partial \beta_1} = \sum_{i=1}^m \left(\beta_0 + \beta_1 x^{(i)} - y^{(i)}\right) x^{(i)} = 0$
-
-    이로부터 정규방정식을 얻는다.
-
-    $$
-    \begin{aligned}
-    \beta_0 + \beta_1 \bar{x} &= \bar{y} \\
-    \beta_1 \overline{x^2} + \beta_0 \bar{x} &= \overline{xy}
-    \end{aligned}
-    $$
-
-    **(e) 정규방정식 풀기**
-
-    $$
-    \beta_1 = \frac{\overline{xy} - \bar{x}\bar{y}}{\overline{x^2} - (\bar{x})^2} = \frac{s_{xy}}{s_x^2} = r \frac{s_y}{s_x}
-    $$
-
-    $$
-    \beta_0 = \bar{y} - \beta_1 \bar{x}
-    $$
-
-    **(f) 행렬 표현**
-
-    설계행렬 $\mathbf{X}$, 모수벡터 $\boldsymbol{\theta}$, 반응벡터 $\mathbf{y}$를 만든다.
-
-    $$
-    \mathbf{X} =
-    \begin{bmatrix}
-    1 & x_1^{(1)} & \cdots & x_d^{(1)} \\
-    \vdots & \vdots & \ddots & \vdots \\
-    1 & x_1^{(m)} & \cdots & x_d^{(m)}
-    \end{bmatrix}, \quad
-    \boldsymbol{\theta} =
-    \begin{bmatrix}
-    \beta_0 \\ \beta_1 \\ \vdots \\ \beta_d
-    \end{bmatrix}, \quad
-    \mathbf{y} =
-    \begin{bmatrix}
-    y^{(1)} \\ \vdots \\ y^{(m)}
-    \end{bmatrix}
-    $$
-
-    제곱손실함수를 행렬로 적으면 다음과 같다. (c)의 $J$ 를 $m$ 으로 나눈 평균 꼴인데, 양의 상수배는 최소점을 바꾸지 않는다.
-
-    $$
-    J(\boldsymbol{\theta}) = \frac{1}{2m} \| \mathbf{X}\boldsymbol{\theta} - \mathbf{y} \|^2 = \frac{1}{2m} (\mathbf{X}\boldsymbol{\theta} - \mathbf{y})^\top (\mathbf{X}\boldsymbol{\theta} - \mathbf{y})
-    $$
+$x$ 가 평균에서 표준편차의 $1$ 배만큼 떨어져 있으면, 예측값은 평균에서 표준편차의 $r$ 배만큼 떨어진다.
 
 ---
 
@@ -1050,7 +823,7 @@ $$
 
 ## 정리하며
 
-**누구의 직선을 믿어야 하는가?** 오차가 어떻게 생긴다고 보느냐에 달렸다. 오차가 정규분포를 따른다고 보면 민서의 직선이고, 라플라스분포처럼 큰 오차가 가끔 섞인다고 보면 준호의 직선이다. **회귀분석은 왜 제곱을 쓰는가?** 정규분포의 지수에 오차의 제곱이 들어 있어서, 가능도를 가장 크게 하는 일이 제곱합을 가장 작게 하는 일과 같아지기 때문이다. 게다가 제곱은 미분하면 일차식이 되어 답이 연립방정식으로 바로 나온다. $x$ 가 모두 같은 값만 아니면 그 답은 하나뿐이다. 다만 $x$ 를 좁은 범위에서만 재면 답이 자료에 따라 크게 흔들린다. 범위를 $5$ 분의 $1$ 로 줄이면 기울기의 표준오차가 다섯 배가 된다.
+**누구의 직선을 믿어야 하는가?** 오차가 어떻게 생긴다고 보느냐에 달렸다. 오차가 정규분포를 따른다고 보면 민서의 직선이고, 라플라스분포처럼 큰 오차가 가끔 섞인다고 보면 준호의 직선이다. **회귀분석은 왜 제곱을 쓰는가?** 정규분포의 지수에 오차의 제곱이 들어 있어서, 가능도를 가장 크게 하는 일이 제곱합을 가장 작게 하는 일과 같아지기 때문이다. 게다가 제곱은 미분하면 일차식이 되어 답이 연립방정식으로 바로 나온다. $x$ 가 모두 같은 값만 아니면 그 답은 하나뿐이다.
 
 답에 이른 길은 **최대가능도 → 최소제곱 → 정규방정식**이다.
 
