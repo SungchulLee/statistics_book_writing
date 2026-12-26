@@ -35,7 +35,7 @@ $$
 
 여기서 $z_{1-\alpha/2} = \Phi^{-1}(1 - \alpha/2)$는 표준정규의 상위 $\alpha/2$ 분위수(quantile)이고 $z_{1-\beta} = \Phi^{-1}(1 - \beta)$는 상위 $\beta$ 분위수이다. 분자는 제1종 오류(type I error)·제2종 오류(type II error) 요구의 엄격함을 함께 반영하고, 분모는 효과크기의 제곱 — 우리가 탐지하려는 신호 — 이다.
 
-유도는 두 걸음이다. $\sigma$ 를 안다고 하면 검정통계량(test statistic)은 $Z = (\bar X_1 - \bar X_2)/(\sigma\sqrt{2/n})$ 이고 $|Z| > z_{1-\alpha/2}$ 일 때 기각한다. 참 차이가 $\mu_1 - \mu_2 = \delta > 0$ 이면 $Z \sim N\bigl(\delta\sqrt{n/2}/\sigma,\ 1\bigr)$ 이므로, 반대쪽 꼬리 $P(Z < -z_{1-\alpha/2})$(이 값은 $\alpha/2$ 보다 작고 $n$ 이 커지면 $0$ 으로 간다)를 무시하면 검정력은 $\Phi\bigl(\delta\sqrt{n/2}/\sigma - z_{1-\alpha/2}\bigr)$ 다. 이것을 $1-\beta$ 로 놓으면 $\delta\sqrt{n/2}/\sigma = z_{1-\alpha/2} + z_{1-\beta}$ 이고, 제곱해 $n$ 에 대해 풀면 위 식이다. 실제로는 $\sigma$ 를 모르므로 $t$ 검정을 쓰는데, 그러면 이 정규근사 식이 필요한 $n$ 을 조금(대개 한두 명) 적게 잡는다. 정확한 값은 비중심 $t$ 분포로 계산한다.
+유도는 두 스텝이다. $\sigma$ 를 안다고 하면 검정통계량(test statistic)은 $Z = (\bar X_1 - \bar X_2)/(\sigma\sqrt{2/n})$ 이고 $|Z| > z_{1-\alpha/2}$ 일 때 기각한다. 참 차이가 $\mu_1 - \mu_2 = \delta > 0$ 이면 $Z \sim N\bigl(\delta\sqrt{n/2}/\sigma,\ 1\bigr)$ 이므로, 반대쪽 꼬리 $P(Z < -z_{1-\alpha/2})$(이 값은 $\alpha/2$ 보다 작고 $n$ 이 커지면 $0$ 으로 간다)를 무시하면 검정력은 $\Phi\bigl(\delta\sqrt{n/2}/\sigma - z_{1-\alpha/2}\bigr)$ 다. 이것을 $1-\beta$ 로 놓으면 $\delta\sqrt{n/2}/\sigma = z_{1-\alpha/2} + z_{1-\beta}$ 이고, 제곱해 $n$ 에 대해 풀면 위 식이다. 실제로는 $\sigma$ 를 모르므로 $t$ 검정을 쓰는데, 그러면 이 정규근사 식이 필요한 $n$ 을 조금(대개 한두 명) 적게 잡는다. 정확한 값은 비중심 $t$ 분포로 계산한다.
 
 수로 한 번 해 보면 셋의 무게가 보인다. 한 임상시험이 혈압을 낮추는 새 약을 위약과 비교한다. 선행 연구에서 공통 표준편차는 $\sigma = 12$ mmHg로 나타났다. 연구진은 유의수준 5%($\alpha = 0.05$)에서 검정력 80%($\beta = 0.20$)로 $\delta = 5$ mmHg의 차이를 탐지하고자 한다.
 

@@ -78,7 +78,7 @@ a0, b0, h0 = fit(0.0, track=True)       # 보통 NLL
 a5, b5, h5 = fit(0.5, track=True)       # beta = 0.5
 a1, b1, h1 = fit(1.0, track=True)       # beta = 1 (평균은 MSE 와 같아진다)
 
-print(f"n = {N}, 바닥함수 {K} 개, 걸음 {STEPS}, "
+print(f"n = {N}, 바닥함수 {K} 개, 스텝 {STEPS}, "
       f"sigma = {SIG_LO} (왼쪽) / {SIG_HI} (오른쪽)")
 # 한글은 고정폭에서 두 칸을 차지하므로 자리맞춤을 직접 적는다
 print("\n① 참 평균과의 제곱근평균오차")

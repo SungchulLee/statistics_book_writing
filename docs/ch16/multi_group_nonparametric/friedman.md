@@ -126,7 +126,7 @@ $$
 \chi^2_F \xrightarrow{d} \chi^2_{k-1}
 $$
 
-이다. 걸음은 둘이다. 블록 $j$ 의 순위벡터 $\mathbf{r}_j = (r_{1j}, \ldots, r_{kj})^\top$ 는 $\{1, \ldots, k\}$ 의 무작위 순열이므로 $\operatorname{Var}(r_{ij}) = (k^2-1)/12$, $i \ne i'$ 에서 $\operatorname{Cov}(r_{ij}, r_{i'j}) = -(k+1)/12$ 이고, 정리하면
+이다. 스텝은 둘이다. 블록 $j$ 의 순위벡터 $\mathbf{r}_j = (r_{1j}, \ldots, r_{kj})^\top$ 는 $\{1, \ldots, k\}$ 의 무작위 순열이므로 $\operatorname{Var}(r_{ij}) = (k^2-1)/12$, $i \ne i'$ 에서 $\operatorname{Cov}(r_{ij}, r_{i'j}) = -(k+1)/12$ 이고, 정리하면
 
 $$
 \operatorname{Cov}(\mathbf{r}_j) = \frac{k(k+1)}{12}\,\mathbf{P},

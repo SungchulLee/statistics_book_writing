@@ -75,7 +75,7 @@ $$
 
 ## 2. 줄기 자료 — 정규성 쪽이 남긴 M2
 
-줄기 자료는 12.1절 [다중선형회귀](../linear_regression/multiple.md)의 Advertising 자료(처음 $140$ 시장)이고, [선형성 확인](checking_linearity.md)이 모형을 M0 → M1 → M2 로 두 걸음 고쳤다. 행 하나가 시장 하나이고, 광고비는 천 달러, 판매량(Sales)은 천 개 단위다. 이 쪽은 사다리의 마지막 칸에서 시작한다.
+줄기 자료는 12.1절 [다중선형회귀](../linear_regression/multiple.md)의 Advertising 자료(처음 $140$ 시장)이고, [선형성 확인](checking_linearity.md)이 모형을 M0 → M1 → M2 로 두 스텝 고쳤다. 행 하나가 시장 하나이고, 광고비는 천 달러, 판매량(Sales)은 천 개 단위다. 이 쪽은 사다리의 마지막 칸에서 시작한다.
 
 $$
 \text{Sales} = \beta_0 + \beta_1\sqrt{\text{TV}} + \beta_2\,\text{Radio} + \beta_3\sqrt{\text{TV}}\cdot\text{Radio} + \varepsilon

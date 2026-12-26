@@ -1745,7 +1745,7 @@ $\bar X$와 $S^2$이 **정규모집단에서만** 독립이다. 지수분포에�
 
     $$\operatorname{Cov}(\bar{X}, S^2) = E[\bar{X} \cdot S^2] - E[\bar{X}]\cdot E[S^2]$$
 
-    $S^2 = \frac{1}{n-1}\sum(X_i - \bar{X})^2$을 전개하고 $\bar{X} = \frac{1}{n}\sum X_i$를 쓴 뒤 정리한다. 걸음은 보기 4 풀이와 같다 — $\mu = 0$ 으로 옮기면 $E[\bar X] = 0$ 이라 둘째 항이 사라지고, $(n-1)E[\bar X S^2] = E[\bar X \sum_i X_i^2] - nE[\bar X^3] = \mu_3 - \mu_3/n$ 이다. 그래서 이렇게 된다.
+    $S^2 = \frac{1}{n-1}\sum(X_i - \bar{X})^2$을 전개하고 $\bar{X} = \frac{1}{n}\sum X_i$를 쓴 뒤 정리한다. 스텝은 보기 4 풀이와 같다 — $\mu = 0$ 으로 옮기면 $E[\bar X] = 0$ 이라 둘째 항이 사라지고, $(n-1)E[\bar X S^2] = E[\bar X \sum_i X_i^2] - nE[\bar X^3] = \mu_3 - \mu_3/n$ 이다. 그래서 이렇게 된다.
 
     $$\operatorname{Cov}(\bar{X}, S^2) = \frac{1}{n}E[(X_1 - \mu)^3] = \frac{\mu_3}{n} = \frac{2}{n\lambda^3}$$
 

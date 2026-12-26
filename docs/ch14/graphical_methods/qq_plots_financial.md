@@ -596,7 +596,7 @@ $$
     ```python
     from scipy.stats import t as student_t
 
-    # 정규가 아니라면 대안 분포를 찾는 것이 다음 걸음이다. t 를 적합하면
+    # 정규가 아니라면 대안 분포를 찾는 것이 다음 스텝이다. t 를 적합하면
     # 자유도가 꼬리 두께를 재는 값이 된다. 작을수록 두껍다.
     df, loc, scale = student_t.fit(returns)
     print(f"Fitted df: {df:.2f} (lower df → heavier tails)")

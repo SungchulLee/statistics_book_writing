@@ -272,7 +272,7 @@ def optimization_paths():
     # 곡선 오른쪽 위 빈 곳에 적는다.
     ax.text(8.9, -2.2,
             f"출발 $\\alpha^{{(0)}} = 1.5$\n"
-            f"네 걸음 만에 ${path[4]:.4f}$\n참값은 $4$",
+            f"네 스텝 만에 ${path[4]:.4f}$\n참값은 $4$",
             fontsize=11, color=INK, ha="right", va="top", linespacing=1.5)
     ax.set_xlabel("형상모수 $\\alpha$", fontsize=11.5, color=INK)
     ax.set_ylim(-18, 2.5)

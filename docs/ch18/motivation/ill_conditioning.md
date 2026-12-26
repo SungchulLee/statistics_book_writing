@@ -48,7 +48,7 @@ $$
 \frac{\|\delta\hat{\boldsymbol{\beta}}\|}{\|\hat{\boldsymbol{\beta}}\|} \leq \kappa(\mathbf{X}^\top\mathbf{X})\,\frac{\|\delta(\mathbf{X}^\top\mathbf{y})\|}{\|\mathbf{X}^\top\mathbf{y}\|}
 $$
 
-두 걸음이면 나온다. $\mathbf{A} = \mathbf{X}^\top\mathbf{X}$, $\mathbf{g} = \mathbf{X}^\top\mathbf{y}$ 라 쓰면 $\delta\hat{\boldsymbol\beta} = \mathbf{A}^{-1}\delta\mathbf{g}$ 이므로 $\lVert\delta\hat{\boldsymbol\beta}\rVert \le \lVert\delta\mathbf{g}\rVert/\lambda_{\min}$ 이고, $\mathbf{g} = \mathbf{A}\hat{\boldsymbol\beta}$ 이므로 $\lVert\mathbf{g}\rVert \le \lambda_{\max}\lVert\hat{\boldsymbol\beta}\rVert$ 다. 앞의 부등식을 뒤의 부등식으로 나누면 위 식이다. 등호는 $\delta\mathbf{g}$ 가 최소 고윳값의 고유벡터, $\hat{\boldsymbol\beta}$ 가 최대 고윳값의 고유벡터 방향일 때 성립한다.
+두 스텝이면 나온다. $\mathbf{A} = \mathbf{X}^\top\mathbf{X}$, $\mathbf{g} = \mathbf{X}^\top\mathbf{y}$ 라 쓰면 $\delta\hat{\boldsymbol\beta} = \mathbf{A}^{-1}\delta\mathbf{g}$ 이므로 $\lVert\delta\hat{\boldsymbol\beta}\rVert \le \lVert\delta\mathbf{g}\rVert/\lambda_{\min}$ 이고, $\mathbf{g} = \mathbf{A}\hat{\boldsymbol\beta}$ 이므로 $\lVert\mathbf{g}\rVert \le \lambda_{\max}\lVert\hat{\boldsymbol\beta}\rVert$ 다. 앞의 부등식을 뒤의 부등식으로 나누면 위 식이다. 등호는 $\delta\mathbf{g}$ 가 최소 고윳값의 고유벡터, $\hat{\boldsymbol\beta}$ 가 최대 고윳값의 고유벡터 방향일 때 성립한다.
 
 들머리의 물음에 답하는 식이다. 즉 $\hat{\boldsymbol{\beta}}$의 상대오차가 교란의 상대크기 대비 최대 $\kappa(\mathbf{X}^\top\mathbf{X})$배까지 증폭될 수 있다. 조건수가 $10^6$이면 자료의 여섯째 소수점에 있는 교란이 계수 추정값의 첫째 자리를 바꿀 수 있다.
 

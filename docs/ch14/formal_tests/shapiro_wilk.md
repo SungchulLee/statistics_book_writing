@@ -54,7 +54,7 @@ _확인한 곳 — 이 쪽 [「$n \le 50$ 이라는 벽과 그 벽이 무너진 
 
 ---
 
-단계 3 의 정규화에 의해 $\sum_i a_i^2 = 1$이다. 또한 $m$이 반대칭이므로($m_i = -m_{n+1-i}$) $a$도 반대칭이고 따라서 $\sum_i a_i = 0$이다. 한 걸음을 적으면, 순서를 뒤집는 치환행렬을 $J$ 라 할 때 $(Z_{(1)},\dots,Z_{(n)})$ 과 $(-Z_{(n)},\dots,-Z_{(1)})$ 이 같은 분포이므로 $J\mathbf{m} = -\mathbf{m}$, $J\Sigma J = \Sigma$ 이고, 따라서 $J\Sigma^{-1}\mathbf{m} = \Sigma^{-1}J\mathbf{m} = -\Sigma^{-1}\mathbf{m}$ 이다. 두 성질 모두 뒤에서 쓰인다.
+단계 3 의 정규화에 의해 $\sum_i a_i^2 = 1$이다. 또한 $m$이 반대칭이므로($m_i = -m_{n+1-i}$) $a$도 반대칭이고 따라서 $\sum_i a_i = 0$이다. 한 스텝을 적으면, 순서를 뒤집는 치환행렬을 $J$ 라 할 때 $(Z_{(1)},\dots,Z_{(n)})$ 과 $(-Z_{(n)},\dots,-Z_{(1)})$ 이 같은 분포이므로 $J\mathbf{m} = -\mathbf{m}$, $J\Sigma J = \Sigma$ 이고, 따라서 $J\Sigma^{-1}\mathbf{m} = \Sigma^{-1}J\mathbf{m} = -\Sigma^{-1}\mathbf{m}$ 이다. 두 성질 모두 뒤에서 쓰인다.
 
 ## 2. W를 Q-Q 그림으로 읽기
 

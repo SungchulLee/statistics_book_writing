@@ -489,7 +489,7 @@ $1.2\%$** 다. 그림 ②가 로그 척도라 오른쪽 아래에 보이지만, 
     \hat\Sigma = \frac1n \sum_{i=1}^{n} (\mathbf x_i - \bar{\mathbf x})(\mathbf x_i - \bar{\mathbf x})^{\mathsf T}
     $$
 
-    로 **분모가 $n$** 이다. 까닭은 고윳값으로 한 걸음이다. $\boldsymbol\mu = \bar{\mathbf x}$ 를 넣고 아래 (2)와 같은 대각합 셈을 하면 $\sum_i (\mathbf x_i - \bar{\mathbf x})^{\mathsf T}\Sigma^{-1}(\mathbf x_i - \bar{\mathbf x}) = n\operatorname{tr}(\Sigma^{-1}\hat\Sigma)$ 이므로
+    로 **분모가 $n$** 이다. 까닭은 고윳값으로 한 스텝이다. $\boldsymbol\mu = \bar{\mathbf x}$ 를 넣고 아래 (2)와 같은 대각합 셈을 하면 $\sum_i (\mathbf x_i - \bar{\mathbf x})^{\mathsf T}\Sigma^{-1}(\mathbf x_i - \bar{\mathbf x}) = n\operatorname{tr}(\Sigma^{-1}\hat\Sigma)$ 이므로
 
     $$
     \frac1n\ell(\bar{\mathbf x}, \Sigma)

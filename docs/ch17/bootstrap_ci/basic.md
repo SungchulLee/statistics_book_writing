@@ -35,7 +35,7 @@ $$
 
 이다. 여기서 $\hat\theta^*_q$ 는 복제값 $\hat\theta^*$ 들의 $q$ 분위수다. 하한에 **위쪽** 분위수가, 상한에 **아래쪽** 분위수가 들어가는 것이 반사다.
 
-식이 나오는 길은 한 걸음이다. $\hat\theta - \theta$의 분포를 부트스트랩 세계의 $\hat\theta^* - \hat\theta$의 분포로 근사하면, 후자의 $q$ 분위수가 $\hat\theta^*_q - \hat\theta$이므로
+식이 나오는 길은 한 스텝이다. $\hat\theta - \theta$의 분포를 부트스트랩 세계의 $\hat\theta^* - \hat\theta$의 분포로 근사하면, 후자의 $q$ 분위수가 $\hat\theta^*_q - \hat\theta$이므로
 
 $$
 P\bigl(\hat\theta^*_{\alpha/2} - \hat\theta \le \hat\theta - \theta \le \hat\theta^*_{1-\alpha/2} - \hat\theta\bigr) \approx 1 - \alpha

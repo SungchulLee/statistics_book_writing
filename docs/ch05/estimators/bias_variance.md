@@ -723,7 +723,7 @@ $k$-최근접이웃 회귀에서 $k$가 커질수록 편향과 분산이 어떻�
     | $0$ | 0 | 최대 | 최소제곱 |
     | $\infty$ | 최대($-\boldsymbol\beta$) | 0 | $\mathbf{0}$ |
 
-    **핵심 결과.** $X^\top X$ 가 가역이면(모든 $d_j > 0$) 능형의 평균제곱오차가 최소제곱보다 작아지는 $\lambda>0$ 이 **반드시 존재한다.** 논증은 한 걸음이다. $\gamma_j = \mathbf{v}_j^\top\boldsymbol\beta$ 라 두면 위의 두 식에서
+    **핵심 결과.** $X^\top X$ 가 가역이면(모든 $d_j > 0$) 능형의 평균제곱오차가 최소제곱보다 작아지는 $\lambda>0$ 이 **반드시 존재한다.** 논증은 한 스텝이다. $\gamma_j = \mathbf{v}_j^\top\boldsymbol\beta$ 라 두면 위의 두 식에서
 
     $$
     \text{MSE}(\lambda) = E\bigl\|\hat{\boldsymbol\beta}_\lambda - \boldsymbol\beta\bigr\|^2 = \sum_j \frac{\sigma^2 d_j^2 + \lambda^2\gamma_j^2}{(d_j^2+\lambda)^2}

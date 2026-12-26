@@ -67,7 +67,7 @@ $$
 
 $H_0$과 완만한 정칙 조건(집단들의 분포 모양이 같고 분산이 유한하다는 정도) 아래에서 $W$는 근사적으로 $F_{k-1, N-k}$를 따른다.
 
-평균 중심에는 조건이 하나 더 붙는다. $Z_{ij}$ 는 모평균 $\mu_i$ 가 아니라 표본평균 $\bar X_i$ 에서 잰 거리이고, $\frac{d}{da}E\lvert X - a\rvert = 2F(a) - 1$ 이므로($F_i$ 는 집단 $i$ 의 분포함수) 한 걸음 전개하면
+평균 중심에는 조건이 하나 더 붙는다. $Z_{ij}$ 는 모평균 $\mu_i$ 가 아니라 표본평균 $\bar X_i$ 에서 잰 거리이고, $\frac{d}{da}E\lvert X - a\rvert = 2F(a) - 1$ 이므로($F_i$ 는 집단 $i$ 의 분포함수) 한 스텝 전개하면
 
 $$
 \bar Z_i = \frac{1}{n_i}\sum_{j=1}^{n_i} \lvert X_{ij} - \mu_i\rvert + \bigl(2F_i(\mu_i) - 1\bigr)(\bar X_i - \mu_i) + o_p\bigl(n_i^{-1/2}\bigr)

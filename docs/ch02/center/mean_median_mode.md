@@ -338,9 +338,9 @@ $$
 
 ??? success "풀이"
 
-    **(1) 해석적으로.** 세 걸음이면 된다.
+    **(1) 해석적으로.** 세 스텝이면 된다.
 
-    **첫째 걸음 — 옌센.** 절댓값은 볼록함수이므로 $\lvert \mathbb{E}[Y] \rvert \le \mathbb{E}\lvert Y \rvert$다. $Y = X - m$으로 두면
+    **첫째 스텝 — 옌센.** 절댓값은 볼록함수이므로 $\lvert \mathbb{E}[Y] \rvert \le \mathbb{E}\lvert Y \rvert$다. $Y = X - m$으로 두면
 
     $$
     \lvert \mu - m \rvert = \lvert \mathbb{E}[X - m] \rvert \le \mathbb{E}\lvert X - m \rvert
@@ -348,7 +348,7 @@ $$
 
     이다.
 
-    **둘째 걸음 — 중앙값의 최소성.** 중앙값은 $c \mapsto \mathbb{E}\lvert X - c\rvert$를 최소화한다. 정리 2(표본판은 연습문제 4)의 논법을 분포로 옮긴 것으로, 연속분포라면 $\frac{d}{dc}\mathbb{E}\lvert X - c\rvert = 2F(c) - 1$ 이 $F(c) = 1/2$ 에서 부호를 바꾼다. 특히 $c = \mu$를 넣은 값보다 작거나 같으므로
+    **둘째 스텝 — 중앙값의 최소성.** 중앙값은 $c \mapsto \mathbb{E}\lvert X - c\rvert$를 최소화한다. 정리 2(표본판은 연습문제 4)의 논법을 분포로 옮긴 것으로, 연속분포라면 $\frac{d}{dc}\mathbb{E}\lvert X - c\rvert = 2F(c) - 1$ 이 $F(c) = 1/2$ 에서 부호를 바꾼다. 특히 $c = \mu$를 넣은 값보다 작거나 같으므로
 
     $$
     \mathbb{E}\lvert X - m \rvert \le \mathbb{E}\lvert X - \mu \rvert
@@ -356,7 +356,7 @@ $$
 
     이다.
 
-    **셋째 걸음 — 코시–슈바르츠(또는 옌센).** $\mathbb{E}\lvert Z \rvert \le \sqrt{\mathbb{E}[Z^2]}$이므로 $Z = X - \mu$에서
+    **셋째 스텝 — 코시–슈바르츠(또는 옌센).** $\mathbb{E}\lvert Z \rvert \le \sqrt{\mathbb{E}[Z^2]}$이므로 $Z = X - \mu$에서
 
     $$
     \mathbb{E}\lvert X - \mu \rvert \le \sqrt{\mathbb{E}\left[(X-\mu)^2\right]} = \sigma

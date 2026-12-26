@@ -135,7 +135,7 @@ $$
 
 $\sigma_m$ 은 시장 수익률의 일간 표준편차, $\sigma_\varepsilon$ 은 그 종목의 고유 잡음, $n$ 은 적합에 쓴 날 수다.
 
-**옮기는 데 걸린 걸음은 하나다.** 12.2절 [단순 OLS 추정량의 표집분포](../estimation_inference/sampling_dist_simple.md) 정리 1 이 $\mathrm{SE}(\hat\beta_1) = \sigma/\sqrt{S_{xx}}$ 를 주는데, 여기서 설명변수가 시장 수익률 $m_1,\ldots,m_n$ 이고 오차가 고유 잡음이므로 $\sigma = \sigma_\varepsilon$ 이다. 남은 것은 $S_{xx}$ 뿐인데, 그 $n$ 일 동안 관측된 시장 수익률의 표준편차를 $\sigma_m$ 이라 쓰면
+**옮기는 데 걸린 스텝은 하나다.** 12.2절 [단순 OLS 추정량의 표집분포](../estimation_inference/sampling_dist_simple.md) 정리 1 이 $\mathrm{SE}(\hat\beta_1) = \sigma/\sqrt{S_{xx}}$ 를 주는데, 여기서 설명변수가 시장 수익률 $m_1,\ldots,m_n$ 이고 오차가 고유 잡음이므로 $\sigma = \sigma_\varepsilon$ 이다. 남은 것은 $S_{xx}$ 뿐인데, 그 $n$ 일 동안 관측된 시장 수익률의 표준편차를 $\sigma_m$ 이라 쓰면
 
 $$
 S_{xx} = \sum_{t=1}^{n}(m_t - \bar m)^2 = n\,\sigma_m^2

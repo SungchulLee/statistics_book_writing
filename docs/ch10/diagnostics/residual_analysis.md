@@ -445,7 +445,7 @@ $$
     (N-k-1)\hat\sigma_{(i)}^2 = (N-k)\hat\sigma^2 - \frac{e_i^2}{1-h_{ii}}
     $$
 
-    을 쓰면 $t_i = r_i\sqrt{\frac{N-k-1}{N-k-r_i^2}}$ 로 $r_i$ 만의 함수로 적힌다. 걸음은 하나다 — 양변을 $(N-k-1)\hat\sigma^2$ 으로 나누고 $e_i^2/\bigl(\hat\sigma^2(1-h_{ii})\bigr) = r_i^2$ 를 넣으면 $\hat\sigma_{(i)}^2/\hat\sigma^2 = (N-k-r_i^2)/(N-k-1)$ 이고, $t_i = e_i/\bigl(\hat\sigma_{(i)}\sqrt{1-h_{ii}}\bigr) = r_i\,\hat\sigma/\hat\sigma_{(i)}$ 다. 이 변환은 $|r_i| < \sqrt{N-k}$ 에서 **단조증가**이므로 순서를 바꾸지 않지만, $r_i$ 가 $\sqrt{N-k}$ 에 다가가면 $t_i$ 는 발산한다. 그리고 $t_i$ 는 — 오차가 독립·정규·등분산이고 그 관측도 모형을 따른다는 가정 아래 — 정확히 $t_{N-k-1}$ 분포를 따르므로 **p 값을 붙일 수 있다.** 다만 $N$ 개 가운데 가장 큰 것을 골라 보는 것이므로 본페로니 보정이 필요하다.
+    을 쓰면 $t_i = r_i\sqrt{\frac{N-k-1}{N-k-r_i^2}}$ 로 $r_i$ 만의 함수로 적힌다. 스텝은 하나다 — 양변을 $(N-k-1)\hat\sigma^2$ 으로 나누고 $e_i^2/\bigl(\hat\sigma^2(1-h_{ii})\bigr) = r_i^2$ 를 넣으면 $\hat\sigma_{(i)}^2/\hat\sigma^2 = (N-k-r_i^2)/(N-k-1)$ 이고, $t_i = e_i/\bigl(\hat\sigma_{(i)}\sqrt{1-h_{ii}}\bigr) = r_i\,\hat\sigma/\hat\sigma_{(i)}$ 다. 이 변환은 $|r_i| < \sqrt{N-k}$ 에서 **단조증가**이므로 순서를 바꾸지 않지만, $r_i$ 가 $\sqrt{N-k}$ 에 다가가면 $t_i$ 는 발산한다. 그리고 $t_i$ 는 — 오차가 독립·정규·등분산이고 그 관측도 모형을 따른다는 가정 아래 — 정확히 $t_{N-k-1}$ 분포를 따르므로 **p 값을 붙일 수 있다.** 다만 $N$ 개 가운데 가장 큰 것을 골라 보는 것이므로 본페로니 보정이 필요하다.
 
     **수치적으로.** 먼저 쪽의 그림을 그린다.
 

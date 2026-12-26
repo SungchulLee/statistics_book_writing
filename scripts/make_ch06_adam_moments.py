@@ -4,12 +4,12 @@ r"""적률법이 초당 수십억 번 돌고 있다 — Adam 의 1차·2차 적�
 안에서 돌아간다. Adam 은 기울기의 1차 적률과 2차 원적률을 지수이동평균으로 추정하고,
 그 추정이 **0 으로 치우쳐 있다**는 것을 알아 나눗셈 한 번으로 바로잡는다.
 
-기울기가 상수 g 로 일정하다고 두면 t 걸음째의 이동평균은
+기울기가 상수 g 로 일정하다고 두면 t 스텝째의 이동평균은
     m_t = (1 - beta1^t) g,    v_t = (1 - beta2^t) g^2
 이므로 쌓인 몫이 각각 1-beta1^t, 1-beta2^t 다. 보정은 그것으로 나누는 일이다.
 
-① 쌓인 몫이 1 에 닿기까지 — beta2 = 0.999 는 수천 걸음이 걸린다.
-② 보정을 빼먹으면 걸음 크기가 몇 배가 되는가. 정점이 1 이 아니라 여섯 배가 넘는다.
+① 쌓인 몫이 1 에 닿기까지 — beta2 = 0.999 는 수천 스텝이 걸린다.
+② 보정을 빼먹으면 스텝 크기가 몇 배가 되는가. 정점이 1 이 아니라 여섯 배가 넘는다.
 ③ beta2 를 1 에 붙일수록 그 편향이 커진다 — 논문이 적어 둔 바를 수로.
 
 만드는 파일: docs/ch06/estimation_methods/img/adam_moments.png
@@ -39,33 +39,33 @@ def reach(beta, frac):
     return int(np.ceil(np.log(1 - frac) / np.log(beta)))
 
 
-print(f"① 기울기가 일정할 때 t 걸음째까지 쌓인 몫 (beta1 = {B1}, beta2 = {B2})")
+print(f"① 기울기가 일정할 때 t 스텝째까지 쌓인 몫 (beta1 = {B1}, beta2 = {B2})")
 # 한글은 고정폭에서 두 칸을 차지하므로 자리맞춤을 직접 적는다
 print("        t    1차 적률    2차 적률")
 for t in (1, 2, 10, 100, 1000, 5000):
     print(f"   {t:>6}   {1 - B1 ** t:>9.4f}   {1 - B2 ** t:>9.4f}")
 for f in (0.5, 0.9, 0.99):
-    print(f"   {int(f*100)}% 에 닿는 걸음: 1차 {reach(B1, f):>5}, "
+    print(f"   {int(f*100)}% 에 닿는 스텝: 1차 {reach(B1, f):>5}, "
           f"2차 {reach(B2, f):>6}")
-print(f"   **2 차 적률은 {reach(B2, 0.9):,} 걸음이 지나야 참값의 90% 에 닿는다.**")
+print(f"   **2 차 적률은 {reach(B2, 0.9):,} 스텝이 지나야 참값의 90% 에 닿는다.**")
 
 # === ② 보정을 빼먹으면 ==============================================
 ratio = acc1 / np.sqrt(acc2)        # (보정 없음) / (보정 있음)
 imax = int(np.argmax(ratio))
-print(f"\n② 보정 없는 걸음 / 보정 있는 걸음 = (1-b1^t) / sqrt(1-b2^t)")
+print(f"\n② 보정 없는 스텝 / 보정 있는 스텝 = (1-b1^t) / sqrt(1-b2^t)")
 print("        t      배수")
 for t in (1, 5, 10, 20, 50, 100, 1000, 10000):
     print(f"   {t:>6}   {ratio[t-1]:>7.3f}")
 print(f"   정점은 t = {T[imax]} 에서 {ratio[imax]:.3f} 배다.")
-print(f"   첫 걸음에서도 {ratio[0]:.3f} 배다 — "
+print(f"   첫 스텝에서도 {ratio[0]:.3f} 배다 — "
       f"(1-{B1})/sqrt(1-{B2}) = {(1-B1)/np.sqrt(1-B2):.3f}.")
-print("   **보정을 빼면 학습 초반의 걸음이 여섯 배까지 커진다.**")
+print("   **보정을 빼면 학습 초반의 스텝이 여섯 배까지 커진다.**")
 
 # === ③ beta2 가 1 에 가까울수록 편향이 커진다 ======================
 # 논문: "beta2 가 1 에 가까우면 ... 초기화 편향이 더 커진다"
 B2S = [0.9, 0.99, 0.999, 0.9999, 0.99999]
 print("\n③ beta2 를 바꿔 가며 정점 배수 (beta1 = 0.9 고정)")
-print("      beta2    정점 배수   그때의 t   90% 에 닿는 걸음")
+print("      beta2    정점 배수   그때의 t   90% 에 닿는 스텝")
 PEAK, PEAK_T, REACH90 = [], [], []
 for b2 in B2S:
     r = (1 - B1 ** T) / np.sqrt(1 - b2 ** T)
@@ -90,7 +90,7 @@ for b, c in ((B1, C1), (B2, C2)):
     ax1.annotate(f"$t = {t90:,}$".replace(",", "{,}"), (t90, 0.9),
                  xytext=(0.4, -1.8), textcoords="offset fontsize",
                  fontsize=10.5, color=c)
-ax1.set_xlabel("걸음 $t$")
+ax1.set_xlabel("스텝 $t$")
 ax1.set_ylabel("참 적률 가운데 쌓인 몫")
 ax1.set_xticks([1, 100, 10000])
 ax1.set_xticklabels(["$1$", "$10^{2}$", "$10^{4}$"])
@@ -107,13 +107,13 @@ ax2.plot([T[imax]], [ratio[imax]], "o", color="#333333", ms=13, zorder=5)
 ax2.annotate(f"정점 ${ratio[imax]:.2f}$ 배\n($t = {T[imax]}$)",
              (T[imax], ratio[imax]), xytext=(0.6, -0.6),
              textcoords="offset fontsize", fontsize=10.5, color="#333333")
-ax2.set_xlabel("걸음 $t$")
-ax2.set_ylabel("보정 없는 걸음 / 보정 있는 걸음")
+ax2.set_xlabel("스텝 $t$")
+ax2.set_ylabel("보정 없는 스텝 / 보정 있는 스텝")
 ax2.set_xticks([1, 100, 10000])
 ax2.set_xticklabels(["$1$", "$10^{2}$", "$10^{4}$"])
 ax2.minorticks_off()
 ax2.set_ylim(0, ratio.max() * 1.15)
-ax2.set_title("② 보정을 빼먹으면 걸음이 커진다", fontsize=12)
+ax2.set_title("② 보정을 빼먹으면 스텝이 커진다", fontsize=12)
 ax2.grid(alpha=0.25)
 
 xs3 = np.arange(len(B2S))

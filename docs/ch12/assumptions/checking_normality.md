@@ -72,7 +72,7 @@ $$
 
 ## 2. 줄기 자료 — 선형성 쪽이 남긴 사다리
 
-줄기 자료는 12.1절 [다중선형회귀](../linear_regression/multiple.md)의 Advertising 자료(처음 $140$ 시장)이고, 앞 쪽 [선형성 확인](checking_linearity.md)이 여기에 모형을 두 걸음 고쳐 맞췄다. 행 하나가 시장 하나이고, 광고비는 천 달러, 판매량(Sales)은 천 개 단위다.
+줄기 자료는 12.1절 [다중선형회귀](../linear_regression/multiple.md)의 Advertising 자료(처음 $140$ 시장)이고, 앞 쪽 [선형성 확인](checking_linearity.md)이 여기에 모형을 두 스텝 고쳐 맞췄다. 행 하나가 시장 하나이고, 광고비는 천 달러, 판매량(Sales)은 천 개 단위다.
 
 | 모형 | 식 | 선형성 쪽에서 한 일 |
 |---|---|---|
@@ -1520,7 +1520,7 @@ $\hat{\beta}$의 불편추정에는 정규성이 필요하지 않지만 계수�
 
     이 유도에는 $E[\varepsilon] = 0$만 쓰였고 정규성은 쓰이지 않았다. 따라서 $\hat{\beta}$는 오차의 분포와 무관하게 불편이다.
 
-    반면 $H_0: \beta_j = 0$ 의 $t$ 검정통계량 $t = \hat{\beta}_j / \text{SE}(\hat{\beta}_j)$가 정확한 $t$ 분포를 따른다는 보장은 $\varepsilon \sim N(0, \sigma^2 I)$에서 나온다. 설명변수가 $p$ 개(절편 포함 모수 $p+1$ 개)일 때 걸음은 셋이다. (i) $\hat\beta = \beta + (X^\top X)^{-1}X^\top\varepsilon$ 이 정규벡터의 선형변환이므로 $\hat\beta_j \sim N\big(\beta_j,\ \sigma^2 [(X^\top X)^{-1}]_{jj}\big)$. (ii) $\mathbf e = (I-H)\varepsilon$ 이고 $I - H$ 는 계수 $n-p-1$ 의 대칭 멱등행렬이므로 $\mathrm{SSE}/\sigma^2 = \varepsilon^\top (I-H)\varepsilon/\sigma^2 \sim \chi^2_{n-p-1}$. (iii) $\operatorname{Cov}(\hat\beta, \mathbf e) = \sigma^2 (X^\top X)^{-1}X^\top (I - H) = 0$ 이고 둘이 함께 정규이므로 $\hat\beta$ 와 $\mathrm{SSE}$ 는 독립이다. 표준정규를 독립인 $\sqrt{\chi^2_{n-p-1}/(n-p-1)}$ 로 나눈 것이 $t_{n-p-1}$ 이다. 세 걸음 모두 정규성을 썼다(특히 (iii)의 「무상관이면 독립」). 정규성이 없으면 유한표본에서 이 비는 정확한 $t$ 분포를 갖지 않으므로 $t$ 분포표에서 읽은 p 값은 근삿값에 지나지 않는다.
+    반면 $H_0: \beta_j = 0$ 의 $t$ 검정통계량 $t = \hat{\beta}_j / \text{SE}(\hat{\beta}_j)$가 정확한 $t$ 분포를 따른다는 보장은 $\varepsilon \sim N(0, \sigma^2 I)$에서 나온다. 설명변수가 $p$ 개(절편 포함 모수 $p+1$ 개)일 때 스텝은 셋이다. (i) $\hat\beta = \beta + (X^\top X)^{-1}X^\top\varepsilon$ 이 정규벡터의 선형변환이므로 $\hat\beta_j \sim N\big(\beta_j,\ \sigma^2 [(X^\top X)^{-1}]_{jj}\big)$. (ii) $\mathbf e = (I-H)\varepsilon$ 이고 $I - H$ 는 계수 $n-p-1$ 의 대칭 멱등행렬이므로 $\mathrm{SSE}/\sigma^2 = \varepsilon^\top (I-H)\varepsilon/\sigma^2 \sim \chi^2_{n-p-1}$. (iii) $\operatorname{Cov}(\hat\beta, \mathbf e) = \sigma^2 (X^\top X)^{-1}X^\top (I - H) = 0$ 이고 둘이 함께 정규이므로 $\hat\beta$ 와 $\mathrm{SSE}$ 는 독립이다. 표준정규를 독립인 $\sqrt{\chi^2_{n-p-1}/(n-p-1)}$ 로 나눈 것이 $t_{n-p-1}$ 이다. 세 스텝 모두 정규성을 썼다(특히 (iii)의 「무상관이면 독립」). 정규성이 없으면 유한표본에서 이 비는 정확한 $t$ 분포를 갖지 않으므로 $t$ 분포표에서 읽은 p 값은 근삿값에 지나지 않는다.
 
 <div class="drillbox" markdown>
 

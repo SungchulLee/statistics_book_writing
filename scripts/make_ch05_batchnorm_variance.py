@@ -57,7 +57,7 @@ for m in MS:
 
 # 추론용 이동평균: PyTorch 는 running_var 에 불편 분산(분모 m-1)을 momentum 0.1 로 쌓는다.
 # 편향 분산을 쌓았다면 (m-1)/m 배로 줄어든다.
-print("\n② 이동평균에 쌓인 분산 / sigma^2 (sigma^2 = 4, momentum 0.1, 300 걸음)")
+print("\n② 이동평균에 쌓인 분산 / sigma^2 (sigma^2 = 4, momentum 0.1, 300 스텝)")
 SIG2, MOM, STEPS, R = 4.0, 0.1, 300, 4000
 RV_U, RV_B = [], []
 for m in MS:

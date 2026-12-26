@@ -112,13 +112,13 @@ $$
 
 로 분포한다. 정확히 말하면, 연속분포에서 $H_0$ 이 참이고 $k$ 를 고정한 채 $\min_i n_i \to \infty$ 이면 $H \xrightarrow{d} \chi^2_{k-1}$ 이다.
 
-까닭은 두 걸음이다. $H_0$ 아래에서 $N$ 개 관측값은 교환가능하므로 순위를 집단에 나누는 $N!/\prod_i n_i!$ 가지 배정이 모두 같은 확률이고, 이 순열분포에서 $\sigma^2 = \frac{N^2-1}{12}$ 이라 두면 $\operatorname{Var}(\bar{R}_i) = \frac{\sigma^2 (N - n_i)}{n_i (N-1)}$, $\operatorname{Cov}(\bar{R}_i, \bar{R}_j) = -\frac{\sigma^2}{N-1}$ 이다. 따라서
+까닭은 두 스텝이다. $H_0$ 아래에서 $N$ 개 관측값은 교환가능하므로 순위를 집단에 나누는 $N!/\prod_i n_i!$ 가지 배정이 모두 같은 확률이고, 이 순열분포에서 $\sigma^2 = \frac{N^2-1}{12}$ 이라 두면 $\operatorname{Var}(\bar{R}_i) = \frac{\sigma^2 (N - n_i)}{n_i (N-1)}$, $\operatorname{Cov}(\bar{R}_i, \bar{R}_j) = -\frac{\sigma^2}{N-1}$ 이다. 따라서
 
 $$
 Z_i = \frac{\sqrt{n_i}\,\bigl(\bar{R}_i - \frac{N+1}{2}\bigr)}{\sqrt{N(N+1)/12}}, \qquad H = \sum_{i=1}^{k} Z_i^2 = \lVert \mathbf{Z} \rVert^2
 $$
 
-로 쓰면 $\operatorname{Cov}(\mathbf{Z}) = I_k - \mathbf{u}\mathbf{u}^\top$, $\mathbf{u} = \bigl(\sqrt{n_1/N}, \dots, \sqrt{n_k/N}\bigr)^\top$ 가 **유한 표본에서 정확히** 성립한다. $\lVert \mathbf{u} \rVert = 1$ 이므로 이 공분산행렬은 계수 $k-1$ 인 사영행렬이고, 곧 $E[H] = \operatorname{tr}(I_k - \mathbf{u}\mathbf{u}^\top) = k - 1$ 도 정확하다. 둘째 걸음은 선형순위통계량(linear rank statistic)에 대한 하예크(Hájek)의 중심극한정리(central limit theorem)로 $\mathbf{Z}$ 가 $\mathcal{N}(\mathbf{0},\, I_k - \mathbf{u}\mathbf{u}^\top)$ 로 분포수렴한다는 것이고, 사영행렬을 공분산으로 갖는 정규벡터의 제곱노름은 $\chi^2_{k-1}$ 이다. 이 둘째 걸음의 증명은 생략한다. 첫 걸음이 정확하다는 것은 아래 보기와 연습문제 8 의 전수 열거에서 평균이 $k - 1 = 2$(동점 보정 전에는 $2C$)로 찍히는 것으로 확인된다.
+로 쓰면 $\operatorname{Cov}(\mathbf{Z}) = I_k - \mathbf{u}\mathbf{u}^\top$, $\mathbf{u} = \bigl(\sqrt{n_1/N}, \dots, \sqrt{n_k/N}\bigr)^\top$ 가 **유한 표본에서 정확히** 성립한다. $\lVert \mathbf{u} \rVert = 1$ 이므로 이 공분산행렬은 계수 $k-1$ 인 사영행렬이고, 곧 $E[H] = \operatorname{tr}(I_k - \mathbf{u}\mathbf{u}^\top) = k - 1$ 도 정확하다. 둘째 스텝은 선형순위통계량(linear rank statistic)에 대한 하예크(Hájek)의 중심극한정리(central limit theorem)로 $\mathbf{Z}$ 가 $\mathcal{N}(\mathbf{0},\, I_k - \mathbf{u}\mathbf{u}^\top)$ 로 분포수렴한다는 것이고, 사영행렬을 공분산으로 갖는 정규벡터의 제곱노름은 $\chi^2_{k-1}$ 이다. 이 둘째 스텝의 증명은 생략한다. 첫 스텝이 정확하다는 것은 아래 보기와 연습문제 8 의 전수 열거에서 평균이 $k - 1 = 2$(동점 보정 전에는 $2C$)로 찍히는 것으로 확인된다.
 
 흔히 각 $n_i \ge 5$ 이면 이 근사를 믿을 만하다고 본다. 다만 아래 보기 1·2 가 보이듯 이 지침은 $\alpha = 0.05$ 에서 기각 여부를 정하는 데만 맞고, 작은 $p$ 값의 숫자 자체는 몇 배씩 틀릴 수 있다.
 

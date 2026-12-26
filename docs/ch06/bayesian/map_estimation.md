@@ -77,7 +77,7 @@ $$
 \hat{\theta}_{\text{MAP}} - \hat{\theta}_{\text{MLE}} \xrightarrow{p} 0 \quad (n \to \infty)
 $$
 
-한 걸음으로 보면, 목적함수의 기울기에서 로그가능도 쪽은 $O_p(n)$ 의 곡률을 갖고 $(\log\pi)'$ 는 $O(1)$ 이므로 최대점이 옮겨 가는 폭이 $O_p(1/n)$ 이다. 아래 보기에서 그 차가 $\bar X/(n\sigma_0^2 + 1)$ 로 정확히 $1/n$ 의 속도로 줄어드는 것을 볼 수 있다.
+한 스텝으로 보면, 목적함수의 기울기에서 로그가능도 쪽은 $O_p(n)$ 의 곡률을 갖고 $(\log\pi)'$ 는 $O(1)$ 이므로 최대점이 옮겨 가는 폭이 $O_p(1/n)$ 이다. 아래 보기에서 그 차가 $\bar X/(n\sigma_0^2 + 1)$ 로 정확히 $1/n$ 의 속도로 줄어드는 것을 볼 수 있다.
 
 !!! example "정규분포 평균에서의 MAP와 MLE"
     사전분포가 $\mu \sim N(0, \sigma_0^2)$인 $X_1, \ldots, X_n \overset{iid}{\sim} N(\mu, 1)$이라 하자. MAP 추정값은

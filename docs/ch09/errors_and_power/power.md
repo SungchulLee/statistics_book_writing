@@ -1529,7 +1529,7 @@ $$
 
 ??? success "풀이"
 
-    차 $\bar X_1 - \bar X_2$의 표준오차가 $\sigma\sqrt{2/n}$이므로, 연습문제 11과 같은 걸음으로 검정력은
+    차 $\bar X_1 - \bar X_2$의 표준오차가 $\sigma\sqrt{2/n}$이므로, 연습문제 11과 같은 스텝으로 검정력은
 
     $$
     1 - \beta = \Phi\!\left(\frac{\delta}{\sigma\sqrt{2/n}} - z_{1-\alpha/2}\right) + \Phi\!\left(-\frac{\delta}{\sigma\sqrt{2/n}} - z_{1-\alpha/2}\right).

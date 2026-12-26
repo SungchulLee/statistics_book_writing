@@ -69,7 +69,7 @@ $$
 n \geq \frac{2\sigma^2 (z_{1-\alpha/2} + z_{1-\beta})^2}{\delta^2}
 $$
 
-이다. 여기서 $z_{1-\alpha/2}$는 양측 검정의 임계값, $z_{1-\beta}$는 원하는 검정력에 대응하는 표준정규 분위수이고 $\sigma^2$은 공통 집단 내 분산이다. 식은 한 걸음에서 나온다. $\bar Y_1 - \bar Y_2$ 의 표준오차가 $\sigma\sqrt{2/n}$ 이므로 참 차이가 $\delta > 0$ 일 때 정규 근사로 검정력은 $\Phi\!\left(\delta/(\sigma\sqrt{2/n}) - z_{1-\alpha/2}\right)$ 이고(반대쪽 꼬리로 기각할 확률은 무시한다), 이것을 $1-\beta$ 이상으로 두면 $\delta\sqrt{n/2}/\sigma \ge z_{1-\alpha/2} + z_{1-\beta}$, 곧 위 식이다.
+이다. 여기서 $z_{1-\alpha/2}$는 양측 검정의 임계값, $z_{1-\beta}$는 원하는 검정력에 대응하는 표준정규 분위수이고 $\sigma^2$은 공통 집단 내 분산이다. 식은 한 스텝에서 나온다. $\bar Y_1 - \bar Y_2$ 의 표준오차가 $\sigma\sqrt{2/n}$ 이므로 참 차이가 $\delta > 0$ 일 때 정규 근사로 검정력은 $\Phi\!\left(\delta/(\sigma\sqrt{2/n}) - z_{1-\alpha/2}\right)$ 이고(반대쪽 꼬리로 기각할 확률은 무시한다), 이것을 $1-\beta$ 이상으로 두면 $\delta\sqrt{n/2}/\sigma \ge z_{1-\alpha/2} + z_{1-\beta}$, 곧 위 식이다.
 
 !!! example "표본크기 계산"
     어떤 웹사이트 A/B 검정이 전환율에서 $\delta = 0.5$퍼센트포인트의 차이(확률 척도로는 $\delta = 0.005$)를, 기저 전환율 $p = 0.05$이어서 $\sigma^2 \approx p(1-p) = 0.0475$인 상황에서 $\alpha = 0.05$, 검정력 $1 - \beta = 0.80$으로 탐지하려 한다고 하자. 분위수(quantile)는 $z_{0.975} = 1.96$, $z_{0.8} = 0.84$이다. 그러면

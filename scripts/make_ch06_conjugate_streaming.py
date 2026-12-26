@@ -154,7 +154,7 @@ for kind, c, ls in (("톰슨 표집", C_C, "-"), ("엡실론 탐욕", C_D, "-"),
 for kind, c in (("톰슨 표집", C_C), ("엡실론 탐욕", C_D), ("늘 최선만", C_G)):
     ax3.text(T * 1.01, REG[kind][-1], f"${REG[kind][-1]:.0f}$", color=c,
              fontsize=10.5, va="center")
-ax3.set_xlabel("걸음 수 $t$")
+ax3.set_xlabel("스텝 수 $t$")
 ax3.set_ylabel("누적 후회")
 ax3.set_xlim(0, T * 1.13)
 ax3.set_title("③ 값싼 사후분포가 하는 일", fontsize=12)

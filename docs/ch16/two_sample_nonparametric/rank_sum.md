@@ -77,13 +77,13 @@ $$
 \sigma_W^2 = \frac{n_1 \, n_2 \,(N + 1)}{12}
 $$
 
-유도는 두 걸음이다. $H_0$ 아래 $N$ 개 관측값은 독립이고 같은 연속분포를 따르므로 교환가능하고, 순위 벡터는 $\{1, \ldots, N\}$ 의 균등한 무작위 순열이다. 곧 $W$ 는 유한모집단 $\{1, \ldots, N\}$ 에서 $n_1$ 개를 비복원추출한 합이다. 각 $R_i$ 는 $\{1, \ldots, N\}$ 위의 균등분포라 $\operatorname{E}[R_i] = (N+1)/2$, $\operatorname{Var}(R_i) = (N^2-1)/12$ 이다. 그리고 $\sum_{k=1}^{N} R_k = N(N+1)/2$ 가 상수이므로 $0 = N\operatorname{Var}(R_1) + N(N-1)\operatorname{Cov}(R_1, R_2)$, 곧 $i \ne j$ 이면 $\operatorname{Cov}(R_i, R_j) = -(N+1)/12$ 다. 따라서
+유도는 두 스텝이다. $H_0$ 아래 $N$ 개 관측값은 독립이고 같은 연속분포를 따르므로 교환가능하고, 순위 벡터는 $\{1, \ldots, N\}$ 의 균등한 무작위 순열이다. 곧 $W$ 는 유한모집단 $\{1, \ldots, N\}$ 에서 $n_1$ 개를 비복원추출한 합이다. 각 $R_i$ 는 $\{1, \ldots, N\}$ 위의 균등분포라 $\operatorname{E}[R_i] = (N+1)/2$, $\operatorname{Var}(R_i) = (N^2-1)/12$ 이다. 그리고 $\sum_{k=1}^{N} R_k = N(N+1)/2$ 가 상수이므로 $0 = N\operatorname{Var}(R_1) + N(N-1)\operatorname{Cov}(R_1, R_2)$, 곧 $i \ne j$ 이면 $\operatorname{Cov}(R_i, R_j) = -(N+1)/12$ 다. 따라서
 
 $$
 \operatorname{Var}(W) = n_1 \frac{N^2-1}{12} - n_1(n_1-1)\frac{N+1}{12} = \frac{n_1(N+1)}{12}\bigl[(N-1) - (n_1-1)\bigr] = \frac{n_1 n_2 (N+1)}{12}
 $$
 
-이다. 일반적으로 분산이 $\sigma^2$(나눗수 $N$)인 유한모집단에서 비복원추출한 $n_1$ 개의 합은 같은 걸음으로 $\operatorname{Var}(W) = n_1 n_2 \sigma^2/(N-1)$ 을 갖는다.
+이다. 일반적으로 분산이 $\sigma^2$(나눗수 $N$)인 유한모집단에서 비복원추출한 $n_1$ 개의 합은 같은 스텝으로 $\operatorname{Var}(W) = n_1 n_2 \sigma^2/(N-1)$ 을 갖는다.
 
 동점 보정: 크기가 $t_1, \ldots, t_g$인 동점 집단이 $g$개 있으면
 

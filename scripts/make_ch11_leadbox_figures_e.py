@@ -51,12 +51,12 @@ def forward_path(X, y):
 
 # ════════════════════════════════════════════════════════════════════
 def fig_penalty_is_the_difference():
-    """11.9 모형 선택 — 같은 걸음에 두 기준이 매기는 값이 다르다.
+    """11.9 모형 선택 — 같은 스텝에 두 기준이 매기는 값이 다르다.
 
     쪽의 forward_selection_path 는 전진선택의 자취를, three_criteria_agree
     상자는 셋이 한자리를 가리키는 일이 얼마나 흔한지를 다룬다. 여기서는
-    들머리의 셋째 문단 --- **같은 걸음에 AIC 는 0.61 오르고 BIC 는 3.91
-    오른다** --- 를 모든 걸음에서 그리고, 그 여섯 배가 어디서 오는지 본다.
+    들머리의 셋째 문단 --- **같은 스텝에 AIC 는 0.61 오르고 BIC 는 3.91
+    오른다** --- 를 모든 스텝에서 그리고, 그 여섯 배가 어디서 오는지 본다.
     """
     n, p, SIG = 200, 8, 2.0
     rng = np.random.default_rng(1190)
@@ -85,8 +85,8 @@ def fig_penalty_is_the_difference():
     ax1.bar(xs + w, d_bic, width=w * 0.92, color="tab:red", alpha=0.9,
             label=f"BIC 의 변화 (벌점 $\\ln {n} = {np.log(n):.2f}$)")
     ax1.axhline(0, color="0.15", lw=1.8)
-    j = 3                                   # 크기 3 에서 4 로 가는 걸음
-    ax1.annotate(f"크기 {ks[j]} → {ks[j+1]} 의 걸음\n"
+    j = 3                                   # 크기 3 에서 4 로 가는 스텝
+    ax1.annotate(f"크기 {ks[j]} → {ks[j+1]} 의 스텝\n"
                  f"적합 {d_fit[j]:+.2f} · AIC {d_aic[j]:+.2f} · "
                  f"BIC {d_bic[j]:+.2f}", xy=(xs[j] + w, d_bic[j]),
                  xytext=(4.3, -26), ha="left", fontsize=11, color="0.15",
@@ -94,8 +94,8 @@ def fig_penalty_is_the_difference():
                  arrowprops=dict(arrowstyle="->", color="0.35", lw=1.6))
     ax1.set_xticks(xs, [f"{a}→{b}" for a, b in zip(ks[:-1], ks[1:])],
                    fontsize=10.5)
-    ax1.set_xlabel("전진선택의 걸음 (모형 크기)", fontsize=11)
-    ax1.set_ylabel("값의 변화 — 음수면 그 걸음이 이득이다", fontsize=11)
+    ax1.set_xlabel("전진선택의 스텝 (모형 크기)", fontsize=11)
+    ax1.set_ylabel("값의 변화 — 음수면 그 스텝이 이득이다", fontsize=11)
     ax1.set_title(f"$n = {n}$ · 참 변수 셋 · 잡음 변수 다섯", fontsize=12.5)
     ax1.legend(fontsize=10, loc="lower right", framealpha=0.95)
     ax1.grid(axis="y", alpha=0.25)

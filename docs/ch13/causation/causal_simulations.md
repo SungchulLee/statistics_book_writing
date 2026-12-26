@@ -567,7 +567,7 @@ $X \perp Y \mid Z$($Z$가 주어졌을 때의 조건부 독립)이고 세 변수
     \rho_{XY \cdot Z} = \frac{\rho_{XY} - \rho_{XZ}\, \rho_{YZ}}{\sqrt{(1 - \rho_{XZ}^2)(1 - \rho_{YZ}^2)}} = \frac{\rho_{XZ}\rho_{YZ} - \rho_{XZ}\rho_{YZ}}{\sqrt{(1 - \rho_{XZ}^2)(1 - \rho_{YZ}^2)}} = 0
     $$
 
-    이 된다. 결합정규 변수에서는 역도 성립한다. $\rho_{XY \cdot Z} = 0$이면 분자 $\rho_{XY} - \rho_{XZ}\rho_{YZ}$ 가 $0$ 이므로 위 걸음을 거꾸로 밟아 $\operatorname{Cov}(X, Y \mid Z) = 0$ 이고, 조건부 분포가 이변량 정규이므로 무상관이 곧 독립이라 $X \perp Y \mid Z$이다. 이는 다변량 정규분포의 특별한 성질이다. 정규가 아니면 부분상관 $0$ 은 선형 연관이 없다는 것까지만 말한다.
+    이 된다. 결합정규 변수에서는 역도 성립한다. $\rho_{XY \cdot Z} = 0$이면 분자 $\rho_{XY} - \rho_{XZ}\rho_{YZ}$ 가 $0$ 이므로 위 스텝을 거꾸로 밟아 $\operatorname{Cov}(X, Y \mid Z) = 0$ 이고, 조건부 분포가 이변량 정규이므로 무상관이 곧 독립이라 $X \perp Y \mid Z$이다. 이는 다변량 정규분포의 특별한 성질이다. 정규가 아니면 부분상관 $0$ 은 선형 연관이 없다는 것까지만 말한다.
 
 <div class="drillbox" markdown>
 

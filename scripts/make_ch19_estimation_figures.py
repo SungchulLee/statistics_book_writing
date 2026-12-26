@@ -2,7 +2,7 @@ r"""19.2 추정과 추론 네 쪽의 개념 그림을 생성한다.
 
 만드는 파일:
   ch19/estimation_inference/img/information_weights.png   정보는 p=0.5 근처에 몰린다
-  ch19/estimation_inference/img/newton_vs_gd.png          곡률을 쓰면 몇 걸음이면 끝난다
+  ch19/estimation_inference/img/newton_vs_gd.png          곡률을 쓰면 몇 스텝이면 끝난다
   ch19/estimation_inference/img/deviance_ladder.png       이탈도의 사다리와 분해
   ch19/estimation_inference/img/wald_vs_lrt.png           포물선 근사 대 실제 로그가능도
 
@@ -201,7 +201,7 @@ def fig_newton_vs_gd():
     ax.set_yticklabels(["1e-14", "1e-11", "1e-8", "1e-5", "0.01", "10"])
     ax.set_xlabel("반복 횟수", color=INK, fontsize=10)
     ax.set_ylabel("최적값까지 남은 음의 로그가능도", color=INK, fontsize=10)
-    ax.set_title("곡률을 쓰면 여섯 걸음, 안 쓰면 수천 걸음",
+    ax.set_title("곡률을 쓰면 여섯 스텝, 안 쓰면 수천 스텝",
                  color=INK, fontsize=11)
     ax.legend(loc="lower left", fontsize=8.8, frameon=False)
     tidy(ax)

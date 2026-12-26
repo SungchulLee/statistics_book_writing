@@ -99,7 +99,7 @@ for nm, f in [("능형", f_rg(lam_m)), ("조기 종료", f_gd(T_STAR))]:
     print(f"      {nm:<8} {f[k1]:.4f}")
 
 # === ③ 시간이 자유도다 ===============================================
-print(f"\n③ 훈련 걸음과 유효자유도 (모수는 내내 {P} 개)")
+print(f"\n③ 훈련 스텝과 유효자유도 (모수는 내내 {P} 개)")
 print(f"{'t':>9}{'1/(eta t)':>12}{'df_GD':>8}{'df_ridge':>10}")
 for t in [1, 10, 100, 1000, 10000, 100000, 1000000]:
     lam = 1 / (ETA * t)
@@ -148,7 +148,7 @@ ax2.set_title("② 같은 $U$ 자인데 바닥이 다르다", fontsize=12)
 ax2.legend(loc="lower right", fontsize=10)
 ax2.grid(alpha=0.25)
 
-ax3.semilogx(TS, df_gd, "-", color=C_G, lw=2.8, label="조기 종료 $t$ 걸음 뒤")
+ax3.semilogx(TS, df_gd, "-", color=C_G, lw=2.8, label="조기 종료 $t$ 스텝 뒤")
 ax3.semilogx(TS, [f_rg(1 / (ETA * t)).sum() for t in TS], "--", color=C_R,
              lw=2.2, label="능형 $\\lambda = 1/(\\eta t)$")
 ax3.axhline(P, color="black", lw=1.3, ls=":")
@@ -162,7 +162,7 @@ ax3.set_xticks([1, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6])
 ax3.set_xticklabels(["$1$", "$10$", "$10^{2}$", "$10^{3}$", "$10^{4}$",
                      "$10^{5}$", "$10^{6}$"], fontsize=9.5)
 ax3.minorticks_off()
-ax3.set_xlabel("경사하강의 걸음 수 $t$")
+ax3.set_xlabel("경사하강의 스텝 수 $t$")
 ax3.set_ylabel("유효자유도")
 ax3.set_ylim(0, P + 6)
 ax3.set_title("③ 복잡도를 정하는 것은 훈련 시간이다", fontsize=12)
