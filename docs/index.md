@@ -79,3 +79,9 @@ mkdocs serve
 지금 보고 있는 이 사이트도 같은 소스에서 나온다. `main` 가지에 변경이 올라가면 GitHub Actions가
 `mkdocs build --strict`로 사이트를 다시 만들어 GitHub Pages에 배포한다. 원고를 고쳐 밀어 넣는 것과
 사이트가 갱신되는 것 사이에 손으로 하는 일이 없다.
+
+---
+
+## 5. 기여한 사람들
+
+최혁준
