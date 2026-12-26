@@ -356,7 +356,7 @@ $$
 | $\mathbf x_0$ 에서의 평균반응 | $\mathbf x_0 = (1, x_{01}, \ldots, x_{0p})^\top$ | $\mathbf x_0^\top(\mathbf X^\top\mathbf X)^{-1}\mathbf x_0$ |
 | 두 계수의 차 $\beta_j - \beta_k$ | $\mathbf e_j - \mathbf e_k$ | $v_j + v_k - 2v_{jk}$ |
 
-마지막 줄의 $v_{jk}$ 는 $(\mathbf X^\top\mathbf X)^{-1}$ 의 비대각원소다. 두 추정량이 얽혀 있으면 그 항이 살아남는다 — 들머리 그림에서 두 계수의 **합**은 정밀한데 **차**는 그렇지 않았던 까닭이 이 한 줄이다. 정리 3 은 귀무가설 $\beta_j = 0$ 아래의 꼴로 적었지만, 이 정리에 $\mathbf a = \mathbf e_j$ 를 넣으면 가설과 무관하게 $(\hat\beta_j - \beta_j)/(s\sqrt{v_j}) \sim t_{n-p-1}$ 이고 신뢰구간은 이 꼴에서 나온다.
+마지막 줄의 $v_{jk}$ 는 $(\mathbf X^\top\mathbf X)^{-1}$ 의 비대각원소다. 두 추정량이 얽혀 있으면 그 항이 살아남는다 — 들어가는 이야기의 그림에서 두 계수의 **합**은 정밀한데 **차**는 그렇지 않았던 까닭이 이 한 줄이다. 정리 3 은 귀무가설 $\beta_j = 0$ 아래의 꼴로 적었지만, 이 정리에 $\mathbf a = \mathbf e_j$ 를 넣으면 가설과 무관하게 $(\hat\beta_j - \beta_j)/(s\sqrt{v_j}) \sim t_{n-p-1}$ 이고 신뢰구간은 이 꼴에서 나온다.
 
 ### 새 관측값의 예측
 

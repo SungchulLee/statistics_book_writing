@@ -310,7 +310,7 @@ $$
 
 ### 잔차생성행렬
 
-$\mathbf{M} = \mathbf{I} - \mathbf{H}$는 대칭이고 멱등이며 $\operatorname{tr}(\mathbf{M}) = n - p$, 즉 잔차 자유도다. 잔차는 $\mathbf{e} = \mathbf{M}\mathbf{y}$이다. **잔차 벡터는 성분이 $n$ 개라도 $\mathbf{M}$ 의 열공간이라는 $n - p$ 차원의 공간 안에서만 움직인다.** 들머리에서 물은 자유도가 이 차원이다.
+$\mathbf{M} = \mathbf{I} - \mathbf{H}$는 대칭이고 멱등이며 $\operatorname{tr}(\mathbf{M}) = n - p$, 즉 잔차 자유도다. 잔차는 $\mathbf{e} = \mathbf{M}\mathbf{y}$이다. **잔차 벡터는 성분이 $n$ 개라도 $\mathbf{M}$ 의 열공간이라는 $n - p$ 차원의 공간 안에서만 움직인다.** 처음에 물은 자유도가 이 차원이다.
 
 ### 분산분석 분해
 

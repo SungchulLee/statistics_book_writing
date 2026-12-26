@@ -44,7 +44,7 @@ def interval(s2, n=N0):
 
 
 rng = np.random.default_rng(812)
-GROUPS = [(5, "시드 다섯 — 들머리의 이야기", "tab:orange", 2),
+GROUPS = [(5, "시드 다섯 — 들어가는 이야기", "tab:orange", 2),
           (12, "n = 12 — 이 쪽의 보기", "tab:blue", 3)]
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 5.0),

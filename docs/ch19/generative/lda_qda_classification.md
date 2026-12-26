@@ -39,7 +39,7 @@ $$
 
 $\boldsymbol\Sigma$가 모든 범주에서 같으므로 범주 $k$와 $l$ 사이의 로그사후비
 $\log\{P(Y=k\mid\mathbf{x})/P(Y=l\mid\mathbf{x})\}$가 $\mathbf{x}$에
-대해 일차식이 되고, 따라서 결정경계가 **선형**이 된다. 들머리의 답 절반이 이것이다. **두 무리의 퍼진 모양이 같으면 직선으로 충분하다.**
+대해 일차식이 되고, 따라서 결정경계가 **선형**이 된다. 처음 물음의 답 절반이 이것이다. **두 무리의 퍼진 모양이 같으면 직선으로 충분하다.**
 
 ### 판별함수
 
@@ -189,7 +189,7 @@ $$
 를 공유하고 평균은 $\boldsymbol\mu_0 = (0,0)^\top$, $\boldsymbol\mu_1 = (2, 1.5)^\top$다.
 
 **시나리오 B(다른 공분산):** 범주 0은 $\boldsymbol\Sigma_0 = \begin{pmatrix} 1 & 0 \\ 0 & 0.3 \end{pmatrix}$,
-범주 1은 $\boldsymbol\Sigma_1 = \begin{pmatrix} 0.3 & 0 \\ 0 & 2 \end{pmatrix}$를 갖고, 평균은 $\boldsymbol\mu_0 = (0,0)^\top$, $\boldsymbol\mu_1 = (1.5, 1.5)^\top$다. 옆으로 납작한 무리와 위아래로 길쭉한 무리, 들머리의 그 자료다.
+범주 1은 $\boldsymbol\Sigma_1 = \begin{pmatrix} 0.3 & 0 \\ 0 & 2 \end{pmatrix}$를 갖고, 평균은 $\boldsymbol\mu_0 = (0,0)^\top$, $\boldsymbol\mu_1 = (1.5, 1.5)^\top$다. 옆으로 납작한 무리와 위아래로 길쭉한 무리, 처음에 나온 그 자료다.
 
 두 무리의 중심 사이 거리는 A 가 $2.5$, B 가 $2.12$ 다. 중심이 더 먼 A 가 가르기 쉬워 보인다. 정말 그런지 보기 1 이 계산한다.
 

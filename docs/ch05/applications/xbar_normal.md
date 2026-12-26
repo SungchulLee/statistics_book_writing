@@ -22,7 +22,7 @@ $$
 
 ## 2. 근사가 아니라 정확하다
 
-들머리의 물음에 식으로 답한다. 확률표본 $X_1, X_2, \ldots, X_n \overset{\text{iid}}{\sim} N(\mu, \sigma^2)$에 대해 표본평균은 다음 분포를 갖는다.
+처음 물음에 식으로 답한다. 확률표본 $X_1, X_2, \ldots, X_n \overset{\text{iid}}{\sim} N(\mu, \sigma^2)$에 대해 표본평균은 다음 분포를 갖는다.
 
 $$
 \bar{X} \sim N\!\left(\mu, \frac{\sigma^2}{n}\right)

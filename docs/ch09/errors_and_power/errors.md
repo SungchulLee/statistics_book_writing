@@ -23,7 +23,7 @@
 
 ## 1. 제1종 오류 (거짓 양성)
 
-들머리의 경보 장치로 치면 아무 일도 없는데 울리는 쪽이다. **제1종 오류**(type I error)는 귀무가설(null hypothesis) $H_0$이 참인데도 이를 잘못 기각하고 대립가설(alternative hypothesis) $H_a$를 택할 때 생긴다. 재판에서 무고한 사람에게 유죄를 선고하는 것에 해당한다.
+들어가는 이야기의 경보 장치로 치면 아무 일도 없는데 울리는 쪽이다. **제1종 오류**(type I error)는 귀무가설(null hypothesis) $H_0$이 참인데도 이를 잘못 기각하고 대립가설(alternative hypothesis) $H_a$를 택할 때 생긴다. 재판에서 무고한 사람에게 유죄를 선고하는 것에 해당한다.
 
 $$\alpha = P(\text{제1종 오류}) = P(H_0 \text{ 기각} \mid H_0 \text{ 참})$$
 

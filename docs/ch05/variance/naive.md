@@ -70,7 +70,7 @@ $$\text{Bias}(\tilde{S}^2) = E[\tilde{S}^2] - \sigma^2 = \frac{n-1}{n}\sigma^2 -
 
 ## 3. 직관: 편향이 생기는 이유
 
-들머리의 물음에 말로 답한다. 편향은 제곱합(sum of squares)에서 $\mu$ 대신 $\bar{X}$를 쓰기 때문에 생긴다. 정리 1 의 $\mu$ 자리에 임의의 상수 $c$ 를 넣으면 $\sum(X_i - c)^2 = \sum(X_i - \bar X)^2 + n(\bar X - c)^2$ 이므로, $\bar{X}$는 $\sum(X_i - c)^2$을 $c$ 에 대해 최소화하는 값이다. $c = \mu$ 로 두면 이렇게 된다.
+처음 물음에 말로 답한다. 편향은 제곱합(sum of squares)에서 $\mu$ 대신 $\bar{X}$를 쓰기 때문에 생긴다. 정리 1 의 $\mu$ 자리에 임의의 상수 $c$ 를 넣으면 $\sum(X_i - c)^2 = \sum(X_i - \bar X)^2 + n(\bar X - c)^2$ 이므로, $\bar{X}$는 $\sum(X_i - c)^2$을 $c$ 에 대해 최소화하는 값이다. $c = \mu$ 로 두면 이렇게 된다.
 
 $$\sum_{i=1}^n (X_i - \bar{X})^2 \leq \sum_{i=1}^n (X_i - \mu)^2$$
 

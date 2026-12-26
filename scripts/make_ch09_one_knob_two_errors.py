@@ -17,7 +17,7 @@ from scipy import stats
 
 OUT = "docs/ch09/errors_and_power/img/"
 DELTA, R = 2.5, 1000
-CUTS = [(1.0, "예민하게"), (1.645, "들머리의 자리"), (2.5, "둔감하게")]
+CUTS = [(1.0, "예민하게"), (1.645, "들어가는 이야기의 자리"), (2.5, "둔감하게")]
 rng = np.random.default_rng(1983)
 quiet = rng.standard_normal(R)              # 아무 일도 없는 밤
 real = rng.standard_normal(R) + DELTA       # 진짜 일이 있는 밤

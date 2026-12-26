@@ -12,7 +12,7 @@
 
 ## 1. 점수함수
 
-들머리의 물음에 답하려면 가능도가 모수에 얼마나 민감한지부터 재야 한다. 피셔 정보량을 정의하기 위해 먼저 **점수함수**를 소개한다. $X$를 확률밀도함수(probability density function) 또는 확률질량함수(probability mass function)가 $f(x; \theta)$인 확률변수라 하자. 점수함수는 로그가능도를 $\theta$에 대해 미분한 것이다.
+처음 물음에 답하려면 가능도가 모수에 얼마나 민감한지부터 재야 한다. 피셔 정보량을 정의하기 위해 먼저 **점수함수**를 소개한다. $X$를 확률밀도함수(probability density function) 또는 확률질량함수(probability mass function)가 $f(x; \theta)$인 확률변수라 하자. 점수함수는 로그가능도를 $\theta$에 대해 미분한 것이다.
 
 <div class="defn" markdown>
 
@@ -217,7 +217,7 @@ $$
 
 ## 3. 피셔 정보량으로부터의 표준오차
 
-들머리에서 말한 「정밀하게」를 표준오차로 바꾸는 절이다. 피셔 정보량의 가장 중요한 응용 중 하나는 MLE의 표준오차를 제공하는 것이다. 정칙 조건 아래에서 MLE $\hat{\theta}_{\text{MLE}}$는 점근적으로 정규이다 — 7.2절 [최대가능도의 점근적 성질](mle_asymptotics.md) 정리 2 가
+처음에 말한 「정밀하게」를 표준오차로 바꾸는 절이다. 피셔 정보량의 가장 중요한 응용 중 하나는 MLE의 표준오차를 제공하는 것이다. 정칙 조건 아래에서 MLE $\hat{\theta}_{\text{MLE}}$는 점근적으로 정규이다 — 7.2절 [최대가능도의 점근적 성질](mle_asymptotics.md) 정리 2 가
 
 $$
 \sqrt{n}\,\bigl(\hat{\theta}_{\text{MLE}} - \theta\bigr) \xrightarrow{d} N\!\left(0,\ \frac{1}{I(\theta)}\right)

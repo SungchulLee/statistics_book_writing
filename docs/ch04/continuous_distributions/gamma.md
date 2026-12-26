@@ -240,7 +240,7 @@ $X_1, \ldots, X_n \overset{\text{iid}}{\sim} \text{Exp}(\lambda)$ 이면 $X_1 + 
 
     $\text{Exp}(\lambda)$ 의 밀도 $\lambda e^{-\lambda x}$ 는 정의 2 에 $\alpha = 1$ 을 넣은 것과 같다($\Gamma(1) = 1$). 그러므로 $\text{Exp}(\lambda) = \text{Gam}(1, \lambda)$ 이고, 정리 4 를 $n - 1$ 번 쓰면 된다. 포아송 과정의 사건 사이 간격은 독립인 $\text{Exp}(\lambda)$ 이고(4.2절 [지수분포](exponential.md) 6절) $S_n$ 은 간격 $n$ 개의 합이다. $\square$
 
-들머리의 다섯째 통화가 바로 이 따름정리다. 기하분포를 $r$ 개 더하면 음이항분포가 되던 것(4.1절 [음이항분포](../discrete_distributions/negative_binomial.md))의 연속판이다. 「첫 성공까지 기다리기」를 $r$ 번 이어 붙이면 「$r$ 번째 성공까지 기다리기」가 된다는 같은 말을, 이산에서는 시행 횟수로, 연속에서는 시간으로 적은 것이다.
+처음에 나온 다섯째 통화가 바로 이 따름정리다. 기하분포를 $r$ 개 더하면 음이항분포가 되던 것(4.1절 [음이항분포](../discrete_distributions/negative_binomial.md))의 연속판이다. 「첫 성공까지 기다리기」를 $r$ 번 이어 붙이면 「$r$ 번째 성공까지 기다리기」가 된다는 같은 말을, 이산에서는 시행 횟수로, 연속에서는 시간으로 적은 것이다.
 
 <div class="exbox" markdown>
 

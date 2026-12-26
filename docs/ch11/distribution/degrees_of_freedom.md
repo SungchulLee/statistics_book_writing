@@ -195,7 +195,7 @@ $$
 (\mathbf{I}-\mathbf{H})\,\mathbf{P}\,(\mathbf{I}-\mathbf{H}) = \mathbf{P} - \mathbf{H}
 $$
 
-이다($\mathbf{P}\mathbf{A} = \mathbf{A}$ 라서 $\mathbf{P}\mathbf{H} = \mathbf{H}\mathbf{P} = \mathbf{H}$). $\mathbf{H}$ 가 $\mathbf{P}$ 의 치역 안의 계수 $q$ 사영이므로 $\mathbf{P} - \mathbf{H}$ 는 계수 $k-1-q$ 인 사영이고, 4단계와 같은 논리로 $X^2 \Rightarrow \chi^2_{k-1-q}$ 다. 들머리 그림의 「$0$ 이 하나 더 생긴 자리」가 $\mathbf{H}$ 가 죽인 방향이다. 원자료로 추정하면 $\hat\theta$ 이 점수방정식의 해가 아니므로 이 소거가 완전하지 않고, 극한이 $\chi^2_{k-1-q}$ 와 $\chi^2_{k-1}$ 사이에 놓인다(연습문제 9).
+이다($\mathbf{P}\mathbf{A} = \mathbf{A}$ 라서 $\mathbf{P}\mathbf{H} = \mathbf{H}\mathbf{P} = \mathbf{H}$). $\mathbf{H}$ 가 $\mathbf{P}$ 의 치역 안의 계수 $q$ 사영이므로 $\mathbf{P} - \mathbf{H}$ 는 계수 $k-1-q$ 인 사영이고, 4단계와 같은 논리로 $X^2 \Rightarrow \chi^2_{k-1-q}$ 다. 들어가는 이야기의 그림의 「$0$ 이 하나 더 생긴 자리」가 $\mathbf{H}$ 가 죽인 방향이다. 원자료로 추정하면 $\hat\theta$ 이 점수방정식의 해가 아니므로 이 소거가 완전하지 않고, 극한이 $\chi^2_{k-1-q}$ 와 $\chi^2_{k-1}$ 사이에 놓인다(연습문제 9).
 
 <div class="exbox" markdown>
 
