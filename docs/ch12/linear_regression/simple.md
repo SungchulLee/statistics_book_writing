@@ -1470,7 +1470,7 @@ $$
 l = \frac{1}{n}\sum_{i=1}^{n}(\beta_0 + \beta_1 x_i - y_i)^2
 $$
 
-를 최소로 만드는 $(\hat\beta_0, \hat\beta_1)$ 은 편미분을 $0$ 으로 두어 얻는다. 그 유도는 12.2절 [최소제곱 추정](../estimation_inference/least_squares.md)이 세 관점(제곱 기준·최대가능도·벡터 미적분)에서 하므로 여기서는 **답만** 가져온다.
+를 최소로 만드는 $(\hat\beta_0, \hat\beta_1)$ 은 편미분을 $0$ 으로 두어 얻는다. 그 유도는 12.2절 [최소제곱 추정](../estimation_inference/least_squares.md)이 최대가능도 → 최소제곱 → 정규방정식의 차례로 하므로 여기서는 **답만** 가져온다.
 
 $$
 \hat\beta_1 = \frac{s_{xy}}{s_x^2} = r\,\frac{s_y}{s_x},

@@ -47,7 +47,7 @@ _확인한 곳 — 12.6절 [선형성](assumptions/checking_linearity.md)의 필
 
 회귀계수(regression coefficient)를 어떻게 추정하며 그 통계적 성질이 무엇인지 세운다.
 
-- **[최소제곱 추정](estimation_inference/least_squares.md)** — 최소제곱 기준, 정규오차 아래의 최대가능도, 벡터 미적분을 이용한 정규방정식이라는 세 관점에서 [OLS](../glossary.md#ols) 추정량을 유도한다.
+- **[최소제곱 추정](estimation_inference/least_squares.md)** — 정규오차 아래의 최대가능도에서 출발해 최소제곱([OLS](../glossary.md#ols)) 기준을 얻고, 이를 미분해 나온 정규방정식을 풀어 추정량을 구한다.
 - **[단순 OLS 추정량의 표집분포](estimation_inference/sampling_dist_simple.md)** — 정규오차를 포함한 고전적 가정 아래에서 기울기와 절편의 추정량, 평균반응의 추정량, 새 관측값의 예측오차가 따르는 $t$ 분포를 유도한다.
 - **[일반 OLS 추정량의 표집분포](estimation_inference/sampling_dist_general.md)** — 행렬 표기를 써서 추론 결과를 다중회귀 상황으로 확장하고, $\hat{\beta}$, $s^2$, 각 계수의 $t$ 통계량의 분포를 유도한다.
 - **[잔차제곱합 곡면 시각화](estimation_inference/rss_surface_visualization.md)** — 최소제곱이 무엇을 최소화하는지를 계수 평면 위의 등고선과 곡면으로 본다. 설계행렬의 열이 선형종속이면 바닥이 점이 아니라 골짜기가 된다.

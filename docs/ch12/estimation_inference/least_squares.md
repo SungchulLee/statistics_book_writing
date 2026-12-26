@@ -6,7 +6,7 @@
 
 점 여섯 개가 있다. 직선 $y = \beta_0 + \beta_1 x$ 에서 정할 것은 절편과 기울기 둘뿐인데, 점마다 식이 하나씩 나오니 식은 여섯이다. **식이 남아돈다.** 여섯 점을 모두 지나는 직선은 없다.
 
-**모두 맞출 수 없다면 어떤 직선을 골라야 하는가? 그리고 그런 직선은 하나뿐인가?** 1절에서 확률모형을 써서 고르는 기준을 끌어내고, 2절에서 그 기준에 맞는 직선을 손으로 구한다. 3절은 같은 일을 설명변수가 여럿일 때로 넓힌 것이다. 4·5절에서 구한 직선으로 예측하고 전체를 한 번 되짚는다.
+**모두 맞출 수 없다면 어떤 직선을 골라야 하는가? 그리고 그런 직선은 하나뿐인가?** 1절에서 확률모형을 세워 가능도를 적고, 2절에서 그 가능도로부터 고르는 기준을 끌어낸다. 3절에서 그 기준에 맞는 직선을 손으로 구하고, 4절에서 같은 일을 설명변수가 여럿일 때로 넓힌다. 5·6절에서 구한 직선으로 예측하고 전체를 한 번 되짚는다.
 
 <figure markdown>
   ![세 판에 각각 적합선 400 개를 겹쳐 그린 그림. x 가 1 에서 6 인 판과 x 를 100 에서 105 로 통째로 옮긴 판은 부채의 폭이 같고 기울기의 표준오차가 둘 다 0.2390 이다. x 를 100 에서 101 사이로 좁혀 모은 판만 선들이 크게 벌어지고 표준오차가 1.1952 로 다섯 배다](./img/spread_of_x.png){ width=940 }
@@ -17,11 +17,19 @@ _확인한 곳 — 이 쪽 [「사라진 별을 찾아 준 셈법」](#storybox-
 
 </div>
 
-이 절은 선형회귀(linear regression)의 최적 모수를 세 관점 — 최소제곱(ordinary least squares, OLS) 기준, 정규오차 아래의 최대가능도 원리, 그리고 벡터 미적분으로 증명하는 정규방정식(normal equations) — 에서 유도한다.
+이 쪽은 선형회귀(linear regression)의 모수를 세 걸음으로 구한다. 앞 걸음의 결과가 다음 걸음의 출발점이 된다.
+
+$$
+\text{최대가능도(MLE)} \;\longrightarrow\; \text{최소제곱(OLS)} \;\longrightarrow\; \text{정규방정식}
+$$
+
+1. **최대가능도**(maximum likelihood estimation, MLE) — 오차가 정규분포를 따른다고 보고, 자료의 가능도를 가장 크게 하는 모수를 찾는다.
+2. **최소제곱**(ordinary least squares, OLS) — 로그를 취하면 그 일이 잔차제곱합을 가장 작게 하는 일로 바뀐다.
+3. **정규방정식**(normal equations) — 잔차제곱합의 미분을 $0$ 으로 두면 연립일차방정식이 되고, 이것을 풀면 답이 나온다.
 
 ---
 
-## 1. 선형회귀의 최대가능도 추정
+## 1. 최대가능도 추정(MLE)
 
 ### 자료와 모형
 
@@ -49,9 +57,15 @@ $$
 l(\beta_0, \beta_1) = -\frac{1}{2\sigma^2} \sum_{i=1}^m \left(y^{(i)} - \beta_0 - \beta_1 x^{(i)}\right)^2 + \text{상수}
 $$
 
+---
+
+## 2. 최소제곱(OLS)
+
+1절의 로그가능도에서 $\beta_0$, $\beta_1$ 이 들어 있는 곳은 잔차제곱합 하나뿐이고, 그 앞에는 음수 $-\tfrac{1}{2\sigma^2}$ 이 붙어 있다. 그러니 로그가능도를 키우려면 잔차제곱합을 줄이면 된다.
+
 ### 비용함수(제곱손실)
 
-비용함수를 다음과 같이 정의한다.
+잔차제곱합을 자료의 수로 나눈 것을 비용함수로 삼는다.
 
 $$
 J(\beta_0, \beta_1) = \frac{1}{m} \sum_{i=1}^m \left(y^{(i)} - \beta_0 - \beta_1 x^{(i)}\right)^2
@@ -77,20 +91,20 @@ $$
 
 ---
 
-## 2. 정규방정식(단순한 경우)
+## 3. 정규방정식(단순한 경우)
 
-L2 손실, 곧 $1$ 절의 제곱손실의 편미분을 0으로 둔다. 이 절에서는 그 손실을 $l$ 로, 자료의 수를 $n$ 으로 적는다($1$ 절의 로그가능도 $l$ 과는 다른 것이다).
+2절의 제곱손실 $J$ 를 가장 작게 하는 $\beta_0$, $\beta_1$ 을 찾으려고 편미분을 0으로 둔다. 이 절에서는 $i$ 번째 자료를 $(x_i, y_i)$ 로, 자료의 수를 $n$ 으로 적는다.
 
 $$
-l = \frac{1}{n} \sum_{i=1}^n (\beta_0 + \beta_1 x_i - y_i)^2
+J = \frac{1}{n} \sum_{i=1}^n (\beta_0 + \beta_1 x_i - y_i)^2
 $$
 
 $$
 \begin{array}{lll}
-\displaystyle \frac{\partial l}{\partial \beta_0} = \frac{2}{n} \sum_{i=1}^n \left((\beta_0 + \beta_1 x_i) - y_i\right) = 0
+\displaystyle \frac{\partial J}{\partial \beta_0} = \frac{2}{n} \sum_{i=1}^n \left((\beta_0 + \beta_1 x_i) - y_i\right) = 0
 & \Rightarrow &
 2\beta_0 + 2\beta_1 \bar{x} - 2\bar{y} = 0 \\[8pt]
-\displaystyle \frac{\partial l}{\partial \beta_1} = \frac{2}{n} \sum_{i=1}^n \left((\beta_0 + \beta_1 x_i) - y_i\right) x_i = 0
+\displaystyle \frac{\partial J}{\partial \beta_1} = \frac{2}{n} \sum_{i=1}^n \left((\beta_0 + \beta_1 x_i) - y_i\right) x_i = 0
 & \Rightarrow &
 2\beta_0 \bar{x} + 2\beta_1 \overline{x^2} - 2\overline{xy} = 0
 \end{array}
@@ -127,7 +141,7 @@ $$
 
 으로 재고, 이 값을 가장 작게 하는 $a$ 와 $b$ 를 고른다. 흔히 「조금씩 고쳐 가며 찾는다」고
 말하지만, 적어도 이 꼴에서는 그럴 것 없이 **답이 두 미지수 연립일차방정식의 해로 딱 떨어진다.**
-그 두 식이 바로 위 §2 의 정규방정식이고, 기울기를 $a$, 절편(intercept)을 $b$ 라 쓰면 이렇게 적힌다.
+그 두 식이 바로 위 §3 의 정규방정식이고, 기울기를 $a$, 절편(intercept)을 $b$ 라 쓰면 이렇게 적힌다.
 
 $$
 \begin{cases}
@@ -136,7 +150,7 @@ $$
 \end{cases}
 $$
 
-§2 가 $\beta_0$, $\beta_1$ 로 푼 그 두 식이다. 한 미지수를 소거하면 나머지 하나가 나오고,
+§3 이 $\beta_0$, $\beta_1$ 로 푼 그 두 식이다. 한 미지수를 소거하면 나머지 하나가 나오고,
 그렇게 해도 되는지는 판정식이 정한다. 다만 글자가 겹치는 것에 조심해야 한다 —
 판정식의 $a$, $b$, $a'$, $b'$ 은 **계수**에 붙인 이름이고, 지금 구하려는 직선의 $a$, $b$ 는
 **미지수**다. 계수를 판정식의 이름으로 읽으면
@@ -147,7 +161,7 @@ $$
 
 인데, 이 값은 $n\sum\left(x_i-\bar x\right)^2$ 과 같으므로 $x_i$ 들이 **모두 같을 때에만** $0$ 이다. 같은 자리에서 몇 번을 재든 직선의
 기울기는 정해지지 않는다는 당연한 말이, 「$D=0$ 이면 해가 하나로 정해지지 않는다」와
-같은 말이 된다. 그리고 이 $D$ 는 다음 절 §3 의 $\det\left(\mathbf{X}^\top\mathbf{X}\right)$
+같은 말이 된다. 그리고 이 $D$ 는 다음 절 §4 의 $\det\left(\mathbf{X}^\top\mathbf{X}\right)$
 바로 그것이다 — 설계행렬이 $\mathbf{X}=\left[\mathbf{1}\ \ \mathbf{x}\right]$ 이면
 $\mathbf{X}^\top\mathbf{X}$ 의 행렬식이 $n\sum x_i^2-\left(\sum x_i\right)^2$ 이다.
 
@@ -194,7 +208,7 @@ x 가 100.0~101.0 일 때   ab' - a'b = 4.20
 ```
 
 손으로 소거해 얻은 두 수가 널리 쓰이는 도구의 답과 소수 여섯째 자리까지 같다. 도구가 내놓는
-답이 **§2 의 정규방정식의 해**라는 뜻이다. 자료가 $y=2x$ 에서 조금씩 흔들렸으므로 기울기가
+답이 **§3 의 정규방정식의 해**라는 뜻이다. 자료가 $y=2x$ 에서 조금씩 흔들렸으므로 기울기가
 $2$ 가 아니라 $2.02$ 로 나온 것도 그럴듯하다.
 
 마지막 두 줄이 이 방법이 어디서 위태로워지는지를 보여 준다. $x$ 들을 $100$ 에서 $101$ 사이의 좁은 구간에 모아 놓기만
@@ -258,9 +272,9 @@ _확인한 곳 — 피아치가 $1801$ 년 $1$ 월 $1$ 일 세레스를 발견�
 
 </div>
 
-## 3. 정규방정식(행렬 형태)
+## 4. 정규방정식(행렬 형태)
 
-설명변수(explanatory variable)가 $d$개인 일반적인 경우를 행렬로 적는다. $\mathbf X$ 는 $i$ 행이 $(1,\ x_1^{(i)},\ \ldots,\ x_d^{(i)})$ 인 $m \times (d+1)$ 설계행렬(design matrix), $\boldsymbol\theta = (\beta_0, \beta_1, \ldots, \beta_d)^\top$ 는 모수벡터, $\mathbf y = (y^{(1)}, \ldots, y^{(m)})^\top$ 는 반응벡터다(5절 (f) 가 풀어 적는다). 마지막 화살표는 $\mathbf X^\top\mathbf X$ 가 가역일 때의 것이다.
+설명변수(explanatory variable)가 $d$개인 일반적인 경우를 행렬로 적는다. $\mathbf X$ 는 $i$ 행이 $(1,\ x_1^{(i)},\ \ldots,\ x_d^{(i)})$ 인 $m \times (d+1)$ 설계행렬(design matrix), $\boldsymbol\theta = (\beta_0, \beta_1, \ldots, \beta_d)^\top$ 는 모수벡터, $\mathbf y = (y^{(1)}, \ldots, y^{(m)})^\top$ 는 반응벡터다(6절 (f) 가 풀어 적는다). 마지막 화살표는 $\mathbf X^\top\mathbf X$ 가 가역일 때의 것이다.
 
 $$
 \text{argmin}_{\boldsymbol{\theta}} \; J(\boldsymbol{\theta})
@@ -287,7 +301,7 @@ $$
 
 ### 정규방정식의 증명
 
-비용함수에서 출발한다. 여기서는 미분이 깔끔해지도록 1절의 $J$ 에 $\tfrac12$ 을 곱한 $\tfrac{1}{2m}$ 꼴을 쓴다. 양의 상수배는 최소점을 바꾸지 않으므로 어느 꼴로 두어도 같은 $\hat{\boldsymbol\theta}$ 가 나온다(5절 (c) 의 $\tfrac12$ 꼴도 마찬가지다).
+비용함수에서 출발한다. 여기서는 미분이 깔끔해지도록 2절의 $J$ 에 $\tfrac12$ 을 곱한 $\tfrac{1}{2m}$ 꼴을 쓴다. 양의 상수배는 최소점을 바꾸지 않으므로 어느 꼴로 두어도 같은 $\hat{\boldsymbol\theta}$ 가 나온다(6절 (c) 의 $\tfrac12$ 꼴도 마찬가지다).
 
 $$
 \begin{aligned}
@@ -322,7 +336,7 @@ $$
 
 ---
 
-## 4. 예측
+## 5. 예측
 
 ### 일반적인 경우
 
@@ -358,7 +372,7 @@ $$
 
 ---
 
-## 5. 종합 보기: 최대가능도에서 행렬 표현까지
+## 6. 종합 보기: 최대가능도에서 행렬 표현까지
 
 앞의 내용을 하나로 꿰는 완결된 유도 보기이다.
 
@@ -550,7 +564,7 @@ OLS 잔차의 합이 0임을 보여라. 곧 $e_i = y_i - \hat{y}_i$일 때 $\sum
 <div class="drillbox" markdown>
 
 **연습문제 4.** <span class="diff hard" title="어려움"></span>
-1절 그림의 오른쪽 판은 $(\beta_0, \beta_1)$ 2500쌍에 대해 $(\mathrm{SSE}, \ln L)$을 찍은 것이고, 점들이 기울기 $-1/(2\sigma^2) = -0.50$인 직선 위에 정확히 놓인다. 자료는 $m = 12$, $\sigma = 1$이며 최적점에서 $\mathrm{SSE} = 4.80$이다.
+2절 그림의 오른쪽 판은 $(\beta_0, \beta_1)$ 2500쌍에 대해 $(\mathrm{SSE}, \ln L)$을 찍은 것이고, 점들이 기울기 $-1/(2\sigma^2) = -0.50$인 직선 위에 정확히 놓인다. 자료는 $m = 12$, $\sigma = 1$이며 최적점에서 $\mathrm{SSE} = 4.80$이다.
 
 **(a)** 상수를 생략하지 말고 $\ln L(\beta_0, \beta_1)$을 $\mathrm{SSE}$의 함수로 적어라. 그 직선이 $\mathrm{SSE} = 0$에서 가지는 값은 얼마인가?
 
@@ -614,7 +628,7 @@ OLS 잔차의 합이 0임을 보여라. 곧 $e_i = y_i - \hat{y}_i$일 때 $\sum
 <div class="drillbox" markdown>
 
 **연습문제 5.** <span class="diff hard" title="어려움"></span>
-4절의 표준화 예측식 $\dfrac{y - \bar y}{s_y} = r \dfrac{x - \bar x}{s_x}$를 쓴다.
+5절의 표준화 예측식 $\dfrac{y - \bar y}{s_y} = r \dfrac{x - \bar x}{s_x}$를 쓴다.
 
 **(a)** 같은 자료에서 역할을 바꾸어 $x$를 $y$로 회귀한 직선의 식을 같은 꼴로 적고, 두 직선의 기울기(둘 다 $x$–$y$ 평면에서 재어) $b_{y\mid x}$와 $1/b_{x\mid y}$의 비가 $r^2$임을 보여라.
 
@@ -669,7 +683,7 @@ OLS 잔차의 합이 0임을 보여라. 곧 $e_i = y_i - \hat{y}_i$일 때 $\sum
 <div class="drillbox" markdown>
 
 **연습문제 6.** <span class="diff hard" title="어려움"></span>
-1절 끝에서 "오차가 라플라스분포면 MLE는 최소절대편차 회귀가 된다"고 했다. 이를 확인하고 끝까지 밀어붙여 보자. 오차의 밀도가 $f(\varepsilon) = \dfrac{1}{2b}\exp\!\left(-\dfrac{\lvert \varepsilon \rvert}{b}\right)$라 하자.
+2절 끝에서 "오차가 라플라스분포면 MLE는 최소절대편차 회귀가 된다"고 했다. 이를 확인하고 끝까지 밀어붙여 보자. 오차의 밀도가 $f(\varepsilon) = \dfrac{1}{2b}\exp\!\left(-\dfrac{\lvert \varepsilon \rvert}{b}\right)$라 하자.
 
 **(a)** 로그가능도함수를 적고, MLE가 $\sum_i \lvert y^{(i)} - \beta_0 - \beta_1 x^{(i)} \rvert$를 최소화하는 것과 같음을 보여라.
 
@@ -784,7 +798,7 @@ OLS 잔차의 합이 0임을 보여라. 곧 $e_i = y_i - \hat{y}_i$일 때 $\sum
 <div class="drillbox" markdown>
 
 **연습문제 8.** <span class="diff hard" title="어려움"></span>
-3절의 주석은 $\mathbf X^\top \mathbf X$가 가역인 것이 $\mathbf X$가 완전 열계수를 가질 때뿐이라고 했다. 그 경계에서 무엇이 무너지고 무엇이 살아남는지 본다. 설명변수가 $d = 2$개이고 $x_2^{(i)} = 2x_1^{(i)}$인 자료
+4절의 주석은 $\mathbf X^\top \mathbf X$가 가역인 것이 $\mathbf X$가 완전 열계수를 가질 때뿐이라고 했다. 그 경계에서 무엇이 무너지고 무엇이 살아남는지 본다. 설명변수가 $d = 2$개이고 $x_2^{(i)} = 2x_1^{(i)}$인 자료
 
 $$
 x_1 = (1, 2, 3), \qquad x_2 = (2, 4, 6), \qquad \mathbf y = (1, 2, 4)
@@ -819,7 +833,7 @@ $$
 
     셋째 열이 둘째 열의 정확히 2배이므로 $\det(\mathbf X^\top \mathbf X) = 0$이다. $\mathbf X$의 셋째 열이 둘째 열의 2배였던 것이 그대로 옮겨 온 것이다.
 
-    **(b)** $\theta_1 x_1 + \theta_2 x_2 = (\theta_1 + 2\theta_2) x_1$이므로 적합값은 $\theta_1$과 $\theta_2$를 따로 보지 않고 $\gamma := \theta_1 + 2\theta_2$만 본다. 곧 문제는 $\mathbf 1$과 $x_1$ 위에서의 단순회귀(simple linear regression)로 줄고, 2절의 공식에서
+    **(b)** $\theta_1 x_1 + \theta_2 x_2 = (\theta_1 + 2\theta_2) x_1$이므로 적합값은 $\theta_1$과 $\theta_2$를 따로 보지 않고 $\gamma := \theta_1 + 2\theta_2$만 본다. 곧 문제는 $\mathbf 1$과 $x_1$ 위에서의 단순회귀(simple linear regression)로 줄고, 3절의 공식에서
 
     $$
     \gamma = \frac{\sum (x_{1i} - \bar x_1)(y_i - \bar y)}{\sum (x_{1i} - \bar x_1)^2} = \frac{3}{2} = 1.5,
@@ -856,7 +870,7 @@ $$
 <div class="drillbox" markdown>
 
 **연습문제 9.** <span class="diff hard" title="어려움"></span>
-3절은 $J(\boldsymbol\theta) = \frac{1}{2m}\|\mathbf X \boldsymbol\theta - \mathbf y\|^2$의 일차조건으로 정규방정식을 얻었다. 일차조건만으로는 그 점이 최솟값인지 안장점인지 알 수 없다. 미분 없이 결론을 내는 항등식을 만든다.
+4절은 $J(\boldsymbol\theta) = \frac{1}{2m}\|\mathbf X \boldsymbol\theta - \mathbf y\|^2$의 일차조건으로 정규방정식을 얻었다. 일차조건만으로는 그 점이 최솟값인지 안장점인지 알 수 없다. 미분 없이 결론을 내는 항등식을 만든다.
 
 **(a)** $\hat{\boldsymbol\theta}$가 정규방정식의 해이면 모든 $\boldsymbol\theta$에 대해
 
@@ -870,7 +884,7 @@ $$
 
 **(c)** $J$의 헤세행렬(Hessian, 이계편미분을 모은 행렬)을 구해 (b)와 같은 결론을 미분으로도 확인하라.
 
-**(d)** 1절 그림의 오른쪽 판에서 2500개 점이 모두 $\mathrm{SSE} \ge 4.80$, $\ln L \le -13.4273$ 쪽에만 놓이는 이유를 (a)로 설명하라.
+**(d)** 2절 그림의 오른쪽 판에서 2500개 점이 모두 $\mathrm{SSE} \ge 4.80$, $\ln L \le -13.4273$ 쪽에만 놓이는 이유를 (a)로 설명하라.
 
 </div>
 
@@ -894,7 +908,7 @@ $$
 
     **(b)** 둘째 항은 제곱노름이라 항상 $\ge 0$이므로 모든 $\boldsymbol\theta$에서 $J(\boldsymbol\theta) \ge J(\hat{\boldsymbol\theta})$이다. 미분도 볼록성 언급도 필요 없이 $\hat{\boldsymbol\theta}$는 **전역최소점**이다. 등호는 $\mathbf X \mathbf u = \mathbf 0$일 때뿐이므로, 최소점이 유일한 것은 $\mathbf X \mathbf u = \mathbf 0 \Rightarrow \mathbf u = \mathbf 0$, 곧 $\mathbf X$가 완전 열계수를 가질 때에 한한다. 연습문제 8에서는 $\mathbf u = t(0, -2, 1)$이고 $\mathbf X \mathbf u = t(-2 x_1 + x_2) = \mathbf 0$이므로 둘째 항이 모든 $t$에서 0이다. 그래서 $J$가 그 직선 위에서 **완전히 평평**하고, 거기 놓인 모든 $\boldsymbol\theta$가 똑같이 최소점이다.
 
-    **(c)** 3절의 미분 결과 $\dfrac{\partial J}{\partial \boldsymbol\theta} = \dfrac{1}{m}(\mathbf X^\top \mathbf X \boldsymbol\theta - \mathbf X^\top \mathbf y)$를 한 번 더 미분하면
+    **(c)** 4절의 미분 결과 $\dfrac{\partial J}{\partial \boldsymbol\theta} = \dfrac{1}{m}(\mathbf X^\top \mathbf X \boldsymbol\theta - \mathbf X^\top \mathbf y)$를 한 번 더 미분하면
 
     $$
     \frac{\partial^2 J}{\partial \boldsymbol\theta \, \partial \boldsymbol\theta^\top} = \frac{1}{m}\mathbf X^\top \mathbf X
@@ -913,13 +927,13 @@ $$
 <div class="drillbox" markdown>
 
 **연습문제 10.** <span class="diff hard" title="어려움"></span>
-1절은 동등성이 "어디까지" 가는지 물으며 $\sigma^2$이 $(\beta_0, \beta_1)$에 의존하지 않아야 한다고 했다. 이번에는 $\sigma^2$이 관측마다 다른 경우를 본다. $\varepsilon^{(i)} \sim N(0, \sigma^2 / w_i)$이고 가중치 $w_i > 0$은 알려져 있으며 서로 독립이라 하자.
+2절은 동등성이 "어디까지" 가는지 물으며 $\sigma^2$이 $(\beta_0, \beta_1)$에 의존하지 않아야 한다고 했다. 이번에는 $\sigma^2$이 관측마다 다른 경우를 본다. $\varepsilon^{(i)} \sim N(0, \sigma^2 / w_i)$이고 가중치 $w_i > 0$은 알려져 있으며 서로 독립이라 하자.
 
 **(a)** 로그가능도함수를 적고, MLE가 **가중** 잔차제곱합 $\sum_i w_i (y^{(i)} - \beta_0 - \beta_1 x^{(i)})^2$을 최소화하는 것과 같음을 보여라.
 
-**(b)** 행렬 표기로 $\mathbf W = \mathrm{diag}(w_1, \ldots, w_m)$을 두고 가중 정규방정식을 유도하라. 모든 $w_i$가 같으면 3절의 결과로 돌아오는가?
+**(b)** 행렬 표기로 $\mathbf W = \mathrm{diag}(w_1, \ldots, w_m)$을 두고 가중 정규방정식을 유도하라. 모든 $w_i$가 같으면 4절의 결과로 돌아오는가?
 
-**(c)** 각 행에 $\sqrt{w_i}$를 곱하는 변환으로 (b)가 3절의 유도를 글자 그대로 되쓴 것임을 설명하라.
+**(c)** 각 행에 $\sqrt{w_i}$를 곱하는 변환으로 (b)가 4절의 유도를 글자 그대로 되쓴 것임을 설명하라.
 
 **(d)** $x = (0, 1, 2)$, $y = (0, 2, 2)$, $w = (1, 1, 4)$에서 OLS 적합과 가중 적합을 모두 구하라. 두 적합의 가중 $\mathrm{SSE}$와 보통 $\mathrm{SSE}$를 비교하라.
 
@@ -947,7 +961,7 @@ $$
     = \frac{1}{2m}\left(\boldsymbol\theta^\top \mathbf X^\top \mathbf W \mathbf X \boldsymbol\theta - 2\boldsymbol\theta^\top \mathbf X^\top \mathbf W \mathbf y + \mathbf y^\top \mathbf W \mathbf y\right)
     $$
 
-    이고($\mathbf W$가 대칭이라 가운데 두 항이 합쳐진다), 3절과 같은 항등식으로 미분하면
+    이고($\mathbf W$가 대칭이라 가운데 두 항이 합쳐진다), 4절과 같은 항등식으로 미분하면
 
     $$
     \frac{\partial J_{\mathbf W}}{\partial \boldsymbol\theta} = \frac{1}{m}\left(\mathbf X^\top \mathbf W \mathbf X \boldsymbol\theta - \mathbf X^\top \mathbf W \mathbf y\right) = \mathbf 0
@@ -963,7 +977,7 @@ $$
     (\mathbf X\boldsymbol\theta - \mathbf y)^\top \mathbf W (\mathbf X\boldsymbol\theta - \mathbf y) = \|\tilde{\mathbf X}\boldsymbol\theta - \tilde{\mathbf y}\|^2
     $$
 
-    이다. 변환된 자료의 오차는 $\sqrt{w_i}\,\varepsilon^{(i)} \sim N(0, \sigma^2)$으로 등분산이 되었으므로, 3절의 유도를 글자 하나 바꾸지 않고 적용해 $\tilde{\mathbf X}^\top \tilde{\mathbf X}\boldsymbol\theta = \tilde{\mathbf X}^\top \tilde{\mathbf y}$, 곧 $\mathbf X^\top \mathbf W \mathbf X \boldsymbol\theta = \mathbf X^\top \mathbf W \mathbf y$를 얻는다. 가중최소제곱은 새 방법이 아니라 **좌표를 바꾼 최소제곱**이다.
+    이다. 변환된 자료의 오차는 $\sqrt{w_i}\,\varepsilon^{(i)} \sim N(0, \sigma^2)$으로 등분산이 되었으므로, 4절의 유도를 글자 하나 바꾸지 않고 적용해 $\tilde{\mathbf X}^\top \tilde{\mathbf X}\boldsymbol\theta = \tilde{\mathbf X}^\top \tilde{\mathbf y}$, 곧 $\mathbf X^\top \mathbf W \mathbf X \boldsymbol\theta = \mathbf X^\top \mathbf W \mathbf y$를 얻는다. 가중최소제곱은 새 방법이 아니라 **좌표를 바꾼 최소제곱**이다.
 
     **(d)** OLS: $\bar x = 1$, $\bar y = 4/3$, $\sum (x_i - \bar x)^2 = 2$, $\sum (x_i - \bar x)(y_i - \bar y) = (-1)(-\tfrac43) + 0 + (1)(\tfrac23) = 2$이므로
 
@@ -1010,12 +1024,12 @@ $$
 
 **모두 맞출 수 없다면 어떤 직선을 골라야 하는가?** 점과 직선 사이의 세로 거리를 제곱해 더한 값이 가장 작은 직선이다. 오차가 정규분포를 따른다고 보면, 이 직선이 바로 자료가 나올 가능성을 가장 크게 만드는 직선이기도 하다. **하나뿐인가?** $x$ 가 모두 같은 값만 아니면 하나뿐이고, 연립방정식을 풀어 바로 구할 수 있다. 다만 $x$ 를 좁은 범위에서만 재면 답이 자료에 따라 크게 흔들린다. 범위를 $5$ 분의 $1$ 로 줄이면 기울기의 표준오차가 다섯 배가 된다.
 
-같은 추정량이 **세 가지 길**에서 나온다.
+답에 이른 길은 **최대가능도 → 최소제곱 → 정규방정식**이다.
 
-- **최소제곱 기준.** 잔차제곱합을 최소화한다. 분포 가정이 전혀 없다.
-- **최대가능도.** 오차가 정규라고 가정하면 로그가능도의 최대화가 잔차제곱합의 최소화와 같아진다. **정규 가정 아래에서 두 원리가 만나는 것**이며, 제곱을 쓰는 관행에 근거를 준다.
-- **정규방정식.** $\mathbf X^\top\mathbf X\hat{\boldsymbol\theta}=\mathbf X^\top\mathbf y$ 이며, 기하적으로는 **잔차가 열공간과 직교**한다는 조건이다.
-- **첫째와 셋째는 같은 조건이다.** 정규방정식은 잔차제곱합의 일차조건이고 그 해가 곧 전역최소점이므로(연습문제 9) 둘 다 정규성이 필요 없다. 셋째 꼴은 부록 A의 사영 그림으로 곧바로 읽힌다.
+- **최대가능도에서 출발한다.** 오차가 서로 독립이고 분산이 같은 정규분포를 따른다고 가정하고 가능도를 최대화한다.
+- **최소제곱으로 바뀐다.** 그 가정 아래에서 로그가능도의 최대화는 잔차제곱합의 최소화와 같다. 제곱을 쓰는 근거가 여기서 나온다.
+- **정규방정식으로 푼다.** 잔차제곱합의 미분을 $0$ 으로 두면 $\mathbf X^\top\mathbf X\hat{\boldsymbol\theta}=\mathbf X^\top\mathbf y$ 를 얻는다. 기하적으로는 **잔차가 열공간과 직교**한다는 조건이다.
+- **정규성은 첫 화살표에만 쓰인다.** 정규방정식은 잔차제곱합의 일차조건이고 그 해가 곧 전역최소점이므로(연습문제 9), 최소제곱에서 정규방정식으로 가는 걸음에는 분포 가정이 필요 없다. 정규방정식은 부록 A의 사영 그림으로 곧바로 읽힌다.
 - **가우스–마르코프 정리가 최소제곱을 정당화한다.** 선형모형이 옳고 $\mathbf X$ 가 완전 열계수이며 오차가 평균 $0$ 에 무상관·등분산이면(정규성 없이도) 최소제곱이 **선형 불편추정량(unbiased estimator) 중 최소분산**이다(부록 A.4 [표집분포 (일반 최소제곱)](../../ch00/linalg_regression/linalg_statistics/sampling_dist_general_ols.md) 정리 6).
 
 다음 쪽 **[단순 OLS 추정량의 표집분포](sampling_dist_simple.md)**로 넘어간다. 추정값의 불확실성을 다룬다.
