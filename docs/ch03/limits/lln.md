@@ -121,35 +121,6 @@ $$
 
 </div>
 
-<div class="storybox" markdown>
-
-**그림으로 보는 통계학 2.** 부등식 하나로 밀어붙인 사람
-
-<figure markdown>
-  ![체비쇼프와 그의 적분 공식, 그리고 걷는 기계를 그린 2021년 러시아 우표](./img/lln__stamp_russia2021.png){ width=260 align=right }
-  <figcaption markdown>러시아 $2021$ 년, 액면 $40$ 루블. 탄생 $200$ 주년 기념. *(Wikimedia Commons, PD)*</figcaption>
-</figure>
-
-정리 2 의 증명은 **체비쇼프 부등식** 한 줄에 기대고 있다. 분포의 모양을 하나도 모르는 채로, 평균과 분산만 가지고 「평균에서 멀리 떨어질 확률」을 위에서 눌러 버리는 부등식이다. 그 덕에 「표본을 늘리면 표본평균이 모평균에 몰린다」는 경험이 증명이 된다.
-
-그런데 $2021$ 년 러시아가 그의 탄생 $200$ 주년에 찍은 이 우표에는 **부등식이 없다.** 대신 두 가지가 실려 있다.
-
-하나는 적분 공식이다.
-
-$$
-\int x^m\left(ax^n+b\right)^p\,dx
-$$
-
-이 적분이 **초등함수로 적히는 경우가 정확히 언제인가**를 밝힌 것이 그의 정리다. 아무리 애써도 안 되는 경우가 있다는 것을 못 박았다는 점에서 아벨의 일과 닮았다.
-
-다른 하나는 왼쪽의 **기계**다. 그는 회전운동을 거의 직선운동으로 바꾸는 연결장치를 설계했고, 그것으로 **걷는 기계**를 만들었다. 부등식을 세운 손과 기계를 깎은 손이 같은 사람의 것이다.
-
-우표를 만든 쪽은 이 사람을 「확률의 사람」으로만 두지 않았다. **한 사람이 한 가지만 하지는 않는다**는 것을, 도안 하나로 말한 셈이다.
-
-*확인한 곳 — [러시아 우정 카탈로그 「200th Birth Anniversary of P. Chebyshev」](https://rusmarka.ru/en/catalog/marki/position/38400.aspx) · [Encyclopedia of Mathematics 「Chebyshev theorem on the integration of binomial differentials」](https://encyclopediaofmath.org/wiki/Chebyshev_theorem_on_the_integration_of_binomial_differentials) · [Mathematical Etudes 「Plantigrade machine」](https://en.etudes.ru/etudes/tchebyshev-plantigrade-machine/) — 우표 왼쪽의 기계가 그 걷는 기계다*
-
-</div>
-
 정리 2가 말하는 것은 경로가 아니라 **분포**임을 새겨 두자. 각 $n$마다 "크기 $n$인 표본을 새로 뽑는 일"을 수없이 반복했을 때 $\bar X_n$이 어떻게 흩어지는가, 그리고 그 산포에서 $\mu \pm \varepsilon$ 밖에 떨어지는 몫이 얼마나 되는가를 말한다. 그러므로 확인하려면 표본을 여러 번 뽑아 **$\bar X_n$의 분포**를 보아야 한다.
 
 <div class="exbox" markdown>
@@ -358,7 +329,7 @@ $$
 
 <div class="storybox" markdown>
 
-**그림으로 보는 통계학 3.** 바늘로 잰 원주율
+**그림으로 보는 통계학 2.** 바늘로 잰 원주율
 
 <figure markdown>
   ![파리 식물원 잔디밭 가운데 받침돌 위에 앉은 뷔퐁의 청동상](./img/lln__buffon_statue.png){ width=170 align=right }
@@ -389,7 +360,7 @@ $1901$ 년 이탈리아의 **라차리니**가 바늘을 $3408$ 번 던져 $\dfr
 
 <div class="storybox" markdown>
 
-**그림으로 보는 통계학 4.** 카드 점을 치다 나온 계산법
+**그림으로 보는 통계학 3.** 카드 점을 치다 나온 계산법
 
 <figure markdown>
   ![스타니스와프 울람이 황동과 아크릴로 만든 손수레 모양의 장치를 들고 있는 흑백 사진](./img/lln__fermiac.png){ width=300 align=right }

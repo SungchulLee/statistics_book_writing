@@ -199,33 +199,6 @@ $$
              └─ 2번째 비에이스 47/51 ──→ (48/52)(47/51)
 ```
 
-<div class="storybox" markdown>
-
-**그림으로 보는 통계학 1.** 곱셈정리가 활자로 놓인 자리
-
-<figure markdown>
-  ![「THE DOCTRINE OF CHANCES」 제3판의 표제지](./img/cd__demoivre_doctrine.png){ width=260 align=right }
-  <figcaption markdown>아브라암 드무아브르, 『The Doctrine of Chances』 제 $3$ 판. 런던, $1756$ 년. 표제지에 「THE THIRD EDITION」과 발행 연도 「MDCCLVI」가 찍혀 있다. *(Wikimedia Commons, PD-old-100-expired)*</figcaption>
-</figure>
-
-**정리 1** 은 조건부확률의 정의를 곱셈 꼴로 옮겨 쓴 것뿐이라 새로울 것이 없어 보인다. 그런데 이 주장이 문장으로 적힌 자리를 거슬러 찾아가면 오른쪽 책이 나온다. 아브라암 드무아브르($1667$–$1754$)의 『The Doctrine of Chances』, 「우연을 셈하는 법」쯤 되는 제목이다. 그림은 그가 죽고 두 해 뒤에 나온 제 $3$ 판의 표제지로, 런던에서 A. 밀러(A. Millar)가 찍었다.
-
-드무아브르는 위그노 박해를 피해 프랑스에서 영국으로 건너간 사람이라 이 책을 영어로 썼다. $1718$ 년에 나온 초판은 확률론의 첫 교과서로 꼽힌다.
-
-책의 서론 제 $7$ 쪽에는 이런 문장이 있다. 「서로 딸린 두 사건이 함께 일어날 확률은, 그중 하나가 일어날 확률에, 첫째가 일어난 것으로 쳤을 때 다른 하나가 일어날 확률을 곱한 것이다. 그리고 같은 규칙은 사건이 몇 개가 되든 그대로 넓혀진다.」 앞 문장이 **정리 1** 의 곱셈 규칙이고, 뒤 문장이 그 아래 **연쇄 법칙**이다.
-
-드무아브르가 그 자리에서 든 예는 이 절의 보기 4 와 모양이 같다. 카드 $13$ 장이 한 더미에 있고, 에이스를 먼저 뽑고 이어서 듀스를 뽑으려 한다. 에이스가 첫 자리에 올 확률은 $\frac1{13}$ 이다. 듀스가 둘째 자리에 올 확률도 따로 떼어 놓고 보면 $\frac1{13}$ 이지만, 에이스를 이미 빼냈다면 더미에 $12$ 장만 남으므로 그 확률은 $\frac1{12}$ 로 바뀐다. 그래서 두 사건은 서로 딸려 있고, 둘 다 일어날 확률은
-
-$$
-\frac1{13}\times\frac1{12}=\frac1{156}
-$$
-
-이 곱셈이 그대로 활자로 인쇄되어 있다. 위의 확률나무에서 둘째 가지의 분모를 $52$ 에서 $51$ 로 줄이는 일 — 한 번 꺼낸 뒤 남은 것만 세는 일 — 을 드무아브르는 이미 이 책에서 카드로 했다.
-
-*확인한 곳 — 드무아브르 『The Doctrine of Chances』 제$3$ 판(런던, A. Millar, $1756$) — [원문 스캔](https://archive.org/details/doctrineofchance00moiv) 에서 직접 폈다: 서론 제 $8$ 항 $7$ 쪽에 카드 $13$ 장의 에이스·듀스 보기와 $\frac{1}{13}\times\frac{1}{12}=\frac{1}{156}$ 이 있고, 위에 옮긴 문장이 같은 $7$ 쪽에서 바로 뒤에 「From whence it may be inferred, that the Probability of the happening of two Events dependent, is the product of…」로 이어진다(쪽이 넘어가는 것은 그다음 제 $9$ 항 도중이다) · [Commons 표제지](https://commons.wikimedia.org/wiki/File:Abraham_de_Moivre_-_Doctrine_of_Chance_-_1756.jpg) 에서 출판사와 연도를 직접 읽었다*
-
-</div>
-
 <div class="aibox" markdown>
 
 **AI로 보는 통계학 1.** 문장 하나의 확률을 낱말 하나씩 쪼개는 법
@@ -319,7 +292,7 @@ $P(w_n\mid w_1\cdots w_{n-1})$ 의 참값은 여전히 아무도 모르고 모�
 
 <div class="storybox" markdown>
 
-**그림으로 보는 통계학 2.** 모든 것을 모아 적은 책에, 풀지 못한 물음 하나
+**그림으로 보는 통계학 1.** 모든 것을 모아 적은 책에, 풀지 못한 물음 하나
 
 <figure markdown>
   ![1523년 토스콜라노에서 다시 찍은 파촐리 『수마』의 표제지 — 붉은 제목과 매듭무늬 테두리, 그 아래 두 단으로 늘어놓은 전체 차례](./img/cd__pacioli1523_summa.png){ width=360 align=right }
@@ -405,7 +378,7 @@ $$
 
 <div class="storybox" markdown>
 
-**그림으로 보는 통계학 3.** 바다를 칸으로 나누고 하나씩 지워 나간 기록
+**그림으로 보는 통계학 2.** 바다를 칸으로 나누고 하나씩 지워 나간 기록
 
 <figure markdown>
   ![스페인 남동쪽 바다를 그린 도판. 구역 이름이 적힌 큰 칸들로 나뉘어 있고, 빗금 친 항적선과 수백 개의 작은 점이 찍혀 있으며, 아래쪽에 십자 표시가 하나 있다](./img/cd__palomares1975_fig333.png){ width=700 }
@@ -722,7 +695,7 @@ $P(B) > 0$이면 $P(\cdot \mid B)$가 확률의 세 공리를 만족함을 증�
 
 <div class="storybox" markdown>
 
-**그림으로 보는 통계학 4.** 이름만 빌려준 사람
+**그림으로 보는 통계학 3.** 이름만 빌려준 사람
 
 <figure markdown>
   ![정장 차림으로 마이크를 든 몬티 홀의 1960년대 방송 홍보 사진](./img/cd__monty_hall.png){ width=165 align=right }
@@ -743,7 +716,7 @@ $P(B) > 0$이면 $P(\cdot \mid B)$가 확률의 세 공리를 만족함을 증�
 
 <div class="storybox" markdown>
 
-**그림으로 보는 통계학 5.** 편지 만 통이 쏟아진 칼럼
+**그림으로 보는 통계학 4.** 편지 만 통이 쏟아진 칼럼
 
 <figure markdown>
   ![흰 머리의 폴 에르되시가 생각에 잠긴 1992년 부다페스트 사진](./img/cd__erdos.png){ width=145 align=right }

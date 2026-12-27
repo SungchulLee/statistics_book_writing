@@ -137,59 +137,6 @@ print("  최댓값을 빼고 :", m + np.log(np.sum(np.exp(zz - m))))  # 지수�
 
 처음에 나온 점수 $(2,\ 1,\ -1)$ 을 넣으면 $e^2 = 7.389$, $e^1 = 2.718$, $e^{-1} = 0.368$ 이고 합이 $10.475$ 이므로 확률은 $(0.705,\ 0.259,\ 0.035)$ 다. 음수 점수도 양의 확률이 되었고, 점수가 $1$ 만큼 높으면 확률이 $e \approx 2.72$ 배가 된다.
 
-<div class="storybox" markdown>
-
-**그림으로 보는 통계학 1.** 이 식의 분모에 이름을 붙인 쪽
-
-<figure markdown>
-  ![1902 년 영어 책의 한 쪽에서 오려낸 세 토막. 머리글은 CANONICAL DISTRIBUTION 이고 쪽 번호는 33 이다. 아래에 번호 붙은 식 넷이 있는데 적분이 1 이라는 식, 로그를 취한 식, 지수로 적은 식, 그리고 모든 상태에 대한 적분으로 상수를 정하는 식이다](./img/er__gibbs1902_p33.png){ width=660 }
-  <figcaption markdown>기브스 『통계역학의 기본 원리』(뉴욕, $1902$) 인쇄 $33$ 쪽. 머리글과 식 $(89)$~$(92)$ 를 잘라 붙였다. $(89)$ 는 「모두 더하면 $1$」, $(91)$ 이 $P=e^{(\psi-\epsilon)/\Theta}$, 그리고 $(92)$ 가 그 $\psi$ 를 정하는 식으로 **모든 상태에 걸쳐 $e^{-\epsilon/\Theta}$ 를 더한 것**이다. *(Internet Archive 스캔, PD-old)*</figcaption>
-</figure>
-
-정의 1 의 식을 기계학습보다 한참 앞서 물리학이 쓴 자리 가운데 하나다. 사진의 두 식 $(91)$ 과 $(92)$ 를 합치면
-
-$$
-P=\frac{e^{-\epsilon/\Theta}}{\displaystyle\int e^{-\epsilon/\Theta}}
-$$
-
-이고, $z_c=-\dfrac{\epsilon_c}{\Theta}$ 로 두면 정의 1 의
-
-$$
-\operatorname{softmax}(\mathbf z)_c=\frac{e^{z_c}}{\sum_{c'}e^{z_{c'}}}
-$$
-
-와 **글자만 다른 같은 식**이다. 적분이 합으로 바뀌었을 뿐이다. 기브스는 이 분포에
-**정준분포**라는 이름을 붙이고, 에너지를 나누는 $\Theta$ 를 다음 쪽에서 **「분포의
-모듈러스」**라 부른다. 물리에서 그 자리에 들어가는 것이 온도다.
-
-식 $(92)$ 가 하는 일을 눈여겨볼 만하다. 그것은 **분모를 정하는 식**이다. 분자만으로는
-확률이 되지 않으니 전부 더해 $1$ 로 맞추는 것인데, 정의 1 이 분모에
-$\sum_{c'}e^{z_{c'}}$ 을 놓는 까닭과 똑같다. 물리에서는 이 분모에 따로 이름이 붙어 있다 —
-**분배함수**다.
-
-위의 성질 4, 곧 모든 $z_c$ 에 같은 수를 더해도 확률이 그대로라는 **평행이동 불변성**도
-여기서 보면 당연한 말이 된다. $\epsilon_c$ 를 모두 같은 만큼 올리는 것은 **에너지를
-어디서부터 재느냐를 바꾸는 일**일 뿐이고, 그것으로 계의 분포가 달라질 리 없다.
-식 $(91)$ 의 $\psi$ 가 바로 그 기준점을 흡수해 주는 자리다.
-
-이 식은 오늘 기계가 여러 후보 가운데 하나를 고를 때 그대로 쓰인다. 후보마다 점수 $z_c$ 를
-매기고 지수 비율로 바꾸어 확률처럼 다루는데, 그때 점수를 나누는 수를 지금도 **온도**라
-부른다 — $4$ 절의 $\tau$ 가 그것이고, 이름이 사진의 $\Theta$ 에서 건너온 것이다.
-
-_확인한 곳 — 머리글 「CANONICAL DISTRIBUTION. $33$」과 식 $(89)$·$(90)$·$(91)$·$(92)$ 는
-[Internet Archive: elementaryprinc00gibbgoog](https://archive.org/details/elementaryprinc00gibbgoog)
-(기브스 『Elementary Principles in Statistical Mechanics』, $1902$)의 낱장 n$59$ 에서
-**사진으로 직접 읽었다** · 「canonically distributed」와 「the modulus of distribution」이라는
-이름은 다음 낱장 n$60$(인쇄 $34$ 쪽)에서 읽었다 · 같은 쪽의 「the difference $\psi-\epsilon$ will
-represent a perfectly definite amount of energy, which is entirely independent of the zero of
-energy which we may choose to adopt」가 평행이동 불변성을 기브스 자신의 말로 적은 대목이다 ·
-발행지와 간행년은 같은 스캔의 표제지(낱장 n$11$)에서 「NEW YORK: CHARLES SCRIBNER'S SONS ·
-LONDON: EDWARD ARNOLD · $1902$」로 읽었다 · 분모를 분배함수라 부르는 것과, 기계학습에서
-같은 자리를 온도라 부르는 것은
-[Wikipedia 「Softmax function」](https://en.wikipedia.org/wiki/Softmax_function)_
-
-</div>
-
 ---
 
 ## 2. 확률단체

@@ -50,39 +50,6 @@ $$
 
 </div>
 
-<div class="storybox" markdown>
-
-**그림으로 보는 통계학 1.** 곱하지 않은 목록
-
-<figure markdown>
-  ![옛 영어 책의 한 쪽. CHAPTER IV 아래 대문자 제목이 두 줄로 있고, 본문 가운데에 기울임꼴이 섞인 네 항목의 번호 목록이 있다](./img/gt__bentham_ch4.png){ width=640 }
-  <figcaption markdown>제러미 벤담 『도덕과 입법의 원리 서설』 제 $4$ 장. 제목이 **「쾌와 불쾌 한 그룹의 값, 어떻게 잴 것인가」**이고, 본문 II 에서 「한 사람을 두고 볼 때 쾌나 불쾌의 값은 **다음 네 가지 사정**에 따라 크거나 작다」고 한 뒤 목록을 든다 — **$1$. 그 강도. $2$. 그 지속. $3$. 그 확실함 또는 불확실함. $4$. 그 가까움 또는 멂.** 오른쪽 여백의 작은 글씨는 이 대목이 무엇을 다루는지 적은 난외주다. *(Internet Archive, 저작권 없음)*</figcaption>
-</figure>
-
-앞 쪽의 기댓값은 결과에 수를 붙인 뒤 확률을 곱해 **하나의 수**로 만든다. 그렇게 해야
-한다고 처음 또박또박 적은 사람이 사진의 책을 쓴 **제러미 벤담**($1748$–$1832$)이다.
-$1780$ 년에 찍고 $1789$ 년에 펴낸 책이다.
-
-눈여겨볼 것은 **세 번째 항목**이다. 「그 확실함 또는 불확실함」 — 값을 재려면 확률을 보아야 한다는 말이 $1789$ 년에 목록으로 올라 있다.
-
-그런데 벤담은 **거기서 멈춘다.** 네 가지를 어떻게 하라고 했는가. 같은 장 V 의 다섯째 항목에서 그는 「한쪽의 모든 쾌의 값을 **모두 더하고** 다른 쪽의 모든 불쾌의 값을 모두 더하여, 그 차가 쾌 쪽에 있으면 좋은 쪽」이라고 한다. **더하라는 것이다.** 강도와 확실함을 **곱하라**는 말은 이 장 어디에도 없다. 그 곱셈이 기댓값 $E[X]=\sum x_i p_i$ 다.
-
-더 눈여겨볼 것은 그 곱셈이 **벤담보다 먼저 있었다**는 점이다. 다니엘 베르누이는 벤담의 책이 나오기 쉰 해쯤 앞선 $1738$ 년 논문을 「기하학자들이 운의 크기를 재기 시작한 뒤로 모두 이렇게 해 왔다 — 기대되는 값마다 그것이 나오는 경우의 수를 **곱하고**, 곱한 것들을 더해 전체 경우의 수로 나눈다」로 연다. 그러니 어려웠던 것은 곱셈을 **발명하는** 일이 아니라 두 갈래를 **같은 자리에 놓는** 일이었다.
-
-**그리고 벤담에게 없던 것이 하나 더 있다 — 바로 정의 1 이다.** 네 항목 어디에도 「산포」가 없다. $100$ 을 확실히 받는 것과 $200$ 과 $0$ 을 반반으로 받는 것은 기댓값이 둘 다 $100$ 이지만, 정의 1 로 재면 분산이 $0$ 과
-
-$$
-\operatorname{Var}(X)=E[(X-100)^2]=\tfrac12(100)^2+\tfrac12(-100)^2=10{,}000
-$$
-
-으로 갈린다. 「같은 값인데 다른 선택」이 생기는 자리이고, 벤담의 목록으로는 그 둘을
-구별할 길이 없다. 이 쪽이 기댓값 다음에 따로 서는 까닭이 그것이다 — **중심 하나로는
-모자란다.**
-
-_확인한 곳 — 장 번호와 제목 「CHAPTER IV. VALUE OF A LOT OF PLEASURE OR PAIN, HOW TO BE MEASURED」, 본문 II 의 「the four following circumstances」와 네 항목(「$1$. Its *intensity*. $2$. Its *duration*. $3$. Its *certainty* or *uncertainty*. $4$. Its *propinquity* or *remoteness*.」)은 위 **사진에서 직접 읽었다** · 같은 장 V 의 다섯째 항목 「Sum up all the values of all the pleasures on the one side, and those of all the pains on the other. The balance, if it be on the side of pleasure, will give the good tendency」는 **사진에 실린 장 첫 쪽에는 없다** — 같은 스캔 [Internet Archive 『An Introduction to the Principles of Morals and Legislation』(클래런던판)](https://archive.org/details/anintroductiont03bentgoog) 의 전문에서 쪽 머리글 「IV.] how to be Measured. $31$」 아래로 이어지는 인쇄 $31$ 쪽에서 확인했다 · 이 책이 $1780$ 년에 인쇄되어 $1789$ 년에 출간되었다는 것은 [Wikipedia 「An Introduction to the Principles of Morals and Legislation」](https://en.wikipedia.org/wiki/An_Introduction_to_the_Principles_of_Morals_and_Legislation) · 베르누이가 $1738$ 년 논문을 「cum valores singuli expectati multiplicentur per numerum casuum quibus obtingere possunt aggregatumque productorum dividatur per summam omnium casuum」으로 연다는 것은 [『Commentarii Academiae Scientiarum Imperialis Petropolitanae』 제 $5$ 권 스캔](https://archive.org/details/commentariiacade05impe) 의 인쇄 $175$ 쪽(그 논문 제 $1$ 절의 첫 문장) · 두 선택지의 기댓값이 같고 분산이 $0$ 과 $10\,000$ 이라는 것은 **이 쪽에서 직접 계산해 보았다**_
-
-</div>
-
 <div class="thmbox" markdown>
 
 ### 정리 1. 분산의 계산 꼴 { .thm }
@@ -484,7 +451,7 @@ $$
 
 <div class="storybox" markdown>
 
-**그림으로 보는 통계학 2.** 표준편차가 아니라 분산에 이름을 붙인 까닭
+**그림으로 보는 통계학 1.** 표준편차가 아니라 분산에 이름을 붙인 까닭
 
 <figure markdown>
   ![1918년 학술지 논문의 첫 쪽. 제목 줄 아래 본문 한 문단이 놓이고 그 가운데에 두 시그마의 제곱을 더해 제곱근을 씌운 식이 한 줄 섞여 있다](./img/ev__fisher1918_variance.png){ width=680 }
@@ -642,7 +609,7 @@ $\rho = 1$인 곡선만 직선이고 나머지는 아래로 휘어 있다. 그 �
 
 <div class="storybox" markdown>
 
-**그림으로 보는 통계학 3.** 「서로 무상관이면」이라는 단서에 상을 준 까닭
+**그림으로 보는 통계학 2.** 「서로 무상관이면」이라는 단서에 상을 준 까닭
 
 <figure markdown>
   ![나누어 담는 자산의 수가 늘 때 포트폴리오의 분산이 줄어드는 네 곡선. 상관계수가 0 이면 0 으로 내려가지만 0.1, 0.3, 0.5 이면 각각 그 값에서 멈춘다](./img/ea__vo_markowitz.png){ width=720 }

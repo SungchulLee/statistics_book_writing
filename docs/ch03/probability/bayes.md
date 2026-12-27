@@ -62,33 +62,6 @@ $$
 
 **이 식은 경로 확률의 비다.** 분자는 $A$를 거쳐 $B$에 닿는 경로의 확률이고, 분모는 $B$에 닿는 **모든** 경로의 확률의 합이다. 즉 "$B$에 도달한 전체 무게 가운데 $A$를 거쳐 온 몫은 얼마인가"를 묻는다.
 
-<div class="storybox" markdown>
-
-**그림으로 보는 통계학 1.** 되짚기가 활자로 놓인 자리
-
-<figure markdown>
-  ![PROP. 5. 라는 표제 아래 여섯 줄짜리 영어 명제가 인쇄되어 있고, 문장 안에 b 분의 N, N 분의 P, b 분의 P 라는 분수가 섞여 있다](./img/cd__by_bayes1763_prop5.png){ width=600 }
-  <figcaption markdown>왕립학회 『철학회보』 제 $53$ 권($1763$)에 실린 「우연론의 한 문제를 푸는 것에 관하여」의 $381$ 쪽, 명제 $5$. *(Wikimedia Commons, PD-old-100)*</figcaption>
-</figure>
-
-정리 1 은 사후확률을 가능도와 사전확률로 다시 적고, 네 항에 이름까지 달아 두었다. 그 **되짚기**가 활자로 놓인 자리가 위의 단락이다.
-
-글쓴이 **토머스 베이즈**는 이 글이 실릴 때 이미 세상을 떠난 뒤였다. 남긴 원고를 정리해 학회에 보낸 사람은 친구 **리처드 프라이스**이고, 표제에도 「고(故) 베이즈 목사의 글, 프라이스 씨가 전함」이라 적혀 있다.
-
-명제 5 를 오늘의 기호로 옮겨 보자. 먼저 일어나는 사건을 $A$, 나중 사건을 $B$ 라 하고 $P(B)=\dfrac bN$, $P(A\cap B)=\dfrac PN$ 이라 하면, 「$B$ 가 일어났음을 먼저 알고 나서 $A$ 도 일어났으리라 짐작할 때 그 짐작이 맞을 확률」이 $\dfrac Pb$ 라는 것이 명제 5 의 주장이다. 곧
-
-$$
-P(A\mid B)=\frac{P(A\cap B)}{P(B)}
-$$
-
-정리 1 의 증명이 맨 먼저 쓰는 그 식이다.
-
-여기까지가 이 글에 적힌 전부라는 점도 알아 둘 만하다. 분자를 $P(A)P(B\mid A)$ 로 바꾸는 한 스텝은 두 쪽 앞 명제 3(두 사건이 함께 일어날 확률은 첫째의 확률과 첫째가 일어났을 때 둘째의 확률을 곱한 것이다)에 따로 적혀 있고, 원인이 여럿일 때 분모를 $\sum P(A_i)P(B\mid A_i)$ 로 펼친 정리 2 의 꼴은 없다. 그 꼴은 열한 해 뒤 **라플라스**가 「사건으로부터 원인의 확률에 관하여」($1774$)에서 원인이 $n$ 개인 경우로 적은 것이고, 사전확률을 곱해 주는 마지막 손질은 다시 그 뒤의 일이다. 베이즈의 몫은 식이 아니라 **방향을 뒤집어도 좋다**는 것을 보인 데 있다.
-
-*확인한 곳 — [Wikipedia 「An Essay Towards Solving a Problem in the Doctrine of Chances」](https://en.wikipedia.org/wiki/An_Essay_Towards_Solving_a_Problem_in_the_Doctrine_of_Chances) · [원문 PDF](https://bayes.wustl.edu/Manual/an.essay.pdf) — 명제 5 의 $b/N$, $P/N$, $P/b$ 와 명제 3 의 곱셈 규칙이 그대로 적혀 있다*
-
-</div>
-
 ---
 
 ## 2. 원인이 여럿일 때
@@ -131,7 +104,7 @@ $$
 
 <div class="storybox" markdown>
 
-**그림으로 보는 통계학 2.** 몬티보다 백 년 먼저 나온 문제
+**그림으로 보는 통계학 1.** 몬티보다 백 년 먼저 나온 문제
 
 <figure markdown>
   ![턱수염을 기른 조제프 베르트랑의 초상](./img/cd__bertrand.png){ width=150 align=right }
@@ -364,7 +337,7 @@ $$
 
 <div class="storybox" markdown>
 
-**그림으로 보는 통계학 3.** 곱하기를 더하기로 바꾸어 암호를 풀다
+**그림으로 보는 통계학 2.** 곱하기를 더하기로 바꾸어 암호를 풀다
 
 <figure markdown>
   ![1936년 프린스턴 시절의 앨런 튜링 흑백 사진](./img/cd__turing1936.png){ width=145 align=right }

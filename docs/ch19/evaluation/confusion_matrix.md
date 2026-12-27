@@ -32,35 +32,6 @@ $$
 
 전체 관측치 수는 $n = \text{TN} + \text{FP} + \text{FN} + \text{TP}$이다. 은행의 말로 옮기면 거짓 양성은 갚을 손님을 돌려보낸 것이고, 거짓 음성은 떼일 돈을 빌려준 것이다.
 
-<div class="storybox" markdown>
-
-**그림으로 보는 통계학 1.** 네 칸짜리 표에 이름이 붙던 날
-
-<figure markdown>
-  ![1904년 논문의 첫 쪽. 위에 논문 제목 On Contingency and its Relation to Association and Normal Correlation 과 지은이 Karl Pearson, 아래에 (1.) Introduction 문단이 있다](./img/cd__pearson1904_p1.png){ width=660 }
-  <figcaption markdown>칼 피어슨 「우연성과 그것의 연관·정규상관에 대한 관계」(『드레이퍼스 회사 연구논문집』 생물측정 제 $1$ 집, $1904$) 인쇄 **$1$** 쪽. 서론 첫 문단이 **「두 속성을 각각 $\mathrm A_1,\dots,\mathrm A_s$ 와 $\mathrm B_1,\dots,\mathrm B_t$ 로 갈라 $s$ 열 $t$ 행, 곧 $s\times t$ 칸의 표를 만든다」**로 열고, 이어 「연관의 간단한 경우, 이를테면 **우두 자국이 있는가**와 **천연두에서 살아났는가** 같은 경우에는 $s$ 와 $t$ 가 모두 $2$ 여서 **온 세계가 네 칸으로 갈린다**」고 적는다. *(Internet Archive · 코넬대 도서관 스캔, 저작권 없음)*</figcaption>
-</figure>
-
-이 절의 혼동행렬은 세로 둘, 가로 둘, 모두 네 칸이다. 그 네 칸을 **이름 붙여 세우는 일**이 글로 적힌 자리가 사진의 쪽이고, 적은 사람은 **칼 피어슨**($1857$–$1936$)이다. 그는 이런 표를 **분할표**(contingency table)라 불렀고, 그 이름이 지금까지 그대로 쓰인다 — 이 쪽이 $1$ 절의 정의에서 혼동행렬을 「분할표라고도 한다」고 적는 그 이름이다.
-
-눈여겨볼 것은 그가 든 **예**다. 「우두 자국이 있는가」와 「천연두에서 살아났는가」 — 앞쪽은 **판정**이고 뒤쪽은 **실제**다. 이 쪽이 세로축에 실제, 가로축에 예측을 놓는 그 배치가 처음부터 들어 있었던 셈이다. $1904$ 년의 관심사는 백신이 듣느냐였고, 오늘의 관심사는 검사가 맞느냐거나 기계가 제대로 골랐느냐인데, **표는 같은 표다.**
-
-피어슨이 이 표를 세운 까닭도 적어 둘 만하다. 그때까지 상관은 키나 무게처럼 **수로 잴 수 있는 것**에만 쓸 수 있었다. 눈 빛깔, 머리 빛깔, 살았는가 죽었는가 — 수로 잴 수 없는 것들은 다룰 길이 없었다. 사진의 첫 문장이 바로 그 문제다 — 「**수량으로 잴 수 없는** 속성들의 관계를 다루는 문제에서는」. 그의 답이 「칸으로 갈라 세어라」였다.
-
-갈라 놓고 보면 네 칸이지만 **자유로운 수는 셋**이다. 전체 $n$ 이 정해져 있으므로 세 칸을 적으면 넷째는 따라오기 때문이다. 그래서 이 쪽이 재어 놓는 네 비율 — 정확도·재현율·특이도·정밀도 — 도 서로 독립일 수 없다. 유병률 $\pi$, 재현율 $r$, 특이도 $s$ 를 잡으면 정밀도 $P$ 는 더 고를 여지가 없고, 그 묶는 관계식이
-
-$$
-P=\frac{\pi r}{\pi r+(1-\pi)(1-s)}
-$$
-
-이다(연습문제 3 (a) 와 연습문제 7 이 이 식을 수로 쓴다).
-
-표 하나에 네 비율이 적혀 있다고 넷을 따로 좋게 만들 수 있는 것이 아니라는 뜻이다. 셋을 정하면 넷째는 정해진다 — 칸을 넷으로 갈라 놓고도 **셋만 자유롭다**는 사실이, $5$ 절의 「유병률이 바뀌면 정밀도가 무너진다」가 왜 그렇게 가차 없는지를 미리 말해 준다.
-
-_확인한 곳 — 사진의 논문 제목과 지은이(인쇄 $1$ 쪽 머리에는 「On Contingency and its Relation …」으로 찍혀 있고, 아래 표제의 「On the Theory of Contingency …」는 연구논문집 표제의 제목이다), 그리고 서론 첫 문단의 「In dealing with the problem of the relationship of attributes, **not capable of quantitative measurement** …」, 「a table has been formed containing $s$ columns and $t$ rows, or $s\times t$ compartments」, 「In simple cases of association, as in that of **the presence of the vaccination cicatrix and the recovery from an attack of smallpox**, $s$ and $t$ are both equal to two, and we have a simple **four-fold division of the universe**」는 [Internet Archive 『On the Theory of Contingency and its Relation to Association and Normal Correlation』(칼 피어슨, 드레이퍼스 회사 연구논문집 생물측정 제 $1$ 집, $1904$)](https://archive.org/details/cu31924003064833) 의 인쇄 $1$ 쪽에서 **사진으로 직접 읽었다**(같은 스캔의 표제지에 「LONDON: PUBLISHED BY DULAU AND CO. $1904$. Price Four Shillings」가 있다) · 피어슨의 생몰년은 [Wikipedia 「Karl Pearson」](https://en.wikipedia.org/wiki/Karl_Pearson) · 네 칸의 자유도가 셋이라는 것과 $\pi$, $r$, $s$ 가 $P$ 를 정한다는 것은 **이 쪽에서 직접 따져 보았다**_
-
-</div>
-
 ---
 
 ## 2. 대출 연체 예측

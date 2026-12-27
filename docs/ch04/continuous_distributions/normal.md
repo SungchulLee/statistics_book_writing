@@ -623,43 +623,6 @@ $$
     풀면 $E[Z^{2k}] = (2k-1)!!$ 이다.
     $E[Z^4] = 3$ 이라 정규분포의 첨도(kurtosis)가 $3$ 인 것이 여기서 온다.
 
-<div class="storybox" markdown>
-
-**그림으로 보는 통계학 3.** 솜씨가 모자라서가 아니라 아예 없는 것이다
-
-<figure markdown>
-  ![조제프 리우빌의 흑백 초상](./img/it__liouville.png){ width=145 align=right }
-  <figcaption markdown>조제프 리우빌 $(1809\text{–}1882)$. *(Wikimedia Commons, PD-old)*</figcaption>
-</figure>
-
-정리 5 의 증명을 다시 보면 이상한 데가 있다. **원시함수를 한 번도 찾지 않고** 값을 얻는다.
-$\int e^{-x^2/2}dx$ 를 구하는 대신 제곱해서 극좌표로 옮겼고, 거기서 야코비안 $r$ 이 나와
-적분이 풀렸다. 기교를 부린 것처럼 보이지만, **그 길밖에 없는 적분이 실제로 있다.**
-
-그것을 증명한 사람이 오른쪽의 리우빌이다. $1833$ 년부터 $1841$ 년에 걸쳐 그는 「초등함수의
-원시함수가 반드시 초등함수인 것은 아니다」를 보였다. 다항식·분수식·지수·로그·삼각함수와
-그 합성으로 적을 수 있는 함수를 초등함수라 할 때, 이를테면
-
-$$
-e^{-x^{2}},\qquad \frac{\sin x}{x},\qquad x^{x}
-$$
-
-는 모두 초등함수인데 그 원시함수는 초등함수로 **적을 수 없다.** 치환·부분적분·부분분수를
-아무리 겹쳐 써도 나오지 않는다. 덜 배워서가 아니라 **찾는 물건이 없기 때문**이다.
-
-그러니 정리 5 의 증명에 쓴 수법은 편법이 아니라 **때로는 유일한 길**이다. 맨 앞의
-$e^{-x^{2}}$ 를 척도만 바꾸면 바로 이 쪽의 $\varphi$ 이고, 원시함수를 거치지 않고 정적분의 값만 끌어내는
-길이 따로 있어야 하는 까닭이 여기에 있다. 표준정규 분포함수 $\Phi$ 에 닫힌 꼴이 없어
-$\Phi(1)=0.84134$ 처럼 수치로만 적는 것도 같은 사정이다 — 없는 것을 적을 수는 없다.
-
-덧붙이면, 이 리우빌이 묻힐 뻔한 갈루아의 원고를 $1846$ 년에 세상에 내놓은 사람이다. 「풀 수
-없음을 증명한다」는 같은 일이 방정식에서 한 번, 적분에서 또 한 번 일어났고, 두 번 다 그가
-그 자리에 있었다.
-
-*확인한 곳 — [Wikipedia 「Liouville's theorem (differential algebra)」](https://en.wikipedia.org/wiki/Liouville%27s_theorem_(differential_algebra)) — $1833$–$1841$ 년에 세운 것이라는 것과 $e^{-x^2}$·$\frac{\sin x}{x}$·$x^x$ 가 표준적인 예라는 것이 여기 있다 · 생몰과 갈루아 원고를 $1846$ 년에 펴낸 일은 [MacTutor 「Joseph Liouville」](https://mathshistory.st-andrews.ac.uk/Biographies/Liouville/) — $1842$ 년에 읽기 시작해 $1843$ 년 $9$ 월 아카데미에 알리고 $1846$ 년에 자기 학술지에 실었다 · 초상은 [Commons 파일 쪽](https://commons.wikimedia.org/wiki/File:Joseph_liouville.jpeg)*
-
-</div>
-
 <div class="exbox" markdown>
 
 **보기 3.** <span class="diff easy" title="쉬움"></span> 정규 표본과 추정된 밀도. $N(0,1)$에서 $n = 10{,}000$개를 뽑아 밀도 히스토그램(칸 100개)을 그리고, 그 위에 **표본에서 추정한** 모수로 정규곡선을 겹친다.
