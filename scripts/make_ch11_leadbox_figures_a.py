@@ -1,9 +1,8 @@
-"""12장 들머리 그림 여섯 장 (회귀의 기초와 추정·추론).
+"""12장 들머리 그림 다섯 장 (회귀의 기초와 추정·추론).
 
 만드는 파일:
   ch12/linear_regression/img/standard_units_regression.png   표준단위로 보면 셈이 한 줄이다
   ch12/linear_regression/img/coding_order_matters.png        코드 번호를 어떻게 붙이느냐
-  ch12/estimation_inference/img/mean_vs_individual_se.png    평균반응과 개별반응
   ch12/estimation_inference/img/what_sets_the_width.png      폭을 정하는 것과 고르는 순서
   ch12/estimation_inference/img/sum_is_known_split_is_not.png 합은 알고 나눔은 모른다
   ch12/estimation_inference/img/valley_progression.png       그릇이 골짜기가 되기까지
@@ -245,88 +244,6 @@ def fig_coding_order():
     print(f"  {'가변수 부호화':<24s} R^2 = {r2_dummy:.4f}")
     print(f"  가운데가 11 일 때 정수 코딩이 건지는 몫 "
           f"{100 * share[int(np.argmin(np.abs(ms - 11.0)))]:.1f}%")
-
-
-# ════════════════════════════════════════════════════════════════════
-def fig_mean_vs_individual():
-    """11.2 표집분포 — 평균반응과 개별반응의 표준오차.
-
-    쪽의 three_variance_pieces 는 예측오차의 분산을 세 조각으로 가르고,
-    ci_vs_pi_bands 는 n 을 키울 때 두 대가 어떻게 달라지는지를 그린다.
-    여기서는 그 둘이 건드리지 않는 것 --- 두 표준오차의 **비가 자리에 따라
-    어떻게 줄어드는지** --- 만 본다. 중심에서 5.10 배이던 것이 자료 범위
-    밖에서는 2.21 배다.
-    """
-    n, sigma = 25, 1.0
-    x = np.linspace(0, 10, n)
-    xbar = x.mean()
-    sxx = ((x - xbar) ** 2).sum()
-
-    def se_mean(v):
-        return sigma * np.sqrt(1 / n + (v - xbar) ** 2 / sxx)
-
-    def se_indiv(v):
-        return sigma * np.sqrt(1 + 1 / n + (v - xbar) ** 2 / sxx)
-
-    # 쪽이 드는 「자료 범위를 벗어난 자리」 --- 평균반응 표준오차가 0.507
-    d_out = np.sqrt((0.507 ** 2 - 1 / n) * sxx)
-    x_out = xbar + d_out
-
-    g = np.linspace(xbar - d_out * 1.12, xbar + d_out * 1.12, 400)
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 4.9))
-
-    ax1.axvspan(x.min(), x.max(), color="0.75", alpha=0.25)
-    ax1.text((x.min() + x.max()) / 2, 1.33, "자료가 있는 구간", ha="center",
-             fontsize=10.5, color="0.3", fontweight="bold")
-    ax1.plot(g, se_indiv(g), "-", lw=2.8, color="tab:red",
-             label="개별반응 — 다음 한 건이 어디에")
-    ax1.plot(g, se_mean(g), "-", lw=2.8, color="tab:blue",
-             label="평균반응 — 평균적으로 얼마")
-    for v, col in ((xbar, "0.25"), (x_out, "0.25")):
-        ax1.plot([v, v], [se_mean(v), se_indiv(v)], "-", lw=2.0, color=col)
-        ax1.plot([v], [se_mean(v)], "o", ms=10, color="tab:blue", zorder=5)
-        ax1.plot([v], [se_indiv(v)], "o", ms=10, color="tab:red", zorder=5)
-        ax1.text(v + 0.18, (se_mean(v) + se_indiv(v)) / 2,
-                 f"{se_indiv(v):.3f}\n{se_mean(v):.3f}", ha="left",
-                 va="center", fontsize=10.5, color="0.2", fontweight="bold")
-    ax1.set_ylim(0, 1.45)
-    ax1.set_xlabel("x", fontsize=11)
-    ax1.set_ylabel("표준오차", fontsize=11)
-    ax1.set_title(f"$n = {n}$, $\\sigma = {sigma:.0f}$ 에서의 두 표준오차",
-                  fontsize=12.5)
-    ax1.legend(fontsize=10, loc="upper left", framealpha=0.95)
-    ax1.grid(alpha=0.25)
-
-    ax2.plot(g, se_indiv(g) / se_mean(g), "-", lw=2.8, color="tab:purple")
-    ax2.axvspan(x.min(), x.max(), color="0.75", alpha=0.25)
-    for v, nm in ((xbar, "자료의 중심"), (x_out, "자료 범위 밖")):
-        r = se_indiv(v) / se_mean(v)
-        ax2.plot([v], [r], "o", ms=12, color="tab:purple", zorder=5)
-        ax2.text(v, r + 0.18, f"{nm}\n{r:.2f} 배", ha="center", va="bottom",
-                 fontsize=11, color="tab:purple", fontweight="bold")
-    ax2.axhline(1, color="0.3", ls="--", lw=1.4)
-    ax2.set_ylim(0, 6.6)
-    ax2.set_xlabel("x", fontsize=11)
-    ax2.set_ylabel("개별반응 표준오차 ÷ 평균반응 표준오차", fontsize=11)
-    ax2.set_title("두 대의 폭 비는 자리에 따라 달라진다", fontsize=12.5)
-    ax2.grid(alpha=0.25)
-    ax2.text(0.5, 0.04, "중심에서 멀어질 때 커지는 항은 두 식에 똑같이 한 번씩만\n"
-             "들어 있고, 개별반응 쪽에는 1 이 이미 깔려 있다",
-             transform=ax2.transAxes, ha="center", va="bottom", fontsize=10.5,
-             fontweight="bold", color="0.2",
-             bbox=dict(boxstyle="round,pad=0.35", facecolor="white",
-                       alpha=0.94, edgecolor="0.5", lw=1.0))
-
-    fig.suptitle("「평균적으로 얼마인가」와 「다음 한 건이 어디인가」는 "
-                 "다른 물음이다", fontsize=14, y=1.0)
-    plt.tight_layout()
-    save(fig, EI + "mean_vs_individual_se.png")
-
-    print(f"\n[표집분포] n = {n}, sigma = {sigma}")
-    for v, nm in ((xbar, "중심"), (x_out, "범위 밖")):
-        print(f"  {nm:<8s} x = {v:6.3f}  평균반응 {se_mean(v):.3f} · "
-              f"개별반응 {se_indiv(v):.3f} · 비 "
-              f"{se_indiv(v) / se_mean(v):.2f}")
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -577,7 +494,6 @@ def fig_valley_progression():
 
 fig_standard_units()
 fig_coding_order()
-fig_mean_vs_individual()
 fig_what_sets_the_width()
 fig_sum_vs_split()
 fig_valley_progression()
