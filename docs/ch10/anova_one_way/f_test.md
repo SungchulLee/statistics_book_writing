@@ -87,14 +87,7 @@ $$
     $SSB$ 에, $SSE$(**E**rror, 남은 몫)가 $SSW$ 에 해당한다. 설명한 몫의 비율도
     이름만 다르다 — 회귀의 $R^2$ 가 분산분석에서는 $\eta^2$ 이다.
 
-    **다른 책에서 만날 표기도 적어 둔다.** $TSS$·$BSS$·$WSS$ 처럼 $SS$ 를 뒤에 붙이거나
-    $\text{SS}_B$·$\text{SS}_W$ 처럼 아래첨자로 쓰는 것이 모두 같은 양이다. 이 책은
-    $SST$·$SSB$·$SSW$ 를 기본으로 쓴다.
-
-    **다만 10.2 부터는 $SSW$ 가 $SSE$ 로, $MSW$ 가 $MSE$ 로 바뀐다.** 사후비교(10.3)도 관례대로 $MSE$ 라 적는다. 요인이 둘 이상이면
-    「집단 내」라고 부를 하나의 집단이 없기 때문이다 — 이원배치의 분산분석표는 행 효과와
-    열 효과와 교호작용(interaction)을 덜어 내고 **남은 것**을 적으므로 이름도 **E**rror 가 맞다.
-    일원배치에서는 그 둘이 같은 수다.
+    **다른 이름도 만난다.** 다른 책의 $TSS$·$BSS$·$WSS$ 는 각각 $SST$·$SSB$·$SSW$ 와 같은 양이다. 이 책도 10.2 부터는 $SSW$ 를 $SSE$ 로, $MSW$ 를 $MSE$ 로 적는다. 요인이 둘 이상이면 「집단 내」라고 부를 하나의 집단이 없어, 여러 효과를 덜어 내고 **남은 것**(**E**rror)이라 부르기 때문이다.
 
 ### 6단계: 전체 변동의 분해 확인
 
@@ -440,72 +433,39 @@ $$
 
     $H_0$ 이 거짓이면 그 상수항이 남아 $SSB/\sigma^2$ 이 **비중심** 카이제곱이 된다. 비중심모수는 $\lambda = \lVert P_{V_1 \ominus V_0}\boldsymbol\mu\rVert^2/\sigma^2 = \sum_i n_i(\mu_i - \bar\mu)^2/\sigma^2$ 이고, 검정력이 그 수에만 달려 있다는 것이 이 절의 [분산분석 F 통계량 모의실험](anova_f_simulation.md)의 출발점이다.
 
-!!! warning "자유도가 $k$ 가 아니라 $k-1$ 인 까닭 — 중심이 표본평균이다"
-    $SSB/\sigma^2$ 은
+**자유도가 왜 $k$ 가 아니라 $k-1$ 인가.** $SSB/\sigma^2$ 은
 
-    $$
-    \frac{1}{\sigma^2}\sum_{i=1}^{k} n_i(\bar y_{i\cdot} - \bar y_{\cdot\cdot})^2
-    = \sum_{i=1}^{k}\frac{(\bar y_{i\cdot} - \bar y_{\cdot\cdot})^2}{\sigma^2/n_i}
-    = \sum_{i=1}^{k}\left(\frac{\bar y_{i\cdot} - \bar y_{\cdot\cdot}}{\sigma/\sqrt{n_i}}\right)^2
-    $$
+$$
+\frac{1}{\sigma^2}\sum_{i=1}^{k} n_i(\bar y_{i\cdot} - \bar y_{\cdot\cdot})^2
+= \sum_{i=1}^{k}\frac{(\bar y_{i\cdot} - \bar y_{\cdot\cdot})^2}{\sigma^2/n_i}
+= \sum_{i=1}^{k}\left(\frac{\bar y_{i\cdot} - \bar y_{\cdot\cdot}}{\sigma/\sqrt{n_i}}\right)^2
+$$
 
-    로 적을 수 있다. **이 식은 맞다** — 항등식이고, 분모도 제 척도다. $y_{ij}$ 의 표준편차가 $\sigma$ 이면 $\bar y_{i\cdot}$ 의 표준편차는 정확히 $\sigma/\sqrt{n_i}$ 이니 나눈 수가 옳다. 틀리는 것은 **마지막 한 스텝**, 곧 「표준정규의 제곱이 $k$ 개니까 $\chi^2_k$」 뿐이다.
+로 적을 수 있다. **이 식은 맞다** — 항등식이고, 분모도 제 척도다. $y_{ij}$ 의 표준편차가 $\sigma$ 이면 $\bar y_{i\cdot}$ 의 표준편차는 정확히 $\sigma/\sqrt{n_i}$ 이니 나눈 수가 옳다. 틀리는 것은 **마지막 한 스텝**, 곧 「표준정규의 제곱이 $k$ 개니까 $\chi^2_k$」 뿐이다.
 
-    **중심이 참평균 $\mu$ 가 아니라 표본평균(sample mean) $\bar y_{\cdot\cdot}$ 이기 때문이다.** $\bar y_{\cdot\cdot}$ 는 바로 그 $k$ 개의 $\bar y_{i\cdot}$ 로 만든 수라서, 빼는 순간 항들이 $\sum_i n_i(\bar y_{i\cdot} - \bar y_{\cdot\cdot}) = 0$ 이라는 제약을 하나 지고 자유도를 하나 내놓는다.
+**중심이 참평균 $\mu$ 가 아니라 표본평균(sample mean) $\bar y_{\cdot\cdot}$ 이기 때문이다.** $\bar y_{\cdot\cdot}$ 는 바로 그 $k$ 개의 $\bar y_{i\cdot}$ 로 만든 수라서, 빼는 순간 항들이 $\sum_i n_i(\bar y_{i\cdot} - \bar y_{\cdot\cdot}) = 0$ 이라는 제약을 하나 지고 자유도를 하나 내놓는다.
 
-    **일표본에서 이미 겪은 일이다.** 5.6절 [S²의 표집분포 (정규분포)](../../ch05/applications/s2_normal.md)가 적어 둔
+**일표본에서 이미 겪은 일이다.** 5.6절 [S²의 표집분포 (정규분포)](../../ch05/applications/s2_normal.md)가 적어 둔
 
-    $$
-    \sum_{i=1}^{n}\left(\frac{y_i - \bar y}{\sigma}\right)^2 = \frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}
-    $$
+$$
+\sum_{i=1}^{n}\left(\frac{y_i - \bar y}{\sigma}\right)^2 = \frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}
+$$
 
-    도 꼭 같다. $y_i$ 하나하나의 표준편차가 정확히 $\sigma$ 라서 분모가 맞는데도 자유도는 $n$ 이 아니라 $n-1$ 이고, 까닭은 중심이 $\mu$ 가 아니라 $\bar y$ 라는 것 하나다. **$SSB$ 는 관측값 대신 집단평균을, $\sigma$ 대신 $\sigma/\sqrt{n_i}$ 를 넣은 같은 식이다.**
+도 꼭 같다. $y_i$ 하나하나의 표준편차가 정확히 $\sigma$ 라서 분모가 맞는데도 자유도는 $n$ 이 아니라 $n-1$ 이고, 까닭은 중심이 $\mu$ 가 아니라 $\bar y$ 라는 것 하나다. **$SSB$ 는 관측값 대신 집단평균을, $\sigma$ 대신 $\sigma/\sqrt{n_i}$ 를 넣은 같은 식이다.**
 
-    **중심을 참평균으로 바꾸면 정말 $\chi^2_k$ 가 된다.** $\mu$ 를 안다고 치고
+**잃은 자유도가 어디로 갔는지도 셀 수 있다.** $\operatorname{Cov}(\bar y_{i\cdot},\ \bar y_{\cdot\cdot}) = \sigma^2/N$ 이므로
 
-    $$
-    \sum_{i=1}^{k}\left(\frac{\bar y_{i\cdot} - \mu}{\sigma/\sqrt{n_i}}\right)^2
-    $$
+$$
+\operatorname{Var}\!\left(\frac{\bar y_{i\cdot} - \bar y_{\cdot\cdot}}{\sigma/\sqrt{n_i}}\right)
+= \frac{n_i}{\sigma^2}\left(\frac{\sigma^2}{n_i} - \frac{\sigma^2}{N}\right)
+= 1 - \frac{n_i}{N}
+$$
 
-    을 보면 이번에는 $k$ 개 항이 **참으로** 독립인 표준정규의 제곱이다 — 집단이 서로 독립이고 각 항의 분산이 정확히 $1$ 이므로 $\chi^2_k$ 다. 바뀐 것은 $\bar y_{\cdot\cdot}$ 를 $\mu$ 로 돌린 것뿐이고, 자유도는 그 한 글자에 달려 있다. $n = (3,3,4)$ 에서 $40$ 만 번 뽑아 보면 표본평균으로 중심화한 쪽이 평균 $2.0030$ 으로 $\chi^2_2$ 에 맞고, 참평균으로 중심화한 쪽이 평균 $3.0024$ 로 $\chi^2_3$ 에 맞는다.
+이고, 항마다 $n_i/N$ 씩 깎여 합이 $\sum_i n_i/N = 1$ 로 **정확히 자유도 하나**다. $\chi^2$ 의 자유도가 그 기댓값이므로 $\sum_i(1 - n_i/N) = k-1$ 이 바로 나온다. 아래 2 절 보기 1 이 $E[SSB]$ 안에 $\sum_i n_i\!\left(\frac{\sigma^2}{n_i} - \frac{\sigma^2}{N}\right)$ 를 적어 둔 것이 같은 수다. 중심을 참평균 $\mu$ 로 바꾸면 이렇게 깎이는 것이 없어 자유도가 $k$ 그대로다.
 
-    ```python
-    import numpy as np
+표본평균을 빼는 일은 항들을 음의 상관으로도 묶는다 — $i \neq j$ 이면 상관이 $-\sqrt{n_in_j/\{(N-n_i)(N-n_j)\}}$ 로 **언제나 음수**다. 한 집단평균이 전체평균 위로 가면 나머지는 아래로 가야 하기 때문이다.
 
-    rng = np.random.default_rng(489)
-    n = np.array([3, 3, 4])
-    mu, sigma, B = 0.0, 1.0, 400_000
-    # 집단평균은 N(mu, sigma²/n_i) 를 따르므로 그것을 바로 뽑는다
-    ybar = rng.normal(mu, sigma / np.sqrt(n), size=(B, 3))
-    grand = (n * ybar).sum(axis=1) / n.sum()            # 표본 전체평균
-    q_hat = (n * (ybar - grand[:, None])**2).sum(axis=1) / sigma**2
-    q_mu = (n * (ybar - mu)**2).sum(axis=1) / sigma**2
-    print(f"표본평균으로 중심화: 평균 {q_hat.mean():.4f}  (chi2_2 의 평균 2)")
-    print(f"참평균으로 중심화:   평균 {q_mu.mean():.4f}  (chi2_3 의 평균 3)")
-    ```
-
-    출력:
-
-    ```
-    표본평균으로 중심화: 평균 2.0030  (chi2_2 의 평균 2)
-    참평균으로 중심화:   평균 3.0024  (chi2_3 의 평균 3)
-    ```
-
-    **잃은 자유도가 어디로 갔는지도 셀 수 있다.** $\operatorname{Cov}(\bar y_{i\cdot},\ \bar y_{\cdot\cdot}) = \sigma^2/N$ 이므로
-
-    $$
-    \operatorname{Var}\!\left(\frac{\bar y_{i\cdot} - \bar y_{\cdot\cdot}}{\sigma/\sqrt{n_i}}\right)
-    = \frac{n_i}{\sigma^2}\left(\frac{\sigma^2}{n_i} - \frac{\sigma^2}{N}\right)
-    = 1 - \frac{n_i}{N}
-    $$
-
-    이고, 항마다 $n_i/N$ 씩 깎여 합이 $\sum_i n_i/N = 1$ 로 **정확히 자유도 하나**다. $\chi^2$ 의 자유도가 그 기댓값이므로 $\sum_i(1 - n_i/N) = k-1$ 이 바로 나온다. 아래 2 절 보기 1 이 $E[SSB]$ 안에 $\sum_i n_i\!\left(\frac{\sigma^2}{n_i} - \frac{\sigma^2}{N}\right)$ 를 적어 둔 것이 같은 수다. 같은 중심화가 항들을 음의 상관으로도 묶는다 — $i \neq j$ 이면 상관이 $-\sqrt{n_in_j/\{(N-n_i)(N-n_j)\}}$ 로 **언제나 음수**다. 한 집단평균이 전체평균 위로 가면 나머지는 아래로 가야 하기 때문이다.
-
-    위 증명이 「차원 $k-1$ 인 부분공간으로의 사영」이라 적은 것이 이 말을 기하로 옮긴 것이다. $\bar y_{\cdot\cdot}$ 를 빼는 일이 곧 $V_0$ 성분을 덜어 내는 일이고, 그래서 남는 자리의 차원이 $k$ 가 아니라 $k-1$ 이다.
-
-    **덧붙여 $SST = SSB + SSW$ 라는 항등식만으로는 세 분포를 말할 수 없다.** 6단계가 그 항등식을 증명하면서 가정을 하나도 쓰지 않았다는 것이 요점이다 — 합이 쪼개진다고 분포가 쪼개지지는 않는다. 두 조각이 **직교**해야 각자 $\chi^2$ 이 되고 서로 독립이 된다. 자유도가 $N-1 = (k-1) + (N-k)$ 로 맞아떨어지는 것은 그 직교분해의 **결과**이지 근거가 아니다.
-
-    $SST/\sigma^2 \sim \chi^2_{N-1}$ 도 공짜가 아니다. 그 주장은 $y_{ij}$ 가 **모두 같은** 평균을 갖는다는 것, 곧 $H_0$ 을 이미 쓰고 있다. $H_0$ 이 거짓이면 $SST$ 는 중심 카이제곱이 아니다.
+위 증명이 「차원 $k-1$ 인 부분공간으로의 사영」이라 적은 것이 이 말을 기하로 옮긴 것이다. $\bar y_{\cdot\cdot}$ 를 빼는 일이 곧 $V_0$ 성분을 덜어 내는 일이고, 그래서 남는 자리의 차원이 $k$ 가 아니라 $k-1$ 이다.
 
 분포를 손에 넣었으니 판정은 둘 가운데 하나다.
 
@@ -842,7 +802,7 @@ $$
 
     - **제1유형**(순차적): 수식에 적힌 순서대로, 앞의 항들을 넣은 뒤 그 항이 더 설명하는 양.
     - **제2유형**: 같은 차수 이하의 다른 모든 항을 넣은 뒤.
-    - **제3유형**: 다른 모든 항(교호작용 포함)을 넣은 뒤.
+    - **제3유형**: 다른 모든 항(교호작용(interaction) 포함)을 넣은 뒤.
 
     일원배치에는 **요인이 하나뿐**이다. 절편(intercept) 말고는 앞에 넣을 항도, 함께 넣을 항도, 교호작용도 없다. 그러니 세 규약이 모두 **똑같은 두 모형의 비교** — 절편만 있는 모형 대 절편 + 요인 모형 — 로 귀착한다. 비교하는 모형이 같으면 제곱합도 같다. **요인이 둘 이상이고 설계가 불균형일 때 비로소 세 유형이 갈린다.**
 
