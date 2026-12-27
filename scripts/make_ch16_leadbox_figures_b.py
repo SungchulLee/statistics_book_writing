@@ -1,19 +1,15 @@
-"""16장 들어가는 이야기 그림 — 둘째 그룹 일곱.
+"""16장 들어가는 이야기 그림 — 둘째 그룹.
 
   8.  binomial_test       양측 p 값의 정의가 둘로 갈린다
   9.  runs_test           사람이 흉내 낸 무작위는 덩어리가 많다
-  10. paired_sign         p 값이 버린 개수를 기억하지 못한다
   11. paired_wilcoxon     내려간 하나를 키워 가면 셋이 다르게 반응한다
-  12. paired_permutation  세 검정이 같은 바닥을 쓴다
   13. rank_sum            계단 하나의 절반을 깎아 주면
   14. mann_whitney        마흔두 번은 독립으로 잰 마흔둘이 아니다
 
 만드는 파일:
   docs/ch16/one_sample_nonparametric/img/two_definitions_of_two_sided.png
   docs/ch16/one_sample_nonparametric/img/people_avoid_streaks.png
-  docs/ch16/paired_sample_nonparametric/img/p_forgets_what_was_dropped.png
   docs/ch16/paired_sample_nonparametric/img/ranks_soften_the_one_drop.png
-  docs/ch16/paired_sample_nonparametric/img/three_tests_one_floor.png
   docs/ch16/two_sample_nonparametric/img/half_a_step_back.png
   docs/ch16/two_sample_nonparametric/img/forty_two_is_not_forty_two.png
 """
@@ -24,7 +20,7 @@ plt.rcParams["font.family"] = "Apple SD Gothic Neo"
 plt.rcParams["axes.unicode_minus"] = False
 
 import numpy as np
-from itertools import combinations, product
+from itertools import combinations
 from scipy import stats
 
 ONE = "docs/ch16/one_sample_nonparametric/img/"
@@ -207,65 +203,6 @@ save(fig, ONE + "people_avoid_streaks.png")
 
 
 # ════════════════════════════════════════════════════════════════════
-# 10. paired_sign — p 값이 버린 개수를 기억하지 못한다
-#
-# 쪽의 sign_zeros_hypothesis 가 「0 을 버리면 기각확률이 1 로 간다」를,
-# sign_power_floor 가 귀무분포와 검정력을 그린다. 들머리의 **둘째 문단**은
-# 그려져 있지 않다 — 「양이 일곱, 음이 둘이면 그대로인 쌍이 하나든
-# 아흔하나든 p 값은 0.0898 로 똑같다.」
-# ════════════════════════════════════════════════════════════════════
-POS10, NEG10 = 7, 2
-ZEROS = np.array([0, 1, 5, 11, 21, 51, 91])
-# 쪽이 적는 0.0898 은 **단측**이다 — 본문의 코드가 alternative='greater' 다.
-# 독자가 방금 읽은 수와 맞추려고 같은 꼴로 센다.
-p10 = stats.binom.sf(POS10 - 1, POS10 + NEG10, 0.5)
-totals = POS10 + NEG10 + ZEROS
-frac = POS10 / totals
-print(f"\n[paired_sign] 양 {POS10} · 음 {NEG10} 을 고정하고 0 만 늘린다")
-for z, tot, fr in zip(ZEROS, totals, frac):
-    print(f"  그대로인 쌍 {z:3d}:  전체 {tot:3d} 쌍 · "
-          f"좋아진 비율 {fr:.3f} · p = {min(p10, 1.0):.4f}")
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.0))
-xx = np.arange(len(ZEROS))
-ax1.bar(xx, np.full(len(ZEROS), min(p10, 1.0)), color="tab:red",
-        width=0.6)
-for i in xx:
-    ax1.text(i, min(p10, 1.0) + 0.004, f"{min(p10, 1.0):.4f}",
-             ha="center", va="bottom", fontsize=11, fontweight="bold")
-ax1.axhline(0.05, color="0.2", lw=2.2, ls="--")
-ax1.set_xticks(xx, [f"{z}" for z in ZEROS], fontsize=12)
-ax1.set_xlabel("그대로인 쌍의 개수 (양 7 · 음 2 는 고정)", fontsize=11.5)
-ax1.set_ylabel("부호검정의 단측 p 값", fontsize=11.5)
-ax1.set_ylim(0, 0.135)
-ax1.grid(axis="y", alpha=0.25)
-ax1.set_title("하나든 아흔하나든 한 자리도 움직이지 않는다", fontsize=12.5)
-
-ax2.plot(ZEROS, frac, "o-", color="tab:blue", lw=3.0, ms=12)
-ax2.set_xlabel("그대로인 쌍의 개수", fontsize=11.5)
-ax2.set_ylabel("전체 쌍 가운데 좋아진 쪽의 비율", fontsize=11.5)
-ax2.set_ylim(0, 0.85)
-ax2.grid(alpha=0.25)
-for z, fr, tot in zip(ZEROS, frac, totals):
-    if z in (0, 11, 91):
-        ax2.annotate(f"{tot} 쌍 가운데 {POS10} 명\n= {fr:.2f}",
-                     xy=(z, fr), xytext=(0, 14),
-                     textcoords="offset points", ha="center",
-                     fontsize=10.8, color="tab:blue", fontweight="bold")
-ax2.set_title("그런데 실제 이야기는 이만큼 달라진다", fontsize=12.5)
-ax2.text(0.97, 0.93, "「백 명 가운데 일곱이 좋아졌다」와\n"
-         "「열 명 가운데 일곱이 좋아졌다」를\n검정은 가르지 못한다",
-         transform=ax2.transAxes, ha="right", va="top", fontsize=11.5,
-         color="0.2", fontweight="bold",
-         bbox=dict(boxstyle="round,pad=0.45", fc="white", ec="0.7"))
-
-fig.suptitle("그대로인 사람을 버리는 것은 옳다 — 버린 개수를 잊는 것이 "
-             "문제다", fontsize=15, y=1.0)
-plt.tight_layout()
-save(fig, PAIR + "p_forgets_what_was_dropped.png")
-
-
-# ════════════════════════════════════════════════════════════════════
 # 11. paired_wilcoxon — 내려간 하나를 키워 가면
 #
 # 쪽의 midranks_and_ties 와 wplus_vs_min 은 중간순위와 두 표준화를
@@ -336,77 +273,6 @@ ax2.text(0.42, 0.45, "부호는 꿈쩍 않고, t 는 끌려가고,\n"
 fig.suptitle("내려간 한 사람이 올라간 셋보다 클 때", fontsize=15, y=1.0)
 plt.tight_layout()
 save(fig, PAIR + "ranks_soften_the_one_drop.png")
-
-
-# ════════════════════════════════════════════════════════════════════
-# 12. paired_permutation — 세 검정이 같은 바닥을 쓴다
-#
-# 쪽의 permutation_floor 가 「32 가지 통계량과 표본크기별 최소 p 값」을
-# 그린다. 들머리의 **셋째 문단 끝**이 남는다 — 「바닥의 높이는 부호검정과
-# 부호순위검정에서도 똑같다. 세 검정이 같은 2 의 n 제곱 가지를 귀무분포로
-# 쓰기 때문이다.」 세 검정의 최소 가능 p 를 n 마다 각각 세어 맞댄다.
-# ════════════════════════════════════════════════════════════════════
-NS12 = range(3, 13)
-floor_perm, floor_sign, floor_sr = [], [], []
-for n in NS12:
-    signs = np.array(list(product([-1, 1], repeat=n)))
-    # ① 부호 뒤집기 순열 — 차이의 합을 통계량으로
-    d = np.arange(1, n + 1, dtype=float)      # 아무 자료나 (모두 다른 값)
-    tot = signs @ d
-    obs = d.sum()
-    floor_perm.append((np.abs(tot) >= abs(obs) - 1e-9).mean())
-    # ② 부호검정 — 양의 개수
-    pos = (signs > 0).sum(1)
-    k = n
-    floor_sign.append(2 * min(stats.binom.cdf(k, n, 0.5),
-                              stats.binom.sf(k - 1, n, 0.5)))
-    # ③ 부호순위검정 — 양의 순위합
-    rk = np.arange(1, n + 1, dtype=float)
-    wplus = ((signs > 0) * rk).sum(1)
-    wobs = rk.sum()
-    floor_sr.append(min(1.0, 2 * (wplus >= wobs - 1e-9).mean()))
-floor_sign = [min(v, 1.0) for v in floor_sign]
-print("\n[paired_permutation] 세 검정이 낼 수 있는 가장 작은 양측 p")
-for n, a, b, c in zip(NS12, floor_perm, floor_sign, floor_sr):
-    print(f"  n = {n:2d}:  순열 {a:.5f} · 부호 {b:.5f} · "
-          f"부호순위 {c:.5f}   (2/2^n = {2 / 2 ** n:.5f})")
-
-fig, ax = plt.subplots(figsize=(11.0, 5.8))
-ns = list(NS12)
-ax.plot(ns, floor_perm, "o-", color="tab:blue", lw=3.4, ms=14,
-        label="부호 뒤집기 순열검정")
-ax.plot(ns, floor_sign, "s--", color="tab:red", lw=2.4, ms=10,
-        label="부호검정")
-ax.plot(ns, floor_sr, "^:", color="tab:green", lw=2.4, ms=10,
-        label="부호순위검정")
-ax.axhline(0.05, color="0.2", lw=2.2, ls="--")
-ax.axhline(0.01, color="0.5", lw=1.8, ls=":")
-ax.set_yscale("log")
-ax.set_yticks([0.001, 0.01, 0.05, 0.25, 1],
-              ["0.001", "0.01", "0.05", "0.25", "1"])
-ax.set_xticks(ns)
-ax.set_xlabel("쌍의 개수 n", fontsize=12)
-ax.set_ylabel("어떤 자료가 와도 그보다 작아질 수 없는 양측 p 값",
-              fontsize=12)
-ax.legend(fontsize=11.5, loc="upper right")
-ax.grid(alpha=0.25, which="both")
-ax.text(2.62, 0.054, "0.05", ha="left", va="bottom", fontsize=11,
-        color="0.2", fontweight="bold")
-ax.text(2.62, 0.0108, "0.01", ha="left", va="bottom", fontsize=11,
-        color="0.5", fontweight="bold")
-ax.annotate("세 선이 포개져 있다 —\n같은 2 의 n 제곱 가지를 쓰기 때문이다",
-            xy=(8, floor_perm[5]), xytext=(8.6, 0.075), fontsize=12,
-            color="0.2", fontweight="bold", ha="left",
-            arrowprops=dict(arrowstyle="->", color="0.2", lw=2.0))
-ax.annotate("다섯 쌍으로는 어떤 자료가 와도\n0.05 에서 기각이 일어나지 않는다",
-            xy=(5, floor_perm[2]), xytext=(3.2, 0.0035), fontsize=12,
-            color="tab:blue", fontweight="bold", ha="left",
-            arrowprops=dict(arrowstyle="->", color="tab:blue", lw=2.0))
-ax.set_title("바닥의 높이는 자료가 아니라 쌍의 개수가 정한다", fontsize=13)
-fig.suptitle("서른두 가지뿐이면 세면 된다 — 그런데 서른둘로는 모자란다",
-             fontsize=15, y=0.975)
-plt.tight_layout()
-save(fig, PAIR + "three_tests_one_floor.png")
 
 
 # ════════════════════════════════════════════════════════════════════

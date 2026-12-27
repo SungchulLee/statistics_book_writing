@@ -1,10 +1,9 @@
-"""12장 들머리 그림 다섯 장 (가정 점검 다섯 쪽).
+"""12장 본문 그림 네 장 (가정 점검).
 
 만드는 파일:
   ch12/assumptions/img/n_does_not_help.png        표본을 키워도 사라지지 않는다
   ch12/assumptions/img/pretest_vs_always.png      묻고 선택하기와 처음부터 로버스트
   ch12/assumptions/img/effective_sample_size.png  예순 개가 다섯 개 값어치
-  ch12/assumptions/img/misses_on_one_side.png     빗나간 구간이 한쪽에 몰린다
   ch12/assumptions/img/one_voice_counted_thirty.png 한 사람이 쥔 몫과 눈금의 덫
 
 쪽마다 본문 그림이 이미 들머리의 수를 그리고 있으므로, 여기서는 그
@@ -333,118 +332,6 @@ def fig_effective_sample_size():
 
 
 # ════════════════════════════════════════════════════════════════════
-def fig_misses_on_one_side():
-    """11.3 정규성 — 빗나간 예측구간이 전부 한쪽에 몰린다.
-
-    쪽의 normality_clt_vs_pi 는 계수와 예측구간의 두 운명을, 상자의
-    normality_two_jobs 는 분포마다의 수를 다룬다. 여기서는 그 둘이
-    건드리지 않는 것 --- **빗나가는 방향**이 표본을 키워도 한쪽에 몰려
-    있다는 것과, 그 까닭이 오차분포의 비대칭 그 자체라는 것 --- 만 본다.
-    """
-    SIGMA_LOG = 1.0                 # 왜도 6.184 --- 쪽이 적은 6.18
-    NS = [10, 30, 100, 300, 1000]
-    REPS = 4000
-    rng = np.random.default_rng(1123)
-
-    def err(m, gen):
-        e = gen.lognormal(0, SIGMA_LOG, m)
-        return e - np.exp(SIGMA_LOG ** 2 / 2)
-
-    lo_share, hi_share, cover = [], [], []
-    for n in NS:
-        x = np.linspace(0, 10, n)
-        xc = x - x.mean()
-        sxx = (xc ** 2).sum()
-        below = above = 0
-        for _ in range(REPS):
-            y = 1.0 + 0.5 * x + err(n, rng)
-            b = (xc @ (y - y.mean())) / sxx
-            a = y.mean() - b * x.mean()
-            res = y - (a + b * x)
-            s = np.sqrt((res ** 2).sum() / (n - 2))
-            x0 = x.mean()
-            se = s * np.sqrt(1 + 1 / n + (x0 - x.mean()) ** 2 / sxx)
-            lo = a + b * x0 - stats.t.ppf(0.975, n - 2) * se
-            hi = a + b * x0 + stats.t.ppf(0.975, n - 2) * se
-            y0 = 1.0 + 0.5 * x0 + err(1, rng)[0]
-            if y0 < lo:
-                below += 1
-            elif y0 > hi:
-                above += 1
-        lo_share.append(below / REPS)
-        hi_share.append(above / REPS)
-        cover.append(1 - (below + above) / REPS)
-
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 4.9))
-
-    xs = np.arange(len(NS))
-    ax1.bar(xs, [100 * v for v in lo_share], width=0.56, color="tab:blue",
-            alpha=0.88, label="아래로 빗나감")
-    ax1.bar(xs, [100 * v for v in hi_share], width=0.56,
-            bottom=[100 * v for v in lo_share], color="tab:red", alpha=0.88,
-            label="위로 빗나감")
-    ax1.axhline(5, color="0.2", ls="--", lw=1.8)
-    ax1.text(len(NS) - 0.55, 5.25, "약속한 $5\\%$", ha="right", va="bottom",
-             fontsize=10.5, color="0.2", fontweight="bold")
-    for x_, (l, h) in zip(xs, zip(lo_share, hi_share)):
-        ax1.text(x_, 100 * (l + h) + 0.18,
-                 f"{100 * (l + h):.1f}%", ha="center", va="bottom",
-                 fontsize=11, fontweight="bold", color="0.15")
-        ax1.text(x_, 100 * l / 2 if l > 0.004 else 0.2, f"{100 * l:.2f}",
-                 ha="center", va="center", fontsize=9.5, color="white",
-                 fontweight="bold")
-    ax1.set_xticks(xs, [f"n = {n}" for n in NS], fontsize=11)
-    ax1.set_ylim(0, 9.5)
-    ax1.set_ylabel("예측구간이 빗나간 비율 (%)", fontsize=11)
-    ax1.set_title(f"빗나감은 거의 전부 위쪽이다 (각 {REPS:,} 번)",
-                  fontsize=12.5)
-    ax1.legend(fontsize=10.5, loc="upper right", framealpha=0.95)
-    ax1.grid(axis="y", alpha=0.25)
-
-    t = np.linspace(-5.0, 7.5, 700)
-    shift = np.exp(SIGMA_LOG ** 2 / 2)
-    dens = np.where(t + shift > 0,
-                    stats.lognorm.pdf(np.maximum(t + shift, 1e-9),
-                                      s=SIGMA_LOG), 0.0)
-    sd = np.sqrt((np.exp(SIGMA_LOG ** 2) - 1) * np.exp(SIGMA_LOG ** 2))
-    lo, hi = -1.96 * sd, 1.96 * sd
-    ax2.plot(t, dens, "-", lw=2.6, color="0.25")
-    ax2.fill_between(t[(t >= lo) & (t <= hi)], dens[(t >= lo) & (t <= hi)],
-                     color="0.7", alpha=0.45)
-    ax2.fill_between(t[t > hi], dens[t > hi], color="tab:red", alpha=0.55)
-    ax2.fill_between(t[t < lo], dens[t < lo], color="tab:blue", alpha=0.55)
-    p_hi = stats.lognorm.sf(hi + shift, s=SIGMA_LOG)
-    p_lo = stats.lognorm.cdf(max(lo + shift, 1e-9), s=SIGMA_LOG)
-    for v, col in ((lo, "tab:blue"), (hi, "tab:red")):
-        ax2.axvline(v, color=col, lw=2.0, ls="--")
-    ax2.set_xlim(-5.0, 7.5)
-    ax2.set_xlabel("오차 (평균을 0 으로 맞춘 로그정규)", fontsize=11)
-    ax2.set_ylabel("밀도", fontsize=11)
-    ax2.set_title("$n$ 이 커지면 구간은 $\\pm 1.96\\sigma$ 로 굳는다",
-                  fontsize=12.5)
-    ax2.grid(alpha=0.25)
-    ax2.text(0.97, 0.96, f"왼쪽 꼬리는 $\\pm1.96\\sigma$ 안에 통째로 들어\n"
-             f"아래로 빗나갈 확률이 {100 * p_lo:.2f}% 뿐이고\n"
-             f"오른쪽으로 빗나갈 확률이 {100 * p_hi:.2f}% 다\n"
-             f"— 합은 {100 * (p_lo + p_hi):.2f}% 로 $5\\%$ 에 가까운데\n"
-             f"방향이 한쪽이다", transform=ax2.transAxes, ha="right",
-             va="top", fontsize=10.5, fontweight="bold", color="0.15",
-             bbox=dict(boxstyle="round,pad=0.4", facecolor="white",
-                       alpha=0.94, edgecolor="0.5", lw=1.0))
-
-    fig.suptitle("포함률은 돌아와도 빗나가는 방향은 돌아오지 않는다",
-                 fontsize=14, y=1.0)
-    plt.tight_layout()
-    save(fig, "misses_on_one_side.png")
-
-    print(f"\n[정규성] 로그정규 오차 (sigma_log = {SIGMA_LOG})")
-    for n, l, h, c in zip(NS, lo_share, hi_share, cover):
-        print(f"  n = {n:>5d}  포함률 {100*c:5.2f}%  아래 {100*l:5.2f}%  "
-              f"위 {100*h:5.2f}%")
-    print(f"  n 이 커질 때의 극한: 아래 {100*p_lo:.2f}% · 위 {100*p_hi:.2f}%")
-
-
-# ════════════════════════════════════════════════════════════════════
 def fig_one_voice():
     """11.3 가중회귀 — 한 사람이 쥔 몫과, 눈금의 덫.
 
@@ -533,5 +420,4 @@ def fig_one_voice():
 fig_n_does_not_help()
 fig_pretest_vs_always()
 fig_effective_sample_size()
-fig_misses_on_one_side()
 fig_one_voice()

@@ -1,21 +1,15 @@
-"""16장 들어가는 이야기 그림 — 셋째 그룹 일곱 (마지막).
+"""16장 들어가는 이야기 그림 — 셋째 그룹 (마지막).
 
-  15. ks_two_sample    다섯씩이면 바닥이 0.0079 라 겹치지 않아야 기각된다
   16. kruskal_wallis   다섯씩 세 집단에서 근사가 덜 기각하는 쪽으로
-  17. dunn             쌍의 수가 느는 속도와, 상관이 덜어 주는 몫
   18. friedman         통계량이 가질 수 있는 값이 마흔다섯 개뿐이다
   19. median_test      전체 중앙값과 똑같은 값을 어디에 넣는가
   20. spearman         축약 공식이 몰래 쓰는 가정
-  21. kendall          타우와 스피어만은 같은 자가 아니다
 
 만드는 파일:
-  docs/ch16/two_sample_nonparametric/img/floor_needs_no_overlap.png
   docs/ch16/multi_group_nonparametric/img/approximation_under_rejects.png
-  docs/ch16/multi_group_nonparametric/img/pairs_grow_but_correlate.png
   docs/ch16/multi_group_nonparametric/img/only_forty_five_values.png
   docs/ch16/multi_group_nonparametric/img/where_the_ties_go.png
   docs/ch16/correlation/img/the_shortcut_assumes_fortytwo.png
-  docs/ch16/correlation/img/tau_and_rho_are_not_one_ruler.png
 """
 
 import matplotlib.pyplot as plt
@@ -27,7 +21,6 @@ import numpy as np
 from itertools import combinations, permutations, product
 from scipy import stats
 
-TWO = "docs/ch16/two_sample_nonparametric/img/"
 MG = "docs/ch16/multi_group_nonparametric/img/"
 COR = "docs/ch16/correlation/img/"
 
@@ -36,90 +29,6 @@ def save(fig, path):
     fig.savefig(path, dpi=170, facecolor="white", bbox_inches="tight")
     plt.close(fig)
     print("saved", path)
-
-
-# ════════════════════════════════════════════════════════════════════
-# 15. ks_two_sample — 바닥이 2/252 라 겹치지 않아야 기각된다
-#
-# 쪽의 ks_ecdf_gap 이 두 누적분포의 간격을, ftc__cdf_gap 이 거리에 따른
-# 넓이와 중첩을 그린다. 들머리의 **셋째 문단**은 그려져 있지 않다 —
-# 「이 설계에서 나올 수 있는 가장 작은 p 값이 2/252 = 0.0079 다.
-# 두 표본이 아예 겹치지 않는 자료가 아니면 기각이 일어나지 않는다.」
-# ════════════════════════════════════════════════════════════════════
-def ks_exact_floor(n1, n2):
-    """주변 배치를 전부 세어 이 설계의 가장 작은 양측 p 를 구한다."""
-    N = n1 + n2
-    ds = []
-    for idx in combinations(range(N), n1):
-        lab = np.zeros(N, int)
-        lab[list(idx)] = 1
-        a = np.cumsum(lab) / n1
-        b = np.cumsum(1 - lab) / n2
-        ds.append(np.abs(a - b).max())
-    ds = np.array(ds)
-    dmax = ds.max()
-    return (ds >= dmax - 1e-12).mean(), len(ds), np.unique(np.round(ds, 9))
-
-
-SIZES = [(3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8)]
-floors, counts = [], []
-for n1, n2 in SIZES:
-    fl, cnt, vals = ks_exact_floor(n1, n2)
-    floors.append(fl)
-    counts.append(cnt)
-    if n1 == 5:
-        vals5 = vals
-print("[ks_two_sample] 두 집단이 같은 크기일 때의 바닥")
-for (n1, n2), fl, cnt in zip(SIZES, floors, counts):
-    print(f"  {n1} 대 {n2}:  배치 {cnt:6d} 가지 · 가장 작은 양측 p "
-          f"{fl:.5f}")
-print(f"  5 대 5 에서 D 가 가질 수 있는 값 {vals5}")
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.0))
-ns = [n1 for n1, _ in SIZES]
-ax1.plot(ns, floors, "o-", color="tab:blue", lw=3.2, ms=14)
-ax1.axhline(0.05, color="0.2", lw=2.2, ls="--")
-ax1.axhline(0.01, color="0.5", lw=1.8, ls=":")
-ax1.set_yscale("log")
-ax1.set_yticks([0.001, 0.0079, 0.05, 0.1, 0.5],
-               ["0.001", "0.0079", "0.05", "0.1", "0.5"])
-ax1.set_xticks(ns)
-ax1.set_xlabel("집단당 표본크기 (두 집단이 같은 크기)", fontsize=11.5)
-ax1.set_ylabel("어떤 자료가 와도 그보다 작아질 수 없는 양측 p",
-               fontsize=11.5)
-ax1.grid(alpha=0.25, which="both")
-i5 = ns.index(5)
-ax1.annotate(f"다섯씩이면 {floors[i5]:.4f} —\n"
-             f"두 표본이 아예 겹치지 않는 자료에서만 나온다",
-             xy=(5, floors[i5]), xytext=(5.2, 0.22), fontsize=11.5,
-             color="tab:blue", fontweight="bold", ha="left",
-             arrowprops=dict(arrowstyle="->", color="tab:blue", lw=1.9))
-ax1.set_title("바닥은 자료가 아니라 설계가 정한다", fontsize=12.5)
-
-A15 = np.array([10.1, 10.3, 10.2, 10.5, 10.4])
-B15 = np.array([10.0, 10.2, 10.6, 10.8, 10.4])
-gridx = np.linspace(9.9, 10.95, 400)
-ea = np.searchsorted(np.sort(A15), gridx, side="right") / len(A15)
-eb = np.searchsorted(np.sort(B15), gridx, side="right") / len(B15)
-ax2.step(gridx, ea, where="post", color="tab:blue", lw=3.0, label="공정 A")
-ax2.step(gridx, eb, where="post", color="tab:red", lw=3.0, label="공정 B")
-j = int(np.argmax(np.abs(ea - eb)))
-ax2.annotate("", xy=(gridx[j], ea[j]), xytext=(gridx[j], eb[j]),
-             arrowprops=dict(arrowstyle="<->", color="0.15", lw=3.0))
-ax2.text(gridx[j] - 0.03, (ea[j] + eb[j]) / 2 + 0.12,
-         f"가장 큰 간격 D = {abs(ea[j] - eb[j]):.1f}", ha="right",
-         va="center", fontsize=12, color="0.15", fontweight="bold")
-ax2.set_xlabel("지름 (mm)", fontsize=11.5)
-ax2.set_ylabel("그 값 이하인 비율", fontsize=11.5)
-ax2.set_ylim(-0.05, 1.08)
-ax2.legend(fontsize=11.5, loc="upper left")
-ax2.grid(alpha=0.25)
-ax2.set_title("볼베어링 자료 — D = 0.4 인데 정확 p 는 0.8730", fontsize=12)
-
-fig.suptitle("어떤 차이든 잡으려는 대신, 다섯씩으로는 거의 아무것도 "
-             "잡지 못한다", fontsize=15, y=1.0)
-plt.tight_layout()
-save(fig, TWO + "floor_needs_no_overlap.png")
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -221,82 +130,6 @@ fig.suptitle("집단마다 다섯 개체면 확인할 길이 없다 — 표도 �
              fontsize=15, y=1.0)
 plt.tight_layout()
 save(fig, MG + "approximation_under_rejects.png")
-
-
-# ════════════════════════════════════════════════════════════════════
-# 17. dunn — 쌍의 수가 느는 속도와, 상관이 덜어 주는 몫
-#
-# 쪽의 dunn_fwer 가 「집단 수에 따른 집단별 오류율」을 그린다. 들머리의
-# **둘째 문단**은 그 곡선 하나로는 말할 수 없다 — 「쌍별 검정들이 서로
-# 독립이라면 여덟 집단에서 0.762 여야 하는데 실제는 0.526 이다. 모든
-# 쌍이 같은 합친 순위에서 만들어져 서로 상관되어 있기 때문이다.」
-# 독립이었다면의 곡선을 함께 그려야 그 몫이 보인다.
-# ════════════════════════════════════════════════════════════════════
-KS17 = [2, 3, 4, 5, 6, 8, 10]
-N17, REPS17 = 8, 6000
-r17 = np.random.default_rng(16_217)
-fwer, indep = [], []
-for k in KS17:
-    m = k * (k - 1) // 2
-    indep.append(1 - 0.95 ** m)
-    hit = 0
-    for _ in range(REPS17):
-        g = [r17.standard_normal(N17) for _ in range(k)]
-        allv = np.concatenate(g)
-        rk = stats.rankdata(allv)
-        N = len(allv)
-        means = []
-        pos = 0
-        for x in g:
-            means.append(rk[pos:pos + len(x)].mean())
-            pos += len(x)
-        means = np.array(means)
-        se = np.sqrt(N * (N + 1) / 12 * (2 / N17))
-        z = np.abs(means[:, None] - means[None, :]) / se
-        iu = np.triu_indices(k, 1)
-        hit += (2 * stats.norm.sf(z[iu]) < 0.05).any()
-    fwer.append(hit / REPS17)
-print("\n[dunn] 보정 없이 모든 쌍을 견줄 때")
-for k, a, b in zip(KS17, fwer, indep):
-    print(f"  집단 {k:2d} (쌍 {k * (k - 1) // 2:2d}):  실제 {a:.4f} · "
-          f"독립이었다면 {b:.4f}")
-
-fig, ax = plt.subplots(figsize=(11.0, 5.8))
-ax.plot(KS17, indep, "s--", color="0.5", lw=2.6, ms=11,
-        label="쌍별 검정이 서로 독립이었다면")
-ax.plot(KS17, fwer, "o-", color="tab:red", lw=3.2, ms=14,
-        label="실제 (모든 쌍이 같은 합친 순위에서 나온다)")
-ax.axhline(0.05, color="0.2", lw=2.2, ls="--")
-ax.axhline(0.5, color="0.6", lw=1.6, ls=":")
-for i, k in enumerate(KS17):
-    if k in (5, 8):
-        ax.annotate("", xy=(k, fwer[i]), xytext=(k, indep[i]),
-                    arrowprops=dict(arrowstyle="<->", color="0.3", lw=2.0))
-        # k = 5 는 화살표 가운데에 두면 빨간 선에 걸리므로 빨간 점 아래로 내린다
-        ax.text(k + 0.14, (fwer[i] + indep[i]) / 2 if k == 8 else fwer[i] - 0.075,
-                f"상관이 {indep[i] - fwer[i]:.3f} 를\n덜어 준다", ha="left",
-                va="center", fontsize=11, color="0.25", fontweight="bold")
-ax.set_xticks(KS17)
-ax.set_xlabel("집단의 개수", fontsize=12)
-ax.set_ylabel("아무 차이도 없는데 적어도 한 쌍을 유의하다고 할 확률",
-              fontsize=11.5)
-ax.set_ylim(0, 0.88)
-ax.legend(fontsize=11.5, loc="upper left")
-ax.grid(alpha=0.25)
-ax.text(2.6, 0.018, "명목 0.05", ha="left", va="bottom", fontsize=11,
-        color="0.2", fontweight="bold")
-ax.text(9.9, 0.515, "절반", ha="right", va="bottom", fontsize=11,
-        color="0.5", fontweight="bold")
-ax.annotate("적게 새는 것과 새지 않는 것은 다르다 —\n"
-            "집단 수가 몇이든 명목을 한참 넘는다", xy=(6, fwer[4]),
-            xytext=(3.1, 0.70), fontsize=12, color="tab:red",
-            fontweight="bold", ha="left",
-            arrowprops=dict(arrowstyle="->", color="tab:red", lw=2.0))
-ax.set_title(f"집단당 {N17} 개, 되풀이 {REPS17:,} 회", fontsize=13)
-fig.suptitle("여덟 집단이면 절반은 헛것을 집는다 — 그래도 독립보다는 덜하다",
-             fontsize=15, y=0.975)
-plt.tight_layout()
-save(fig, MG + "pairs_grow_but_correlate.png")
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -515,73 +348,3 @@ fig.suptitle("외워 둔 공식이 틀린 값을 준다 — 몰래 쓰는 가정
              fontsize=15, y=1.0)
 plt.tight_layout()
 save(fig, COR + "the_shortcut_assumes_fortytwo.png")
-
-
-# ════════════════════════════════════════════════════════════════════
-# 21. kendall — 타우와 스피어만은 같은 자가 아니다
-#
-# 쪽의 kendall_exact_recursion 이 정확 귀무분포를, kendall_pairs 가
-# 쌍별 선분을 그린다. 들머리의 **넷째 문단**은 그려져 있지 않다 —
-# 「이변량 정규 자료에서 두 값의 비를 재면 중앙값이 1.41 이라서,
-# 타우 0.3 과 스피어만 0.3 은 같은 세기의 연관이 아니다.」
-# ════════════════════════════════════════════════════════════════════
-r21 = np.random.default_rng(16_221)
-RHOS = np.array([0.1, 0.2, 0.3, 0.45, 0.6, 0.75, 0.9])
-N21, REPS21 = 60, 1500
-tau_med, rho_med = [], []
-for rho in RHOS:
-    ts, rs = [], []
-    for _ in range(REPS21 // 3):
-        z = r21.multivariate_normal([0, 0], [[1, rho], [rho, 1]], N21)
-        ts.append(stats.kendalltau(z[:, 0], z[:, 1]).statistic)
-        rs.append(stats.spearmanr(z[:, 0], z[:, 1]).statistic)
-    tau_med.append(np.median(ts))
-    rho_med.append(np.median(rs))
-tau_med = np.array(tau_med)
-rho_med = np.array(rho_med)
-ratio21 = rho_med / tau_med
-print(f"\n[kendall] 이변량 정규에서 두 계수 (n = {N21})")
-for rho, t_, s_, q in zip(RHOS, tau_med, rho_med, ratio21):
-    print(f"  참 상관 {rho:4.2f}:  타우 {t_:.4f} · 스피어만 {s_:.4f}  "
-          f"(비 {q:.3f})")
-# 이론값 — tau = (2/pi) arcsin(rho), rho_s = (6/pi) arcsin(rho/2)
-tau_th = 2 / np.pi * np.arcsin(RHOS)
-rho_th = 6 / np.pi * np.arcsin(RHOS / 2)
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.0))
-ax1.plot(RHOS, tau_th, "-", color="0.72", lw=5.5, alpha=0.8,
-         label="타우 (이론)")
-ax1.plot(RHOS, rho_th, "-", color="#f6c6c6", lw=5.5, alpha=0.9,
-         label="스피어만 (이론)")
-ax1.plot(RHOS, tau_med, "o", color="tab:blue", ms=12, label="타우 (재어 봄)")
-ax1.plot(RHOS, rho_med, "s", color="tab:red", ms=11,
-         label="스피어만 (재어 봄)")
-ax1.plot([0, 0.95], [0, 0.95], color="0.3", lw=1.6, ls=":")
-ax1.set_xlabel("바탕의 참 상관", fontsize=11.5)
-ax1.set_ylabel("계수의 가운데값", fontsize=11.5)
-ax1.set_xlim(0, 0.95)
-ax1.set_ylim(0, 0.95)
-ax1.legend(fontsize=10.6, loc="upper left")
-ax1.grid(alpha=0.25)
-ax1.set_title("같은 자료에서 두 계수가 다른 수를 낸다", fontsize=12.5)
-
-ax2.plot(tau_med, ratio21, "o-", color="tab:purple", lw=3.2, ms=13)
-ax2.axhline(1.0, color="0.2", lw=2.2, ls="--")
-ax2.set_xlabel("타우의 값", fontsize=11.5)
-ax2.set_ylabel("같은 자료의 스피어만 ÷ 타우", fontsize=11.5)
-ax2.set_ylim(0.95, max(ratio21) * 1.1)
-ax2.grid(alpha=0.25)
-j3 = int(np.argmin(np.abs(tau_med - 0.3)))
-ax2.annotate(f"타우가 {tau_med[j3]:.2f} 인 자료에서\n"
-             f"스피어만은 {rho_med[j3]:.2f} 다 ({ratio21[j3]:.2f} 배)",
-             xy=(tau_med[j3], ratio21[j3]),
-             xytext=(tau_med[j3] + 0.08, max(ratio21) * 1.02),
-             fontsize=11.5, color="tab:purple", fontweight="bold",
-             ha="left",
-             arrowprops=dict(arrowstyle="->", color="tab:purple", lw=1.9))
-ax2.set_title("두 계수는 같은 척도가 아니다", fontsize=12.5)
-
-fig.suptitle("타우 0.3 과 스피어만 0.3 은 같은 세기의 연관이 아니다",
-             fontsize=15, y=1.0)
-plt.tight_layout()
-save(fig, COR + "tau_and_rho_are_not_one_ruler.png")

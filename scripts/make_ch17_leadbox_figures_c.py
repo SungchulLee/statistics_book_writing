@@ -1,11 +1,10 @@
-"""17장 들어가는 이야기 그림 — 셋째 그룹 여섯.
+"""17장 들어가는 이야기 그림 — 셋째 그룹 다섯.
 
   15. bootstrap_vs_permutation  두 결론이 갈릴 때의 방향
   16. convergence               무엇을 재는가가 횟수를 정한다
   17. limitations               무너지는 자리 넷을 한 자에 대고
   18. foundations               부등호 하나가 들고 나가는 몫
   19. permutation_tests         손으로 셀 수 있는 스무 가지
-  20. two_sample                보수적인 검정이 내다 버린 검정력
 
 만드는 파일:
   docs/ch17/comparison/img/which_way_they_split.png
@@ -13,7 +12,6 @@
   docs/ch17/comparison/img/four_places_it_breaks.png
   docs/ch17/permutation/img/one_inequality_carries_mass.png
   docs/ch17/permutation/img/twenty_arrangements_by_hand.png
-  docs/ch17/permutation/img/conservative_throws_power_away.png
 """
 
 import matplotlib.pyplot as plt
@@ -24,7 +22,6 @@ plt.rcParams["axes.unicode_minus"] = False
 import itertools
 
 import numpy as np
-from scipy import stats
 from scipy.signal import lfilter
 
 CMP = "docs/ch17/comparison/img/"
@@ -532,75 +529,3 @@ fig.suptitle("세 개씩으로는 어떤 자료가 와도 기각할 수 없다 �
              "스무 가지를 다 적어 보면 안다", fontsize=15, y=0.99)
 plt.tight_layout()
 save(fig, PRM + "twenty_arrangements_by_hand.png")
-
-
-# ════════════════════════════════════════════════════════════════════
-# 20. two_sample — 보수적인 검정이 내다 버린 검정력
-#
-# 쪽의 statistic_choice 가 평균차와 Welch t 를 각각 통계량으로 썼을
-# 때의 **귀무분포와 결과**를 그려 들머리의 둘째 문단과 셋째 문단의
-# 앞부분을 담는다. 그려지지 않은 것은 셋째 문단의 **결론**이다 —
-# 「지나치게 보수적인 검정은 무해한 것이 아니라 검정력을 내다 버린
-# 것이다.」 귀무분포 둘로는 그 「버린 양」이 보이지 않는다.
-#
-# 버린 양은 **검정력 곡선 사이의 간격**이다. 쪽의 배치를 그대로 쓴다 —
-# 작은 쪽이 스물에 산포 1, 큰 쪽이 쉰에 산포 3.
-# ════════════════════════════════════════════════════════════════════
-r20 = np.random.default_rng(17_020)
-N20A, N20B, S20A, S20B = 20, 50, 1.0, 3.0
-DELTAS = [0.0, 0.5, 1.0, 1.5, 2.0, 2.5]
-REPS20, NP20 = 1200, 600
-pw_raw, pw_std = [], []
-for d in DELTAS:
-    h_raw = h_std = 0
-    for _ in range(REPS20):
-        a = r20.standard_normal(N20A) * S20A + d
-        b = r20.standard_normal(N20B) * S20B
-        pool = np.r_[a, b]
-        o_raw = abs(a.mean() - b.mean())
-        o_std = o_raw / np.sqrt(a.var(ddof=1) / N20A + b.var(ddof=1) / N20B)
-        sh = shuffles(pool, NP20, r20)
-        pa, pb = sh[:, :N20A], sh[:, N20A:]
-        dm = np.abs(pa.mean(1) - pb.mean(1))
-        ds = dm / np.sqrt(pa.var(ddof=1, axis=1) / N20A
-                          + pb.var(ddof=1, axis=1) / N20B)
-        h_raw += (dm >= o_raw).mean() < 0.05
-        h_std += (ds >= o_std).mean() < 0.05
-    pw_raw.append(h_raw / REPS20)
-    pw_std.append(h_std / REPS20)
-    print(f"[two_sample] 차이 {d:.1f}: 평균차 {h_raw / REPS20:.3f} · "
-          f"표준오차로 나눈 꼴 {h_std / REPS20:.3f}")
-
-fig, ax = plt.subplots(figsize=(11.8, 6.0))
-ax.plot(DELTAS, pw_std, "o-", color="tab:blue", lw=3.4, ms=13,
-        label="각 순열의 표준오차로 나눈 꼴")
-ax.plot(DELTAS, pw_raw, "s-", color="tab:red", lw=3.4, ms=12,
-        label="평균차를 그대로")
-ax.fill_between(DELTAS, pw_raw, pw_std, color="tab:blue", alpha=0.14)
-ax.axhline(0.05, color="0.3", lw=2.0, ls="--")
-ax.text(DELTAS[-1], 0.062, "명목 0.05", ha="right", va="bottom",
-        fontsize=11.5, color="0.3", fontweight="bold")
-imax = int(np.argmax(np.array(pw_std) - np.array(pw_raw)))
-ax.annotate(f"내다 버린 검정력 — 여기서 "
-            f"{pw_std[imax] - pw_raw[imax]:.3f}",
-            xy=(DELTAS[imax], (pw_raw[imax] + pw_std[imax]) / 2),
-            xytext=(1.62, 0.40), fontsize=12.5, color="tab:blue",
-            fontweight="bold", ha="left",
-            arrowprops=dict(arrowstyle="->", color="tab:blue", lw=2.0))
-ax.annotate(f"차이가 없을 때도 "
-            f"{pw_raw[0]:.3f} 밖에 기각하지 않는다 — 명목의 "
-            f"{0.05 / max(pw_raw[0], 1e-4):.0f} 분의 1",
-            xy=(0.0, pw_raw[0]), xytext=(0.06, 0.86), fontsize=11.5,
-            color="tab:red", fontweight="bold", ha="left",
-            arrowprops=dict(arrowstyle="->", color="tab:red", lw=1.9))
-ax.set_xlabel("두 집단 평균의 참 차이", fontsize=12)
-ax.set_ylabel("기각하는 비율", fontsize=12)
-ax.set_ylim(0, 1.02)
-ax.grid(alpha=0.25)
-ax.legend(fontsize=12, loc="center right")
-ax.set_title(f"작은 쪽 {N20A} 명 산포 {S20A:.0f} · 큰 쪽 {N20B} 명 산포 "
-             f"{S20B:.0f}", fontsize=13)
-fig.suptitle("보수적인 검정은 무해한 것이 아니라 검정력을 내다 버린 것이다",
-             fontsize=15, y=0.99)
-plt.tight_layout()
-save(fig, PRM + "conservative_throws_power_away.png")

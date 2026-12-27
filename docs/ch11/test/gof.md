@@ -8,7 +8,7 @@
 
 <figure markdown>
   ![콧수염을 기른 중년 남자의 흑백 초상 사진. 아래쪽에 「Yours affectionately W. F. R. Weldon」 이라는 서명이 함께 인쇄되어 있다](./img/ev__weldon1906.png){ width=300 }
-  <figcaption markdown>월터 프랭크 래피얼 웰던($1860$–$1906$) — 피어슨이 쓴 추도문에 실린 사진판으로, 『Biometrika』 제$5$ 권($1906$) 첫머리에 붙어 있다. 아래에 「Yours affectionately, W. F. R. Weldon」 이라는 서명이 함께 인쇄되어 있다. *(Wikimedia Commons, PD-US)*</figcaption>
+  <figcaption markdown>월터 프랭크 래피얼 웰던($1860$–$1906$). 피어슨이 『Biometrika』 제$5$ 권($1906$)에 쓴 추도문에 실린 사진이다. *(Wikimedia Commons, PD-US)*</figcaption>
 </figure>
 
 사진의 사람은 영국의 동물학자 월터 웰던이다. $1894$ 년에 그는 주사위 열두 개를 한꺼번에
@@ -23,21 +23,7 @@
 2절에서 그 수를 만들고, 3·4절에서 얼마나 커야 공정하지 않다고 할지 정한다. 5·6절에서 작은
 자료 둘을 끝까지 풀고, 이 쪽의 「정리하며」에서 웰던의 주사위를 판정한다.
 
-<figure markdown>
-  ![두 칸짜리 그림. 왼쪽은 웰던이 26,306 번 던져 적은 열세 칸의 관측도수를 공정할 때의 이론도수와 나란히 세운 막대그림이다. 오른쪽은 칸마다 실제 횟수에서 공정할 때의 횟수를 뺀 값으로, 다섯 개와 여섯 개 칸은 넘치고 네 개 칸은 거꾸로 모자란다](./img/weldon_thirteen_cells.png){ width="900" }
-  <figcaption markdown>**왼쪽.** 웰던의 표를 그대로 세웠다 — 두 줄이 거의 포개져 보인다. **오른쪽.** 차이만 떼어 놓으면 **방향이 한쪽이 아니다.** 다섯 개 칸과 여섯 개 칸은 넘치는데 네 개 칸은 거꾸로 $160$ 가까이 **모자란다.** 그러니 넘친 칸을 고르면 「주사위가 편향되었다」가 되고 모자란 칸을 고르면 반대가 된다. **고른 칸이 답을 정해 버리는 것**이고, 그래서 열세 칸을 한꺼번에 재는 수가 있어야 했다. 관측도수는 아래 출처 줄의 자리에서 읽었고 이론도수와 차이는 이 책이 계산했다.</figcaption>
-</figure>
-
-_확인한 곳 — $1894$ 년에 주사위 열두 개를 $26\,306$ 번 던졌다는 것, 그 자료가 피어슨의
-카이제곱 논문에 쓰였다는 것, 생몰($1860$-$03$-$15$ ~ $1906$-$04$-$13$)은
-[Wikipedia 「Raphael Weldon」](https://en.wikipedia.org/wiki/Raphael_Weldon) · $5$ 또는 $6$ 이
-나온 개수의 관측도수($185$, $1149$, $3265$, $5475$, $6114$, $5194$, $3067$, $1331$, $403$,
-$105$, $14$, $4$, $0$)와 공정할 때의 이론도수는 스티글러의 통계학 강의록
-[「Chapter 7. Chi Squared Tests」](https://www.stat.uchicago.edu/~stigler/Stat244/ch7.pdf)
-표 $7.1$ 에서 읽었다 · 거기서 **총 $106\,602$ 개, 비율 $0.3377$, 한 번당 평균 $4.0524$ 는
-직접 계산해 보았다** · 초상은
-[Commons 파일 쪽](https://commons.wikimedia.org/wiki/File:Weldon_Walter_F_R.jpg)
-(『Biometrika』 제$5$ 권, $1906$, 저자 미상, PD-US)_
+_확인한 곳 — 주사위 던지기의 연도와 횟수, 웰던의 생몰년은 [Wikipedia 「Raphael Weldon」](https://en.wikipedia.org/wiki/Raphael_Weldon) · 관측도수는 스티글러의 통계학 강의록 [「Chapter 7. Chi Squared Tests」](https://www.stat.uchicago.edu/~stigler/Stat244/ch7.pdf) 표 $7.1$ · 초상은 [Commons 파일 쪽](https://commons.wikimedia.org/wiki/File:Weldon_Walter_F_R.jpg)(저자 미상, PD-US). 평균과 이론 횟수는 직접 계산했다_
 
 </div>
 
@@ -183,6 +169,13 @@ _확인한 곳 — 논문은 [Internet Archive 에 올라온 JSTOR Early Journal
 </div>
 
 ### 그 둘을 한 수로
+
+들어가는 이야기의 웰던 자료로 두 도수를 칸마다 견주어 보자. 주사위 열두 개 가운데 $5$ 또는 $6$ 이 $0$ 개, $1$ 개, $\ldots$, $12$ 개 나온 횟수는 차례로 $185$, $1149$, $3265$, $5475$, $6114$, $5194$, $3067$, $1331$, $403$, $105$, $14$, $4$, $0$ 이었다.
+
+<figure markdown>
+  ![두 칸짜리 그림. 왼쪽은 웰던이 26,306 번 던져 적은 열세 칸의 관측도수를 공정할 때의 이론도수와 나란히 세운 막대그림이다. 오른쪽은 칸마다 실제 횟수에서 공정할 때의 횟수를 뺀 값으로, 다섯 개와 여섯 개 칸은 넘치고 네 개 칸은 거꾸로 모자란다](./img/weldon_thirteen_cells.png){ width="900" }
+  <figcaption markdown>**왼쪽.** 관측도수와 공정할 때의 기대도수가 거의 포개져 보인다. **오른쪽.** 차이만 떼어 놓으면 다섯 개와 여섯 개 칸은 넘치고 네 개 칸은 모자란다. 한 칸만 골라서는 판정할 수 없다.</figcaption>
+</figure>
 
 칸마다의 불일치 $O_i - E_i$ 를 그냥 더하면 $0$ 이 된다. 넘친 칸과 모자란 칸이 서로 지우기
 때문이다. 그래서 제곱해서 부호를 없애고, **기대도수로 나누어** 더한다.

@@ -1,19 +1,15 @@
-"""17장 들어가는 이야기 그림 — 첫 그룹 일곱.
+"""17장 들어가는 이야기 그림 — 첫 그룹 다섯.
 
-  1. index              평균에는 공식이 있고 가운데 값에는 없다
   2. principle          횟수는 촘촘함을 정하고 닮음은 표본크기가 정한다
   3. resampling_method  표본을 바꿀 때와 횟수를 바꿀 때
   4. nonparametric      빠지는 36.8% 는 손실이 아니다
-  5. parametric         틀린 모형이 가장 좁은 구간을 낸다
   6. percentile         포함확률 오차가 제곱근으로만 줄어든다
   7. basic              반사한 끝점은 있을 수 없는 값이 될 수 있다
 
 만드는 파일:
-  docs/ch17/img/no_formula_for_the_middle.png
   docs/ch17/bootstrap/img/b_versus_n.png
   docs/ch17/bootstrap/img/two_kinds_of_wobble.png
   docs/ch17/bootstrap/img/the_left_out_third.png
-  docs/ch17/bootstrap/img/wrong_model_narrowest.png
   docs/ch17/bootstrap_ci/img/error_shrinks_only_by_root_n.png
   docs/ch17/bootstrap_ci/img/mirror_can_leave_the_range.png
 """
@@ -26,7 +22,6 @@ plt.rcParams["axes.unicode_minus"] = False
 import numpy as np
 from scipy import stats
 
-IDX = "docs/ch17/img/"
 BOOT = "docs/ch17/bootstrap/img/"
 CI = "docs/ch17/bootstrap_ci/img/"
 
@@ -40,95 +35,6 @@ def save(fig, path):
 def boot_se(x, stat, B, rng):
     idx = rng.integers(0, len(x), (B, len(x)))
     return stat(x[idx], axis=1).std(ddof=1)
-
-
-# ════════════════════════════════════════════════════════════════════
-# 1. 장 개요 — 평균에는 공식이 있고 가운데 값에는 없다
-#
-# 쪽에 그림이 하나도 없다. 들머리의 알맹이는 한 문단이다 — 「평균이라면
-# 답이 쉽다. 「이만큼 흔들린다」를 적어 주는 공식이 있다. 그런데 한가운데
-# 값에는 그런 공식이 없다. 구하기는 평균보다 쉬운데 얼마나 흔들리는지를
-# 재는 일은 훨씬 어렵다.」
-#
-# 장 개요는 독자가 부트스트랩도 표준오차도 아직 모르는 자리다. 그러니
-# 수식 없이 **세 칸을 맞대어** 보인다 — 실제로 되풀이 조사해 본 흔들림,
-# 교과서 공식이 적어 주는 흔들림, 그리고 표본 하나에서 다시 뽑아 낸
-# 흔들림. 평균에서는 셋이 맞고, 가운데 값에서는 가운데 칸이 비어 있다.
-# ════════════════════════════════════════════════════════════════════
-r1 = np.random.default_rng(17_001)
-N1, REPS1, B1 = 2000, 4000, 2000
-SIG1 = 0.9                       # 소득처럼 오른쪽으로 길게 늘어진 모집단
-
-
-def draw_income(m, n):
-    return np.exp(r1.normal(np.log(649), SIG1, (m, n)))
-
-
-pop = draw_income(1, 4_000_000)[0]
-true_mean, true_med = pop.mean(), np.median(pop)
-samples = draw_income(REPS1, N1)
-real_mean_sd = samples.mean(1).std(ddof=1)
-real_med_sd = np.median(samples, axis=1).std(ddof=1)
-one = samples[0]
-formula_mean = one.std(ddof=1) / np.sqrt(N1)
-boot_mean = boot_se(one, np.mean, B1, r1)
-boot_med = boot_se(one, np.median, B1, r1)
-print("[장 개요] 소득꼴 모집단 — 흔들림을 세 가지로 재어 본다")
-print(f"  평균:    되풀이 조사 {real_mean_sd:7.2f} · 공식 "
-      f"{formula_mean:7.2f} · 다시 뽑기 {boot_mean:7.2f}")
-print(f"  가운데:  되풀이 조사 {real_med_sd:7.2f} · 공식 (없다) · "
-      f"다시 뽑기 {boot_med:7.2f}")
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.2),
-                               gridspec_kw={"width_ratios": [1, 1.15]})
-ax1.hist(pop[pop < 3000], bins=120, density=True, color="0.78")
-ax1.axvline(true_med, color="tab:blue", lw=3.0)
-ax1.axvline(true_mean, color="tab:red", lw=3.0, ls="--")
-ax1.text(true_med - 25, ax1.get_ylim()[1] * 0.92, "한가운데 집", ha="right",
-         va="top", fontsize=12.5, color="tab:blue", fontweight="bold",
-         rotation=90)
-ax1.text(true_mean + 35, ax1.get_ylim()[1] * 0.92, "평균", ha="left",
-         va="top", fontsize=12.5, color="tab:red", fontweight="bold",
-         rotation=90)
-ax1.set_xlim(0, 3000)
-ax1.set_yticks([])
-ax1.set_xlabel("월 소득 (만 원)", fontsize=11.5)
-ax1.set_title("소득은 오른쪽으로 길게 늘어진다", fontsize=12.5)
-ax1.grid(axis="x", alpha=0.25)
-
-xx = np.arange(2)
-w = 0.26
-vals_real = [real_mean_sd, real_med_sd]
-vals_form = [formula_mean, 0.0]
-vals_boot = [boot_mean, boot_med]
-ax2.bar(xx - w, vals_real, width=w, color="0.35",
-        label="2 만 집을 되풀이 조사해 본 실제 흔들림")
-ax2.bar(xx, vals_form, width=w, color="tab:red",
-        label="교과서 공식이 적어 주는 값")
-ax2.bar(xx + w, vals_boot, width=w, color="tab:blue",
-        label="표본 하나에서 다시 뽑아 낸 값")
-for i in xx:
-    ax2.text(i - w, vals_real[i] + 0.25, f"{vals_real[i]:.1f}",
-             ha="center", va="bottom", fontsize=11, fontweight="bold")
-    ax2.text(i + w, vals_boot[i] + 0.25, f"{vals_boot[i]:.1f}",
-             ha="center", va="bottom", fontsize=11, fontweight="bold",
-             color="tab:blue")
-ax2.text(1, 0.6, "공식이 없다", ha="center", va="bottom", fontsize=13,
-         color="tab:red", fontweight="bold")
-ax2.text(0, vals_form[0] + 0.25, f"{vals_form[0]:.1f}", ha="center",
-         va="bottom", fontsize=11, fontweight="bold", color="tab:red")
-ax2.set_xticks(xx, ["평균", "한가운데 값"], fontsize=13)
-ax2.set_ylabel("그 수가 조사마다 흔들리는 폭 (만 원)", fontsize=11.5)
-ax2.set_ylim(0, max(vals_real) * 1.45)
-ax2.legend(fontsize=10.6, loc="upper left")
-ax2.grid(axis="y", alpha=0.25)
-ax2.set_title("구하기는 더 쉬운데 흔들림을 재는 일은 훨씬 어렵다",
-              fontsize=12.5)
-
-fig.suptitle("한가운데 값에는 「이만큼 흔들린다」를 적어 주는 공식이 없다",
-             fontsize=15, y=1.0)
-plt.tight_layout()
-save(fig, IDX + "no_formula_for_the_middle.png")
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -343,100 +249,10 @@ ax2.set_ylabel("제곱오차", fontsize=11.5)
 ax2.set_ylim(0, max(bars) * 1.3)
 ax2.grid(axis="y", alpha=0.25)
 ax2.set_title("빠진 것이 참값을 짚는다", fontsize=12.5)
-ax2.text(0.5, 0.80, "들어온 것으로 재면 낙관적이다 —\n"
-         "그 자료로 맞춘 것을 그 자료로 채점하기 때문이다",
-         transform=ax2.transAxes, ha="center", va="top", fontsize=11.3,
-         color="0.2", fontweight="bold",
-         bbox=dict(boxstyle="round,pad=0.42", fc="white", ec="0.7"))
 
 fig.suptitle("빠지는 36.8% 는 손실이 아니라 채점지다", fontsize=15, y=1.0)
 plt.tight_layout()
 save(fig, BOOT + "the_left_out_third.png")
-
-
-# ════════════════════════════════════════════════════════════════════
-# 5. parametric — 틀린 모형이 가장 좁은 구간을 낸다
-#
-# 쪽의 parametric_vs_nonparametric 이 세 방식의 재표집 결과를 그린다.
-# 들머리의 **셋째 문단**에는 그 그림이 담지 않는 한 수가 있다 —
-# 「틀린 그 모형이 내놓는 구간이 셋 가운데 가장 **좁다**. 폭이 1.10 으로
-# 옳은 모형의 1.93 보다 좁다.」 그리고 그 모형이 **대기시간이 음수인
-# 가짜 자료**를 만든다는 것도. 좁음과 틀림이 함께 오는 모양을 그린다.
-# ════════════════════════════════════════════════════════════════════
-r5 = np.random.default_rng(17_005)
-N5, REPS5, B5 = 30, 1500, 1500
-true_q90 = stats.expon.ppf(0.90)
-res5 = {}
-for name in ("자료에서 그대로", "옳은 모형 (지수)", "틀린 모형 (정규)"):
-    cov, wid = 0, []
-    for _ in range(REPS5):
-        x = r5.exponential(1.0, N5)
-        if name == "자료에서 그대로":
-            bx = x[r5.integers(0, N5, (B5, N5))]
-        elif name.startswith("옳은"):
-            bx = r5.exponential(x.mean(), (B5, N5))
-        else:
-            bx = r5.normal(x.mean(), x.std(ddof=1), (B5, N5))
-        q = np.percentile(bx, 90, axis=1)
-        lo, hi = np.percentile(q, [2.5, 97.5])
-        cov += lo <= true_q90 <= hi
-        wid.append(hi - lo)
-    res5[name] = (cov / REPS5, float(np.mean(wid)))
-xq = r5.exponential(1.0, N5)
-neg_mass = stats.norm.cdf(0, xq.mean(), xq.std(ddof=1))
-print(f"\n[parametric] 90 백분위수의 참값 {true_q90:.4f}")
-for k, (c, w_) in res5.items():
-    print(f"  {k:16s} 포함확률 {c:.3f} · 폭 {w_:.3f}")
-print(f"  정규모형이 음수 쪽에 두는 확률질량 {neg_mass:.3f}")
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.0),
-                               gridspec_kw={"width_ratios": [1.1, 1]})
-g5 = np.linspace(-1.6, 5, 500)
-ax1.plot(g5, stats.expon.pdf(g5), color="tab:blue", lw=3.0,
-         label="옳은 모형 (지수)")
-nd = stats.norm.pdf(g5, xq.mean(), xq.std(ddof=1))
-ax1.plot(g5, nd, color="tab:red", lw=3.0, ls="--",
-         label="틀린 모형 (정규)")
-neg = g5 < 0
-ax1.fill_between(g5[neg], 0, nd[neg], color="tab:red", alpha=0.45)
-ax1.axvline(0, color="0.2", lw=2.0)
-ax1.annotate(f"대기시간이 음수인 가짜 자료를\n"
-             f"{100 * neg_mass:.0f}% 만들어 낸다", xy=(-0.4, 0.12),
-             xytext=(0.6, 0.72), fontsize=11.8, color="tab:red",
-             fontweight="bold", ha="left",
-             arrowprops=dict(arrowstyle="->", color="tab:red", lw=1.9))
-ax1.set_xlim(-1.6, 5)
-ax1.set_ylim(0, 1.05)
-ax1.set_xlabel("대기시간", fontsize=11.5)
-ax1.set_ylabel("밀도", fontsize=11.5)
-ax1.legend(fontsize=11, loc="upper right")
-ax1.grid(alpha=0.25)
-ax1.set_title("틀린 모형은 있을 수 없는 값을 만든다", fontsize=12.5)
-
-names5 = list(res5)
-covs = [res5[k][0] for k in names5]
-wids = [res5[k][1] for k in names5]
-cols5 = ["0.5", "tab:blue", "tab:red"]
-for nm, c_, w_, col in zip(names5, covs, wids, cols5):
-    ax2.plot([w_], [c_], "o", ms=20, color=col)
-    ax2.annotate(nm, xy=(w_, c_), xytext=(0, 18),
-                 textcoords="offset points", ha="center", fontsize=11.5,
-                 color=col, fontweight="bold")
-ax2.axhline(0.95, color="0.2", lw=2.2, ls="--")
-ax2.set_xlabel("구간의 평균 폭 (좁을수록 왼쪽)", fontsize=11.5)
-ax2.set_ylabel("참값을 담는 비율", fontsize=11.5)
-ax2.set_ylim(min(covs) - 0.06, 1.02)
-ax2.set_xlim(min(wids) * 0.82, max(wids) * 1.14)
-ax2.grid(alpha=0.25)
-ax2.set_title("가장 좁은 것이 가장 못 미덥다", fontsize=12.5)
-ax2.text(0.03, 0.06, "왼쪽 아래가 「좁은데 틀린」 자리다",
-         transform=ax2.transAxes, ha="left", va="bottom", fontsize=11.5,
-         color="tab:red", fontweight="bold",
-         bbox=dict(boxstyle="round,pad=0.42", fc="white", ec="tab:red"))
-
-fig.suptitle("좁은 구간과 틀린 답이 함께 온다", fontsize=15, y=1.0)
-plt.tight_layout()
-save(fig, BOOT + "wrong_model_narrowest.png")
 
 
 # ════════════════════════════════════════════════════════════════════

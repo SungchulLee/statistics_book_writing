@@ -1,8 +1,7 @@
-"""17장 들어가는 이야기 그림 — 둘째 그룹 일곱.
+"""17장 들어가는 이야기 그림 — 둘째 그룹 여섯.
 
   8.  bca                      포함확률을 사는 값은 표본크기만큼의 계산
   9.  bootstrap_t              꼬리를 만드는 것은 작은 안쪽 표준오차다
-  10. comparison               어려운 문제에서만 고를 일이 생긴다
   11. bootstrap_median         공식은 모르는 수를 묻고 재표집은 묻지 않는다
   12. visualization_confidence 95% 는 구간이 아니라 절차에 붙은 수다
   13. single_mean              한 줄을 빼먹으면 p 가 한가운데로 몰린다
@@ -11,7 +10,6 @@
 만드는 파일:
   docs/ch17/bootstrap_ci/img/what_the_shift_costs.png
   docs/ch17/bootstrap_ci/img/tiny_se_makes_the_tail.png
-  docs/ch17/bootstrap_ci/img/only_hard_problems_differ.png
   docs/ch17/bootstrap_ci/img/formula_needs_what_you_lack.png
   docs/ch17/bootstrap_ci/img/ninety_five_belongs_to_the_procedure.png
   docs/ch17/bootstrap_testing/img/p_piles_up_in_the_middle.png
@@ -197,88 +195,6 @@ fig.suptitle("비 자체를 재표집한다 — 그 분모가 약점이다", fon
              y=1.0)
 plt.tight_layout()
 save(fig, CI + "tiny_se_makes_the_tail.png")
-
-
-# ════════════════════════════════════════════════════════════════════
-# 10. comparison — 어려운 문제에서만 고를 일이 생긴다
-#
-# 쪽의 coverage_vs_width 가 「네 검정의 크기와 폭」을 한 평면에 그려
-# 들머리의 첫·둘째 문단을 담는다. **셋째 문단**은 그려져 있지 않다 —
-# 「반대로 쉬운 문제에서는 고를 일이 아예 없다 — n = 100 의 평균에서는
-# 다섯 방법의 포함확률이 0.934 와 0.947 사이에 다 모인다.」
-# 같은 평면을 두 문제에서 그려야 그 대비가 보인다.
-# ════════════════════════════════════════════════════════════════════
-r10 = np.random.default_rng(17_110)
-REPS10, B10 = 500, 1000
-
-
-def three_intervals(x, stat, rng, B):
-    n = len(x)
-    th = stat(x)
-    bs = stat(x[rng.integers(0, n, (B, n))], axis=1)
-    pct = np.percentile(bs, [2.5, 97.5])
-    basic = (2 * th - pct[1], 2 * th - pct[0])
-    lo_b, hi_b, _ = bca_interval(x, stat, B, rng)
-    return {"분위수": tuple(pct), "반사": basic, "자리 옮김": (lo_b, hi_b)}
-
-
-PROBS = [("어려운 문제 (n = 15 · 분산)", 15,
-          lambda a, axis=None: np.var(a, ddof=1, axis=axis), 1.0),
-         ("쉬운 문제 (n = 100 · 평균)", 100,
-          lambda a, axis=None: np.mean(a, axis=axis), 1.0)]
-res10 = {}
-for nm, n, stat, truth in PROBS:
-    acc = {k: [0, []] for k in ("분위수", "반사", "자리 옮김")}
-    for _ in range(REPS10):
-        x = r10.exponential(1.0, n)
-        for k, (lo, hi) in three_intervals(x, stat, r10, B10).items():
-            acc[k][0] += lo <= truth <= hi
-            acc[k][1].append(hi - lo)
-    res10[nm] = {k: (v[0] / REPS10, float(np.mean(v[1])))
-                 for k, v in acc.items()}
-print("\n[comparison] 같은 평면을 두 문제에서")
-for nm, d in res10.items():
-    print(f"  {nm}")
-    for k, (c, w_) in d.items():
-        print(f"    {k:8s} 포함확률 {c:.3f} · 폭 {w_:.3f}")
-
-fig, axs = plt.subplots(1, 2, figsize=(13.6, 5.0))
-COLS10 = {"분위수": "0.45", "반사": "tab:orange", "자리 옮김": "tab:blue"}
-for ax, (nm, d) in zip(axs, res10.items()):
-    for k, (c, w_) in d.items():
-        ax.plot([w_], [c], "o", ms=20, color=COLS10[k])
-        # 분위수와 반사는 거의 같은 자리에 찍히므로 이름표를 위아래로 가른다
-        below = k == "분위수"
-        ax.annotate(k, xy=(w_, c), xytext=(0, -19 if below else 19),
-                    textcoords="offset points", ha="center",
-                    va="top" if below else "bottom", fontsize=11.5,
-                    color=COLS10[k], fontweight="bold",
-                    bbox=dict(boxstyle="square,pad=0.1", fc="white",
-                              ec="none", alpha=0.85))
-    ax.axhline(0.95, color="0.2", lw=2.2, ls="--")
-    ws = [w_ for _, w_ in d.values()]
-    cs = [c for c, _ in d.values()]
-    pad = (max(ws) - min(ws)) * 0.55 + 1e-3
-    ax.set_xlim(min(ws) - pad, max(ws) + pad)
-    ax.set_ylim(min(min(cs) - 0.06, 0.90), 1.01)
-    ax.set_xlabel("구간의 평균 폭", fontsize=11.5)
-    ax.set_title(nm, fontsize=13)
-    ax.grid(alpha=0.25)
-axs[0].set_ylabel("참값을 담는 비율", fontsize=11.5)
-axs[0].text(0.97, 0.55, "세 점이 흩어져 있다 —\n고를 일이 생긴다",
-            transform=axs[0].transAxes, ha="right", va="bottom",
-            multialignment="left",
-            fontsize=11.5, color="0.2", fontweight="bold",
-            bbox=dict(boxstyle="round,pad=0.42", fc="white", ec="0.7"))
-axs[1].text(0.03, 0.06, "세 점이 한자리에 모인다 —\n고를 일이 없다",
-            transform=axs[1].transAxes, ha="left", va="bottom",
-            fontsize=11.5, color="0.2", fontweight="bold",
-            bbox=dict(boxstyle="round,pad=0.42", fc="white", ec="0.7"))
-
-fig.suptitle("방법을 고르는 일이 문제가 어려울 때만 생긴다", fontsize=15,
-             y=1.0)
-plt.tight_layout()
-save(fig, CI + "only_hard_problems_differ.png")
 
 
 # ════════════════════════════════════════════════════════════════════

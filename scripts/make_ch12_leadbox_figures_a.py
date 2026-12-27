@@ -478,7 +478,7 @@ def fig_gaps_with_error_bars():
     for x_, g, c in zip(xs, GAPS, cols):
         ax1.plot([x_, x_], [g - half, g + half], "-", lw=3.0, color=c,
                  alpha=0.7)
-        ax1.text(x_ + 0.13, g, f"{g:+.2f}", ha="left", va="center",
+        ax1.text(x_ + 0.13, g + (0.6 if abs(g) < 0.5 else 0), f"{g:+.2f}", ha="left", va="center",
                  fontsize=12, color=c, fontweight="bold")
         ax1.text(x_, g - half - 0.4, f"$({g - half:+.2f},\\ "
                  f"{g + half:+.2f})$", ha="center", va="top", fontsize=10.5,
@@ -491,23 +491,16 @@ def fig_gaps_with_error_bars():
     ax1.set_title(f"같은 격차 셋에 $95\\%$ 구간을 얹으면 "
                   f"(표준오차 {SE}, 자유도 {DF})", fontsize=12)
     ax1.grid(axis="y", alpha=0.25)
-    ax1.text(0.97, 0.05, f"마지막 격차 ${GAPS[2]:+.2f}$ 의 구간이 폭 "
-             f"${2 * half:.2f}$ 로 $0$ 을 넉넉히 품는다\n"
-             f"— 어느 쪽이 위인지 이 자료는 알지 못한다",
-             transform=ax1.transAxes, ha="right", va="bottom", fontsize=10.5,
-             fontweight="bold", color="tab:red",
-             bbox=dict(boxstyle="round,pad=0.35", facecolor="white",
-                       alpha=0.94, edgecolor="tab:red", lw=1.0))
 
-    base = np.array([20.0, 26.0, 26.0])
+    base = np.array([7.98, 16.77, 26.14])  # ToothGrowth 의 VC 칸평균
     rng = np.random.default_rng(1213)
     for _ in range(40):
         g = GAPS + rng.uniform(-half, half, 3)
         ax2.plot(xs, base, "-", lw=1.0, color="0.8", alpha=0.6)
         ax2.plot(xs, base + g, "-", lw=1.0, color="tab:orange", alpha=0.5)
-    ax2.plot(xs, base, "o-", lw=3.0, ms=10, color="0.3", label="보충제 A")
+    ax2.plot(xs, base, "o-", lw=3.0, ms=10, color="0.3", label="VC")
     ax2.plot(xs, base + GAPS, "s-", lw=3.0, ms=10, color="tab:red",
-             label="보충제 B")
+             label="OJ")
     ax2.set_xticks(xs, DOSES, fontsize=11.5)
     ax2.set_xlim(-0.3, 2.3)
     ax2.set_xlabel("용량", fontsize=11)

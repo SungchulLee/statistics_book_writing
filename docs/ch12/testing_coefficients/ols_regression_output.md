@@ -2,24 +2,9 @@
 
 ## 개요
 
-<div class="leadbox" markdown>
-
-**들어가는 이야기** — 이 표의 수들은 어디서 왔는가
-
 매출을 TV·라디오·신문 광고비로 설명하는 회귀를 한 줄로 돌리면 표가 나온다. 계수, 표준오차, $t$ 값, $p$ 값, 신뢰구간이 줄마다 적혀 있다. 이 표를 보고 광고 예산을 어디에 쓸지 정한다.
 
-**이 표의 수들을 우리 손으로 다시 만들어 낼 수 있는가?** 만들 수 있다면 각 칸이 무엇을 뜻하는지 정확히 아는 것이다. 자료가 나쁠 때 어느 칸이 먼저 틀어지는지도 알 수 있다. 1절에서 식을 적고, 광고 자료로 표를 처음부터 만들어 패키지의 표와 맞대 본다. 2절에서 완성한 표의 한 줄을 읽는다.
-
-<figure markdown>
-![두 칸짜리 그림. 왼쪽은 설계행렬의 조건수를 키우면서 정규방정식과 QR 두 풀이가 내놓은 계수와 표준오차와 t 값이 얼마나 어긋나는지를 로그 척도로 그린 것으로, 세 선이 함께 올라가며 조건수의 제곱을 따라간다. 오른쪽은 조건수에 비례하는 법칙과 조건수의 제곱에 비례하는 법칙을 견준 두 직선이다](./img/which_column_breaks.png){ width="980" }
-  <figcaption markdown>같은 자료를 **두 가지로** 풀었다 — $\mathbf X^\top\mathbf X$ 를 만들어 푸는 정규방정식(normal equations)과, $\mathbf X$ 를 직접 분해하는 QR 이다. **왼쪽.** 설계행렬이 특이에 가까워질수록 두 답이 벌어지는데, 그 크기가 조건수가 아니라 **조건수의 제곱**(점선)을 따라간다. 조건수 $10^7$ 이면 불일치가 소수 둘째 자리까지 올라온다. **오른쪽.** 까닭은 $\mathbf X^\top\mathbf X$ 를 만드는 순간 조건수가 **제곱되기** 때문이다. 표가 다섯째 자리까지 같은 것은 식이 맞았다는 증거가 아니라 **그 자료의 조건수가 작다**는 증거다.</figcaption>
-</figure>
-
-_확인한 곳 — 이 쪽 보기 3 의 출력. 그림의 수는 모두 직접 계산한 값이다_
-
-</div>
-
-이 쪽은 정규방정식을 써서 [OLS](../../glossary.md#ols) 회귀 요약표 전체를 밑바닥부터 재현하는 방법을 보인다. Advertising 자료(Sales를 TV, Radio, Newspaper에 회귀)에서 출발하여, 미리 만들어진 회귀 요약 함수에 기대지 않고 계수, 표준오차, $t$ 통계량, $p$ 값, 95% 신뢰구간을 직접 계산한다.
+**이 표의 수들을 우리 손으로 다시 만들어 낼 수 있는가?** 만들 수 있다면 각 칸이 무엇을 뜻하는지 정확히 아는 것이다. 1절에서 식을 적고, 광고 자료로 표를 처음부터 만들어 패키지의 표와 맞대 본다. 2절에서 완성한 표의 한 줄을 읽는다.
 
 ---
 
@@ -31,7 +16,7 @@ $$
 \mathbf{y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon}, \qquad \boldsymbol{\varepsilon} \sim N(\mathbf{0}, \sigma^2 \mathbf{I}).
 $$
 
-설계행렬(design matrix) $\mathbf{X}$ 는 $n \times k$ 이고 열이 일차독립이라 하자($\mathbf{X}^\top\mathbf{X}$ 가 가역이다). OLS 추정량은 **정규방정식** $\mathbf{X}^\top \mathbf{X}\hat{\boldsymbol{\beta}} = \mathbf{X}^\top \mathbf{y}$ 를 풀어 얻는다.
+설계행렬(design matrix) $\mathbf{X}$ 는 $n \times k$ 이고 열이 일차독립이라 하자($\mathbf{X}^\top\mathbf{X}$ 가 가역이다). [OLS](../../glossary.md#ols) 추정량은 **정규방정식**(normal equations) $\mathbf{X}^\top \mathbf{X}\hat{\boldsymbol{\beta}} = \mathbf{X}^\top \mathbf{y}$ 를 풀어 얻는다.
 
 $$
 \hat{\boldsymbol{\beta}} = (\mathbf{X}^\top \mathbf{X})^{-1}\mathbf{X}^\top \mathbf{y}.

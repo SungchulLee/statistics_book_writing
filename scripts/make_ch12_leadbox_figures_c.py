@@ -1,12 +1,10 @@
-"""10장 들머리 그림 일곱 장 (가정 넷 · 웰치 셋).
+"""10장 들머리 그림 다섯 장 (가정 셋 · 웰치 둘).
 
 만드는 파일:
-  ch10/assumptions/img/what_you_can_still_fix.png   받은 뒤에 고칠 수 있는 것
   ch10/assumptions/img/what_w_does_not_see.png      W 가 보지 않는 것
   ch10/assumptions/img/s_itself_wobbles.png         s 자체가 흔들린다
   ch10/assumptions/img/against_what_you_plot.png    무엇에 대해 그리는가
   ch10/anova_welch/img/where_the_decimal_comes.png  소수점은 어디서 오나
-  ch10/anova_welch/img/pairing_sets_direction.png   방향을 정하는 것은 짝이다
   ch10/anova_welch/img/pooling_cuts_both_ways.png   합동은 양쪽으로 틀어진다
 
 본문 그림이 들머리의 수를 이미 그리고 있는 쪽에서는 그 그림이 건드리지
@@ -29,146 +27,6 @@ def save(fig, path):
     fig.savefig(path, dpi=170, facecolor="white", bbox_inches="tight")
     plt.close(fig)
     print("saved", path)
-
-
-def classic_f(groups):
-    k = len(groups)
-    n = np.array([len(g) for g in groups])
-    m = np.array([g.mean() for g in groups])
-    gm = np.concatenate(groups).mean()
-    ssb = (n * (m - gm) ** 2).sum()
-    ssw = sum(((g - g.mean()) ** 2).sum() for g in groups)
-    df1, df2 = k - 1, n.sum() - k
-    f = (ssb / df1) / (ssw / df2)
-    return stats.f.sf(f, df1, df2)
-
-
-def welch_f(groups):
-    k = len(groups)
-    n = np.array([len(g) for g in groups], float)
-    m = np.array([g.mean() for g in groups])
-    v = np.array([g.var(ddof=1) for g in groups])
-    w = n / v
-    mw = (w * m).sum() / w.sum()
-    a = ((w * (m - mw) ** 2).sum() / (k - 1))
-    lam = ((1 - w / w.sum()) ** 2 / (n - 1)).sum()
-    b = 1 + 2 * (k - 2) / (k ** 2 - 1) * lam
-    f = a / b
-    df2 = (k ** 2 - 1) / (3 * lam)
-    return stats.f.sf(f, k - 1, df2), df2
-
-
-# ════════════════════════════════════════════════════════════════════
-def fig_what_you_can_still_fix():
-    """12.4 가정 개요 — 자료를 받은 뒤에 고칠 수 있는 것과 없는 것.
-
-    쪽의 assumption_costs 는 네 위반의 기각률을, pseudoreplication 상자는
-    수조를 세는 이야기를 다룬다. 여기서는 들머리의 넷째 문단 ---
-    **독립성은 설계가 정하고 나면 되돌릴 수 없다** --- 만 본다. 군집이
-    섞인 자료에서 군집 레이블을 가지고 있을 때와 없을 때를 가른다.
-    """
-    K, N, REPS = 3, 20, 4000
-    rng = np.random.default_rng(1240)
-
-    def heavy(gen, shape):
-        return gen.standard_t(3, shape) / np.sqrt(3)
-
-    def make(kind, gen):
-        if kind == "정규성":
-            return [heavy(gen, N) for _ in range(K)], None
-        if kind == "등분산":
-            sds = [1.0, 2.0, 4.0]
-            ns = [30, 20, 10]
-            return [gen.normal(0, s, n) for s, n in zip(sds, ns)], None
-        # 군집 --- 집단마다 군집 다섯씩, 군집 안이 닮았다
-        g, cl = [], []
-        for _ in range(K):
-            c = gen.normal(0, 0.9, 5)
-            y = np.repeat(c, 4) + gen.normal(0, 0.4, 20)
-            g.append(y)
-            cl.append(np.repeat(np.arange(5), 4))
-        return g, cl
-
-    def cluster_p(groups, cl):
-        """군집 평균을 관측으로 보고 다시 검정한다."""
-        gg = [np.array([g[c == j].mean() for j in np.unique(c)])
-              for g, c in zip(groups, cl)]
-        return classic_f(gg)
-
-    rows = []
-    for kind in ("정규성", "등분산", "군집"):
-        raw = fixed = 0
-        for _ in range(REPS):
-            g, cl = make(kind, rng)
-            raw += classic_f(g) < 0.05
-            if kind == "정규성":
-                fixed += stats.kruskal(*g).pvalue < 0.05
-            elif kind == "등분산":
-                fixed += welch_f(g)[0] < 0.05
-            else:
-                fixed += cluster_p(g, cl) < 0.05
-        rows.append((kind, raw / REPS, fixed / REPS))
-
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 4.9),
-                                   gridspec_kw={"width_ratios": [1.15, 1]})
-
-    xs = np.arange(len(rows))
-    w = 0.3
-    ax1.bar(xs - w / 2, [100 * r[1] for r in rows], width=w * 0.92,
-            color="tab:red", alpha=0.9, label="고전 $F$ 를 그대로")
-    ax1.bar(xs + w / 2, [100 * r[2] for r in rows], width=w * 0.92,
-            color="tab:blue", alpha=0.9, label="그 위반에 맞는 처방")
-    for x_, r in zip(xs, rows):
-        ax1.text(x_ - w / 2, 100 * r[1] + 0.6, f"{100 * r[1]:.1f}",
-                 ha="center", va="bottom", fontsize=11, color="tab:red",
-                 fontweight="bold")
-        ax1.text(x_ + w / 2, 100 * r[2] + 0.6, f"{100 * r[2]:.1f}",
-                 ha="center", va="bottom", fontsize=11, color="tab:blue",
-                 fontweight="bold")
-    ax1.axhline(5, color="0.2", ls="--", lw=1.8)
-    ax1.set_xticks(xs, ["정규성이 깨졌다\n(꼬리가 두껍다)",
-                        "등분산이 깨졌다\n(불균형이 겹쳤다)",
-                        "독립성이 깨졌다\n(군집이 섞였다)"], fontsize=10.5)
-    ax1.set_ylim(0, max(100 * r[1] for r in rows) * 1.3)
-    ax1.set_ylabel("참인 귀무가설의 기각률 (%)", fontsize=11)
-    ax1.set_title(f"평균이 모두 같은 자료 ({REPS:,} 번)", fontsize=12.5)
-    ax1.legend(fontsize=10.5, loc="upper left", framealpha=0.95)
-    ax1.grid(axis="y", alpha=0.25)
-    ax1.text(0.5, 0.04, "정규성은 안전한 쪽으로, 나머지 둘은 "
-             "거짓 양성 쪽으로 기운다", transform=ax1.transAxes,
-             ha="center", va="bottom", fontsize=11, fontweight="bold",
-             color="0.15",
-             bbox=dict(boxstyle="round,pad=0.35", facecolor="white",
-                       alpha=0.94, edgecolor="0.5", lw=1.0))
-
-    cl_raw, cl_fix = rows[2][1], rows[2][2]
-    ys = np.arange(3)
-    vals = [cl_raw, cl_raw, cl_fix]
-    cols = ["tab:red", "tab:red", "tab:blue"]
-    labs = ["군집을 적어 두지 않았다\n— 고칠 길이 없다",
-            "뒤늦게 알아챘다\n— 그래도 고칠 길이 없다",
-            "군집 레이블이 있다\n— 모형에 적어 넣는다"]
-    ax2.barh(ys[::-1], [100 * v for v in vals], height=0.5, color=cols,
-             alpha=0.9)
-    for y_, v in zip(ys[::-1], vals):
-        ax2.text(100 * v + 0.6, y_, f"{100 * v:.1f}%", va="center",
-                 ha="left", fontsize=12, fontweight="bold", color="0.15")
-    ax2.axvline(5, color="0.2", ls="--", lw=1.8)
-    ax2.set_yticks(ys[::-1], labs, fontsize=10.5)
-    ax2.set_xlim(0, max(100 * cl_raw * 1.35, 12))
-    ax2.set_xlabel("기각률 (%)", fontsize=11)
-    ax2.set_title("독립성만은 설계가 정하고 나면 되돌릴 수 없다",
-                  fontsize=12.5)
-    ax2.grid(axis="x", alpha=0.25)
-
-    fig.suptitle("같은 「가정 위반」 아래에서 틀어지는 방향이 서로 반대다",
-                 fontsize=14, y=1.0)
-    plt.tight_layout()
-    save(fig, ASM + "what_you_can_still_fix.png")
-
-    print(f"\n[가정 개요] 각 {REPS:,} 번")
-    for kind, a, b in rows:
-        print(f"  {kind:<6s} 고전 {100*a:5.1f}%  처방 뒤 {100*b:5.1f}%")
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -519,90 +377,6 @@ def fig_where_the_decimal_comes():
 
 
 # ════════════════════════════════════════════════════════════════════
-def fig_pairing_sets_direction():
-    """12.5 웰치 모의실험 — 방향을 정하는 것은 분산과 표본의 짝이다.
-
-    쪽의 welch_size_direction 은 네 배치를 나란히 놓는다. 여기서는 그
-    넷 사이를 **이어서** 본다. 분산이 큰 집단에 표본을 얼마나 주느냐를
-    연속으로 바꾸면 고전 F 의 실제 유의수준이 0.05 를 가로지른다.
-    """
-    SD = np.array([1.0, 3.0, 6.0])
-    TOTAL, REPS = 60, 4000
-    rng = np.random.default_rng(1244)
-    TILTS = np.linspace(-1, 1, 9)
-
-    def alloc(t):
-        w = np.exp(t * np.array([-1.0, 0.0, 1.0]))
-        n = np.maximum(np.round(TOTAL * w / w.sum()), 5).astype(int)
-        return n
-
-    lev_c, lev_w = [], []
-    for t in TILTS:
-        n = alloc(t)
-        c = w = 0
-        for _ in range(REPS):
-            g = [rng.normal(0, s, m) for s, m in zip(SD, n)]
-            c += classic_f(g) < 0.05
-            w += welch_f(g)[0] < 0.05
-        lev_c.append(c / REPS)
-        lev_w.append(w / REPS)
-
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 4.9),
-                                   gridspec_kw={"width_ratios": [1.2, 1]})
-
-    ax1.plot(TILTS, [100 * v for v in lev_c], "o-", ms=9, lw=2.8,
-             color="tab:red", label="고전 $F$")
-    ax1.plot(TILTS, [100 * v for v in lev_w], "D-", ms=8, lw=2.8,
-             color="tab:blue", label="웰치")
-    ax1.axhline(5, color="0.2", ls="--", lw=1.8)
-    ax1.axvline(0, color="0.7", lw=1.2)
-    ax1.set_xlabel("분산이 큰 집단에 표본을 더 주는 정도", fontsize=11)
-    ax1.set_ylabel("참인 귀무가설의 기각률 (%)", fontsize=11)
-    ax1.set_title(f"표준편차 {tuple(SD.astype(int))} · 모두 {TOTAL} 개 "
-                  f"(각 {REPS:,} 번)", fontsize=12)
-    ax1.legend(fontsize=10.5, loc="upper right", framealpha=0.95)
-    ax1.grid(alpha=0.25)
-    ax1.text(-0.95, 2.0, "분산이 큰 집단에\n표본이 적게 간다",
-             ha="left", va="bottom", fontsize=10.5, color="tab:red",
-             fontweight="bold")
-    ax1.text(0.95, 2.0, "많이 간다", ha="right", va="bottom", fontsize=10.5,
-             color="0.3", fontweight="bold")
-
-    i0, i1 = 0, len(TILTS) - 1
-    xs = np.arange(2)
-    ax2.bar(xs - 0.17, [100 * lev_c[i0], 100 * lev_c[i1]], width=0.32,
-            color="tab:red", alpha=0.9, label="고전 $F$")
-    ax2.bar(xs + 0.17, [100 * lev_w[i0], 100 * lev_w[i1]], width=0.32,
-            color="tab:blue", alpha=0.9, label="웰치")
-    for x_, a, b in zip(xs, (lev_c[i0], lev_c[i1]), (lev_w[i0], lev_w[i1])):
-        ax2.text(x_ - 0.17, 100 * a + 0.4, f"{100 * a:.1f}", ha="center",
-                 va="bottom", fontsize=11.5, color="tab:red",
-                 fontweight="bold")
-        ax2.text(x_ + 0.17, 100 * b + 0.4, f"{100 * b:.1f}", ha="center",
-                 va="bottom", fontsize=11.5, color="tab:blue",
-                 fontweight="bold")
-    ax2.axhline(5, color="0.2", ls="--", lw=1.8)
-    ax2.set_xticks(xs, [f"큰 분산에 적게\n{tuple(alloc(TILTS[i0]))}",
-                        f"큰 분산에 많이\n{tuple(alloc(TILTS[i1]))}"],
-                   fontsize=11)
-    ax2.set_ylim(0, max(100 * max(lev_c), 25) * 1.2)
-    ax2.set_ylabel("기각률 (%)", fontsize=11)
-    ax2.set_title("두 끝만 떼어 보면", fontsize=12.5)
-    ax2.legend(fontsize=10.5, loc="upper right", framealpha=0.95)
-    ax2.grid(axis="y", alpha=0.25)
-
-    fig.suptitle("「부풀려진다」는 말에 방향이 없다 — 양쪽으로 틀어진다",
-                 fontsize=14, y=1.0)
-    plt.tight_layout()
-    save(fig, WEL + "pairing_sets_direction.png")
-
-    print(f"\n[웰치 모의실험] 표준편차 {SD.tolist()} · 모두 {TOTAL} 개")
-    for t, a, b in zip(TILTS, lev_c, lev_w):
-        print(f"  기울기 {t:+.2f}  배치 {tuple(alloc(t))}  고전 "
-              f"{a:.3f}  웰치 {b:.3f}")
-
-
-# ════════════════════════════════════════════════════════════════════
 def fig_pooling_cuts_both_ways():
     """12.5 이원배치 로버스트 — 합동이 늘 부풀리는 쪽은 아니다.
 
@@ -702,10 +476,8 @@ def fig_pooling_cuts_both_ways():
               f"비 {v[0] / v[1]:.4f}")
 
 
-fig_what_you_can_still_fix()
 fig_what_w_does_not_see()
 fig_s_itself_wobbles()
 fig_against_what_you_plot()
 fig_where_the_decimal_comes()
-fig_pairing_sets_direction()
 fig_pooling_cuts_both_ways()

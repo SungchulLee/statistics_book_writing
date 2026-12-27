@@ -1,19 +1,15 @@
-"""15장 들어가는 이야기 그림 — 둘째 그룹 일곱.
+"""15장 들어가는 이야기 그림 — 둘째 그룹 다섯.
 
-  8.  f_test_two_variances  꼬리를 보고 고르면 오류율이 두 배가 된다
   9.  f_test/sensitivity    t 검정에는 없고 F 검정에만 있는 고장
   10. f_test_robust_alt     확인이 가장 필요한 곳에서 확인이 가장 무력하다
   11. bartlett_test         T 가 커지는 길이 둘이다
-  12. bartlett_sensitivity  표본을 늘리면 더 나빠진다
   13. bartlett/limitations  첨도를 재어 보정하려 해도 못 한다
   14. robust_tests/levene   레빈이 견주는 것은 분산이 아니라 평균절대편차다
 
 만드는 파일:
-  docs/ch15/f_test/img/picking_the_tail_doubles_it.png
   docs/ch15/f_test/img/only_the_spread_question_breaks.png
   docs/ch15/f_test/img/weakest_where_most_needed.png
   docs/ch15/bartlett_test/img/two_roads_to_a_big_t.png
-  docs/ch15/bartlett_test/img/more_data_makes_it_worse.png
   docs/ch15/bartlett_test/img/cannot_correct_what_you_cannot_measure.png
   docs/ch15/robust_tests/img/levene_compares_mad_not_variance.png
 """
@@ -52,70 +48,6 @@ def make_pops(r):
                                       / np.sqrt(np.exp(1)
                                                 * (np.exp(1) - 1)))),
     ]
-
-
-# ════════════════════════════════════════════════════════════════════
-# 8. f_test_two_variances — 꼬리를 보고 고르면 오류율이 두 배
-#
-# 이 쪽은 그림이 열이다. f_rejection_region 이 「비대칭 기각역과 기각에
-# 필요한 분산비」를, f_required_n 이 「검정력 0.8 에 필요한 표본크기」를
-# 이미 그려 들머리의 첫·셋째 문단을 담는다. 남은 것은 **둘째 문단의
-# 경고**다 — 「관측값을 보고 꼬리를 고른 뒤 단측으로 적으면 실제 오류율이
-# 명목의 두 배가 된다.」 그 수가 어느 그림에도 없으므로 그것만 그린다.
-# ════════════════════════════════════════════════════════════════════
-N8 = [5, 8, 15, 30, 60, 120]
-REPS8 = 60_000
-r8 = np.random.default_rng(15_108)
-proper, convention, cheat = [], [], []
-for n in N8:
-    a = r8.standard_normal((REPS8, n))
-    b = r8.standard_normal((REPS8, n))
-    s1, s2 = a.var(1, ddof=1), b.var(1, ddof=1)
-    f = s1 / s2
-    d = n - 1
-    # ① 제대로 — 분자·분모를 미리 정하고 등꼬리 양측
-    p_proper = 2 * np.minimum(stats.f.cdf(f, d, d), stats.f.sf(f, d, d))
-    proper.append((p_proper < 0.05).mean())
-    # ② 관례 — 큰 분산을 분자에 두고 한쪽 꼬리확률의 두 배
-    fb = np.maximum(f, 1 / f)
-    convention.append((2 * stats.f.sf(fb, d, d) < 0.05).mean())
-    # ③ 꼬리를 보고 고른 뒤 단측으로 적기
-    cheat.append((stats.f.sf(fb, d, d) < 0.05).mean())
-print("[f_test_two_variances] 같은 자료를 세 가지로 적어 본다")
-for n, a, b, c in zip(N8, proper, convention, cheat):
-    print(f"  n = {n:4d}:  제대로 {a:.4f} · 관례(두 배) {b:.4f} · "
-          f"꼬리를 보고 단측 {c:.4f}")
-
-fig, ax = plt.subplots(figsize=(11.0, 5.8))
-bx = np.arange(len(N8))
-w = 0.27
-ax.bar(bx - w, proper, width=w, color="tab:blue",
-       label="① 분자를 미리 정하고 등꼬리 양측")
-ax.bar(bx, convention, width=w, color="0.55",
-       label="② 큰 분산을 분자에 두고 한쪽 꼬리의 두 배")
-ax.bar(bx + w, cheat, width=w, color="tab:red",
-       label="③ 큰 분산을 분자에 두고 그대로 단측")
-for i in range(len(N8)):
-    ax.text(bx[i] + w, cheat[i] + 0.0035, f"{cheat[i]:.3f}", ha="center",
-            va="bottom", fontsize=10.5, fontweight="bold", color="tab:red")
-ax.axhline(0.05, color="0.2", lw=2.2, ls="--")
-ax.text(len(N8) - 0.45, 0.053, "약속한 0.05", ha="right", va="bottom",
-        fontsize=11.5, color="0.2", fontweight="bold")
-ax.set_xticks(bx, [f"집단당 {n}" for n in N8], fontsize=11.5)
-ax.set_xlabel("표본크기", fontsize=12)
-ax.set_ylabel("아무 차이가 없는데도 기각하는 비율", fontsize=12)
-ax.set_ylim(0, 0.135)
-ax.legend(fontsize=11, loc="upper left")
-ax.grid(axis="y", alpha=0.25)
-ax.annotate("관측값을 보고 꼬리를 고른 뒤\n단측으로 적으면 정확히 두 배다",
-            xy=(bx[3] + w, cheat[3]), xytext=(bx[1] + 0.35, 0.118),
-            fontsize=11.8, color="tab:red", fontweight="bold", ha="left",
-            arrowprops=dict(arrowstyle="->", color="tab:red", lw=2.0))
-ax.set_title("같은 자료, 같은 통계량 — 적는 법만 바꾼 것이다", fontsize=13)
-fig.suptitle("큰 분산을 분자에 두는 관례에는 조건이 하나 붙어 있다",
-             fontsize=15, y=0.975)
-plt.tight_layout()
-save(fig, FT + "picking_the_tail_doubles_it.png")
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -329,65 +261,6 @@ fig.suptitle("T 가 커지는 길이 둘이고, 통계량만으로는 구별할 
              fontsize=15, y=0.975)
 plt.tight_layout()
 save(fig, BT + "two_roads_to_a_big_t.png")
-
-
-# ════════════════════════════════════════════════════════════════════
-# 12. bartlett_sensitivity — 표본을 늘리면 더 나빠진다
-#
-# 쪽의 bartlett_lognormal_null 은 「실제 분포가 표집분포에서 통째로
-# 벗어난다」를 그린다 — 한 자리에서의 불일치다. 들머리의 머리글은
-# n 이 하는 일이다 — 「표본을 키우면 기각률이 0.6655 에서 0.9270 으로
-# 오히려 올라간다. 자료를 더 모으는 것이 답이 되지 않는 드문 자리다.」
-# 그 곡선이 그려져 있지 않다.
-# ════════════════════════════════════════════════════════════════════
-NS12 = [10, 20, 40, 80, 160, 320]
-REPS12 = 4000
-r12 = np.random.default_rng(15_112)
-rates12 = {}
-for nm, gen in [("로그정규", lambda n: np.exp(r12.normal(0, 1, n))),
-                ("지수", lambda n: r12.exponential(1.0, n)),
-                ("정규", lambda n: r12.standard_normal(n))]:
-    row = []
-    for n in NS12:
-        rej = 0
-        for _ in range(REPS12):
-            g = [gen(n) for _ in range(3)]
-            rej += stats.bartlett(*g).pvalue < 0.05
-        row.append(rej / REPS12)
-    rates12[nm] = row
-print("\n[bartlett_sensitivity] 표본을 늘리면 어떻게 되는가")
-for nm, row in rates12.items():
-    print(f"  {nm:6s}: " + " ".join(f"{v:.4f}" for v in row))
-
-fig, ax = plt.subplots(figsize=(10.8, 5.8))
-for nm, c, mk in [("로그정규", "tab:red", "o-"), ("지수", "tab:orange", "s-"),
-                  ("정규", "0.35", "^-")]:
-    ax.plot(NS12, rates12[nm], mk, color=c, lw=3.0, ms=11, label=nm)
-ax.axhline(0.05, color="tab:blue", lw=2.2, ls="--")
-ax.text(330, 0.075, "약속한 5%", ha="right", va="bottom", fontsize=11.5,
-        color="tab:blue", fontweight="bold")
-ax.set_xscale("log")
-ax.set_xticks(NS12, [str(n) for n in NS12])
-ax.set_xlabel("집단당 표본크기 (로그 척도) — 세 집단의 분산은 언제나 같다",
-              fontsize=12)
-ax.set_ylabel("「분산이 다르다」고 답하는 비율", fontsize=12)
-ax.set_ylim(0, 1.05)
-ax.legend(fontsize=11.8, loc="center left", bbox_to_anchor=(0.03, 0.62))
-ax.grid(alpha=0.25)
-ax.annotate(f"{rates12['로그정규'][0]:.3f} 에서 "
-            f"{rates12['로그정규'][-1]:.3f} 로 **올라간다**".replace("**", ""),
-            xy=(NS12[-2], rates12["로그정규"][-2]), xytext=(13, 0.86),
-            fontsize=12, color="tab:red", fontweight="bold", ha="left",
-            arrowprops=dict(arrowstyle="->", color="tab:red", lw=2.0))
-ax.text(0.97, 0.06, "문제가 근사의 수렴이 아니라 모형의 전제라서,\n"
-        "표본을 늘리면 **틀린 극한**으로 더 정확하게 간다".replace("**", ""),
-        transform=ax.transAxes, ha="right", va="bottom", fontsize=11.5,
-        color="0.2", fontweight="bold",
-        bbox=dict(boxstyle="round,pad=0.45", fc="white", ec="0.7"))
-ax.set_title("자료를 더 모으는 것이 답이 되지 않는 드문 자리", fontsize=13)
-fig.suptitle("표본을 늘리면 더 나빠진다", fontsize=15, y=0.975)
-plt.tight_layout()
-save(fig, BT + "more_data_makes_it_worse.png")
 
 
 # ════════════════════════════════════════════════════════════════════

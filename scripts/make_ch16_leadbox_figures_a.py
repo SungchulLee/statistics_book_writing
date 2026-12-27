@@ -1,18 +1,14 @@
-"""16장 들어가는 이야기 그림 — 첫 그룹 일곱.
+"""16장 들어가는 이야기 그림 — 첫 그룹.
 
-  1. index                  값을 바꿔도 순서는 그대로다
   2. motivation             칸 사이 간격을 아무도 보장하지 않았다
   3. ranks                  동점을 평균으로 메우는 법과 그 대가
-  4. nonparametric_suite    짝을 버리면 p 는 커지기만 한다
   5. power_comparison       효과가 뚜렷해지면 이득이 1 쪽으로 눌린다
   6. sign_test              부호검정이 보는 것은 평균이 아니라 중앙값이다
   7. wilcoxon_signed_rank   크기를 들여와 번 것
 
 만드는 파일:
-  docs/ch16/img/order_survives_the_value.png
   docs/ch16/foundations/img/the_spacing_was_never_promised.png
   docs/ch16/foundations/img/ties_cost_this.png
-  docs/ch16/foundations/img/dropping_pairs_only_raises_p.png
   docs/ch16/foundations/img/gain_shrinks_as_effect_grows.png
   docs/ch16/one_sample_nonparametric/img/median_not_mean.png
   docs/ch16/one_sample_nonparametric/img/what_magnitude_buys.png
@@ -26,7 +22,6 @@ plt.rcParams["axes.unicode_minus"] = False
 import numpy as np
 from scipy import stats
 
-IDX = "docs/ch16/img/"
 FND = "docs/ch16/foundations/img/"
 ONE = "docs/ch16/one_sample_nonparametric/img/"
 
@@ -35,96 +30,6 @@ def save(fig, path):
     fig.savefig(path, dpi=170, facecolor="white", bbox_inches="tight")
     plt.close(fig)
     print("saved", path)
-
-
-# ════════════════════════════════════════════════════════════════════
-# 1. 장 개요 — 값을 바꿔도 순서는 그대로다
-#
-# 쪽에 그림이 하나도 없다. 들머리의 알맹이는 한 문장이다 — 「1 이든
-# 100 이든 「가장 큰 값」이기는 마찬가지이기 때문이다.」 장 개요는 독자가
-# 순위도 검정도 아직 배우지 않은 자리이므로 **기제**를 보인다. 죽은 벌레
-# 수처럼 0 이 수두룩하고 큰 수가 하나 섞인 여덟 마리짜리 자료에서,
-# 그 큰 값만 바꿔 가며 두 방법의 답이 어떻게 되는지 본다.
-# ════════════════════════════════════════════════════════════════════
-A1 = np.array([0, 0, 1, 0, 2, 0, 1, 0], float)       # 약을 뿌리지 않은 쪽
-B1 = np.array([3, 5, 2, 4, 8, 3, 6, 4], float)       # 약을 뿌린 쪽
-BIGS = np.array([8, 20, 50, 100, 300, 1000], float)
-p_t, p_rank = [], []
-for big in BIGS:
-    b = B1.copy()
-    b[4] = big
-    p_t.append(stats.ttest_ind(A1, b, equal_var=False).pvalue)
-    p_rank.append(stats.mannwhitneyu(A1, b, alternative="two-sided").pvalue)
-print("[장 개요] 가장 큰 값 하나만 바꿔 본다 (여덟 마리씩)")
-for big, a, b in zip(BIGS, p_t, p_rank):
-    print(f"  가장 큰 값 {big:7.0f}:  평균을 쓰는 검정 p = {a:.4f} · "
-          f"순서만 쓰는 검정 p = {b:.4f}")
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.0),
-                               gridspec_kw={"width_ratios": [1, 1.15]})
-b_show = B1.copy()
-b_show[4] = 100
-# 0 이 여럿이라 그대로 찍으면 점이 겹쳐 여덟 개가 보이지 않는다.
-# 같은 값끼리 세로로 조금 벌려 놓는다.
-def spread(vals, base):
-    y = np.full(len(vals), float(base))
-    for v in np.unique(vals):
-        idx = np.where(vals == v)[0]
-        if len(idx) > 1:
-            off = np.linspace(-0.16, 0.16, len(idx))
-            y[idx] = base + off
-    return y
-
-
-allv = np.r_[A1, b_show]
-rk = stats.rankdata(allv)
-ya = spread(A1, 1.0)
-yb = spread(b_show, 2.0)
-ax1.plot(A1, ya, "o", ms=13, color="0.55", label="약을 뿌리지 않은 쪽")
-ax1.plot(b_show, yb, "o", ms=13, color="tab:blue", label="약을 뿌린 쪽")
-for i, (v, y) in enumerate(zip(A1, ya)):
-    ax1.text(max(v, 0.012), y + 0.10, f"{rk[i]:.0f}", ha="center",
-             va="bottom", fontsize=9.5, color="0.35")
-for i, (v, y) in enumerate(zip(b_show, yb)):
-    ax1.text(v, y + 0.10, f"{rk[len(A1) + i]:.0f}", ha="center",
-             va="bottom", fontsize=9.5, color="tab:blue")
-ax1.set_xscale("symlog", linthresh=1)
-ax1.set_xticks([0, 1, 2, 5, 10, 100], ["0", "1", "2", "5", "10", "100"])
-ax1.set_yticks([1, 2], ["안 뿌린 쪽", "뿌린 쪽"], fontsize=12.5)
-ax1.set_ylim(0.45, 2.75)
-ax1.set_xlabel("죽은 벌레 수 (가로를 눌러 그렸다)", fontsize=11.5)
-ax1.set_title("여덟 마리씩 — 0 이 수두룩하고 큰 수가 하나", fontsize=12.5)
-ax1.grid(axis="x", alpha=0.25)
-ax1.legend(fontsize=10.8, loc="upper left")
-ax1.text(0.5, 0.03, "점 위의 수는 열여섯 개를 통틀어 매긴 순위다",
-         transform=ax1.transAxes, ha="center", va="bottom", fontsize=10.8,
-         color="0.35", fontweight="bold")
-
-ax2.plot(BIGS, p_t, "s-", color="tab:red", lw=3.0, ms=12,
-         label="평균을 쓰는 검정")
-ax2.plot(BIGS, p_rank, "o-", color="tab:blue", lw=3.0, ms=12,
-         label="순서만 쓰는 검정")
-ax2.axhline(0.05, color="0.2", lw=2.2, ls="--")
-ax2.set_xscale("log")
-ax2.set_xticks(BIGS, [f"{b:.0f}" for b in BIGS])
-ax2.set_xlabel("가장 큰 값 하나를 바꿔 본다 (나머지 열다섯은 그대로)",
-               fontsize=11.5)
-ax2.set_ylabel("두 쪽이 다르다는 증거의 세기 (p 값)", fontsize=11.5)
-ax2.set_ylim(0, max(p_t) * 1.25)
-ax2.legend(fontsize=11.5, loc="upper left")
-ax2.grid(alpha=0.25)
-ax2.text(0.97, 0.52, "순서만 쓰면 한 자리도 움직이지 않는다 —\n"
-         "1 이든 1,000 이든 「가장 큰 값」이기는 마찬가지다",
-         transform=ax2.transAxes, ha="right", va="center", fontsize=11.5,
-         color="tab:blue", fontweight="bold",
-         bbox=dict(boxstyle="round,pad=0.45", fc="white", ec="tab:blue"))
-ax2.text(0.03, 0.055, "0.05", transform=ax2.transAxes, ha="left",
-         va="bottom", fontsize=11, color="0.2", fontweight="bold")
-
-fig.suptitle("값을 버리고 순서만 남기면 어떤 모양이든 답이 흔들리지 않는다",
-             fontsize=15, y=1.0)
-plt.tight_layout()
-save(fig, IDX + "order_survives_the_value.png")
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -287,75 +192,6 @@ fig.suptitle("동점을 평균으로 메우면 분산이 줄고, 그 몫이 보�
              fontsize=15, y=0.975)
 plt.tight_layout()
 save(fig, FND + "ties_cost_this.png")
-
-
-# ════════════════════════════════════════════════════════════════════
-# 4. nonparametric_suite — 짝을 버리면 p 는 커지기만 한다
-#
-# 쪽의 paired_structure_lost 가 「대응 구조를 살린 그림과 버린 그림」을,
-# test_shopping 이 넷을 다 돌려 보는 일을 그린다. 들머리의 둘째 문단은
-# 방향을 못 박는다 — 「설계로 벌어 둔 검정력을 반납하는 쪽이라 p 값은
-# **커지기만** 한다.」 「늘」이라는 말은 **한 자리의 그림으로는 못 보이고**
-# 많은 표본을 흩뿌려야 보인다.
-# ════════════════════════════════════════════════════════════════════
-r4 = np.random.default_rng(16_004)
-N4, REPS4 = 15, 1200
-base = 75.0
-ps_pair, ps_ind = [], []
-for _ in range(REPS4):
-    ability = r4.normal(0, 12, N4)          # 학생마다 다른 실력
-    before = base + ability + r4.normal(0, 4, N4)
-    after = before + 5.5 + r4.normal(0, 4, N4)
-    ps_pair.append(stats.wilcoxon(after - before).pvalue)
-    ps_ind.append(stats.mannwhitneyu(after, before,
-                                     alternative="two-sided").pvalue)
-ps_pair = np.array(ps_pair)
-ps_ind = np.array(ps_ind)
-print("\n[nonparametric_suite] 같은 자료를 짝으로 보기와 독립으로 보기")
-print(f"  짝을 버린 쪽의 p 가 더 큰 표본 "
-      f"{(ps_ind > ps_pair).sum()}/{REPS4}")
-print(f"  0.05 에서 기각: 짝을 살리면 {(ps_pair < 0.05).mean():.4f} · "
-      f"버리면 {(ps_ind < 0.05).mean():.4f}")
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.0))
-ax1.plot(np.maximum(ps_pair, 1e-12), np.maximum(ps_ind, 1e-12), "o",
-         ms=3.4, color="tab:blue", alpha=0.35)
-lim = [1e-12, 1.2]
-ax1.plot(lim, lim, color="tab:red", lw=2.4, ls="--",
-         label="두 p 가 같다면 이 선 위")
-ax1.set_xscale("log")
-ax1.set_yscale("log")
-ax1.set_xticks([1e-10, 1e-6, 1e-3, 0.05, 1],
-               ["1e-10", "1e-6", "0.001", "0.05", "1"])
-ax1.set_yticks([1e-10, 1e-6, 1e-3, 0.05, 1],
-               ["1e-10", "1e-6", "0.001", "0.05", "1"])
-ax1.set_xlim(1e-12, 1.4)
-ax1.set_ylim(1e-12, 1.4)
-ax1.set_xlabel("짝을 살린 검정의 p 값", fontsize=11.5)
-ax1.set_ylabel("짝을 버린 검정의 p 값", fontsize=11.5)
-ax1.set_title(f"표본 {REPS4} 벌이 모두 선 위쪽에 있다", fontsize=12.5)
-ax1.legend(fontsize=11, loc="lower right")
-ax1.grid(alpha=0.25, which="both")
-
-ax2.hist(np.log10(np.maximum(ps_ind, 1e-12)
-                  / np.maximum(ps_pair, 1e-12)), bins=50,
-         color="tab:blue", alpha=0.75)
-ax2.axvline(0, color="tab:red", lw=2.6, ls="--")
-ax2.set_xlabel("짝을 버린 p 가 몇 배 커졌는가 (상용로그)", fontsize=11.5)
-ax2.set_ylabel("표본 수", fontsize=11.5)
-ax2.set_title("한 벌도 왼쪽으로 가지 않는다", fontsize=12.5)
-ax2.grid(axis="y", alpha=0.25)
-med = np.median(np.log10(np.maximum(ps_ind, 1e-12)
-                         / np.maximum(ps_pair, 1e-12)))
-ax2.text(0.97, 0.93, f"가운데값이 {10 ** med:,.0f} 배다", ha="right",
-         va="top", transform=ax2.transAxes, fontsize=12.5, color="0.2",
-         fontweight="bold",
-         bbox=dict(boxstyle="round,pad=0.45", fc="white", ec="0.7"))
-
-fig.suptitle("설계로 벌어 둔 것을 반납하면 p 는 커지기만 한다", fontsize=15,
-             y=1.0)
-plt.tight_layout()
-save(fig, FND + "dropping_pairs_only_raises_p.png")
 
 
 # ════════════════════════════════════════════════════════════════════

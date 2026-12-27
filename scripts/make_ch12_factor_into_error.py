@@ -54,12 +54,12 @@ ax1.bar(x0, within, width=0.5, color="tab:red", alpha=0.85,
 for xi, (lv, v) in zip(x0, zip(lev, within)):
     ax1.text(xi, v + 0.06, f"{v:.4f}", ha="center", va="bottom", fontsize=11,
              fontweight="bold", color="tab:red")
-    ax1.text(xi, 0.08, "  ".join(f"{z:.0f}" for z in M.loc[lv]), ha="center",
+    ax1.text(xi, 0.30, "  ".join(f"{z:.0f}" for z in M.loc[lv]), ha="center",
              va="bottom", fontsize=9.5, color="white", fontweight="bold")
 
 ax1.axhline(mse2, color="tab:blue", lw=2.4)
-# 막대 안의 자료값과 겹치지 않게 선 아래 왼쪽에
-ax1.text(-0.45, mse2 - 0.06, f"두 요인을 함께 넣은 뒤의 MSE = {mse2:.4f}",
+# 막대와 자료값에 겹치지 않게 0 아래 빈 띠에
+ax1.text(-0.35, -0.04, f"두 요인을 함께 넣은 뒤의 MSE = {mse2:.4f}",
          ha="left", va="top", fontsize=10.5, color="tab:blue", fontweight="bold")
 ax1.annotate("", xy=(0.38, within[0]), xytext=(0.38, mse2),
              arrowprops=dict(arrowstyle="<->", color="0.3", lw=1.5))
@@ -67,7 +67,7 @@ ax1.text(0.45, (within[0] + mse2) / 2, f"{within[0] / mse2:.0f} 배", ha="left",
          va="center", fontsize=12, fontweight="bold", color="0.2")
 
 ax1.set_xticks(x0, [f"{l}\n(비료 A·B·C 를 하나씩)" for l in lev], fontsize=10)
-ax1.set_ylim(-0.22, 2.95)
+ax1.set_ylim(-0.26, 2.95)
 ax1.set_ylabel("분산")
 ax1.set_title("일원배치가 분모로 쓰는 흩어짐 안에 무엇이 있나", fontsize=11.5)
 ax1.legend(fontsize=9.5, loc="upper center", framealpha=0.95)
@@ -104,18 +104,17 @@ ax2.bar(x - w / 2, f_one, w, color="tab:red", alpha=0.85,
         label="요인을 하나만 (웰치 일원배치)")
 ax2.bar(x + w / 2, f_two, w, color="tab:blue", alpha=0.85, label="두 요인을 함께")
 for xi, (a1, a2) in zip(x, zip(f_one, f_two)):
-    ax2.text(xi - w / 2, a1 + 1.5, f"F = {a1:.4f}", ha="center", va="bottom",
+    ax2.text(xi - w / 2, max(a1, 7.0) + 1.0, f"F = {a1:.4f}", ha="center", va="bottom",
              fontsize=10, color="tab:red")
     ax2.text(xi + w / 2, a2 + 1.5, f"F = {a2:.2f}", ha="center", va="bottom",
              fontsize=11, fontweight="bold", color="tab:blue")
 ax2.axhline(stats.f.ppf(0.95, 2, 4), color="0.4", ls="--", lw=1.4)
-ax2.text(-0.45, stats.f.ppf(0.95, 2, 4) + 1.5,
-         f"두 요인을 함께 넣었을 때의 유의 임계값 {stats.f.ppf(0.95, 2, 4):.2f} (df 2, 4)",
-         ha="left", va="bottom", fontsize=9.5, color="0.4")
+ax2.set_xlabel(f"파선: 두 요인을 함께 넣었을 때의 임계값 {stats.f.ppf(0.95, 2, 4):.2f} (자유도 2, 4)",
+               fontsize=9.5, color="0.4")
 ax2.set_xticks(x, labels, fontsize=11.5)
 ax2.set_ylim(0, 82)
 ax2.set_ylabel("F 통계량")
-ax2.set_title("분자는 그대로, 분모만 바뀐다", fontsize=11.5)
+ax2.set_title("두 요인을 함께 넣으면 F 가 커진다", fontsize=11.5)
 ax2.legend(fontsize=9.5, loc="upper right", framealpha=0.95)
 ax2.grid(axis="y", alpha=0.25)
 

@@ -1,10 +1,9 @@
-"""15장 들어가는 이야기 그림 — 셋째 그룹 여섯 (마지막).
+"""15장 들어가는 이야기 그림 — 셋째 그룹 다섯.
 
   15. levene_simulation         「흔들리지 않는다」와 「명목값과 같다」는 다르다
   16. brown_forsythe            중심을 바꾸면 신호가 절반 — 그 절반의 값
   17. fligner_killeen           꼬리는 막고 왜도는 못 막는다
   18. robust_tests              이상치 하나를 키워 가면 네 p 값이 갈라진다
-  19. comparison                크기를 먼저 통과시킨 뒤에 검정력을 따진다
   20. robust_tests_comparison   왜도를 키우면 무너지는 순서가 있다
 
 만드는 파일:
@@ -12,7 +11,6 @@
   docs/ch15/robust_tests/img/half_the_signal_costs_this.png
   docs/ch15/robust_tests/img/stops_tails_not_skew.png
   docs/ch15/robust_tests/img/one_outlier_pulls_them_apart.png
-  docs/ch15/robust_tests/img/size_first_then_power.png
   docs/ch15/robust_tests/img/the_order_they_break.png
 """
 
@@ -380,87 +378,6 @@ fig.suptitle("이상치 하나가 — 달라진 것은 요약하는 방식뿐이
              y=0.975)
 plt.tight_layout()
 save(fig, RT + "one_outlier_pulls_them_apart.png")
-
-
-# ════════════════════════════════════════════════════════════════════
-# 19. comparison — 크기를 먼저 통과시킨 뒤에 검정력을 따진다
-#
-# 쪽의 size_power_tradeoff 가 「네 검정의 크기와 검정력을 함께 놓고」
-# 그려 들머리의 첫·둘째 문단을 담는다. 셋째 문단은 **순서**를 말한다 —
-# 「무엇을 먼저 볼 것인가. 크기다. 「기각률이 20% 인 5% 검정」은 검정력이
-# 높아도 검정이 아니다. 명목 수준을 지키는 것이 통과 조건이고, 검정력은
-# 그 조건을 통과한 것들 사이에서 따질 이야기다.」
-#
-# 그래서 흩뿌린 그림이 아니라 **두 단계 문**으로 그린다. 첫 칸이 통과를
-# 가르고, 둘째 칸에는 통과한 것만 남는다.
-# ════════════════════════════════════════════════════════════════════
-r19 = np.random.default_rng(15_220)
-POP19 = [("정규", lambda n: r19.standard_normal(n)),
-         ("t(5)", lambda n: r19.standard_t(5, n)),
-         ("지수", lambda n: r19.exponential(1.0, n)),
-         ("로그정규", lambda n: np.exp(r19.normal(0, 1, n)))]
-# 설정은 쪽 §2·§3 의 표와 같게 둔다 — k = 3, 집단당 n = 20, 반복 10,000.
-# 표는 쪽 안의 코드가 낸 수가 아니어서 소수 셋째 자리는 몬테카를로 오차
-# (약 0.002) 안에서 갈릴 수 있다.
-K19, N19, REPS19 = 3, 20, 10_000
-worst = {nm: 0.0 for nm in TESTS}
-for pnm, gen in POP19:
-    res = run(gen, K19, N19, REPS19, r19, tests=TESTS)
-    for nm in TESTS:
-        worst[nm] = max(worst[nm], res[nm])
-pw19 = run(lambda n: r19.standard_normal(n), K19, N19, REPS19, r19,
-           ratios=np.array([1.0, 1.0, 3.0]), tests=TESTS)
-print("\n[comparison] 네 모집단에서의 **가장 나쁜** 크기와 정규에서의 검정력")
-for nm in TESTS:
-    print(f"  {nm:14s}: 최악 크기 {worst[nm]:.4f} · 검정력 {pw19[nm]:.4f}")
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.0))
-names19 = list(TESTS)
-w_vals = [worst[nm] for nm in names19]
-p_vals = [pw19[nm] for nm in names19]
-PASS = 0.075
-cols = ["tab:green" if v <= PASS else "tab:red" for v in w_vals]
-xx = np.arange(len(names19))
-ax1.bar(xx, w_vals, color=cols, width=0.6)
-for i, v in enumerate(w_vals):
-    # 통과선 아래 막대의 값은 선 위로 올린다 — 점선에 걸치지 않게
-    ax1.text(i, max(v, PASS) + 0.015, f"{v:.3f}", ha="center", va="bottom",
-             fontsize=12, fontweight="bold")
-ax1.axhline(0.05, color="0.2", lw=2.2, ls="--")
-ax1.axhline(PASS, color="tab:red", lw=2.2, ls=":")
-ax1.text(2.5, 0.30, f"통과선 {PASS} (점선) · 명목 0.05 (파선)",
-         ha="center", va="bottom", fontsize=11.3, color="tab:red",
-         fontweight="bold")
-ax1.set_xticks(xx, [nm.replace(" ", "\n") for nm in names19], fontsize=10.5)
-ax1.set_ylabel("네 모집단에서 가장 나빴던 크기", fontsize=11.5)
-ax1.set_ylim(0, 0.85)
-ax1.grid(axis="y", alpha=0.25)
-ax1.set_title("① 먼저 크기를 본다 — 여기서 떨어지면 검정이 아니다",
-              fontsize=12)
-
-keep = [i for i, v in enumerate(w_vals) if v <= PASS]
-drop = [i for i, v in enumerate(w_vals) if v > PASS]
-ax2.bar([i for i in range(len(names19))],
-        [p_vals[i] if i in keep else 0 for i in range(len(names19))],
-        color="tab:green", width=0.6)
-for i in range(len(names19)):
-    if i in keep:
-        ax2.text(i, p_vals[i] + 0.02, f"{p_vals[i]:.3f}", ha="center",
-                 va="bottom", fontsize=12, fontweight="bold")
-    else:
-        ax2.text(i, 0.04, f"크기에서 탈락\n(검정력 {p_vals[i]:.3f} 이지만)",
-                 ha="center", va="bottom", fontsize=10.8, color="tab:red",
-                 fontweight="bold")
-ax2.set_xticks(xx, [nm.replace(" ", "\n") for nm in names19], fontsize=10.5)
-ax2.set_ylabel("정규 자료에서 분산비 3 을 잡아내는 비율", fontsize=11.5)
-ax2.set_ylim(0, 1.02)
-ax2.grid(axis="y", alpha=0.25)
-ax2.set_title("② 통과한 것들 사이에서만 검정력을 따진다", fontsize=12)
-
-fig.suptitle("검정력이 높은 쪽이 크기를 못 지킨다 — 그래서 순서가 있다",
-             fontsize=15, y=1.0)
-plt.tight_layout()
-save(fig, RT + "size_first_then_power.png")
 
 
 # ════════════════════════════════════════════════════════════════════

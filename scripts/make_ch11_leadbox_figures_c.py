@@ -1,12 +1,10 @@
-"""12장 들머리 그림 여섯 장 (진단 넷 · 다항회귀 · 장 개요).
+"""12장 본문 그림 네 장 (가정 점검 하나 · 진단 셋).
 
 만드는 파일:
   ch12/assumptions/img/eye_sees_funnels.png         없는 깔때기를 보는 눈
   ch12/diagnostics/img/precision_not_coefficient.png 무너진 것은 정밀도다
   ch12/diagnostics/img/pairwise_misses_it.png        쌍만 보면 못 본다
   ch12/diagnostics/img/ceiling_draws_a_line.png      천장이 그리는 직선
-  ch12/interaction_polynomial/img/floor_is_the_noise.png 바닥은 잡음이 정한다
-  ch12/img/six_points_hide_fifty_three.png           여섯 점이 쉰셋을 가린다
 
 본문 그림이 이미 들머리의 수를 그리고 있는 쪽에서는 그 그림이 건드리지
 않는 각만 골랐다. 까닭은 함수마다 적어 두었다.
@@ -24,8 +22,6 @@ DIAG = "docs/ch12/diagnostics/img/"
 # eye_sees_funnels 만 「잔차 분석」 쪽에 들어가고, 그 쪽은 12.7 에서 12.6 으로
 # 옮겼다. 경로를 따라가지 않으면 다시 그릴 때 옛 자리에 고아가 생긴다.
 ASSUM = "docs/ch12/assumptions/img/"
-POLY = "docs/ch12/interaction_polynomial/img/"
-IDX = "docs/ch12/img/"
 
 
 def save(fig, path):
@@ -381,184 +377,7 @@ def fig_ceiling_draws_a_line():
           f"항을 더한 모형 {sl2:.6f}")
 
 
-# ════════════════════════════════════════════════════════════════════
-def fig_floor_is_the_noise():
-    """11.6 다항회귀 — 시험 RMSE 의 바닥은 잡음이 정한다.
-
-    쪽의 polynomial_degree 는 차수를 올린 적합들을, runge_edges 상자는
-    끝에서 벌어지는 일을 그린다. 여기서는 들머리의 마지막 문단 ---
-    **시험 RMSE 의 바닥이 잡음의 표준편차이고 그 아래로는 어떤 모형도
-    내려갈 수 없다** --- 만 본다. 잡음을 셋으로 바꾸어 가며 바닥이
-    따라 옮겨 가는 것을 보인다.
-    """
-    N, DEG = 40, np.arange(1, 13)
-    SIGMAS = [1.0, 2.0, 4.0]
-    REPS = 300
-    rng = np.random.default_rng(1142)
-
-    def curve(x):
-        return 5 + 3 * x - 0.8 * x ** 2
-
-    out = {}
-    for sg in SIGMAS:
-        tr = np.zeros(len(DEG))
-        te = np.zeros(len(DEG))
-        for _ in range(REPS):
-            x = rng.uniform(-3, 3, N)
-            y = curve(x) + rng.normal(0, sg, N)
-            xt = rng.uniform(-3, 3, 400)
-            yt = curve(xt) + rng.normal(0, sg, 400)
-            for j, dg in enumerate(DEG):
-                c = np.polyfit(x, y, dg)
-                tr[j] += np.sqrt(np.mean((y - np.polyval(c, x)) ** 2))
-                te[j] += np.sqrt(np.mean((yt - np.polyval(c, xt)) ** 2))
-        out[sg] = (tr / REPS, te / REPS)
-
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 4.9))
-
-    tr, te = out[2.0]
-    ax1.plot(DEG, tr, "o-", ms=8, lw=2.6, color="tab:blue",
-             label="훈련 RMSE")
-    ax1.plot(DEG, te, "s-", ms=8, lw=2.6, color="tab:red",
-             label="시험 RMSE")
-    ax1.axhline(2.0, color="0.25", ls="--", lw=1.8)
-    ax1.text(12, 2.12, "잡음의 표준편차 $2.0$", ha="right", va="bottom",
-             fontsize=10.5, color="0.25", fontweight="bold")
-    ax1.set_yscale("log")
-    ax1.set_ylim(0.6, 60)
-    ax1.set_yticks([1, 2, 5, 10, 20, 50], ["1", "2", "5", "10", "20", "50"])
-    ax1.set_yticks([], minor=True)
-    ax1.set_xticks(DEG)
-    ax1.set_xlabel("다항식의 차수", fontsize=11)
-    ax1.set_ylabel("RMSE (로그 척도)", fontsize=11)
-    ax1.set_title(f"$n = {N}$ · {REPS} 번 평균", fontsize=12.5)
-    ax1.legend(fontsize=10.5, loc="upper left", framealpha=0.95)
-    ax1.grid(alpha=0.25)
-    ax1.text(0.97, 0.06, "훈련 RMSE 는 한 번도 올라가지 않는다\n"
-             "— 낮은 차수가 높은 차수 안에 들어 있기 때문이다",
-             transform=ax1.transAxes, ha="right", va="bottom", fontsize=10.5,
-             fontweight="bold", color="tab:blue",
-             bbox=dict(boxstyle="round,pad=0.35", facecolor="white",
-                       alpha=0.94, edgecolor="tab:blue", lw=1.0))
-
-    COLS = ["tab:green", "tab:red", "tab:purple"]
-    for sg, col in zip(SIGMAS, COLS):
-        _, te = out[sg]
-        ax2.plot(DEG, te, "o-", ms=7, lw=2.4, color=col,
-                 label=f"잡음 σ = {sg:g}")
-        ax2.axhline(sg, color=col, ls=":", lw=1.8)
-        j = int(np.argmin(te))
-        ax2.plot([DEG[j]], [te[j]], "o", ms=13, mfc="none", mec=col, mew=2.4)
-    ax2.set_yscale("log")
-    ax2.set_ylim(0.7, 200)
-    ax2.set_yticks([1, 2, 5, 10, 50, 100],
-                   ["1", "2", "5", "10", "50", "100"])
-    ax2.set_yticks([], minor=True)
-    ax2.set_xticks(DEG)
-    ax2.set_xlabel("다항식의 차수", fontsize=11)
-    ax2.set_ylabel("시험 RMSE (로그 척도)", fontsize=11)
-    ax2.set_title("바닥은 잡음이 정한다 — 점선이 각자의 σ 다", fontsize=12.5)
-    ax2.legend(fontsize=10.5, loc="upper left", framealpha=0.95)
-    ax2.grid(alpha=0.25)
-
-    fig.suptitle("바닥에 닿았다는 것이 더 손댈 것이 없다는 신호다",
-                 fontsize=14, y=1.0)
-    plt.tight_layout()
-    save(fig, POLY + "floor_is_the_noise.png")
-
-    print(f"\n[다항회귀] n = {N} · {REPS} 번 평균")
-    for sg in SIGMAS:
-        tr, te = out[sg]
-        j = int(np.argmin(te))
-        print(f"  σ = {sg:g}  가장 좋은 차수 {DEG[j]}  시험 RMSE "
-              f"{te[j]:.3f}  (σ 와의 비 {te[j] / sg:.3f})")
-
-
-# ════════════════════════════════════════════════════════════════════
-def fig_six_points():
-    """13장 개요 — 여섯 점이 쉰셋을 가린다.
-
-    들머리가 세우는 두 가지를 그린다. 점을 묶어 평균을 내면 (1) 어떤
-    곡선을 그어도 덩어리 평균이 그 가까이 오므로 **잘 맞는다는 증거가
-    되지 못하고**, (2) 묶은 구간이 넓고 곡선이 가파르면 평균점이 곡선
-    **위에 있지도 않다.**
-
-    자료는 이 책이 만든 것이다. 13.5절의 phillips_six_crosses 는 원래
-    그림을 그대로 보이므로, 여기서는 묶는 일 자체가 하는 일만 본다.
-    """
-    N = 53
-    rng = np.random.default_rng(1143)
-    x = rng.uniform(1.0, 11.0, N)
-    true = lambda v: 10.0 / v - 0.9
-    y = true(x) + rng.normal(0, 1.1, N)
-
-    edges = np.quantile(x, np.linspace(0, 1, 7))
-    edges[0] -= 1e-9
-    g = np.digitize(x, edges[1:-1])
-    gx = np.array([x[g == k].mean() for k in range(6)])
-    gy = np.array([y[g == k].mean() for k in range(6)])
-
-    def r2(xx, yy):
-        p = np.polyfit(1 / xx, yy, 1)
-        pred = np.polyval(p, 1 / xx)
-        return 1 - ((yy - pred) ** 2).sum() / ((yy - yy.mean()) ** 2).sum()
-
-    r2_all, r2_six = r2(x, y), r2(gx, gy)
-
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 4.9),
-                                   gridspec_kw={"width_ratios": [1.15, 1]})
-
-    gg = np.linspace(1.0, 11.0, 300)
-    ax1.scatter(x, y, s=34, color="0.68", alpha=0.75, edgecolors="none",
-                label=f"해마다 한 점 — 모두 {N} 개")
-    ax1.plot(gg, true(gg), "-", lw=2.4, color="tab:blue", label="참 곡선")
-    for e in edges[1:-1]:
-        ax1.axvline(e, color="0.85", lw=1.0)
-    ax1.plot(gx, gy, "X", ms=16, color="tab:red", zorder=5,
-             label="여섯 덩어리의 평균")
-    ax1.set_xlabel("실업률 꼴의 가로축", fontsize=11)
-    ax1.set_ylabel("임금 상승률 꼴의 세로축", fontsize=11)
-    ax1.set_title(f"묶으면 $R^2$ 이 {r2_all:.3f} 에서 {r2_six:.3f} 로 "
-                  f"뛴다", fontsize=12.5)
-    ax1.legend(fontsize=10, loc="upper right", framealpha=0.95)
-    ax1.grid(alpha=0.25)
-
-    widths = np.linspace(0.5, 6.0, 200)
-    lo = 1.2
-    bias = [np.mean(true(np.linspace(lo, lo + w, 400))) - true(lo + w / 2)
-            for w in widths]
-    ax2.plot(widths, bias, "-", lw=2.8, color="tab:red")
-    ax2.axhline(0, color="0.2", lw=1.6)
-    w_page = edges[1] - edges[0]
-    b_page = np.mean(true(np.linspace(lo, lo + w_page, 400))) \
-        - true(lo + w_page / 2)
-    ax2.plot([w_page], [b_page], "o", ms=12, color="tab:red", zorder=5)
-    ax2.annotate(f"가장 왼쪽 덩어리의 폭 {w_page:.2f}\n"
-                 f"평균점이 곡선보다 {b_page:+.3f} 위에 선다",
-                 xy=(w_page, b_page), xytext=(2.85, 0.19), ha="left",
-                 fontsize=11, color="tab:red", fontweight="bold",
-                 arrowprops=dict(arrowstyle="->", color="tab:red", lw=1.6))
-    ax2.set_xlim(0.5, 6.0)
-    ax2.set_xlabel("한 덩어리로 묶은 구간의 폭", fontsize=11)
-    ax2.set_ylabel("덩어리 평균점이 곡선에서 벗어난 거리", fontsize=11)
-    ax2.set_title("곡선이 가파른 자리를 넓게 묶으면", fontsize=12.5)
-    ax2.grid(alpha=0.25)
-
-    fig.suptitle("점을 묶어 평균을 내면 무언가가 사라지고 무언가는 비뚤어진다",
-                 fontsize=14, y=1.0)
-    plt.tight_layout()
-    save(fig, IDX + "six_points_hide_fifty_three.png")
-
-    print(f"\n[장 개요] 이 책이 만든 자료 n = {N}")
-    print(f"  R^2: 점 {N} 개에서 {r2_all:.4f} · 덩어리 여섯에서 "
-          f"{r2_six:.4f}")
-    print(f"  가장 왼쪽 덩어리 폭 {w_page:.3f} · 평균점의 편향 "
-          f"{b_page:+.4f}")
-
-
 fig_eye_sees_funnels()
 fig_precision_not_coefficient()
 fig_pairwise_misses_it()
 fig_ceiling_draws_a_line()
-fig_floor_is_the_noise()
-fig_six_points()

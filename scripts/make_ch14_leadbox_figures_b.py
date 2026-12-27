@@ -1,9 +1,8 @@
-"""14장 들어가는 이야기 그림 — 둘째 그룹 여섯.
+"""14장 들어가는 이야기 그림 — 둘째 그룹 다섯.
 
   1. qq_plots            정상의 폭이 자리마다 다르다 (꼬리에서 여섯 배)
   2. qq_plots_financial  과소평가는 꼬리로 갈수록 빠르게 커진다
   3. skewness_kurtosis   차수가 올라갈수록 같은 정밀도가 비싸진다
-  4. jarque_bera         작은 p 값으로 갈수록 불일치가 커진다
   5. dagostino           사십이 년이 걸린 변환이 한 일
   6. kurtosistest        중심도 제자리가 아니다 — 그리고 펴기 전과 뒤
 
@@ -11,7 +10,6 @@
   docs/ch14/graphical_methods/img/normal_wiggle_by_position.png
   docs/ch14/graphical_methods/img/underestimate_grows_in_the_tail.png
   docs/ch14/descriptive_statistics/img/higher_moments_cost_more.png
-  docs/ch14/descriptive_statistics/img/the_small_p_is_the_wrong_one.png
   docs/ch14/descriptive_statistics/img/what_the_transform_bought.png
   docs/ch14/descriptive_statistics/img/center_is_off_too.png
 """
@@ -265,95 +263,6 @@ ax2.grid(axis="x", alpha=0.25)
 fig.suptitle("수 하나만 보고는 판정이 되지 않는다", fontsize=15, y=1.0)
 plt.tight_layout()
 save(fig, DESC + "higher_moments_cost_more.png")
-
-
-# ════════════════════════════════════════════════════════════════════
-# 4. jarque_bera — 작은 p 값으로 갈수록 불일치가 커진다
-#
-# 쪽의 jb_chi2_calibration 이 「n = 50 에서 JB 의 귀무분포와 카이제곱
-# 근사의 불일치」를 이미 그린다. 곧 들머리의 첫 문단(95 백분위가 5.991 이
-# 아니라 4.97)은 그 그림의 것이다. 여기서는 **둘째 문단**만 그린다 —
-# 「패키지가 p = 0.001 이라 적어 줄 때 실제 확률은 0.0080 으로 여덟 배다.
-# 논문에 그대로 옮겨 적히는 수가 바로 이 자리의 수다.」
-#
-# 그래서 패키지가 적어 주는 p 를 가로로, 실제 확률을 세로로 놓는다.
-# 45 도선에서 멀어지는 방향이 **증거를 강하게 보이게 하는 쪽**이다.
-# ════════════════════════════════════════════════════════════════════
-NS4 = [30, 50, 100, 500]
-REPS4 = 400_000
-PGRID = np.array([0.10, 0.05, 0.01, 0.005, 0.001, 0.0005])
-r4 = np.random.default_rng(14_104)
-actual = {}
-for n in NS4:
-    d = r4.standard_normal((REPS4, n))
-    s, k = stats.skew(d, axis=1), stats.kurtosis(d, axis=1)
-    jb = n / 6 * (s ** 2 + k ** 2 / 4)
-    crit = stats.chi2.isf(PGRID, 2)            # 패키지가 쓰는 임계값
-    actual[n] = np.array([(jb >= c).mean() for c in crit])
-
-print("\n[jarque_bera] 패키지가 적어 주는 p 와 실제 확률")
-for n in NS4:
-    print(f"  n = {n}")
-    for pn, pa in zip(PGRID, actual[n]):
-        print(f"    적어 주는 p = {pn:<7g} 실제 {pa:.5f}  "
-              f"({pa / pn:5.2f} 배)")
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.0))
-COLS = ["tab:red", "tab:orange", "tab:blue", "0.45"]
-lim = [3e-4, 0.2]
-ax1.plot(lim, lim, color="0.3", lw=2.2, ls="--")
-for n, c in zip(NS4, COLS):
-    ax1.plot(PGRID, actual[n], "o-", color=c, lw=2.6, ms=9, label=f"n = {n}")
-ax1.set_xscale("log")
-ax1.set_yscale("log")
-ax1.set_xticks([0.0005, 0.001, 0.005, 0.01, 0.05, 0.1],
-               ["0.0005", "0.001", "0.005", "0.01", "0.05", "0.1"])
-ax1.set_yticks([0.001, 0.005, 0.01, 0.05, 0.1],
-               ["0.001", "0.005", "0.01", "0.05", "0.1"])
-ax1.set_xlim(*lim)
-ax1.set_ylim(5e-4, 0.2)
-ax1.set_xlabel("패키지가 적어 주는 p 값", fontsize=11.5)
-ax1.set_ylabel("실제로 그만큼 커질 확률", fontsize=11.5)
-ax1.set_title("점선 위라면 적힌 대로다 — 큰 p 에서는 아래, 작은 p 에서는 위",
-              fontsize=12)
-ax1.legend(fontsize=11, loc="upper left")
-ax1.grid(alpha=0.25, which="both")
-
-for n, c in zip(NS4, COLS):
-    ax2.plot(PGRID, actual[n] / PGRID, "o-", color=c, lw=2.6, ms=9,
-             label=f"n = {n}")
-ax2.axhline(1.0, color="0.3", lw=2.2, ls="--")
-ax2.set_xscale("log")
-ax2.set_xticks([0.0005, 0.001, 0.005, 0.01, 0.05, 0.1],
-               ["0.0005", "0.001", "0.005", "0.01", "0.05", "0.1"])
-ax2.invert_xaxis()
-ax2.set_xlabel("패키지가 적어 주는 p 값 (오른쪽으로 갈수록 작다)",
-               fontsize=11.5)
-ax2.set_ylabel("실제 확률 ÷ 적어 주는 p 값", fontsize=11.5)
-ax2.set_ylim(0, max(actual[50] / PGRID) * 1.28)
-ax2.set_title("5% 에서는 조심스럽고 0.001 에서는 과장한다 — 방향이 뒤집힌다",
-              fontsize=12)
-ax2.legend(fontsize=11, loc="upper left")
-ax2.grid(alpha=0.25)
-i005 = int(np.where(PGRID == 0.05)[0][0])
-ax2.annotate(f"흔히 쓰는 5% 에서는\n{actual[50][i005]:.4f} — 오히려 "
-             f"조심스럽다", xy=(0.05, actual[50][i005] / 0.05),
-             xytext=(0.098, 2.6), fontsize=11, color="0.3",
-             fontweight="bold", ha="left",
-             arrowprops=dict(arrowstyle="->", color="0.3", lw=1.8))
-i001 = int(np.where(PGRID == 0.001)[0][0])
-ax2.annotate(f"n = 50 에서 p = 0.001 이라 적어 줄 때\n"
-             f"실제는 {actual[50][i001]:.4f} — "
-             f"{actual[50][i001] / 0.001:.1f} 배",
-             xy=(0.001, actual[50][i001] / 0.001),
-             xytext=(0.012, max(actual[50] / PGRID) * 1.1), fontsize=11.3,
-             color="tab:orange", fontweight="bold", ha="left",
-             arrowprops=dict(arrowstyle="->", color="tab:orange", lw=1.9))
-
-fig.suptitle("적어 둔 임계값이 실제와 다르다 — 어긋나는 방향이 p 에 따라 "
-             "뒤집힌다", fontsize=15, y=1.0)
-plt.tight_layout()
-save(fig, DESC + "the_small_p_is_the_wrong_one.png")
 
 
 # ════════════════════════════════════════════════════════════════════

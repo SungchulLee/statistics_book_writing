@@ -1,16 +1,12 @@
-"""11장 들어가는 이야기 그림 — 둘째 그룹 여섯.
+"""11장 들어가는 이야기 그림 — 둘째 그룹 넷.
 
-  1. effect_size            「확실하다」와 「크다」는 서로 독립이다
   2. validity_conditions    어겼을 때의 대처마다 치르는 값이 다르다
-  3. cochran_q              적힌 n 과 쓰이는 n
   4. homogeneity            「셋이 같지 않다」에서 한 나라를 빼면
   5. independence           행과 열의 합만 있으면 표 하나가 정해진다
   6. independence_titanic   기각했다는 말 뒤에 적을 것 셋
 
 만드는 파일:
-  docs/ch11/practice/img/two_independent_sentences.png
   docs/ch11/practice/img/each_remedy_has_a_price.png
-  docs/ch11/test/img/written_n_versus_used_n.png
   docs/ch11/test/img/which_country_carries_it.png
   docs/ch11/test/img/margins_decide_the_table.png
   docs/ch11/test/img/three_things_left_to_write.png
@@ -22,7 +18,6 @@ plt.rcParams["font.family"] = "Apple SD Gothic Neo"
 plt.rcParams["axes.unicode_minus"] = False
 
 import numpy as np
-from itertools import product
 from scipy import stats
 
 PRAC = "docs/ch11/practice/img/"
@@ -51,113 +46,6 @@ P_HAND = stats.chi2.sf(CHI_HAND, 2)
 print(f"[표 확인] n = {N_HAND:.0f} · chi2 = {CHI_HAND:.3f} · "
       f"p = {P_HAND:.5f} · V = {V_HAND:.4f}")
 print(f"          쪽은 11.806 · 0.00273 · 0.0726 이라 적는다")
-
-
-# ════════════════════════════════════════════════════════════════════
-# 1. effect_size — 「확실하다」와 「크다」는 서로 독립이다
-#
-# 쪽의 chisq_vs_cramersv 는 「표본을 키우면 카이제곱은 직선으로 커지고 V 는
-# 수평선」을 이미 그린다. 그래서 들머리의 **머리글**만 그린다 — 두 문장이
-# 서로 독립이라는 것. 가로축을 크기(V), 세로축을 확실함(p)으로 놓으면
-# 네 칸이 생기고, 네 칸이 다 채워진다는 것이 「한 수에 뭉개진다」가 왜
-# 잘못인가에 대한 답이다.
-#
-# 같은 칸 비율을 n 만 바꾸어 놓으면 **가로로만** 움직이지 않고 세로로만
-# 움직인다 — 그 선이 이 그림의 뼈대다.
-# ════════════════════════════════════════════════════════════════════
-def table_at_n(base, n):
-    """칸 비율을 그대로 두고 표본크기만 n 으로 바꾼다."""
-    return base / base.sum() * n
-
-
-NS = np.array([200, 500, 2237, 10_000], float)
-pts = []
-for n in NS:
-    tb = table_at_n(HAND, n)
-    ch = chi2_from_table(tb)
-    pts.append((np.sqrt(ch / n), stats.chi2.sf(ch, 2), n))
-
-# 크기가 큰데 확실하지 않은 보기 — 비율을 크게 벌리고 n 을 작게
-BIG = np.array([[9.0, 1.0], [1.0, 9.0]])
-big_pts = []
-for n in (5, 12, 40):
-    tb = table_at_n(BIG, n)
-    ch = chi2_from_table(tb)
-    big_pts.append((np.sqrt(ch / n), stats.chi2.sf(ch, 1), n))
-
-print("\n[effect_size] 같은 칸 비율, n 만 바꾼다")
-for v, pv, n in pts:
-    print(f"  n = {n:7.0f}:  V = {v:.4f}  p = {pv:.3e}")
-print("  크게 벌린 표")
-for v, pv, n in big_pts:
-    print(f"  n = {n:7.0f}:  V = {v:.4f}  p = {pv:.3e}")
-
-fig, ax = plt.subplots(figsize=(11.2, 6.4))
-ax.axhline(0.05, color="0.35", lw=2.0, ls="--")
-ax.axvline(0.20, color="0.35", lw=2.0, ls="--")
-ax.fill_between([0.0, 0.20], 1e-20, 0.05, color="tab:red", alpha=0.07)
-ax.fill_between([0.20, 1.0], 1e-20, 0.05, color="tab:green", alpha=0.07)
-
-vs = [q[0] for q in pts]
-ps = [q[1] for q in pts]
-ax.plot(vs, ps, "o-", color="tab:red", lw=2.4, ms=11, zorder=5,
-        label="성별 × 주로 쓰는 손 — 칸 비율은 그대로, n 만 바꿨다")
-for (v, pv, n) in pts:
-    # 2,237 자리에는 동그라미와 설명 상자의 화살표가 겹치므로 왼쪽에 적는다
-    dx, ha = ((-17, "right") if n == 2237 else (14, "left"))
-    ax.annotate(f"n = {n:,.0f}", xy=(v, pv), xytext=(dx, 0),
-                textcoords="offset points", fontsize=10.5,
-                color="tab:red", fontweight="bold", va="center", ha=ha)
-i2237 = int(np.argmin(abs(NS - 2237)))
-ax.plot([vs[i2237]], [ps[i2237]], "o", ms=21, mfc="none", mec="tab:red",
-        mew=2.6, zorder=6)
-
-bvs = [q[0] for q in big_pts]
-bps = [q[1] for q in big_pts]
-ax.plot(bvs, bps, "s--", color="tab:green", lw=2.2, ms=10, zorder=5,
-        label="비율을 크게 벌린 표 — 같은 식으로 n 만 바꿨다")
-for (v, pv, n) in big_pts:
-    ax.annotate(f"n = {n:,.0f}", xy=(v, pv), xytext=(-14, 0),
-                textcoords="offset points", fontsize=10.5,
-                color="tab:green", fontweight="bold", ha="right",
-                va="center")
-
-ax.set_yscale("log")
-ax.set_ylim(1e-14, 6.0)
-ax.set_xlim(0, 1.0)
-# 로그 눈금의 기본 레이블은 mathtext 라 U+2212 를 끌고 와 한글 글꼴에서
-# 두부가 된다. 맨 문자열로 직접 적는다 (ASCII 붙임표는 글꼴에 있다)
-ax.set_yticks([1e-12, 1e-8, 1e-4, 0.05, 1.0],
-              ["1e-12", "1e-8", "1e-4", "0.05", "1"])
-ax.invert_yaxis()
-# 네 칸의 이름은 축 비율로 적는다 — 뒤집은 축에서 「확실」이 위쪽이다
-for fx, fy, ha, txt, col in [
-        (0.025, 0.965, "left", "확실한데 작다", "tab:red"),
-        (0.975, 0.965, "right", "확실하고 크다", "tab:green"),
-        (0.025, 0.012, "left", "불확실하고 작다", "0.45"),
-        (0.975, 0.012, "right", "불확실한데 크다", "0.45")]:
-    ax.text(fx, fy, txt, transform=ax.transAxes, ha=ha, va="bottom"
-            if fy < 0.5 else "top", fontsize=13.5, color=col,
-            fontweight="bold")
-ax.set_xlabel("연관의 크기 — 크라메르 V", fontsize=12)
-ax.set_ylabel("확실함 — p 값 (위로 갈수록 확실하다)", fontsize=12)
-ax.set_title("세로로만 움직이는 선이 있고 가로로만 움직이는 선이 있다",
-             fontsize=13)
-ax.legend(fontsize=10.8, loc="center", bbox_to_anchor=(0.52, 0.80))
-ax.grid(alpha=0.2)
-ax.annotate(f"쪽의 표 — V = {V_HAND:.4f} 인데 p = {P_HAND:.5f}\n"
-            f"「연관이 있다」는 확실하고 「연관이 크다」는 아니다",
-            xy=(vs[i2237] + 0.012, ps[i2237]), xytext=(0.30, 2.0e-3),
-            fontsize=11.5, color="tab:red", fontweight="bold", ha="left",
-            va="center",
-            bbox=dict(boxstyle="round,pad=0.45", fc="white", ec="tab:red",
-                      alpha=0.95),
-            arrowprops=dict(arrowstyle="->", color="tab:red", lw=1.8))
-
-fig.suptitle("「확실하다」와 「크다」가 한 수에 뭉개진다", fontsize=15,
-             y=0.975)
-plt.tight_layout()
-save(fig, PRAC + "two_independent_sentences.png")
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -283,113 +171,6 @@ fig.suptitle("5 는 임계값이 아니라 완만한 경사다 — 어겼을 때
              "하나가 아니다", fontsize=15, y=1.0)
 plt.tight_layout()
 save(fig, PRAC + "each_remedy_has_a_price.png")
-
-
-# ════════════════════════════════════════════════════════════════════
-# 3. cochran_q — 적힌 n 과 쓰이는 n
-#
-# 쪽의 cochran_informative 는 「모두 성공·모두 실패인 사람이 기여하지 않고,
-# Q 의 순열분포가 11 개 값만 갖는다」를 그린다. cochran_q_size 는 기각률
-# 곡선이다. 들머리가 그 둘과 다르게 말하는 것은 **머리글** 하나다 —
-# 「적힌 n 과 쓰이는 n 이 다르다. … 사람을 더 모아도 그 사람들이 그런
-# 사람이면 검정은 달라지지 않는다.」
-#
-# 그래서 쪽의 12 행에 모두 성공·모두 실패인 사람만 계속 더해 본다.
-# 적힌 n 은 올라가고 쓰이는 n 과 Q 와 p 는 꿈쩍도 하지 않는다.
-# ════════════════════════════════════════════════════════════════════
-TASKS = np.array([[0, 1, 0], [1, 1, 0], [1, 1, 1], [0, 0, 0],
-                  [1, 0, 0], [0, 1, 1], [0, 0, 0], [1, 1, 0],
-                  [0, 1, 0], [0, 1, 0], [0, 1, 0], [0, 1, 0]], float)
-
-
-def cochran_q(d):
-    n, k = d.shape
-    G = d.sum(0)
-    L = d.sum(1)
-    T = L.sum()
-    num = (k - 1) * (k * (G ** 2).sum() - T ** 2)
-    den = k * T - (L ** 2).sum()
-    return num / den
-
-
-def exact_p(d, kk=3):
-    """사람마다 레이블을 섞는 3^m 가지를 다 세어 정확한 p 를 낸다."""
-    info = d[(d.sum(1) > 0) & (d.sum(1) < kk)]
-    m = len(info)
-    obs = cochran_q(d)
-    tot = hit = 0
-    for combo in product(range(kk), repeat=m):
-        cand = np.array([np.roll(info[i], combo[i]) for i in range(m)], float)
-        tot += 1
-        if cochran_q(cand) >= obs - 1e-9:
-            hit += 1
-    return hit / tot, tot, obs
-
-
-ADD = [0, 3, 10, 30, 100]
-written, used, qs, ps = [], [], [], []
-for a in ADD:
-    extra = np.vstack([np.ones((a, 3)), np.zeros((a, 3))]) if a else \
-        np.zeros((0, 3))
-    d = np.vstack([TASKS, extra])
-    L = d.sum(1)
-    written.append(len(d))
-    used.append(int(((L > 0) & (L < 3)).sum()))
-    q = cochran_q(d)
-    qs.append(q)
-    ps.append(stats.chi2.sf(q, 2))
-
-pe, ncomb, qobs = exact_p(TASKS)
-print("\n[cochran] 모두 성공·모두 실패인 사람만 계속 더해 본다")
-print(f"  배치 {ncomb} 가지를 다 세어 정확한 p = {pe:.4f} "
-      f"(쪽은 0.0159) · 근사 p = {stats.chi2.sf(qobs, 2):.4f} (쪽은 0.0131)")
-for a, w_, u_, q, p_ in zip(ADD, written, used, qs, ps):
-    print(f"  더한 사람 {a:3d}:  적힌 n = {w_:3d} · 쓰이는 n = {u_} · "
-          f"Q = {q:.4f} · p = {p_:.4f}")
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 4.8),
-                               gridspec_kw={"width_ratios": [1.15, 1]})
-bx = np.arange(len(ADD))
-w = 0.38
-ax1.bar(bx - w / 2, written, width=w, color="0.62", label="표에 적힌 n")
-ax1.bar(bx + w / 2, used, width=w, color="tab:red",
-        label="검정이 실제로 쓰는 n")
-for i, (w_, u_) in enumerate(zip(written, used)):
-    ax1.text(i - w / 2, w_ + 4, f"{w_}", ha="center", va="bottom",
-             fontsize=11, fontweight="bold", color="0.35")
-    ax1.text(i + w / 2, u_ + 4, f"{u_}", ha="center", va="bottom",
-             fontsize=11, fontweight="bold", color="tab:red")
-ax1.set_xticks(bx, [f"+{2 * a}" if a else "쪽의 자료\n(12 명)"
-                    for a in ADD], fontsize=11)
-ax1.set_xlabel("모두 성공·모두 실패인 사람을 더 모았다", fontsize=11)
-ax1.set_ylabel("사람 수", fontsize=11)
-ax1.set_ylim(0, max(written) * 1.22)
-ax1.set_title("적힌 n 은 오르는데 쓰이는 n 은 아홉에 그대로다",
-              fontsize=12.5)
-ax1.legend(fontsize=10.5, loc="upper left")
-ax1.grid(axis="y", alpha=0.25)
-
-ax2.plot(bx, qs, "o-", color="tab:red", lw=2.6, ms=12,
-         label="검정통계량 Q")
-ax2.set_xticks(bx, [f"+{2 * a}" if a else "쪽의 자료" for a in ADD],
-               fontsize=11)
-ax2.set_xlabel("모두 성공·모두 실패인 사람을 더 모았다", fontsize=11)
-ax2.set_ylabel("Q", fontsize=11)
-ax2.set_ylim(0, 14)
-ax2.axhline(stats.chi2.ppf(0.95, 2), color="0.35", lw=1.8, ls=":")
-ax2.text(len(ADD) - 1.25, stats.chi2.ppf(0.95, 2) + 0.35,
-         "자유도 2 의 5% 임계값 5.99", ha="right", va="bottom", fontsize=10.5,
-         color="0.3", fontweight="bold")
-ax2.text(len(ADD) / 2 - 0.5, qs[0] + 1.1,
-         f"Q = {qs[0]:.4f} · p = {ps[0]:.4f} — 한 자리도 달라지지 않는다",
-         ha="center", va="bottom", fontsize=12, color="tab:red",
-         fontweight="bold")
-ax2.set_title("사람을 더 모아도 그 사람이 그런 사람이면", fontsize=12.5)
-ax2.grid(alpha=0.25)
-
-fig.suptitle("적힌 n 과 쓰이는 n 이 다르다", fontsize=15, y=1.0)
-plt.tight_layout()
-save(fig, TEST + "written_n_versus_used_n.png")
 
 
 # ════════════════════════════════════════════════════════════════════

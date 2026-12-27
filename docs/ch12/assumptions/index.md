@@ -1,60 +1,12 @@
 # 선형회귀의 가정 점검
 
-선형회귀(linear regression)는 반응변수(response variable)와 하나 이상의 설명변수(explanatory variable) 사이의 관계를 모형화하는 기본적인 통계 방법이다. 모형은 $Y_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip} + \varepsilon_i$ 이고, 가정은 모두 **오차** $\varepsilon_i$ 에 관한 것이다. 오차는 관측되지 않으므로 점검은 그 대리인 **잔차** $e_i = y_i - \hat y_i$ 로 한다. 최소제곱 추정량의 불편성, 표준오차, $t$·$F$ 분포가 각각 이 가정들 가운데 어느 것에 기대는지가 이 절의 뼈대다.
+시장 $140$ 곳의 판매량을 TV·라디오·신문 광고비로 설명하는 회귀를 했다. $R^2$ 이 $0.894$ 다. 판매량이 시장마다 다른 까닭의 구십 퍼센트 가까이를 설명한 셈이다.
 
-**이 절의 네 쪽은 한 자료를 줄기로 삼는다.** 12.1절 [다중선형회귀](../linear_regression/multiple.md)의 Advertising 자료에서 처음 $140$ 시장이다. 행 하나가 시장 하나이고, 광고비는 천 달러, 판매량(Sales)은 천 개 단위다. 네 쪽이 이 자료에 모형을 세 칸의 사다리로 고쳐 가며 맞추고, 쪽마다 앞 쪽이 멈춘 자리에서 이어받는다. 쪽의 순서도 그 차례 — 선형성 → 정규성 → 등분산성 → 독립성 — 이다. 아래 표가 그 지도다(시험 [RMSE](../../glossary.md#rmse) 는 적합에 쓰지 않은 나머지 $60$ 시장의 예측오차다).
+**이 모형을 그대로 믿어도 되는가?** $R^2$ 은 점들이 모형에 얼마나 가까운지만 말한다. 계수 옆에 적힌 표준오차와 $p$ 값은 몇 가지 가정이 맞을 때만 뜻을 갖는데, $R^2$ 은 그 가정이 맞는지 알려 주지 않는다.
 
-| 모형 | 식 | $R^2$ | $s$ | 잔차 왜도 · 첨도 | RESET $p$ | 브로이시–페이건 $p$ | 시험 RMSE |
-|---|---|---|---|---|---|---|---|
-| M0 | `Sales ~ TV + Radio + Newspaper` | $0.894$ | $1.74$ | $-1.46$ · $6.74$ | $5.7 \times 10^{-7}$ | $0.27$ | $1.60$ |
-| M1 | `Sales ~ TV + Radio + TV:Radio` | $0.965$ | $0.99$ | $-2.27$ · $13.5$ | $1.4 \times 10^{-23}$ | $0.0099$ | $0.82$ |
-| M2 | `Sales ~ np.sqrt(TV) + Radio + np.sqrt(TV):Radio` | $0.992$ | $0.46$ | $-0.40$ · $4.55$ | $1.4 \times 10^{-8}$ | $2.2 \times 10^{-5}$ | $0.41$ |
+선형회귀(linear regression)의 가정은 $Y_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip} + \varepsilon_i$ 의 **오차** $\varepsilon_i$ 에 관한 것이다. 오차는 관측되지 않으므로 그 대리인 **잔차** $e_i = y_i - \hat y_i$ 를 살핀다. 1~3절에서 가정 넷과 점검하는 차례를 적고, 4절에서 요약표의 아래 칸을 읽는다. 5절에서 이 물음에 답한다.
 
-```python
-import numpy as np
-import pandas as pd
-import statsmodels.formula.api as smf
-from scipy import stats
-from statsmodels.stats.diagnostic import het_breuschpagan, linear_reset
-
-url = ('https://raw.githubusercontent.com/justmarkham/scikit-learn-videos/'
-       '8545c74961398def7724501648fd504dbf061b41/data/Advertising.csv')
-ads = pd.read_csv(url, usecols=[1, 2, 3, 4]).iloc[:140]     # 12.1 과 같은 처음 140 시장
-test = pd.read_csv(url, usecols=[1, 2, 3, 4]).iloc[140:]    # 적합에 쓰지 않은 60 시장
-
-ladder = {'M0': 'Sales ~ TV + Radio + Newspaper',
-          'M1': 'Sales ~ TV + Radio + TV:Radio',
-          'M2': 'Sales ~ np.sqrt(TV) + Radio + np.sqrt(TV):Radio'}
-
-# 한글은 고정폭에서 두 칸을 차지하므로 머리글은 공백을 직접 적는다
-print("      R^2      s   왜도    첨도   RESET p    BP p 시험 RMSE")
-for k, f in ladder.items():
-    m = smf.ols(f, ads).fit()
-    e = m.resid
-    reset_p = linear_reset(m, power=3, use_f=True).pvalue
-    bp_p = het_breuschpagan(e, m.model.exog)[1]                     # 쾬커 판
-    rmse = np.sqrt(np.mean((test.Sales - m.predict(test)) ** 2))
-    print(f"{k}  {m.rsquared:.3f}  {np.sqrt(m.scale):.3f}  {stats.skew(e):+.2f}  {stats.kurtosis(e, fisher=False):6.2f}"
-          f"  {reset_p:8.1e}  {bp_p:6.2g}     {rmse:.3f}")
-```
-
-출력:
-
-```text
-      R^2      s   왜도    첨도   RESET p    BP p 시험 RMSE
-M0  0.894  1.737  -1.46    6.74   5.7e-07    0.27     1.599
-M1  0.965  0.994  -2.27   13.53   1.4e-23  0.0099     0.821
-M2  0.992  0.465  -0.40    4.55   1.4e-08  2.2e-05     0.410
-```
-
-**어느 쪽이 무엇을 이어받는가.**
-
-- **[선형성](checking_linearity.md)** 이 M0 에서 출발한다. 잔차–적합값 그림이 U자로 휘고 RESET 이 $p = 5.7 \times 10^{-7}$ 로 기각한다. 기여가 없는 신문을 빼고(부분 $F = 0.18$), 두 매체의 상승효과를 넣어 M1 로, TV 의 체감 효과를 $\sqrt{\text{TV}}$ 로 넣어 M2 로 간다. RESET 은 M2 도 기각하지만 **검출되지만 작다** — 사다리가 M0 의 잔차제곱합 가운데 $92.8\%$ 를 걷어 냈고 RESET 의 두 항이 더 걷어 낼 몫은 $1.7\%$ 이며, 시험 RMSE 는 $1.60 \to 0.82 \to 0.41$ 이다. 사다리는 M2 에서 멈춘다.
-- **[정규성](checking_normality.md)** 이 사다리 전체의 잔차를 이어받는다. 아래 4절이 요약표에서 읽는 M1 의 왜도 $-2.27$ · 첨도 $13.5$ 는 오차분포의 모양이 아니라 **선형성의 증상**이었다 — 왼쪽 꼬리가 TV 가 작은 $20$ 시장이다. M2 에서는 $-0.40$ · $4.55$ 이고, 남은 꼬리는 사실상 시장 130(TV $0.7$) 하나다. 그 시장을 빼면 샤피로–윌크 $p = 0.90$ 이다. 적합에 쓰지 않은 시장 155(TV $4.1$)도 같은 자리에서 예측구간 아래로 빠진다.
-- **[등분산성](checking_homoscedasticity.md)** 이 M2 를 이어받는다. 표의 마지막에서 둘째 열이 보이듯 평균 구조를 고칠수록 이분산은 **오히려 또렷해진다.** M2 의 분산은 TV 가 작을수록 크고(쾬커 판 $p = 2.2 \times 10^{-5}$, 시장 130 을 빼도 $0.008$) Radio 와는 무관하다. [HC3](../../glossary.md#hc3) 표준오차가 고전의 $1.35$–$1.82$ 배이지만 네 계수 모두 유의하다. 실행가능 가중최소제곱은 이분산을 걷어 내지만 계수가 옮겨 가고 시험 RMSE 가 $0.410 \to 0.429$ 로 낫지 않아, 추론은 [OLS](../../glossary.md#ols) 에 HC3 를 씌워서 한다.
-- **[독립성](checking_independence.md)** 은 사다리와 무관하게 자료를 모은 방식에서 답한다. 행이 서로 다른 시장을 한 번씩 잰 것이므로 독립은 **설계로** 정당화하고, 행의 순서를 쓰는 더빈–왓슨은 이 자료에서 뜻이 없다(4절). 시간 순서와 군집이 만드는 종속은 줄기 자료에 없으므로 그 쪽의 합성자료가 맡는다.
-
-쪽마다 줄기 뒤에는 **보충** 절이 있다. 참 관계·참 분산·참 오차분포를 아는 합성자료로, 줄기 자료에서는 잴 수 없는 것 — 휨이 없을 때 진단이 정말 조용한지, 참값을 아는 가중치의 이득이 얼마인지 — 을 잰다.
+이 절의 네 쪽은 모두 이 자료를 쓴다. 12.1절 [다중선형회귀](../linear_regression/multiple.md)의 Advertising 자료에서 처음 $140$ 시장이고, 광고비는 천 달러, 판매량(Sales)은 천 개 단위다. 처음 모형을 **M0**, 한 번 고친 모형을 **M1**, 두 번 고친 모형을 **M2** 라 부르고, 이렇게 고쳐 가는 차례를 **사다리**, 이 자료와 세 모형을 함께 **줄기**라 부른다.
 
 ---
 
@@ -65,7 +17,7 @@ M2  0.992  0.465  -0.40    4.55   1.4e-08  2.2e-05     0.410
 1. **선형성(Linearity)** — 반응변수의 조건부 평균이 계수에 대해 선형이다. 곧 $E[Y_i \mid \mathbf x_i] = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$, 같은 말로 $E[\varepsilon_i \mid \mathbf x_i] = 0$ 이다.
 2. **독립성(Independence)** — 오차 $\varepsilon_1, \ldots, \varepsilon_n$ 이 서로 독립이다(표준오차의 공식에는 무상관이면 족하다).
 3. **정규성(Normality)** — 오차가 평균 $0$ 인 정규분포를 따른다.
-4. **등분산성(Equal variance)** — 설명변수의 모든 수준에서 오차의 분산이 $\sigma^2$ 으로 일정하다.
+4. **등분산성(Equal variance)** — 설명변수(explanatory variable)의 모든 수준에서 오차의 분산이 $\sigma^2$ 으로 일정하다.
 
 잔차 자체는 이 가정들이 모두 성립해도 서로 독립이 아니고 분산도 같지 않다 — $\operatorname{Var}(\mathbf e) = \sigma^2(\mathbf I - \mathbf H)$ 이고 $\mathbf H$ 는 모자행렬이다. 곧 $\operatorname{Var}(e_i) = \sigma^2(1 - h_{ii})$ 라 지렛값(leverage) $h_{ii}$ 가 큰 관측일수록 잔차가 작게 나온다. 잔차를 서로 견주려면 이 차이를 지워야 하고, 그래서 **표준화 잔차** $r_i = e_i/(\hat\sigma\sqrt{1-h_{ii}})$ 를 쓴다. 가정 아래에서 대략 표준정규이므로 $\lvert r_i\rvert > 2$ 를 눈여겨보고, 이상치(outlier)를 따질 때는 그 관측을 빼고 추정한 $\hat\sigma_{(i)}$ 로 나누는 외부 스튜던트화 잔차가 더 정직하다([등분산성](checking_homoscedasticity.md) 연습문제 16). 그리고 절편(intercept)이 있으면 잔차의 합은 정규방정식(normal equations) 때문에 언제나 $0$ 이므로, 그 사실 자체는 아무 정보도 아니다. 가정은 오차에 걸고, 잔차는 그것을 들여다보는 창으로 쓴다.
 
@@ -127,7 +79,7 @@ M2  0.992  0.465  -0.40    4.55   1.4e-08  2.2e-05     0.410
 
 ## 4. 요약표의 아래 칸 — 잔차를 네 줄로 읽는다
 
-statsmodels 의 `summary()` 는 계수 표 아래에 여덟 칸을 더 찍는다. 12.1절 [다중선형회귀](../linear_regression/multiple.md)의 교호작용(interaction) 모형(`Sales ~ TV + Radio + TV:Radio`, 처음 $140$ 개 시장)에서는 이렇다. 이것이 머리의 표에서 사다리의 둘째 칸 M1 이다 — [선형성](checking_linearity.md) 보기 7 이 M0 에서 이 모형에 이르고, 줄기는 그 뒤 보기 8 에서 $\sqrt{\text{TV}}$ 를 넣은 M2 로 간다. 이 절은 M1 에 머물러 요약표를 읽고, 그 읽기가 M2 에서 어떻게 풀리는지는 절 끝에 적는다.
+statsmodels 의 `summary()` 는 계수 표 아래에 여덟 칸을 더 찍는다. 12.1절 [다중선형회귀](../linear_regression/multiple.md)의 교호작용(interaction) 모형(`Sales ~ TV + Radio + TV:Radio`, 처음 $140$ 개 시장)에서는 이렇다. 이것이 한 번 고친 모형 M1 이다(5절의 표) — [선형성](checking_linearity.md) 보기 7 이 M0 에서 이 모형에 이르고, 줄기는 그 뒤 보기 8 에서 $\sqrt{\text{TV}}$ 를 넣은 M2 로 간다. 이 절은 M1 에 머물러 요약표를 읽고, 그 읽기가 M2 에서 어떻게 풀리는지는 절 끝에 적는다.
 
 ```text
 Omnibus:                       93.789   Durbin-Watson:                   2.227
@@ -519,15 +471,71 @@ print(f"손으로 nR²       = {len(fit.resid) * aux.rsquared:.3f}")
 
 정리하면, 요약표의 아래 칸은 가정이 지켜졌는지에 대한 판정이 아니라 **어떤 그림을 먼저 그려 볼지** 알려 주는 표지판이다. 정규성 칸의 큰 기각은 선형성의 증상이었고, 더빈–왓슨은 이 자료에서 뜻이 없었으며, 조건수는 단위의 문제였다. 그리고 요약표가 아예 재지 않는 선형성이 이 모형의 가장 큰 문제였다.
 
-**줄기는 여기서 M2 로 간다.** [선형성](checking_linearity.md) 보기 8 이 $\sqrt{\text{TV}}$ 로 휨을 지우면, 머리의 표대로 정규성 칸의 왜도·첨도가 $-0.40$ · $4.55$ 로 돌아오고 남은 꼬리는 시장 130 하나로 좁혀진다([정규성](checking_normality.md) 4절). 위에서 뒤로 미룬 등분산성의 기각은 반대로 남는다 — 브로이시–페이건 쾬커 판의 $p$ 가 $0.0099$ 에서 $2.2 \times 10^{-5}$ 로 더 작아지고, 그 이분산을 다스리는 일을 [등분산성](checking_homoscedasticity.md) 6–7절이 맡는다.
+**줄기는 여기서 M2 로 간다.** [선형성](checking_linearity.md) 보기 8 이 $\sqrt{\text{TV}}$ 로 휨을 지우면, 5절의 표대로 정규성 칸의 왜도·첨도가 $-0.40$ · $4.55$ 로 돌아오고 남은 꼬리는 시장 130 하나로 좁혀진다([정규성](checking_normality.md) 4절). 위에서 뒤로 미룬 등분산성의 기각은 반대로 남는다 — 브로이시–페이건 쾬커 판의 $p$ 가 $0.0099$ 에서 $2.2 \times 10^{-5}$ 로 더 작아지고, 그 이분산을 다스리는 일을 [등분산성](checking_homoscedasticity.md) 6–7절이 맡는다.
 
 ---
 
 ## 5. 절 개요
 
-| 쪽 | 줄기에서 하는 일 | 핵심 진단 | 보충(합성자료) |
-|---------|-------|----------------|---------|
-| [선형성](checking_linearity.md) | M0 의 휨을 찾아 M1 → M2 로 고치고, 남은 휨이 「검출되지만 작다」는 것을 재어 사다리를 멈춘다 | 산점도, 잔차–적합값 그림, 성분+잔차 그림, 후보 항, 램지 RESET | 휨이 없는 자료에서 진단이 조용한지, 굽은 자료의 U자와 다항 항 |
-| [정규성](checking_normality.md) | 사다리의 잔차를 이어받아, M1 의 기각이 선형성의 증상이었음과 M2 의 꼬리가 시장 130 하나임을 보이고 예측구간이 물려받는 것을 본다 | 히스토그램, Q-Q 그림, 샤피로–윌크, 앤더슨–달링, 자크–베라 | 이분산이 모아 놓은 잔차를 비정규로 보이게 하는 자료 |
-| [등분산성](checking_homoscedasticity.md) | M2 를 이어받아 분산이 TV 를 따라 변함을 찾고, HC3 로 계수표를 고치며, 실행가능 가중최소제곱의 한계를 본다 | 잔차–적합값·척도–위치 그림, 브로이시–페이건, 화이트 검정, 로버스트 표준오차, 가중최소제곱 | 이분산을 설계로 넣은 자료, 등분산 자료가 그리는 그림, 참 분산을 아는 가중최소제곱 |
-| [독립성](checking_independence.md) | 서로 다른 시장을 한 번씩 잰 자료라 독립을 설계로 정당화한다 | 자료를 모은 방식, 더빈–왓슨, 브로이시–고드프리, 군집 | 자기상관 오차와 군집 자료 |
+**처음 물음의 답은 「그대로 믿으면 안 된다」이다.** $R^2$ 이 $0.894$ 인 M0 의 잔차에는 휜 모양이 남아 있었다. 두 번 고친 M2 는 새 시장을 예측할 때의 오차가 M0 의 사분의 일쯤이다. 아래 표의 시험 [RMSE](../../glossary.md#rmse) 는 적합에 쓰지 않은 나머지 $60$ 시장의 예측오차다.
+
+| 모형 | 식 | $R^2$ | $s$ | 잔차 왜도 · 첨도 | RESET $p$ | 브로이시–페이건 $p$ | 시험 RMSE |
+|---|---|---|---|---|---|---|---|
+| M0 | `Sales ~ TV + Radio + Newspaper` | $0.894$ | $1.74$ | $-1.46$ · $6.74$ | $5.7 \times 10^{-7}$ | $0.27$ | $1.60$ |
+| M1 | `Sales ~ TV + Radio + TV:Radio` | $0.965$ | $0.99$ | $-2.27$ · $13.5$ | $1.4 \times 10^{-23}$ | $0.0099$ | $0.82$ |
+| M2 | `Sales ~ np.sqrt(TV) + Radio + np.sqrt(TV):Radio` | $0.992$ | $0.46$ | $-0.40$ · $4.55$ | $1.4 \times 10^{-8}$ | $2.2 \times 10^{-5}$ | $0.41$ |
+
+```python
+import numpy as np
+import pandas as pd
+import statsmodels.formula.api as smf
+from scipy import stats
+from statsmodels.stats.diagnostic import het_breuschpagan, linear_reset
+
+url = ('https://raw.githubusercontent.com/justmarkham/scikit-learn-videos/'
+       '8545c74961398def7724501648fd504dbf061b41/data/Advertising.csv')
+ads = pd.read_csv(url, usecols=[1, 2, 3, 4]).iloc[:140]     # 12.1 과 같은 처음 140 시장
+test = pd.read_csv(url, usecols=[1, 2, 3, 4]).iloc[140:]    # 적합에 쓰지 않은 60 시장
+
+ladder = {'M0': 'Sales ~ TV + Radio + Newspaper',
+          'M1': 'Sales ~ TV + Radio + TV:Radio',
+          'M2': 'Sales ~ np.sqrt(TV) + Radio + np.sqrt(TV):Radio'}
+
+# 한글은 고정폭에서 두 칸을 차지하므로 머리글은 공백을 직접 적는다
+print("      R^2      s   왜도    첨도   RESET p    BP p 시험 RMSE")
+for k, f in ladder.items():
+    m = smf.ols(f, ads).fit()
+    e = m.resid
+    reset_p = linear_reset(m, power=3, use_f=True).pvalue
+    bp_p = het_breuschpagan(e, m.model.exog)[1]                     # 쾬커 판
+    rmse = np.sqrt(np.mean((test.Sales - m.predict(test)) ** 2))
+    print(f"{k}  {m.rsquared:.3f}  {np.sqrt(m.scale):.3f}  {stats.skew(e):+.2f}  {stats.kurtosis(e, fisher=False):6.2f}"
+          f"  {reset_p:8.1e}  {bp_p:6.2g}     {rmse:.3f}")
+```
+
+출력:
+
+```text
+      R^2      s   왜도    첨도   RESET p    BP p 시험 RMSE
+M0  0.894  1.737  -1.46    6.74   5.7e-07    0.27     1.599
+M1  0.965  0.994  -2.27   13.53   1.4e-23  0.0099     0.821
+M2  0.992  0.465  -0.40    4.55   1.4e-08  2.2e-05     0.410
+```
+
+**어느 쪽이 무엇을 이어받는가.**
+
+- **[선형성](checking_linearity.md)** 이 M0 에서 출발한다. 잔차–적합값 그림이 U자로 휘고 RESET 이 $p = 5.7 \times 10^{-7}$ 로 기각한다. 기여가 없는 신문을 빼고(부분 $F = 0.18$), 두 매체의 상승효과를 넣어 M1 로, TV 의 체감 효과를 $\sqrt{\text{TV}}$ 로 넣어 M2 로 간다. RESET 은 M2 도 기각하지만 **검출되지만 작다** — 사다리가 M0 의 잔차제곱합 가운데 $92.8\%$ 를 걷어 냈고 RESET 의 두 항이 더 걷어 낼 몫은 $1.7\%$ 이며, 시험 RMSE 는 $1.60 \to 0.82 \to 0.41$ 이다. 사다리는 M2 에서 멈춘다.
+- **[정규성](checking_normality.md)** 이 사다리 전체의 잔차를 이어받는다. 4절이 요약표에서 읽는 M1 의 왜도 $-2.27$ · 첨도 $13.5$ 는 오차분포의 모양이 아니라 **선형성의 증상**이었다 — 왼쪽 꼬리가 TV 가 작은 $20$ 시장이다. M2 에서는 $-0.40$ · $4.55$ 이고, 남은 꼬리는 사실상 시장 130(TV $0.7$) 하나다. 그 시장을 빼면 샤피로–윌크 $p = 0.90$ 이다. 적합에 쓰지 않은 시장 155(TV $4.1$)도 같은 자리에서 예측구간 아래로 빠진다.
+- **[등분산성](checking_homoscedasticity.md)** 이 M2 를 이어받는다. 표의 마지막에서 둘째 열이 보이듯 평균 구조를 고칠수록 이분산은 **오히려 또렷해진다.** M2 의 분산은 TV 가 작을수록 크고(쾬커 판 $p = 2.2 \times 10^{-5}$, 시장 130 을 빼도 $0.008$) Radio 와는 무관하다. [HC3](../../glossary.md#hc3) 표준오차가 고전의 $1.35$–$1.82$ 배이지만 네 계수 모두 유의하다. 실행가능 가중최소제곱은 이분산을 걷어 내지만 계수가 옮겨 가고 시험 RMSE 가 $0.410 \to 0.429$ 로 낫지 않아, 추론은 [OLS](../../glossary.md#ols) 에 HC3 를 씌워서 한다.
+- **[독립성](checking_independence.md)** 은 사다리와 무관하게 자료를 모은 방식에서 답한다. 행이 서로 다른 시장을 한 번씩 잰 것이므로 독립은 **설계로** 정당화하고, 행의 순서를 쓰는 더빈–왓슨은 이 자료에서 뜻이 없다(4절). 시간 순서와 군집이 만드는 종속은 줄기 자료에 없으므로 그 쪽의 합성자료가 맡는다.
+
+쪽마다 줄기 뒤에는 **보충** 절이 있다. 참 관계·참 분산·참 오차분포를 아는 합성자료로, 줄기 자료에서는 잴 수 없는 것 — 휨이 없을 때 진단이 정말 조용한지, 참값을 아는 가중치의 이득이 얼마인지 — 을 잰다.
+
+쪽마다 쓰는 진단과 보충 자료는 이렇다.
+
+| 쪽 | 핵심 진단 | 보충(합성자료) |
+|---------|----------------|---------|
+| [선형성](checking_linearity.md) | 산점도, 잔차–적합값 그림, 성분+잔차 그림, 후보 항, 램지 RESET | 휨이 없는 자료에서 진단이 조용한지, 굽은 자료의 U자와 다항 항 |
+| [정규성](checking_normality.md) | 히스토그램, Q-Q 그림, 샤피로–윌크, 앤더슨–달링, 자크–베라 | 이분산이 모아 놓은 잔차를 비정규로 보이게 하는 자료 |
+| [등분산성](checking_homoscedasticity.md) | 잔차–적합값·척도–위치 그림, 브로이시–페이건, 화이트 검정, 로버스트 표준오차, 가중최소제곱 | 이분산을 설계로 넣은 자료, 등분산 자료가 그리는 그림, 참 분산을 아는 가중최소제곱 |
+| [독립성](checking_independence.md) | 자료를 모은 방식, 더빈–왓슨, 브로이시–고드프리, 군집 | 자기상관 오차와 군집 자료 |

@@ -1,19 +1,15 @@
-"""14장 들어가는 이야기 그림 — 넷째 그룹 여섯 (마지막).
+"""14장 들어가는 이야기 그림 — 넷째 그룹 넷 (마지막).
 
   1. sensitivity_practical  양측이라 적었는데 한쪽이 전부였다
   2. transformations        왜도를 0 으로 맞추면 첨도가 반대쪽으로 지나간다
   3. nonparametric          U 가 보는 모수는 평균이 아니다
-  4. bootstrapping          좁은 것이 나은 것이 아니다
   5. t_tests_anova          세 번 따로 걸기와 잔차를 모으기
-  6. financial_returns      적어 둔 간격과 실제 간격
 
 만드는 파일:
   docs/ch14/limitations/img/one_tail_is_all_of_it.png
   docs/ch14/non_normal_data/img/fixing_skew_overshoots_kurtosis.png
   docs/ch14/non_normal_data/img/u_sees_a_different_parameter.png
-  docs/ch14/non_normal_data/img/narrower_is_not_better.png
   docs/ch14/applications/img/three_tests_or_pooled_residuals.png
-  docs/ch14/applications/img/written_gap_actual_gap.png
 """
 
 import matplotlib.pyplot as plt
@@ -321,88 +317,6 @@ save(fig, NND + "u_sees_a_different_parameter.png")
 
 
 # ════════════════════════════════════════════════════════════════════
-# 4. bootstrapping — 좁은 것이 나은 것이 아니다
-#
-# 쪽의 bootstrap_shape 는 「부트스트랩 분포가 표집분포의 비대칭을 따라가는
-# 모습과 두 구간의 포함률」을, bootstrap_tail 은 꼬리 분위수에서의 붕괴를
-# 그린다. 들머리의 **첫 문단**은 그 둘이 건드리지 않는다 — 「부트스트랩
-# 구간이 [1.48, 11.33] 이고 t 구간이 [0.52, 12.21] 로 더 넓다. 좁아진
-# 이쪽이 더 믿을 만한가. 아니다.」
-#
-# 그래서 폭과 포함률을 **한 평면에** 놓는다. 부트스트랩이 왼쪽 아래 —
-# 좁은데 더 자주 빗나가는 자리 — 에 있는 것이 보인다.
-# ════════════════════════════════════════════════════════════════════
-NS4 = [10, 15, 20, 30, 50, 80]
-REPS4, B4 = 4000, 999
-r4 = np.random.default_rng(14_304)
-SIG4 = 0.9
-mu4 = np.exp(SIG4 ** 2 / 2)
-cov_t, cov_b, wid_t, wid_b = [], [], [], []
-for n in NS4:
-    d = np.exp(r4.normal(0, SIG4, size=(REPS4, n)))
-    m, sd = d.mean(1), d.std(1, ddof=1)
-    half = stats.t.ppf(0.975, n - 1) * sd / np.sqrt(n)
-    cov_t.append(((m - half <= mu4) & (mu4 <= m + half)).mean())
-    wid_t.append((2 * half).mean())
-    idx = r4.integers(0, n, size=(REPS4, B4, n))
-    bs = np.take_along_axis(d[:, None, :], idx, axis=2).mean(2)
-    lo = np.percentile(bs, 2.5, axis=1)
-    hi = np.percentile(bs, 97.5, axis=1)
-    cov_b.append(((lo <= mu4) & (mu4 <= hi)).mean())
-    wid_b.append((hi - lo).mean())
-
-print("\n[bootstrapping] 폭과 포함률을 함께 본다")
-for n, ct, cb, wt, wb in zip(NS4, cov_t, cov_b, wid_t, wid_b):
-    print(f"  n = {n:3d}:  t 구간 포함률 {ct:.4f} 폭 {wt:.4f} · "
-          f"부트스트랩 포함률 {cb:.4f} 폭 {wb:.4f}")
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.0))
-ax1.axhline(0.95, color="0.3", lw=2.2, ls="--")
-ax1.text(NS4[-1], 0.953, "약속한 0.95", ha="right", va="bottom",
-         fontsize=11, color="0.3", fontweight="bold")
-ax1.plot(NS4, cov_t, "o-", color="tab:blue", lw=3.0, ms=11,
-         label="t 구간")
-ax1.plot(NS4, cov_b, "s-", color="tab:red", lw=3.0, ms=10,
-         label="백분위수 부트스트랩 구간")
-ax1.set_xlabel("표본크기 n", fontsize=11.5)
-ax1.set_ylabel("실제 포함률", fontsize=11.5)
-ax1.set_ylim(0.72, 0.97)
-ax1.set_title("부트스트랩 쪽이 작은 표본에서 더 자주 빗나간다", fontsize=12.5)
-ax1.legend(fontsize=11.5, loc="lower right")
-ax1.grid(alpha=0.25)
-
-ax2.plot(wid_t, cov_t, "o-", color="tab:blue", lw=2.6, ms=12,
-         label="t 구간")
-ax2.plot(wid_b, cov_b, "s-", color="tab:red", lw=2.6, ms=11,
-         label="백분위수 부트스트랩 구간")
-for w_, c_, n in zip(wid_t, cov_t, NS4):
-    ax2.annotate(f"n = {n}", xy=(w_, c_), xytext=(6, 5),
-                 textcoords="offset points", fontsize=9.5,
-                 color="tab:blue", fontweight="bold")
-for w_, c_, n in zip(wid_b, cov_b, NS4):
-    ax2.annotate(f"n = {n}", xy=(w_, c_), xytext=(-7, -12),
-                 textcoords="offset points", fontsize=9.5,
-                 color="tab:red", fontweight="bold", ha="right")
-ax2.axhline(0.95, color="0.3", lw=2.2, ls="--")
-ax2.set_xlabel("구간의 평균 폭 (좁을수록 왼쪽)", fontsize=11.5)
-ax2.set_ylabel("실제 포함률", fontsize=11.5)
-ax2.set_ylim(0.72, 0.97)
-ax2.set_title("같은 n 에서 부트스트랩이 더 좁고 더 자주 빗나간다",
-              fontsize=12.5)
-ax2.legend(fontsize=11.5, loc="lower right")
-ax2.grid(alpha=0.25)
-ax2.text(0.03, 0.96, "왼쪽 아래가 「좁은데 못 미더운」 자리다",
-         transform=ax2.transAxes, ha="left", va="top", fontsize=11.3,
-         color="0.25", fontweight="bold",
-         bbox=dict(boxstyle="round,pad=0.42", fc="#f6f6f6", ec="0.72"))
-
-fig.suptitle("부트스트랩이 늘 나은 것은 아니다 — 좁은 것이 나은 것이 아니다",
-             fontsize=15, y=1.0)
-plt.tight_layout()
-save(fig, NND + "narrower_is_not_better.png")
-
-
-# ════════════════════════════════════════════════════════════════════
 # 5. t_tests_anova — 세 번 따로 걸기와 잔차를 모으기
 #
 # 쪽의 anova_pooled_vs_residuals 가 「합치면 다봉이지만 잔차는 정규」를
@@ -470,86 +384,3 @@ fig.suptitle("확인은 어디에 거는가 — 집단 안이고, 더 정확히�
              fontsize=15, y=1.0)
 plt.tight_layout()
 save(fig, APP + "three_tests_or_pooled_residuals.png")
-
-
-# ════════════════════════════════════════════════════════════════════
-# 6. financial_returns — 적어 둔 간격과 실제 간격
-#
-# 쪽의 aggregation_kurtosis 는 집계를, var_tail_ratio 는 분위수의 비를,
-# sigma_ruler 는 정규에서 기다리는 햇수를 그린다. 들머리의 **첫 문단**이
-# 남는다 — 「3 표준편차를 넘는 날의 비율이 0.0118 로 모형의 4.4 배다.
-# 한 해에 한 번쯤이라 적어 둔 일이 석 달에 한 번씩 오는 셈이다.」
-#
-# 햇수가 아니라 **간격**으로 그린다. 「적어 둔 간격」과 「실제 간격」을
-# 달력 눈금에 나란히 놓으면 통계 어휘 없이도 읽힌다.
-# ════════════════════════════════════════════════════════════════════
-TRADING = 252
-KS6 = np.array([2.0, 2.5, 3.0, 3.5, 4.0])
-DF6 = 5
-sc6 = np.sqrt((DF6 - 2) / DF6)
-p_norm = 2 * stats.norm.sf(KS6)
-p_real = 2 * stats.t.sf(KS6 / sc6, DF6)
-gap_norm = 1 / (p_norm * TRADING)        # 해 단위
-gap_real = 1 / (p_real * TRADING)
-print("\n[financial_returns] 적어 둔 간격과 실제 간격")
-for k, a, b in zip(KS6, gap_norm, gap_real):
-    print(f"  {k:3.1f} 표준편차:  정규가 적는 간격 {a:8.2f} 해 · "
-          f"꼬리를 두껍게 잡으면 {b:7.2f} 해   (비 {a / b:6.1f})")
-
-
-def human(years):
-    days = years * 365.25
-    if days < 31:
-        return f"{days:.0f} 일마다"
-    if years < 1:
-        return f"{days / 30.44:.1f} 달마다"
-    return f"{years:.1f} 해마다"
-
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.0),
-                               gridspec_kw={"width_ratios": [1.15, 1]})
-yy = np.arange(len(KS6))
-h = 0.36
-ax1.barh(yy + h / 2, gap_norm, height=h, color="tab:blue",
-         label="정규라고 믿을 때 적어 두는 간격")
-ax1.barh(yy - h / 2, gap_real, height=h, color="tab:red",
-         label="꼬리를 두껍게 잡았을 때의 간격")
-for i in range(len(KS6)):
-    ax1.text(gap_norm[i] * 1.15, yy[i] + h / 2, human(gap_norm[i]),
-             va="center", ha="left", fontsize=11, color="tab:blue",
-             fontweight="bold")
-    ax1.text(gap_real[i] * 1.15, yy[i] - h / 2, human(gap_real[i]),
-             va="center", ha="left", fontsize=11, color="tab:red",
-             fontweight="bold")
-ax1.set_xscale("log")
-ax1.set_xticks([0.01, 0.1, 1, 10, 100],
-               ["0.01", "0.1", "1", "10", "100"])
-ax1.set_xlim(0.006, 900)
-ax1.set_yticks(yy, [f"{k:.1f} 표준편차" for k in KS6], fontsize=12)
-ax1.set_xlabel("그런 하루가 오는 간격 (해, 로그 척도)", fontsize=11.5)
-ax1.set_title("적어 둔 간격과 실제 간격", fontsize=13)
-ax1.legend(fontsize=10.6, loc="lower right")
-ax1.grid(axis="x", alpha=0.25)
-
-ratio6 = p_real / p_norm
-ax2.bar(yy, ratio6, color="tab:purple", width=0.6)
-for i, v in enumerate(ratio6):
-    ax2.text(i, v * 1.1, f"{v:.1f} 배", ha="center", va="bottom",
-             fontsize=11.5, fontweight="bold", color="tab:purple")
-ax2.axhline(1.0, color="0.3", lw=2.0, ls="--")
-ax2.set_yscale("log")
-ax2.set_yticks([1, 10, 100], ["1", "10", "100"])
-ax2.set_ylim(0.6, 400)
-ax2.set_xticks(yy, [f"{k:.1f}" for k in KS6], fontsize=12)
-ax2.set_xlabel("평균에서 몇 표준편차 떨어진 하루인가", fontsize=11.5)
-ax2.set_ylabel("실제 빈도 ÷ 정규가 적는 빈도 (로그 척도)", fontsize=11.5)
-ax2.set_title("불일치의 방향이 한쪽으로 정해져 있다", fontsize=12.5)
-ax2.grid(axis="y", alpha=0.25)
-ax2.text(0.03, 0.95, "모두 1 보다 위다 —\n정규 모형은 늘 위험을 작게 적는다",
-         transform=ax2.transAxes, ha="left", va="top", fontsize=11.3,
-         color="tab:purple", fontweight="bold")
-
-fig.suptitle("한 해 반에 한 번이라 적어 둔 일이 넉 달에 한 번씩 온다",
-             fontsize=15, y=1.0)
-plt.tight_layout()
-save(fig, APP + "written_gap_actual_gap.png")

@@ -1,17 +1,15 @@
-"""11장 들어가는 이야기 그림 — 첫 그룹 다섯.
+"""11장 들어가는 이야기 그림 — 첫 그룹 넷.
 
 각 그림은 그 들머리가 세우는 것만 그린다. 쪽에 이미 있는 그림과 겹치지
 않도록 각도를 골랐고, 고른 까닭을 그림마다 적어 둔다.
 
   1. index                  웰던의 열세 칸 — 칸을 하나씩 보면 답이 갈린다
-  2. distribution           자유도를 하나 잘못 세면 치르는 값
   3. degrees_of_freedom     추정한 모수마다 사영의 계수가 하나 깎인다
   4. gof                    눈에 치우쳐 보이는 표가 어디서부터 기각되는가
   5. mcnemar_test           대각선을 키우면 두 검정이 갈라진다
 
 만드는 파일:
   docs/ch11/test/img/weldon_thirteen_cells.png
-  docs/ch11/distribution/img/one_off_in_df.png
   docs/ch11/distribution/img/estimating_costs_a_rank.png
   docs/ch11/test/img/how_lopsided_before_reject.png
   docs/ch11/test/img/diagonal_splits_the_two.png
@@ -24,7 +22,6 @@ plt.rcParams["axes.unicode_minus"] = False
 
 import numpy as np
 from scipy import stats
-from scipy.special import gammaln
 
 IDX = "docs/ch11/img/"
 DIST = "docs/ch11/distribution/img/"
@@ -109,112 +106,6 @@ ax2.text(0.025, 0.055, "고른 칸이 답을 정해 버린다", transform=ax2.tr
 fig.suptitle("주사위를 26,306 번 던진 사람", fontsize=15, y=1.0)
 plt.tight_layout()
 save(fig, TEST + "weldon_thirteen_cells.png")
-
-
-# ════════════════════════════════════════════════════════════════════
-# 2. distribution — 자유도를 하나 잘못 세면 치르는 값
-#
-# 쪽의 df_is_k_minus_one 은 「두 표준화 가운데 어느 쪽이 카이제곱이 되는가」
-# 를 그린다. 여기서는 그 쪽이 건드리지 않는 것, 곧 **값**만 본다 —
-# 들머리의 머리글이 「5% 가 2.4% 가 된다」이기 때문이다. 틀어지는 방향이
-# 한쪽이 아니라는 것(너무 크게 잡으면 놓치고 작게 잡으면 기각한다)까지
-# 함께 그린다.
-#
-# 설정은 쪽의 것과 같다 — k = 4, n = 200, p = (0.4, 0.3, 0.2, 0.1).
-# 쪽은 20 만 회 모의실험으로 0.0492 와 0.0237 을 얻었다. 여기서는 표를
-# **전부 열거해 정확히** 센다 — n = 200, k = 4 이면 가능한 표가
-# C(203, 3) = 1,373,701 가지뿐이라 셈이 끝난다. 그래서 이 그림의 수에는
-# 모의실험 오차가 없고, 쪽의 두 수가 그 정확값의 읽음이라는 것도 보인다.
-# ════════════════════════════════════════════════════════════════════
-P4 = np.array([0.4, 0.3, 0.2, 0.1])
-N4 = 200
-E4 = N4 * P4
-
-i, j, k_ = np.meshgrid(np.arange(N4 + 1), np.arange(N4 + 1),
-                       np.arange(N4 + 1), indexing="ij")
-keep = (i + j + k_) <= N4
-c1, c2, c3 = i[keep], j[keep], k_[keep]
-c4 = N4 - c1 - c2 - c3
-TAB = np.stack([c1, c2, c3, c4], 1).astype(float)
-logp = (gammaln(N4 + 1)
-        - gammaln(TAB + 1).sum(1)
-        + (TAB * np.log(P4)).sum(1))
-PR = np.exp(logp)
-pearson = ((TAB - E4) ** 2 / E4).sum(1)
-
-print("\n[distribution] 가능한 표를 전부 열거해 정확히 센다")
-print(f"  표 {len(TAB):,} 가지 · 확률의 합 {PR.sum():.10f}")
-m = (pearson * PR).sum()
-v = (pearson ** 2 * PR).sum() - m ** 2
-print(f"  평균 {m:.4f} · 분산 {v:.4f}   (쪽의 모의실험은 3.003 · 6.001)")
-ASSUMED = [2, 3, 4, 5]
-crits = [stats.chi2.ppf(0.95, d) for d in ASSUMED]
-rates = [PR[pearson >= c].sum() for c in crits]
-for d, c, r in zip(ASSUMED, crits, rates):
-    tag = "  ← 맞는 자유도" if d == 3 else ""
-    print(f"  자유도를 {d} 로 잡으면 임계값 {c:.3f} · 기각률 {r:.4f}{tag}")
-print(f"  쪽이 적은 0.0492 · 0.0237 과 맞는다")
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 4.9),
-                               gridspec_kw={"width_ratios": [1.3, 1]})
-
-# 꼬리만 보이게 자른다 — 보여야 하는 것은 봉우리가 아니라 두 임계값이다
-grid = np.linspace(4, 20, 600)
-ax1.hist(pearson, bins=np.linspace(4, 20, 110), weights=PR, density=True,
-         color="0.84", edgecolor="none",
-         label="통계량의 정확한 분포 (표를 전부 열거했다)")
-ax1.plot(grid, stats.chi2.pdf(grid, 3), color="0.25", lw=2.2,
-         label="맞는 분포")
-c3, c4 = stats.chi2.ppf(0.95, 3), stats.chi2.ppf(0.95, 4)
-tail3 = grid[grid >= c3]
-tail4 = grid[grid >= c4]
-ax1.fill_between(tail3, 0, stats.chi2.pdf(tail3, 3), color="tab:blue",
-                 alpha=0.40)
-ax1.fill_between(tail4, 0, stats.chi2.pdf(tail4, 3), color="tab:red",
-                 alpha=0.80)
-ax1.axvline(c3, color="tab:blue", lw=2.4)
-ax1.axvline(c4, color="tab:red", lw=2.4, ls="--")
-ax1.annotate(f"자유도 3 의 임계값 {c3:.3f}\n→ 기각률 {rates[1]:.4f}",
-             xy=(c3 + 0.35, 0.018), xytext=(11.6, 0.0485), fontsize=11.5,
-             color="tab:blue", fontweight="bold",
-             arrowprops=dict(arrowstyle="->", color="tab:blue", lw=1.9))
-ax1.annotate(f"자유도 4 로 잘못 잡으면 {c4:.3f}\n→ 기각률 {rates[2]:.4f}",
-             xy=(c4 + 0.45, 0.0095), xytext=(11.6, 0.0255), fontsize=11.5,
-             color="tab:red", fontweight="bold",
-             arrowprops=dict(arrowstyle="->", color="tab:red", lw=1.9))
-ax1.set_xlim(4, 20)
-ax1.set_ylim(0, 0.072)
-ax1.set_xlabel("피어슨 통계량 (꼬리만 잘라 그렸다)", fontsize=11)
-ax1.set_ylabel("밀도", fontsize=11)
-ax1.set_title("같은 통계량, 다른 임계값 — 꼬리가 절반 아래로 줄어든다",
-              fontsize=12.5)
-ax1.legend(fontsize=10, loc="upper right")
-
-bx = np.arange(len(ASSUMED))
-bcol = ["tab:orange" if d < 3 else ("0.35" if d == 3 else "tab:red")
-        for d in ASSUMED]
-ax2.bar(bx, rates, color=bcol, width=0.6)
-for i, r in enumerate(rates):
-    ax2.text(i, r + 0.004, f"{r:.4f}", ha="center", va="bottom",
-             fontsize=11.5, fontweight="bold")
-ax2.axhline(0.05, color="tab:blue", lw=2.0, ls="--")
-ax2.text(3.42, 0.0525, "명목 5%", ha="right", va="bottom", fontsize=11,
-         color="tab:blue", fontweight="bold")
-ax2.set_xticks(bx, [f"{d}" for d in ASSUMED], fontsize=12)
-ax2.set_xlabel("내가 쓴 자유도 (맞는 것은 3)", fontsize=11)
-ax2.set_ylabel("실제 기각률", fontsize=11)
-ax2.set_ylim(0, 0.148)
-ax2.set_title("틀어지는 방향이 한쪽이 아니다", fontsize=12.5)
-ax2.grid(axis="y", alpha=0.25)
-ax2.text(0.97, 0.80, "작게 잡으면 기각하는 쪽\n크게 잡으면 놓치는 쪽",
-         transform=ax2.transAxes, ha="right", va="top", fontsize=11,
-         color="0.25", fontweight="bold",
-         bbox=dict(boxstyle="round,pad=0.4", fc="#f4f4f4", ec="0.75"))
-
-fig.suptitle("자유도를 하나 잘못 세면 5% 가 2.4% 가 된다", fontsize=15,
-             y=1.0)
-plt.tight_layout()
-save(fig, DIST + "one_off_in_df.png")
 
 
 # ════════════════════════════════════════════════════════════════════
