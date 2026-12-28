@@ -1,10 +1,10 @@
-r"""9.4 「두 분산의 F 검정」 쪽의 상자에 들어가는 그림을 만든다.
+r"""5.2 「F 분포 (분산비)」 쪽의 상자에 들어가는 그림을 만든다.
 
 피셔가 표로 만든 것은 분산비 F 가 아니라 z = (1/2) ln F 였다. 같은 귀무분포를
 두 눈금에 올려 보면 까닭이 보인다 — F 는 오른쪽으로 길게 끌리고 z 는 거의 대칭이다.
 
 만드는 파일:
-  ch09/two_sample_tests/img/fisher_z_vs_f.png
+  ch05/distributions/img/fisher_z_vs_f.png
 
 실행:  python3 scripts/make_ch09_fisher_z_vs_f.py   (저장소 최상위에서)
 필요:  numpy, scipy, matplotlib — 문서 빌드에는 필요하지 않다.
@@ -29,7 +29,7 @@ GREEN = "#33691E"
 MUTED = "#90A4AE"
 RED = "#D32F2F"
 
-OUT = "docs/ch09/two_sample_tests/img/"
+OUT = "docs/ch05/distributions/img/"
 os.makedirs(OUT, exist_ok=True)
 
 DFS = [(10, 10), (5, 20)]

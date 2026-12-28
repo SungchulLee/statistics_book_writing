@@ -5,8 +5,7 @@ n1 = 15, n2 = 12 에서 참 표준편차비가 1.444(분산으로는 2.09 배)�
 확률이 낮다. 오른쪽은 반대쪽 고장이다 --- 두 분산이 **정확히 같은**
 모집단인데 분포가 정규가 아니면 명목 5% 검정이 훨씬 자주 기각한다.
 
-쪽의 f_two_sided_asymmetry 는 F 분포의 비대칭과 양측 기각역을,
-fisher_z_vs_f 는 F 눈금과 z 눈금을, var_ratio_skew 는 등분산일 때 분산비의
+쪽의 f_two_sided_asymmetry 는 F 분포의 비대칭과 양측 기각역을, var_ratio_skew 는 등분산일 때 분산비의
 표집분포를 그린다. 여기서는 검정이 실제로 내는 **기각률**만 본다.
 """
 import matplotlib.pyplot as plt
