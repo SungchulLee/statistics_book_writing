@@ -31,7 +31,7 @@ $$\bar{X} = \frac{1}{n}\sum_{i=1}^n X_i$$
 | 기댓값 | $E[\bar X] = \mu$ — 모집단 모양과 $n$ 에 무관하다 | 5.12절 [표본평균의 편향과 일치성](bias_consistency.md) 정리 |
 | 분산 | $\operatorname{Var}(\bar X) = \sigma^2/n$, $\operatorname{SE} = \sigma/\sqrt n$ | 5.4절 [평균의 표집분포](../applications/sample_mean.md) 정리 1 |
 | 평균제곱오차 | 불편이므로 $\operatorname{MSE}(\bar X) = \sigma^2/n$ | 5.11절 [편향–분산 분해와 평균제곱오차](../estimators/bias_variance.md) 보기 1 |
-| 분포 | 정규모집단이면 정확히 $N(\mu, \sigma^2/n)$, 분산이 유한한 i.i.d. 모집단이면 중심극한정리로 $n \to \infty$ 에서 근사 | 5.4절의 네 쪽이 모집단마다 따로 본다 |
+| 분포 | 정규모집단이면 정확히 $N(\mu, \sigma^2/n)$, 분산이 유한한 i.i.d. 모집단이면 중심극한정리로 $n \to \infty$ 에서 근사 | 같은 쪽 정리 2·3 |
 
 표준오차를 절반으로 줄이려면 표본을 **네 배**로 늘려야 한다는 것이 둘째 줄의 따름이고, 절 $8$ 의 보기 $4$ 가 그 $1/\sqrt n$ 을 $n = 5$ 에서 $5000$ 까지 재어 본다.
 
@@ -94,7 +94,7 @@ $\bar X$ 가 언제나 최선인 것은 아니고, 무너지는 네 자리에는
 - **꼬리가 두꺼운 분포** — [꼬리가 두꺼운 분포](../non_normal/heavy_tails.md)와 [코시분포에서 큰수의 법칙의 실패](../non_normal/cauchy_lln_failure.md). 분산이 무한하거나 평균이 아예 없을 수 있다.
 - **오염된 자료** — [오염을 늘리면 어느 평균이 먼저 무너지는가](robust_means.md). 극단값 하나가 $\bar X$ 를 얼마든지 옮긴다.
 - **치우친 분포** — [치우친 분포](../non_normal/skewed.md). 평균이 가장 쓸모 있는 요약이 아닐 수 있다.
-- **비정규 모집단의 작은 표본** — 5.4절의 네 쪽이 모집단마다 중심극한정리(central limit theorem)가 어디서부터 믿을 만한지를 잰다.
+- **비정규 모집단의 작은 표본** — 5.4절 [평균의 표집분포](../applications/sample_mean.md)의 실험이 중심극한정리(central limit theorem)가 어디서부터 믿을 만한지를 모집단만 바꿔 가며 잰다.
 
 ---
 

@@ -76,6 +76,11 @@ $1936$ 년 미국 대통령 선거를 앞두고 잡지 《Literary Digest》는 
 
 《시카고 데일리 트리뷴》은 개표를 기다리지 않고 "DEWEY DEFEATS TRUMAN"이라는 1면을 인쇄했다. 이튿날 아침 트루먼이 그 신문을 들어 보이며 웃는 사진은 미국 정치사에서 가장 유명한 사진 중 하나가 되었다.
 
+<figure markdown>
+  ![「DEWEY DEFEATS TRUMAN」이라는 큰 제목이 실린 신문을 들고 웃는 트루먼의 흑백 사진](./img/se__truman1948.png){ width=420 }
+  <figcaption markdown>$1948$ 년 $11$ 월, 당선된 트루먼이 「듀이가 트루먼을 이겼다」고 찍어 버린 『시카고 데일리 트리뷴』을 들어 보이고 있다. *(Wikimedia Commons, PD-US-no notice)*</figcaption>
+</figure>
+
 !!! warning "할당표집이 확률표집이 아닌 이유"
     할당표집은 언뜻 대표성 있어 보인다. 표본의 인구 구성이 모집단과 정확히 일치하도록 강제하니 말이다. 문제는 **할당량 안에서 누구를 고를지가 조사원에게 맡겨진다**는 데 있다.
 

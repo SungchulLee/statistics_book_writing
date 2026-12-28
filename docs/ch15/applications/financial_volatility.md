@@ -169,7 +169,7 @@ $r_t^2$의 자기상관은 이 장의 모든 분산 검정이 요구하는 독�
 
     이므로 $\nu = 5$이면 $\beta_2 = 9$, 초과첨도가 $6$이다. 위 표가 말하는 "$t_5$ 수익률(초과첨도 6)"이 이것이다. ($\nu = 5$라 네 번째 적률이 **겨우** 존재한다. $\nu \le 4$이면 첨도가 무한대가 되어 아래 계산 자체가 성립하지 않는다.)
 
-    5.10절 [S₁²/S₂²의 표집분포 (비정규 모집단)](../../ch05/applications/var_ratio_nonnormal.md)이 유도해 둔 것을 가져온다. 델타법으로 $\operatorname{Var}(\log S^2) \approx (\beta_2-1)/n$이고 두 표본이 독립이므로
+    5.10절 [두 표본분산의 비 표집분포](../../ch05/applications/var_ratio.md)가 유도해 둔 것을 가져온다. 델타법으로 $\operatorname{Var}(\log S^2) \approx (\beta_2-1)/n$이고 두 표본이 독립이므로
 
     $$
     \operatorname{Var}\!\left(\log \frac{S_1^2}{S_2^2}\right) \approx (\beta_2-1)\left(\frac{1}{n_1}+\frac{1}{n_2}\right)

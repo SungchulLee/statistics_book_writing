@@ -1,8 +1,7 @@
-r"""5장에서 그림이 없던 네 쪽의 그림을 생성한다.
+r"""5장에서 그림이 없던 세 쪽의 그림을 생성한다.
 
   ch05/distributions/img/normal_standardization.png   표준화가 단위를 지운다
   ch05/distributions/img/f_construction.png           F 의 조립도와 두 겹의 정규성
-  ch05/applications/img/diff_means_tree.png           다섯 갈래의 지도
   ch05/applications/img/diff_props_two_worlds.png     구간의 세계와 귀무가설의 세계
 
 실행:  python3 scripts/make_ch05_figures.py   (저장소 최상위에서)
@@ -188,86 +187,7 @@ def f_construction():
 
 
 # ==================================================================
-# 3. 두 평균 차 — 다섯 갈래의 지도
-# ==================================================================
-def diff_means_tree():
-    fig, ax = plt.subplots(figsize=(13, 6.0))
-
-    def diamond(xy, text, w=2.9, h=1.5):
-        x, y = xy
-        ax.add_patch(Polygon([[x - w / 2, y], [x, y + h / 2],
-                              [x + w / 2, y], [x, y - h / 2]], closed=True,
-                             facecolor="white", edgecolor=INK, linewidth=1.6,
-                             zorder=4))
-        ax.text(x, y, text, fontsize=10.5, color=INK, ha="center",
-                va="center", zorder=5, linespacing=1.4)
-
-    def leaf(xy, tag, text, edge, face, w=4.0, h=1.15):
-        x, y = xy
-        ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h,
-                                    boxstyle="round,pad=0,rounding_size=0.12",
-                                    facecolor=face, edgecolor=edge,
-                                    linewidth=1.7, zorder=4))
-        ax.text(x - w / 2 + 0.28, y, tag, fontsize=12, color=edge,
-                ha="left", va="center", zorder=5, fontweight="bold")
-        ax.text(x + 0.35, y, text, fontsize=10.5, color=edge, ha="center",
-                va="center", zorder=5, linespacing=1.4)
-
-    def link(p, q, label, dx=0.0, dy=0.18, t=0.5):
-        ax.plot([p[0], q[0]], [p[1], q[1]], color=MUTED, linewidth=1.4,
-                zorder=2)
-        # t 로 레이블을 선 위 어디에 놓을지 고른다. 마름모 꼭짓점과 겹치지 않게.
-        ax.text(p[0] + t * (q[0] - p[0]) + dx,
-                p[1] + t * (q[1] - p[1]) + dy, label, fontsize=10,
-                color=INK, ha="center", va="center", zorder=5)
-
-    q1 = (2.2, 5.6)
-    q2 = (6.2, 3.9)
-    q3 = (10.0, 2.2)
-    diamond(q1, "$\\sigma_1^2,\\ \\sigma_2^2$ 를\n아는가", w=3.0)
-    diamond(q2, "두 표본이\n충분히 큰가", w=3.0)
-    diamond(q3, "두 분산이\n같다고 볼 수 있는가", w=3.9, h=1.6)
-
-    leaf((6.6, 6.9), "A", "$Z \\sim N(0,1)$\n정규모집단이면 정확하다",
-         BLUE, BLUE_F)
-    leaf((10.4, 5.3), "B", "$Z \\approx N(0,1)$\n$S_i^2$ 로 갈아 끼운다",
-         BLUE, BLUE_F)
-    leaf((14.6, 3.5), "C", "합동 $t$\n$\\mathrm{df} = n_1 + n_2 - 2$",
-         GREEN, GREEN_F)
-    leaf((14.6, 1.6), "D", "웰치 $t$\n웰치–새터스웨이트 자유도",
-         ORANGE, ORANGE_F)
-    leaf((14.6, -0.3), "E", "보수적 $t$\n$\\mathrm{df} = \\min(n_1-1, n_2-1)$",
-         ORANGE, ORANGE_F)
-
-    link(q1, (4.6, 6.9), "예")
-    link(q1, q2, "아니오", dy=-0.3)
-    link(q2, (8.4, 5.3), "예")
-    link(q2, q3, "아니오 — 정규모집단 가정", dx=-0.55, dy=-0.42, t=0.4)
-    link(q3, (12.6, 3.5), "예", dy=0.22, t=0.62)
-    link(q3, (12.6, 1.6), "아니오", dx=0.0, dy=-0.30, t=0.55)
-    ax.plot([12.6, 12.0, 12.0, 12.6], [1.6, 1.6, -0.3, -0.3], color=MUTED,
-            linewidth=1.4, zorder=2)
-    ax.text(11.55, 0.62, "손으로\n계산할 때", fontsize=9.5, color=INK,
-            ha="center", va="center", linespacing=1.35)
-
-    ax.add_patch(FancyBboxPatch((0.5, -0.95), 8.6, 1.0,
-                                boxstyle="round,pad=0,rounding_size=0.12",
-                                facecolor="#FFF3E0", edgecolor=ORANGE,
-                                linewidth=1.5, zorder=4))
-    ax.text(4.8, -0.45, "실무 권고 — 조건을 모르면 처음부터 D(웰치)를 쓴다",
-            fontsize=11.5, color=ORANGE, ha="center", va="center", zorder=5)
-
-    ax.set_xlim(0, 17.0)
-    ax.set_ylim(-1.5, 7.9)
-    ax.axis("off")
-    ax.set_title("두 평균의 차 — 무엇을 아는가에 따라 기준분포가 갈린다",
-                 fontsize=13.5, pad=10)
-    fig.tight_layout()
-    save(fig, APP + "diff_means_tree.png")
-
-
-# ==================================================================
-# 4. 두 비율 차 — 구간의 세계와 귀무가설의 세계
+# 3. 두 비율 차 — 구간의 세계와 귀무가설의 세계
 # ==================================================================
 def diff_props_two_worlds():
     n1 = n2 = 100
@@ -344,5 +264,4 @@ def diff_props_two_worlds():
 if __name__ == "__main__":
     normal_standardization()
     f_construction()
-    diff_means_tree()
     diff_props_two_worlds()

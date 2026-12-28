@@ -106,7 +106,7 @@ $$
     = P\!\left(\chi^2_{k-1} > \frac{2\,\chi^2_{1-\alpha,\,k-1}}{\beta_2-1}\right)
     $$
 
-    이고 **$n$ 이 아예 들어 있지 않다.** 5.10절 [S₁²/S₂²의 표집분포 (비정규 모집단)](../../ch05/applications/var_ratio_nonnormal.md)이 $F$ 검정에 대해 유도한
+    이고 **$n$ 이 아예 들어 있지 않다.** 5.10절 [두 표본분산의 비 표집분포](../../ch05/applications/var_ratio.md)가 $F$ 검정에 대해 유도한
 
     $$
     2\left[1-\Phi\!\left(1.96\sqrt{\frac{2}{\beta_2-1}}\right)\right]
