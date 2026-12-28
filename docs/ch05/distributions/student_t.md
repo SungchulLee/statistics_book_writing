@@ -372,9 +372,23 @@ $\sigma$를 모른다는 현실을 받아들인 대가가 정확히 이것이다
 왜 하필 그 곡선인지는 짐작이었다. $\bar X$ 와 $S$ 가 **독립**이라는 것도 쓰기만 하고 증명하지
 않았다.
 
-그래서 그는 **직접 세어 보았다.** 교도소 수감자 $3000$ 명의 키와 왼손 가운뎃손가락 길이를 판지
-조각에 하나씩 베껴 적고, 섞은 다음, 넷씩 나누어 $750$ 그룹을 만들었다. 그룹마다 통계량을 손으로
-계산해 자기 곡선과 겹쳐 보았다. 바로 위에서 컴퓨터가 한 모의실험을 판지와 손으로 한 것이다.
+대신 그에게는 **실험**이 있었다. 식을 찾기 전부터 해 둔 것이다. 물음은 하나다. 표본을 네 개씩
+거듭 뽑아 매번 $\dfrac{\text{표본평균} - \text{모평균}}{\text{표본표준편차}}$ 를 계산하면, 그 값들은
+어떻게 흩어지는가?
+
+1. **모집단을 정한다.** 범죄자 $3000$ 명의 키를 적은 자료를 가져와 이 $3000$ 명을 모집단으로 삼았다.
+   모두의 키를 알고 있으니 **모평균도 안다.**
+2. **표본을 뽑는다.** 한 사람의 키를 판지 한 장에 적어 $3000$ 장을 만들고, 잘 섞어 한 장씩 뽑으며
+   공책에 옮겨 적었다. 그것을 차례로 네 명씩 끊으면 크기 $4$ 인 표본이 $750$ 개 생긴다.
+3. **표본마다 계산한다.** 네 명의 평균과 표준편차를 구해 위의 비를 계산했다. 비의 값이 $750$ 개 나온다.
+4. **곡선과 견준다.** 그 $750$ 개의 도수를 자기가 찾은 곡선이 예측하는 도수와 맞대어 보았다. 그는
+   「아주 잘 맞는다」고 적었다.
+
+뜻밖의 일도 있었다. 키가 $1$ 인치 단위로 적혀 있어서 네 명의 키가 **모두 같은** 표본이 셋 나왔다.
+표준편차가 $0$ 이니 비는 무한대다. 고셋은 그 셋에 나머지 가운데 가장 큰 값인 $\pm 6$ 을 대신 넣었다.
+
+판지에는 왼손 가운뎃손가락의 길이도 함께 적혀 있어서, 같은 일을 손가락 길이로 한 번 더 했다. 바로 위에서
+컴퓨터가 표본을 $1$ 만 번 뽑아 한 일을, 고셋은 판지를 섞어 $750$ 번 한 것이다.
 
 **학부생의 편지.** $1912$ 년, 케임브리지의 학부생 피셔가 지도교수의 권유로 고셋에게 자기 논문을
 보냈다. 거기에는 표준편차가 $n$ 으로 나눈 꼴로 적혀 있었다. 고셋은 $n-1$ 로 나누는 것이 오래된
@@ -419,7 +433,7 @@ $\sigma$를 모른다는 현실을 받아들인 대가가 정확히 이것이다
 쓸 사람이 한 명뿐이라던 표는 백 년이 지난 지금 통계 교과서마다 뒤쪽에 붙어 있다. 「못된
 양조업자」의 작은 표본이 모두의 문제였기 때문이다.
 
-_확인한 곳 — Student, 「The Probable Error of a Mean」, 『Biometrika』 $6$권($1908$) — 적률을 맞춰 피어슨 곡선족에서 고른 것, 수감자 $3000$ 명의 자료를 판지에 옮겨 적어 넷씩 $750$ 그룹으로 확인한 절차 · $1912$ 년에 오간 편지와 인용문, 피어슨의 「naughty brewers」 답장, $1915$ 년의 확인, $1922$ 년 $9$ 월 로담스테드의 첫 만남과 표를 보내며 한 농담, 배낭에 넣은 계산기(Baby Triumphator), $1923$ 년 $2$ 월과 $1924$ 년 $5$ 월의 편지는 E. S. Pearson, 『'Student': A Statistical Biography of William Sealy Gosset』($1990$) $47$–$51$ 쪽에서 읽고 옮겼다. 위키백과는 농담이 적힌 편지를 $1924$ 년의 것으로 적는다 · 사진은 Wikimedia Commons 의 [고셋](https://commons.wikimedia.org/wiki/File:William_Sealy_Gosset.jpg) · [피셔](https://commons.wikimedia.org/wiki/File:Youngronaldfisher2.JPG) · [두 사람](https://commons.wikimedia.org/wiki/File:Fisher_with_%27Student%27.jpg) 파일과 그 설명 · 고셋이 본명 대신 「Student」로 논문을 낸 사정은 4장 [$t$ 분포](../../ch04/continuous_distributions/student_t.md)의 상자에 있다_
+_확인한 곳 — Student, 「The Probable Error of a Mean」, 『Biometrika』 $6$권($1908$) — 적률을 맞춰 피어슨 곡선족에서 고른 것, 범죄자 $3000$ 명의 자료로 표본 $750$ 개를 만든 절차와 표준편차가 $0$ 인 표본 셋, 그 실험을 식을 찾기 전에 했다는 것은 [논문 전문](https://www.york.ac.uk/depts/maths/histstat/student.pdf)에서 읽었다 · $1912$ 년에 오간 편지와 인용문, 피어슨의 「naughty brewers」 답장, $1915$ 년의 확인, $1922$ 년 $9$ 월 로담스테드의 첫 만남과 표를 보내며 한 농담, 배낭에 넣은 계산기(Baby Triumphator), $1923$ 년 $2$ 월과 $1924$ 년 $5$ 월의 편지는 E. S. Pearson, 『'Student': A Statistical Biography of William Sealy Gosset』($1990$) $47$–$51$ 쪽에서 읽고 옮겼다. 위키백과는 농담이 적힌 편지를 $1924$ 년의 것으로 적는다 · 사진은 Wikimedia Commons 의 [고셋](https://commons.wikimedia.org/wiki/File:William_Sealy_Gosset.jpg) · [피셔](https://commons.wikimedia.org/wiki/File:Youngronaldfisher2.JPG) · [두 사람](https://commons.wikimedia.org/wiki/File:Fisher_with_%27Student%27.jpg) 파일과 그 설명 · 고셋이 본명 대신 「Student」로 논문을 낸 사정은 4장 [$t$ 분포](../../ch04/continuous_distributions/student_t.md)의 상자에 있다_
 
 </div>
 
