@@ -77,8 +77,8 @@ $$\sum_{i=1}^n d_i = \sum_{i=1}^n (X_i - \bar{X}) = 0$$
 불편성은 모집단의 모양을 묻지 않지만 **분포**는 묻는다. 정규모집단이면
 $(n-1)S^2/\sigma^2 \sim \chi^2_{n-1}$ 이고, 거기서 $\operatorname{Var}(S^2) = 2\sigma^4/(n-1)$ 과
 $\bar X \perp S^2$ 이 따라 나온다. 셋 다 5.6절
-[분산의 표집분포](../applications/sample_variance.md) 정리 2 가 세우고, 같은 절의
-네 쪽이 모집단을 바꿔 가며 그 결과가 정규 전용이라는 것을 수로 보인다 — 실제
+[분산의 표집분포](../applications/sample_variance.md) 정리 2 가 세우고, 같은 쪽의
+실험이 모집단을 바꿔 가며 그 결과가 정규 전용이라는 것을 수로 보인다 — 실제
 $\operatorname{Var}(S^2)$ 와 정규 이론값 $2\sigma^4/(n-1)$ 의 비는 $n \to \infty$ 에서
 $(\beta_2-1)/2$($\beta_2 = \mu_4/\sigma^4$ 는 첨도)로 가므로, 정규가 아니면 **표본크기를 아무리 키워도 그 차이가 그대로 남는다.**
 
