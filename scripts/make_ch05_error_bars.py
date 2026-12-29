@@ -28,9 +28,10 @@ plt.rcParams["axes.unicode_minus"] = False
 
 OUT = "docs/ch05/applications/img/"
 
-INK = "#37474F"
 BARS = {"SD": "#1565C0", "95% 신뢰구간": "#B07C2C", "SE": "#D32F2F"}
-MUTED = "#90A4AE"
+NAME = {"SD": "표준편차 막대", "95% 신뢰구간": "95% 신뢰구간 막대", "SE": "표준오차 막대"}
+ASKS = {"SD": "한 그루 한 그루가 얼마나 다른가", "95% 신뢰구간": "참 평균이 어디쯤 있을 만한가",
+        "SE": "평균이 얼마나 흔들리는가"}
 
 N = 25
 SEED = 5
@@ -56,20 +57,13 @@ def main():
                         lw=2.6, capsize=11, capthick=2.6, color=BARS[kind])
         ax.set_xlim(-0.6, 1.6)
         ax.set_xticks([0, 1])
-        ax.set_xticklabels(["A 집단", "B 집단"], fontsize=11)
-        ratio = half["A"][kind] / half["A"]["SD"]
-        ax.set_title(f"{kind} 막대\n반길이가 SD 의 {ratio:.2f} 배",
-                     fontsize=12, color=BARS[kind], pad=8)
+        ax.set_xticklabels(["비료 A", "비료 B"], fontsize=11)
+        ax.set_title(f"{NAME[kind]}\n{ASKS[kind]}", fontsize=13, color=BARS[kind], pad=8)
         ax.grid(alpha=0.22, axis="y")
         ax.spines[["top", "right"]].set_visible(False)
 
-    axes[0].set_ylabel("측정값", fontsize=11.5)
-    fig.suptitle("같은 자료 · 같은 평균 — 막대만 바꿔 그렸다", fontsize=14.5)
-    fig.text(0.5, -0.04,
-             "무엇을 그린 막대인지 적지 않으면, 읽는 사람은 셋 중 어느 그림을 본 것인지 알 수 없다. "
-             "가장 좁은 SE 막대를 고르면 같은 자료가 가장 정밀해 보인다.",
-             ha="center", fontsize=10.5, color=INK)
-
+    axes[0].set_ylabel("옥수수의 키 (cm)", fontsize=11.5)
+    fig.suptitle("같은 자료, 같은 평균 — 막대만 바꿔 그렸다", fontsize=14.5)
     path = OUT + "error_bar_three_ways.png"
     fig.savefig(path, dpi=170, facecolor="white", bbox_inches="tight")
     plt.close(fig)
