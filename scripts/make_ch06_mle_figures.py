@@ -4,10 +4,6 @@ r"""6.4 최대가능도 절의 개념 그림을 생성한다.
 "시각화"라는 제목을 달고도 그림이 없어 두 장을 넣는다. 3·5장 그림과 같은
 팔레트를 쓴다.
 
-  ch06/mle/img/probability_vs_likelihood.png   확률과 가능도 — 무엇을 고정하는가
-  ch06/mle/img/mle_candidates.png              후보 분포 가운데 선택하기
-  ch06/mle/img/bernoulli_loglik_curve.png      보기 1 의 로그가능도 곡선
-  ch06/mle/img/likelihood_vs_loglik_scale.png  보기 3 의 두 축
   ch07/theory/img/fisher_curvature_se.png         곡률에서 표준오차로
   ch07/theory/img/mle_asymptotics.png             n 이 커지며 정규로
 
@@ -58,127 +54,6 @@ def bare_axis(ax):
 
 
 # ==================================================================
-# 1. 확률과 가능도 — 같은 식, 무엇을 고정하느냐만 다르다
-# ==================================================================
-def probability_vs_likelihood():
-    n, k = 10, 7                 # 쪽의 보기와 같은 숫자
-    fig, axes = plt.subplots(1, 2, figsize=(13, 4.6))
-
-    # (a) p 를 고정하고 자료를 본다
-    ax = axes[0]
-    xs = np.arange(n + 1)
-    pmf = np.array([comb(n, x) * 0.5 ** n for x in xs])
-    colors = [RED if x == k else "#B0BEC5" for x in xs]
-    ax.bar(xs, pmf, width=0.68, color=colors, edgecolor="white", linewidth=1.0)
-    ax.text(k, pmf[k] + 0.012, "관측된 자료\n$k = 7$", fontsize=11, color=RED,
-            ha="center", va="bottom", linespacing=1.4)
-    ax.text(0.2, 0.245, "$p = 0.5$ 로 **고정**".replace("**", ""), fontsize=12,
-            color=INK, ha="left", va="top")
-    ax.text(0.2, 0.215, "막대의 합 $= 1$", fontsize=11, color=MUTED,
-            ha="left", va="top")
-    ax.set_xticks(xs)
-    ax.set_xlabel("앞면의 개수 $k$", fontsize=11.5, color=INK)
-    ax.set_ylim(0, 0.30)
-    bare_axis(ax)
-    ax.set_title("확률 — 모수를 고정하고 자료를 묻는다", fontsize=13, pad=10)
-
-    # (b) 자료를 고정하고 p 를 본다
-    ax = axes[1]
-    p = np.linspace(0.001, 0.999, 600)
-    lik = p ** k * (1 - p) ** (n - k)
-    ax.plot(p, lik, color=BLUE, linewidth=2.4, zorder=5)
-    ax.fill_between(p, lik, color=BLUE, alpha=0.14, zorder=3)
-
-    for pv, color in [(0.5, MUTED), (0.7, RED)]:
-        lv = pv ** k * (1 - pv) ** (n - k)
-        ax.plot([pv, pv], [0, lv], color=color, linewidth=1.6,
-                linestyle="--", zorder=6)
-        ax.plot([pv], [lv], "o", color=color, markersize=7, zorder=7)
-        ax.text(pv, lv + 0.00012, f"$L({pv}) = {lv:.4f}$", fontsize=10.5,
-                color=color, ha="center", va="bottom")
-
-    ax.text(0.04, 0.00215, "자료 $k = 7$ 을 고정", fontsize=12, color=INK,
-            ha="left", va="top")
-    ax.text(0.04, 0.00195, "곡선 아래 넓이는 $1$ 이 아니다\n"
-                           "— 가능도는 확률이 아니다",
-            fontsize=11, color=MUTED, ha="left", va="top", linespacing=1.45)
-    ax.text(0.7, -0.00018, "$\\hat p = 0.7$", fontsize=12, color=RED,
-            ha="center", va="top")
-    ax.set_xlabel("모수 $p$", fontsize=11.5, color=INK)
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 0.0024)
-    ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
-    bare_axis(ax)
-    ax.set_title("가능도 — 자료를 고정하고 모수를 묻는다", fontsize=13, pad=10)
-
-    fig.suptitle("$L(p) = p^7(1-p)^3$ — 같은 식을 어느 쪽에서 보느냐의 차이",
-                 fontsize=13.5, y=1.02)
-    fig.tight_layout()
-    save(fig, OUT + "probability_vs_likelihood.png")
-
-
-# ==================================================================
-# 2. 후보 가운데 선택하기
-# ==================================================================
-def mle_candidates():
-    rng = np.random.default_rng(3)
-    mu_true, sd = 5.0, 1.0
-    data = rng.normal(mu_true, sd, 12)
-    mle = data.mean()
-
-    def loglik(m):
-        return np.sum(-0.5 * np.log(2 * np.pi) - (data - m) ** 2 / 2)
-
-    # 두 후보를 비대칭으로 둔다. 대칭이면 로그가능도 값이 똑같이 나와
-    # 범례가 오기처럼 보인다.
-    cands = [(mle - 1.5, ORANGE, "너무 작다"),
-             (mle, GREEN, "MLE"),
-             (mle + 2.4, BLUE, "너무 크다")]
-
-    fig, axes = plt.subplots(1, 2, figsize=(13, 4.6),
-                             gridspec_kw={"width_ratios": [1.25, 1]})
-
-    # (a) 후보 분포 셋을 자료 위에 얹는다
-    ax = axes[0]
-    x = np.linspace(mle - 5.2, mle + 5.2, 600)
-    for m, color, name in cands:
-        ax.plot(x, normal_pdf(x, m, sd), color=color, linewidth=2.2,
-                label=f"{name}   $\\ell = {loglik(m):.1f}$")
-    ax.plot(data, np.full_like(data, -0.022), "|", color=INK, markersize=14,
-            markeredgewidth=1.8)
-    ax.text(mle, -0.055, "관측된 자료 12개", fontsize=11, color=INK,
-            ha="center", va="top")
-    ax.set_ylim(-0.085, 0.47)
-    ax.set_xlim(mle - 5.2, mle + 5.2)
-    bare_axis(ax)
-    ax.legend(fontsize=10.5, frameon=False, loc="upper left")
-    ax.set_title("후보 분포를 자료 위에 얹어 본다", fontsize=13, pad=10)
-
-    # (b) 로그가능도 곡선 위의 같은 세 점
-    ax = axes[1]
-    ms = np.linspace(mle - 3.4, mle + 3.4, 500)
-    lls = np.array([loglik(m) for m in ms])
-    ax.plot(ms, lls, color=INK, linewidth=2.2, zorder=4)
-    for m, color, name in cands:
-        ax.plot([m], [loglik(m)], "o", color=color, markersize=9, zorder=6)
-    ax.plot([mle, mle], [lls.min(), loglik(mle)], color=GREEN, linewidth=1.4,
-            linestyle="--", zorder=5)
-    ax.text(mle, loglik(mle) + 1.2, "꼭대기가 MLE", fontsize=11.5,
-            color=GREEN, ha="center", va="bottom")
-    ax.set_xlabel("모수 $\\mu$", fontsize=11.5, color=INK)
-    ax.set_ylabel("로그가능도 $\\ell(\\mu)$", fontsize=11.5, color=INK)
-    ax.tick_params(labelsize=10, colors=INK)
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.spines[["left", "bottom"]].set_color(MUTED)
-    ax.set_title("같은 세 후보를 곡선 위에서 보면", fontsize=13, pad=10)
-
-    fig.suptitle("MLE 는 자료를 가장 그럴듯하게 만드는 후보를 고르는 일이다",
-                 fontsize=13.5, y=1.02)
-    fig.tight_layout()
-    save(fig, OUT + "mle_candidates.png")
-
-
-# ==================================================================
 # 3·4. 쪽의 보기와 같은 자료로 그린 로그가능도
 # ==================================================================
 def _page_coins():
@@ -186,100 +61,6 @@ def _page_coins():
     rng = np.random.default_rng(1)
     coins = rng.binomial(n=1, p=0.7, size=100)
     return coins.sum(), len(coins)
-
-
-def bernoulli_loglik_curve():
-    k, n = _page_coins()
-    ps = np.linspace(0.01, 0.99, 200)
-    ll = k * np.log(ps) + (n - k) * np.log(1 - ps)
-    mle = k / n
-    ll_max = k * np.log(mle) + (n - k) * np.log(1 - mle)
-
-    fig, ax = plt.subplots(figsize=(10.5, 5.0))
-    ax.plot(ps, ll, color=BLUE, linewidth=2.4, zorder=5)
-    ax.plot([mle, mle], [-260, ll_max], color=RED, linewidth=1.6,
-            linestyle="--", zorder=6)
-    ax.plot([mle], [ll_max], "o", color=RED, markersize=9, zorder=7)
-    ax.text(mle + 0.015, ll_max - 6,
-            f"$\\hat p = k/n = {mle:.2f}$\n$\\ell(\\hat p) = {ll_max:.2f}$",
-            fontsize=11.5, color=RED, ha="left", va="top", linespacing=1.45)
-
-    # 봉우리 부근이 평평하다는 것을 보이는 보조선
-    ax.axhline(ll_max - 2, color=MUTED, linewidth=1.1, linestyle=":",
-               zorder=4)
-    ax.text(0.03, ll_max - 2, "꼭대기에서 $2$ 만큼 내려온 높이", fontsize=10,
-            color=MUTED, ha="left", va="bottom")
-
-    ax.set_xlim(0, 1)
-    ax.set_ylim(-260, ll_max + 28)
-    ax.set_xlabel("모수 $p$", fontsize=12, color=INK)
-    ax.set_ylabel("로그가능도 $\\ell(p)$", fontsize=12, color=INK)
-    ax.tick_params(labelsize=10, colors=INK)
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.spines[["left", "bottom"]].set_color(MUTED)
-    ax.set_title(f"앞면 {k}회 / {n}회 던지기의 로그가능도", fontsize=13.5,
-                 pad=12)
-    fig.tight_layout()
-    save(fig, OUT + "bernoulli_loglik_curve.png")
-
-
-def likelihood_vs_loglik_scale():
-    k, n = _page_coins()
-    ps = np.linspace(0.01, 0.99, 600)
-    mle = k / n
-    ll = k * np.log(ps) + (n - k) * np.log(1 - ps)
-    lik = np.exp(ll)
-    ll_max = k * np.log(mle) + (n - k) * np.log(1 - mle)
-    lik_at_07 = np.exp(k * np.log(0.7) + (n - k) * np.log(0.3))
-
-    fig, axes = plt.subplots(1, 2, figsize=(13, 4.6))
-
-    ax = axes[0]
-    ax.plot(ps, lik, color=ORANGE, linewidth=2.4, zorder=5)
-    ax.fill_between(ps, lik, color=ORANGE, alpha=0.15, zorder=3)
-    ax.plot([mle, mle], [0, np.exp(ll_max)], color=RED, linewidth=1.5,
-            linestyle="--", zorder=6)
-    mant, expo = f"{lik_at_07:.2e}".split("e")
-    ax.text(0.03, np.exp(ll_max) * 0.92,
-            f"$p = 0.7$ 에서  $L = {mant} \\times 10^{{{int(expo)}}}$",
-            fontsize=11, color=INK, ha="left", va="top")
-    ax.text(0.03, np.exp(ll_max) * 0.62,
-            "$n$ 이 조금만 커져도\n0 으로 언더플로된다", fontsize=11,
-            color=MUTED, ha="left", va="top", linespacing=1.45)
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, np.exp(ll_max) * 1.12)
-    ax.set_xlabel("모수 $p$", fontsize=11.5, color=INK)
-    ax.set_ylabel("가능도 $L(p)$", fontsize=11.5, color=INK)
-    ax.ticklabel_format(axis="y", style="sci", scilimits=(0, 0))
-    ax.tick_params(labelsize=10, colors=INK)
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.spines[["left", "bottom"]].set_color(MUTED)
-    ax.set_title("가능도 — 세로축이 $10^{-28}$ 자리", fontsize=13, pad=10)
-
-    ax = axes[1]
-    ax.plot(ps, ll, color=BLUE, linewidth=2.4, zorder=5)
-    ax.plot([mle, mle], [-260, ll_max], color=RED, linewidth=1.5,
-            linestyle="--", zorder=6)
-    ax.text(0.03, -30, f"$\\ell(0.7) = -63.63$\n$\\ell(\\hat p) = {ll_max:.2f}$",
-            fontsize=11, color=INK, ha="left", va="top", linespacing=1.45)
-    ax.set_xlim(0, 1)
-    ax.set_ylim(-260, ll_max + 28)
-    ax.set_xlabel("모수 $p$", fontsize=11.5, color=INK)
-    ax.set_ylabel("로그가능도 $\\ell(p)$", fontsize=11.5, color=INK)
-    ax.tick_params(labelsize=10, colors=INK)
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.spines[["left", "bottom"]].set_color(MUTED)
-    ax.set_title("로그가능도 — 다루기 좋은 음수", fontsize=13, pad=10)
-
-    for ax in axes:
-        # 파선 오른쪽으로 띄운다. 선 위에 얹으면 글자가 그어진 것처럼 보인다.
-        ax.text(mle + 0.025, ax.get_ylim()[0], f"$\\hat p = {mle:.2f}$",
-                fontsize=11, color=RED, ha="left", va="bottom")
-
-    fig.suptitle("축만 바뀌었을 뿐 봉우리의 자리는 같다", fontsize=13.5,
-                 y=1.02)
-    fig.tight_layout()
-    save(fig, OUT + "likelihood_vs_loglik_scale.png")
 
 
 # ==================================================================
@@ -394,9 +175,5 @@ def mle_asymptotics():
 
 
 if __name__ == "__main__":
-    probability_vs_likelihood()
-    mle_candidates()
-    bernoulli_loglik_curve()
-    likelihood_vs_loglik_scale()
     fisher_curvature_se()
     mle_asymptotics()

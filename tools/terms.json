@@ -255,7 +255,7 @@
     "EM": {
       "ko": "기댓값–최대화 알고리즘",
       "en": "expectation-maximization algorithm",
-      "def": null
+      "def": "ch06/mle/mle_optimization.md"
     },
     "SVD": {
       "ko": "특잇값분해",

@@ -1,10 +1,7 @@
-r"""6.2절 포획-재포획 — 가능도를 눈으로 보는 그림 셋.
+r"""6.1절 포획-재포획 — 가능도를 눈으로 보는 그림 둘.
 
-  cr_likelihood.png     달아 둔 보기(M=50, n=40, m=10)의 가능도를 점으로 찍고,
-                        그 옆에 이웃한 값의 비 L(N)/L(N-1) 을 놓는다. 비가 1 을
-                        건너는 자리가 곧 봉우리이고, 그 자리가 Mn/m = 200 이다.
-  cr_flatness.png       같은 봉우리를 상대가능도로 다시 그린다. 가능도구간과
-                        왈드구간을 겹쳐 놓아 대칭 구간이 왜 못 쓰는지를 보인다.
+  cr_flatness.png       보기(M=50, n=40, m=10)의 상대가능도를 점으로 찍는다. 가능도구간과
+                        왈드구간을 겹쳐 놓아 대칭 구간이 왜 이 모양을 담지 못하는지를 보인다.
   cr_m_sharpens.png     Mn/m = 200 을 고정한 채 m 만 2, 5, 10, 20 으로 올린다.
                         봉우리를 뾰족하게 만드는 것이 n 이 아니라 m 임을 보인다.
 
@@ -17,7 +14,6 @@ r"""6.2절 포획-재포획 — 가능도를 눈으로 보는 그림 셋.
 
 만드는 파일:
 
-  ch06/mle/img/cr_likelihood.png
   ch06/mle/img/cr_flatness.png
   ch06/mle/img/cr_m_sharpens.png
 
@@ -66,73 +62,6 @@ def grid(M=M, n=N_CAP, m=M_REC, upper=600):
     lo = M + n - m
     Ns = np.arange(lo, upper + 1)
     return Ns, np.array([like(int(N), M, n, m) for N in Ns])
-
-
-# === 그림 1. 가능도와 이웃한 값의 비 ========================================
-
-def fig_likelihood():
-    Ns, L = grid(upper=600)
-    hat = M * N_CAP // M_REC                      # 200
-    peak = L.max()
-
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 4.6))
-
-    # --- 왼쪽: 가능도 자체 ---
-    ax1.vlines(Ns, 0, L, color=BLUE_F, lw=0.9)
-    ax1.plot(Ns, L, "o", ms=2.6, color=BLUE, label="$L(N)$")
-    i = int(np.where(Ns == hat)[0][0])
-    ax1.plot([hat], [L[i]], "o", ms=8, color=RED, zorder=5)
-    ax1.annotate(f"$\\hat N = Mn/m = {hat}$", xy=(hat, L[i]),
-                 xytext=(hat + 95, L[i] * 0.97), fontsize=11.5, color=RED,
-                 arrowprops=dict(arrowstyle="->", color=RED, lw=1.2))
-
-    # 왼쪽은 가파르고 오른쪽은 길게 끌린다 — 그 비대칭을 글자로 짚어 둔다.
-    ax1.annotate("가파르게 오른다", xy=(112, peak * 0.82), fontsize=10.5,
-                 color=MUTED, ha="left")
-    ax1.annotate("길게 끌린다", xy=(430, peak * 0.42), fontsize=10.5,
-                 color=MUTED, ha="center")
-
-    ax1.set_xlabel("개체수 $N$", fontsize=11.5)
-    ax1.set_ylabel("가능도 $L(N)$", fontsize=11.5)
-    ax1.set_title("가능도는 점으로만 뜻이 있다", fontsize=13, color=INK, pad=10)
-    ax1.set_xlim(70, 610)
-    ax1.set_ylim(0, peak * 1.18)
-    ax1.spines[["top", "right"]].set_visible(False)
-    ax1.legend(fontsize=10.5, loc="upper right", frameon=False)
-
-    # --- 오른쪽: 이웃한 값의 비 ---
-    ratio = L[1:] / L[:-1]
-    Nr = Ns[1:]
-    up = ratio >= 1.0
-    ax2.axhline(1.0, color=INK, lw=1.2, ls="--")
-    ax2.plot(Nr[up], ratio[up], "o", ms=3.2, color=GREEN,
-             label="$L(N)/L(N-1) \\geq 1$ — 아직 오른다")
-    ax2.plot(Nr[~up], ratio[~up], "o", ms=3.2, color=ORANGE,
-             label="$< 1$ — 이미 내린다")
-    ax2.axvline(hat, color=RED, lw=1.1, ls=":")
-    ax2.annotate(f"색이 바뀌는 자리 = {hat}", xy=(hat, 1.0),
-                 xytext=(hat + 70, 1.06), fontsize=11, color=RED,
-                 arrowprops=dict(arrowstyle="->", color=RED, lw=1.2))
-
-    ax2.set_xlabel("개체수 $N$", fontsize=11.5)
-    ax2.set_ylabel("이웃한 가능도의 비", fontsize=11.5)
-    ax2.set_title("비가 1 을 건너는 자리가 봉우리다", fontsize=13, color=INK, pad=10)
-    ax2.set_xlim(70, 610)
-    ax2.set_ylim(0.95, 1.15)
-    ax2.spines[["top", "right"]].set_visible(False)
-    ax2.legend(fontsize=10, loc="upper right", frameon=False)
-
-    fig.suptitle(f"$M = {M}$ 마리를 표지하고 $n = {N_CAP}$ 마리를 다시 잡아 "
-                 f"$m = {M_REC}$ 마리가 표지였다", fontsize=14.5, y=1.02)
-    fig.tight_layout()
-    path = OUT + "cr_likelihood.png"
-    fig.savefig(path, dpi=170, facecolor="white", bbox_inches="tight")
-    plt.close(fig)
-    print("saved", path)
-
-    # 본문이 인용하는 수를 함께 찍어 둔다.
-    for N in (120, 150, 200, 300, 400, 600):
-        print(f"  L({N})/L(200) = {like(N) / like(200):.3f}")
 
 
 # === 그림 2. 봉우리의 평평함과 두 구간 ======================================
@@ -185,7 +114,7 @@ def fig_flatness():
 
     ax.set_xlabel("개체수 $N$", fontsize=11.5)
     ax.set_ylabel("상대가능도 $L(N)/L(\\hat N)$", fontsize=11.5)
-    ax.set_title("봉우리가 평평하면 대칭 구간은 쓸 수 없다",
+    ax.set_title("가능도구간은 추정값을 가운데 두지 않는다",
                  fontsize=14, color=INK, pad=12)
     ax.set_xlim(40, 900)
     ax.set_ylim(-0.21, 1.1)
@@ -250,8 +179,6 @@ def fig_m_sharpens():
 # === 실행 ==================================================================
 
 if __name__ == "__main__":
-    print("그림 1 — 가능도와 이웃한 값의 비")
-    fig_likelihood()
     print("그림 2 — 봉우리의 평평함과 두 구간")
     fig_flatness()
     print("그림 3 — m 이 봉우리를 뾰족하게 만든다")

@@ -28,7 +28,7 @@ rate` 로는 나온다.
 | <span id="dag"></span>**DAG** | 유향비순환그래프 | directed acyclic graph | [인과 추론의 기준](ch13/causation/causal_criteria.md) |
 | <span id="dffits"></span>**DFFITS** | 적합값 변화량 | difference in fits | [영향점과 지렛값 (쿡 거리, DFFITS)](ch12/diagnostics/influence.md) |
 | <span id="ecdf"></span>**ECDF** | 경험누적분포함수 | empirical cumulative distribution function | [히스토그램과 밀도 그림](ch02/exploration/histograms.md) |
-| <span id="em"></span>**EM** | 기댓값–최대화 알고리즘 | expectation-maximization algorithm | — |
+| <span id="em"></span>**EM** | 기댓값–최대화 알고리즘 | expectation-maximization algorithm | [최대가능도를 수치로 구하기](ch06/mle/mle_optimization.md) |
 | <span id="f1"></span>**F1** | F₁ 점수 | F1 score | [혼동행렬·ROC·분류 지표](ch19/evaluation/metrics.md) |
 | <span id="fdr"></span>**FDR** | 거짓발견율 | false discovery rate | [거짓발견율 (벤자미니–호크버그)](ch09/multiple_testing/fdr.md) |
 | <span id="fpc"></span>**FPC** | 유한모집단 수정 | finite population correction | [모집단과 표본](ch01/classical/population_sample.md) |
@@ -38,7 +38,7 @@ rate` 로는 나온다.
 | <span id="garch"></span>**GARCH** | 일반화 자기회귀 조건부 이분산 | generalized autoregressive conditional heteroskedasticity | — |
 | <span id="gcv"></span>**GCV** | 일반화 교차검증 | generalized cross-validation | [교차검증 다항 모형선택](ch12/model_selection/cv_polynomial_model_selection.md) |
 | <span id="glm"></span>**GLM** | 일반화선형모형 | generalized linear model | — |
-| <span id="gmm"></span>**GMM** | 일반화 적률법 | generalized method of moments | [적률법의 기초](ch06/estimation_methods/moments_foundations.md) |
+| <span id="gmm"></span>**GMM** | 일반화 적률법 | generalized method of moments | [적률법](ch06/estimation_methods/moments_foundations.md) |
 | <span id="hac"></span>**HAC** | 이분산·자기상관 일치 표준오차 | heteroskedasticity and autocorrelation consistent standard error | — |
 | <span id="hc3"></span>**HC3** | 이분산 일치 표준오차 | heteroskedasticity-consistent covariance estimator (type 3) | [이원배치 웰치 분산분석 (로버스트 HC3)](ch10/anova_welch/welch_twoway_robust.md) |
 | <span id="hsd"></span>**HSD** | 정직유의차 | honestly significant difference | [투키 정직유의차](ch10/post_hoc/tukey.md) |

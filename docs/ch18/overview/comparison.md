@@ -742,7 +742,7 @@ $$
 <div class="drillbox" markdown>
 
 **연습문제 10.** <span class="diff hard" title="어려움"></span>
-**사후평균은 희소하지 않다.** 2 절 표의 「베이즈 사전분포」 줄은 능형이 가우스 사전분포(prior distribution), 라쏘가 라플라스 사전분포의 [MAP](../../glossary.md#map) 임을 말한다(6.3절 [최대사후확률 추정](../../ch06/bayesian/map_estimation.md) 정리 1). $\mathbf{y} \mid \boldsymbol\beta \sim N(\mathbf{X}\boldsymbol\beta,\ \sigma^2\mathbf{I})$라 하자.
+**사후평균은 희소하지 않다.** 2 절 표의 「베이즈 사전분포」 줄은 능형이 가우스 사전분포(prior distribution), 라쏘가 라플라스 사전분포의 [MAP](../../glossary.md#map) 임을 말한다(6.2절 [베이즈 추정 ★](../../ch06/bayesian/bayesian_estimation.md) 정리 4). $\mathbf{y} \mid \boldsymbol\beta \sim N(\mathbf{X}\boldsymbol\beta,\ \sigma^2\mathbf{I})$라 하자.
 
 **(a)** 사전분포 $\beta_j \overset{\text{iid}}{\sim} N(0, \tau^2)$와 $\pi(\beta_j) \propto e^{-\lvert\beta_j\rvert/b}$에 대해 MAP 추정값이 1 절의 능형·라쏘 해와 같아지는 $\lambda$를 각각 $\sigma^2, n, \tau^2, b$로 적어라.
 
@@ -982,7 +982,7 @@ $$
     \lVert\beta - z\rVert^2 + \frac{2\sigma^2}{b}\lVert\beta\rVert_1
     $$
 
-    이다. 곧 $\lambda = 2\sigma^2/b$인 라쏘이고, 연습문제 11 의 공식으로 최빈값은 임계값 $\lambda/2 = \sigma^2/b$의 연성 임계화 $\hat\beta_j = \operatorname{sign}(z_j)(\lvert z_j\rvert - \sigma^2/b)_+$다. 6.3절 [최대사후확률 추정](../../ch06/bayesian/map_estimation.md) 정리 1 이 말하는 대응이 바로 이것이다.
+    이다. 곧 $\lambda = 2\sigma^2/b$인 라쏘이고, 연습문제 11 의 공식으로 최빈값은 임계값 $\lambda/2 = \sigma^2/b$의 연성 임계화 $\hat\beta_j = \operatorname{sign}(z_j)(\lvert z_j\rvert - \sigma^2/b)_+$다. 6.2절 [베이즈 추정 ★](../../ch06/bayesian/bayesian_estimation.md) 정리 4 가 말하는 대응이 바로 이것이다.
 
     **3. 사후평균은 0 이 되지 않는다.** 좌표 하나만 보고 $z := z_j > 0$이라 하자(음수면 대칭이고 $z=0$이면 대칭성으로 평균이 0 이다). 사후밀도는
 
