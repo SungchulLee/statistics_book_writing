@@ -34,10 +34,6 @@ SETTLED = {
     ("ch02/center/mean_median_mode.md", "ch02/spread/descriptive_stats_weed_prices.md"):
         "앞쪽이 정의와 정리를 세우고 뒤쪽이 실제 자료(대마 가격)에 적용한다. "
         "「중앙값」 헤딩 아래가 4줄 대 107줄로, 제목만 같고 하는 일이 다르다",
-    ("ch05/mean/robust_means.md", "ch05/non_normal/heavy_tails.md"):
-        "로버스트 통계의 두 틀이다 — robust_means 는 오염 모형(이상치를 섞어 붕괴점을 센다), "
-        "heavy_tails 는 두꺼운 꼬리 모형(t_5 에서 효율을 본다). 두 틀에서 추정량 순위가 "
-        "같지 않으므로 둘 다 있어야 한다. 2026-10-23 에 서로를 가리키는 링크를 달았다",
     ("ch11/distribution/degrees_of_freedom.md", "ch11/practice/validity_conditions.md"):
         "각 쪽이 세 검정(적합도·독립성·동질성)을 자기 관점에서 훑는다. "
         "「적합도 검정」 아래가 58줄 대 7줄로, 한쪽은 유도하고 한쪽은 조건만 적는다",

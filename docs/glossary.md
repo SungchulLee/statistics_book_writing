@@ -14,7 +14,7 @@ rate` 로는 나온다.
 | <span id="aic"></span>**AIC** | 아카이케 정보기준 | Akaike information criterion | [Akaike 정보기준](ch12/model_selection/aic.md) |
 | <span id="anova"></span>**ANOVA** | 분산분석 | analysis of variance | [모형과 가정](ch10/anova_one_way/one_way_model.md) |
 | <span id="ar"></span>**AR** | 자기회귀 | autoregressive | — |
-| <span id="are"></span>**ARE** | 점근상대효율 | asymptotic relative efficiency | [표본평균의 효율성](ch05/mean/efficiency.md) |
+| <span id="are"></span>**ARE** | 점근상대효율 | asymptotic relative efficiency | [정규가 아닐 때의 추정](ch05/non_normal/heavy_tails.md) |
 | <span id="ate"></span>**ATE** | 평균처치효과 | average treatment effect | [인과 추론의 기준](ch13/causation/causal_criteria.md) |
 | <span id="auc"></span>**AUC** | 곡선아래면적 | area under the curve | [ROC 곡선과 AUC](ch19/evaluation/roc_auc.md) |
 | <span id="bh"></span>**BH** | 벤자미니–호크버그 | Benjamini-Hochberg | [거짓발견율 (벤자미니–호크버그)](ch09/multiple_testing/fdr.md) |

@@ -96,7 +96,7 @@ _확인한 곳 — 두 평결의 날짜와 기준은 [Wikipedia 「Murder trial 
 이 장은 다음 내용을 바탕으로 한다.
 
 - **5장** (추정량과 표집분포) -- 검정통계량이 따르는 정규, t, 카이제곱, F 분포.
-- **5.5절 [편향–분산 분해와 평균제곱오차](../ch05/estimators/bias_variance.md)부터 5.7절까지** -- 추정량으로서 [표본평균](../ch05/mean/sample_mean.md)과 [표본분산](../ch05/variance/bessels.md)의 성질.
+- **5.5절 [편향–분산 분해와 평균제곱오차](../ch05/estimators/bias_variance.md)** -- 같은 절의 [평균의 추정](../ch05/mean/sample_mean.md)과 [분산의 추정](../ch05/variance/bessels.md)까지, 추정량으로서 표본평균(sample mean)과 표본분산(sample variance)의 성질.
 - **8장** (신뢰구간) -- 신뢰구간의 구성. 신뢰구간과 검정은 쌍대성으로 이어져 있다.
 
 ---

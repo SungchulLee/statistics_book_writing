@@ -235,7 +235,7 @@
     "ARE": {
       "ko": "점근상대효율",
       "en": "asymptotic relative efficiency",
-      "def": "ch05/mean/efficiency.md"
+      "def": "ch05/non_normal/heavy_tails.md"
     },
     "ICC": {
       "ko": "급내상관계수",

@@ -176,21 +176,9 @@ nav:
                 - 두 표본분산의 비 표집분포: ch05/applications/var_ratio.md
             - 5.5 추정량의 품질:
                 - 편향–분산 분해와 평균제곱오차: ch05/estimators/bias_variance.md
-            - 5.6 평균의 추정:
-                - 추정량으로서의 표본평균: ch05/mean/sample_mean.md
-                - 편향과 일치성: ch05/mean/bias_consistency.md
-                - 표본평균의 효율성: ch05/mean/efficiency.md
-                - 오염을 늘리면 어느 평균이 먼저 무너지는가: ch05/mean/robust_means.md
-            - 5.7 분산의 추정:
-                - 소박한 분산추정량: ch05/variance/naive.md
-                - 베셀 수정: ch05/variance/bessels.md
-                - 분산추정량의 평균제곱오차: ch05/variance/mse_comparison.md
-                - 로버스트 분산추정량: ch05/variance/robust_variance.md
-            - 5.8 정규성이 없을 때의 추정:
-                - 꼬리가 두꺼운 분포: ch05/non_normal/heavy_tails.md
-                - 치우친 분포: ch05/non_normal/skewed.md
-                - 수익률 추정: ch05/non_normal/return_estimation.md
-                - 코시분포 Cauchy에서 큰수의 법칙의 실패: ch05/non_normal/cauchy_lln_failure.md
+                - 평균의 추정: ch05/mean/sample_mean.md
+                - 분산의 추정: ch05/variance/bessels.md
+                - 정규가 아닐 때의 추정: ch05/non_normal/heavy_tails.md
 
         - 6 추정량을 만드는 법:
             - 장 개요: ch06/index.md
