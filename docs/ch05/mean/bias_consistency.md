@@ -51,7 +51,7 @@ $$E[\bar{X}] = \mu$$
 | $\lambda\bar{X}$ (축소, $\lambda < 1$) | $(\lambda-1)\mu$ | $\lambda^2\sigma^2/n + (1-\lambda)^2\mu^2$ |
 | $c$ (상수) | $c - \mu$ | $(c-\mu)^2$ |
 
-5.11절 [편향–분산 분해와 평균제곱오차](../estimators/bias_variance.md)에서 논의했듯이, 특히 $|\mu|$가 $\sigma/\sqrt{n}$에 비해 작을 때 편향추정량이 더 작은 평균제곱오차(mean squared error)를 가질 수 있다.
+5.5절 [편향–분산 분해와 평균제곱오차](../estimators/bias_variance.md)에서 논의했듯이, 특히 $|\mu|$가 $\sigma/\sqrt{n}$에 비해 작을 때 편향추정량이 더 작은 평균제곱오차(mean squared error)를 가질 수 있다.
 
 <div class="aibox" markdown>
 
@@ -551,7 +551,7 @@ $$\bar{X} \pm t_{1-\alpha/2,\,n-1} \frac{S}{\sqrt{n}} \quad (\sigma \text{를 �
       한 실험에 나란히 놓는다. 정규에서는 근사가 아니라 정확하고, 나머지에서는
       불일치를 $\gamma_1/\sqrt n$ 이 정한다. 그래서 치우친 지수모집단이 가장 늦지만
       표본을 키우면 결국 따라온다.
-    - **큰수의 법칙(law of large numbers)이 깨지는 자리** — 5.14절
+    - **큰수의 법칙(law of large numbers)이 깨지는 자리** — 5.8절
       [코시분포에서 큰수의 법칙의 실패](../non_normal/cauchy_lln_failure.md)가
       누적평균의 궤적부터 특성함수를 쓴 증명까지 한 쪽으로 다룬다. 평균 대신
       중앙값을 쓰면 점근분산 $\pi^2/(4n)$ 으로 일치한다는 것도 거기에 있다.

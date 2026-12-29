@@ -3,7 +3,7 @@ r"""모집단만 바꾼 한 실험 — X̄ 의 표집분포와 95% t 구간의 �
 열은 모집단(균등·정규·지수·베르누이), 윗줄은 n = 10 에서 표준화한 X̄ 의
 히스토그램과 표준정규 곡선, 아랫줄은 n 을 키울 때 95% t 구간의 실제 포함률.
 쪽의 코드가 찍는 표와 같은 실험이고, 같은 시드·같은 차례로 뽑아 포함률이
-쪽의 표와 같다. 지수 칸의 회색 선은 5.6절 표에서 옮긴 S² 의 포함률이다.
+쪽의 표와 같다. 지수 칸의 회색 선은 5.4절 표에서 옮긴 S² 의 포함률이다.
 
 만드는 파일: docs/ch05/applications/img/xbar_four_populations.png
 """
@@ -30,7 +30,7 @@ populations = [
 ]
 sizes = (10, 30, 100, 1000)
 R = 100_000
-S2_COVER = (0.768, 0.718, 0.690, 0.674)  # 5.6절 분산의 표집분포 쪽의 표, 지수 줄
+S2_COVER = (0.768, 0.718, 0.690, 0.674)  # 5.4절 분산의 표집분포 쪽의 표, 지수 줄
 BLUE, RED, GRAY = "#4C78A8", "#C44E52", "#888888"
 
 fig, axes = plt.subplots(2, 4, figsize=(13, 6.2), sharey="row")
@@ -69,7 +69,7 @@ for j, (name, draw, mu, sigma, gamma1) in enumerate(populations):
                     xytext=(0, 9 if c > 0.96 else -18), ha="center", fontsize=10)
     if j == 2:
         ax.plot(range(4), S2_COVER, "o-", color=GRAY, lw=1.5, ms=5)
-        ax.text(1.5, 0.645, "분산의 구간(5.6절)", color=GRAY, fontsize=10.5, ha="center")
+        ax.text(1.5, 0.645, "분산의 구간", color=GRAY, fontsize=10.5, ha="center")
     ax.set_xticks(range(4), [str(n) for n in sizes])
     ax.set_xlim(-0.45, 3.45)
     ax.set_ylim(0.6, 1.04)

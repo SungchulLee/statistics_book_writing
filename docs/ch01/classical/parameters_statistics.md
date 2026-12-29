@@ -50,7 +50,7 @@
 - **평균제곱오차**(mean squared error): $\mathrm{MSE}(\hat{\theta}) = \mathrm{Var}(\hat{\theta}) + \mathrm{bias}(\hat{\theta})^2$ — 표준적인 스칼라 요약값.
 - **일치성**: $n \to \infty$일 때 $\hat{\theta}_n \to \theta$ (확률수렴 — $\hat\theta_n$ 이 $\theta$ 에서 정해 둔 폭 이상 벗어날 확률이 $0$ 으로 간다는 뜻이다). 웬만한 추정량이라면 갖추어야 할 최소 요건이다.
 
-이 성질들을 자세히 다루는 곳은 5.11절 [편향–분산 분해와 평균제곱오차](../../ch05/estimators/bias_variance.md)와 5.12절 [편향과 일치성](../../ch05/mean/bias_consistency.md)이고, 점근적인 이야기로 한 걸음 더 가는 것이 7.1절 [일치성과 점근정규성](../../ch07/theory/consistency.md)이다. 6장은 추정량을 **만드는 법**(최대가능도·적률법·베이즈)을 다루므로 여기와 다른 물음이다.
+이 성질들을 자세히 다루는 곳은 5.5절 [편향–분산 분해와 평균제곱오차](../../ch05/estimators/bias_variance.md)와 5.6절 [편향과 일치성](../../ch05/mean/bias_consistency.md)이고, 점근적인 이야기로 한 걸음 더 가는 것이 7.1절 [일치성과 점근정규성](../../ch07/theory/consistency.md)이다. 6장은 추정량을 **만드는 법**(최대가능도·적률법·베이즈)을 다루므로 여기와 다른 물음이다.
 
 ---
 

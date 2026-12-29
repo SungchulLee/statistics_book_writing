@@ -352,7 +352,7 @@ $$
 
     이다. 곧 $z_1, \ldots, z_N$ 이 **다시 서로 독립인 $N(0, \sigma^2)$** 이다. 「구면대칭」이라는 말의 내용이 이 한 줄이다 — 공분산이 단위행렬의 배수라서 직교행렬이 그것을 그대로 통과시킨다. **어느 정규직교기저로 갈아타도 좋으므로, 보고 싶은 부분공간에 맞춘 기저를 고를 수 있다.**
 
-    5.6절 [분산의 표집분포](../../ch05/applications/sample_variance.md) 정리 2 가 $(n-1)S^2/\sigma^2 \sim \chi^2_{n-1}$ 을 보일 때 쓴 것이 바로 이 스텝이다. 거기서는 기저를 $\mathbf 1$ 방향에 맞췄고, 여기서는 아무 부분공간에나 맞춘다.
+    5.4절 [분산의 표집분포](../../ch05/applications/sample_variance.md) 정리 2 가 $(n-1)S^2/\sigma^2 \sim \chi^2_{n-1}$ 을 보일 때 쓴 것이 바로 이 스텝이다. 거기서는 기저를 $\mathbf 1$ 방향에 맞췄고, 여기서는 아무 부분공간에나 맞춘다.
 
     **사영은 앞의 $d$ 개 좌표만 쓴다.** 정규직교기저로 적으면 $P_V = \sum_{m=1}^{d}\mathbf u_m\mathbf u_m^\top$ 이므로
 
@@ -445,7 +445,7 @@ $$
 
 **중심이 참평균 $\mu$ 가 아니라 표본평균(sample mean) $\bar y_{\cdot\cdot}$ 이기 때문이다.** $\bar y_{\cdot\cdot}$ 는 바로 그 $k$ 개의 $\bar y_{i\cdot}$ 로 만든 수라서, 빼는 순간 항들이 $\sum_i n_i(\bar y_{i\cdot} - \bar y_{\cdot\cdot}) = 0$ 이라는 제약을 하나 지고 자유도를 하나 내놓는다.
 
-**일표본에서 이미 겪은 일이다.** 5.6절 [분산의 표집분포](../../ch05/applications/sample_variance.md) 정리 2 가 적어 둔
+**일표본에서 이미 겪은 일이다.** 5.4절 [분산의 표집분포](../../ch05/applications/sample_variance.md) 정리 2 가 적어 둔
 
 $$
 \sum_{i=1}^{n}\left(\frac{y_i - \bar y}{\sigma}\right)^2 = \frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}

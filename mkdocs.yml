@@ -166,34 +166,27 @@ nav:
             - 5.3 표준오차와 부트스트랩:
                 - 표준오차: ch05/applications/standard_error.md
                 - 부트스트랩 표준오차: ch05/applications/bootstrap_standard_error.md
-            - 5.4 표본평균 X̄:
+            - 5.4 여러 통계량의 표집분포:
                 - 평균의 표집분포: ch05/applications/sample_mean.md
-            - 5.5 표본비율 p̂:
                 - 비율의 표집분포: ch05/applications/sample_proportion.md
-            - 5.6 표본분산 S²:
                 - 분산의 표집분포: ch05/applications/sample_variance.md
-            - 5.7 두 표본평균의 차 X̄₁ - X̄₂:
                 - 두 표본평균의 차 표집분포: ch05/applications/diff_means.md
-            - 5.8 두 표본비율의 차 p̂₁ - p̂₂:
                 - 두 표본비율의 차 표집분포: ch05/applications/diff_proportions.md
-            - 5.9 대응표본 차의 평균 D̄:
                 - 대응표본 차의 평균 표집분포: ch05/applications/dbar_paired.md
-            - 5.10 두 표본분산의 비 S₁²/S₂²:
                 - 두 표본분산의 비 표집분포: ch05/applications/var_ratio.md
-
-            - 5.11 추정량의 품질:
+            - 5.5 추정량의 품질:
                 - 편향–분산 분해와 평균제곱오차: ch05/estimators/bias_variance.md
-            - 5.12 평균의 추정:
+            - 5.6 평균의 추정:
                 - 추정량으로서의 표본평균: ch05/mean/sample_mean.md
                 - 편향과 일치성: ch05/mean/bias_consistency.md
                 - 표본평균의 효율성: ch05/mean/efficiency.md
                 - 오염을 늘리면 어느 평균이 먼저 무너지는가: ch05/mean/robust_means.md
-            - 5.13 분산의 추정:
+            - 5.7 분산의 추정:
                 - 소박한 분산추정량: ch05/variance/naive.md
                 - 베셀 수정: ch05/variance/bessels.md
                 - 분산추정량의 평균제곱오차: ch05/variance/mse_comparison.md
                 - 로버스트 분산추정량: ch05/variance/robust_variance.md
-            - 5.14 정규성이 없을 때의 추정:
+            - 5.8 정규성이 없을 때의 추정:
                 - 꼬리가 두꺼운 분포: ch05/non_normal/heavy_tails.md
                 - 치우친 분포: ch05/non_normal/skewed.md
                 - 수익률 추정: ch05/non_normal/return_estimation.md

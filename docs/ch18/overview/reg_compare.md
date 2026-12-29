@@ -838,7 +838,7 @@ $\min \|y - X\beta\|_2^2$, 제약조건 $\alpha\|\beta\|_1 + (1-\alpha)\|\beta\|
     \operatorname{Var}\!\left(\frac{\hat\beta_j^{\text{OLS}}}{1+\lambda}\right) = \frac{\sigma^2}{(1+\lambda)^2}
     $$
 
-    이므로 5.11절 [편향–분산 분해](../../ch05/estimators/bias_variance.md) 정리 1 을 좌표마다 적용해 더하면
+    이므로 5.5절 [편향–분산 분해](../../ch05/estimators/bias_variance.md) 정리 1 을 좌표마다 적용해 더하면
 
     $$
     \operatorname{MSE}(\lambda)

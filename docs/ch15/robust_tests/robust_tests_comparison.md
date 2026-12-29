@@ -73,7 +73,7 @@ $$
     쓰고 여기서는 $\operatorname{Var}(S^2)$ 를 쓴다. 두 길이 같은 곳에서 만나는 것이
     서로의 검산이다.
 
-    **바틀렛의 극한 크기를 유도한다.** 집단크기가 모두 $n$ 이라 하고 $\nu = n-1$ 이라 쓰자. $s_i^2 = \sigma^2(1+u_i)$ 로 두면 $E[u_i] = 0$ 이고 5.2절·5.6절의 결과
+    **바틀렛의 극한 크기를 유도한다.** 집단크기가 모두 $n$ 이라 하고 $\nu = n-1$ 이라 쓰자. $s_i^2 = \sigma^2(1+u_i)$ 로 두면 $E[u_i] = 0$ 이고 5.2절 [카이제곱분포](../../ch05/distributions/chi_square.md)와 5.4절 [분산의 표집분포](../../ch05/applications/sample_variance.md)의 결과
 
     $$
     \operatorname{Var}(S^2) \approx \frac{\sigma^4(\beta_2-1)}{n}
@@ -106,7 +106,7 @@ $$
     = P\!\left(\chi^2_{k-1} > \frac{2\,\chi^2_{1-\alpha,\,k-1}}{\beta_2-1}\right)
     $$
 
-    이고 **$n$ 이 아예 들어 있지 않다.** 5.10절 [두 표본분산의 비 표집분포](../../ch05/applications/var_ratio.md)가 $F$ 검정에 대해 유도한
+    이고 **$n$ 이 아예 들어 있지 않다.** 5.4절 [두 표본분산의 비 표집분포](../../ch05/applications/var_ratio.md)가 $F$ 검정에 대해 유도한
 
     $$
     2\left[1-\Phi\!\left(1.96\sqrt{\frac{2}{\beta_2-1}}\right)\right]
