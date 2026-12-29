@@ -214,7 +214,7 @@ $$
     d^{*} = (n-1)(1+V)
     $$
 
-    이고 최솟값은 $V/(1+V)$ 다. 5.4절 [분산의 표집분포](../applications/sample_variance.md) 정리 3 에서
+    이고 최솟값은 $V/(1+V)$ 다. 5.3절 [분산의 표집분포](../applications/sample_variance.md) 정리 3 에서
 
     $$
     V = \frac1n\left(\beta_2 - \frac{n-3}{n-1}\right) = \frac{\beta_2 - 3}{n} + \frac{2}{n-1}

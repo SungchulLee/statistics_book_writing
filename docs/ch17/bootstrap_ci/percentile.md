@@ -657,7 +657,7 @@ $X_i \sim \mathcal{N}(\mu, 1)$에서 $\theta = \mu^2$을 $\hat{\theta} = \bar{X}
     \frac{\hat\sigma^2}{n} = \frac{14/3}{3} = \frac{14}{9}
     $$
 
-    로 **정확히 일치한다**. 표본평균의 부트스트랩 분산이 근사가 아니라 항등식으로 $\hat\sigma^2/n$이라는 5.3절 [부트스트랩 표준오차](../../ch05/applications/bootstrap_standard_error.md)의 정리를 전수 열거로 확인한 것이다.
+    로 **정확히 일치한다**. 표본평균의 부트스트랩 분산이 근사가 아니라 항등식으로 $\hat\sigma^2/n$이라는 5.4절 [부트스트랩 표준오차](../../ch05/applications/bootstrap_standard_error.md)의 정리를 전수 열거로 확인한 것이다.
 
     **(다)** $\alpha = 0.05$, $B = 27$이면 하한의 색인이
 

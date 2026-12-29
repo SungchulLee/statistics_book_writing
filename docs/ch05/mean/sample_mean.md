@@ -224,7 +224,7 @@ $$
 
     **평균.** $\hat\mu = k\cdot\dfrac{1}{kT}\sum_i r_i = \dfrac1T\sum_i r_i$ 이다. $\sum_i r_i$ 는 $T$ 해 동안의 총수익률이라 **어떻게 쪼개 적든 같은 수**이고, 그 분산은 $kT\cdot\sigma^2/k = \sigma^2T$ 다. 따라서 $\operatorname{Var}(\hat\mu) = \sigma^2T/T^2 = \sigma^2/T$ 다.
 
-    **분산.** $\hat\sigma^2 = kS^2$ 이고 $S^2$ 은 분산이 $\sigma^2/k$ 인 정규모집단의 표본분산이므로 $(n-1)\hat\sigma^2/\sigma^2 \sim \chi^2_{n-1}$ 이다(5.4절 [분산의 표집분포](../applications/sample_variance.md) 정리 2). $\chi^2_{n-1}$ 의 분산이 $2(n-1)$ 이므로 $\operatorname{Var}(\hat\sigma^2) = 2\sigma^4/(n-1)$ 이다.
+    **분산.** $\hat\sigma^2 = kS^2$ 이고 $S^2$ 은 분산이 $\sigma^2/k$ 인 정규모집단의 표본분산이므로 $(n-1)\hat\sigma^2/\sigma^2 \sim \chi^2_{n-1}$ 이다(5.3절 [분산의 표집분포](../applications/sample_variance.md) 정리 2). $\chi^2_{n-1}$ 의 분산이 $2(n-1)$ 이므로 $\operatorname{Var}(\hat\sigma^2) = 2\sigma^4/(n-1)$ 이다.
 
     $\hat\sigma = \sqrt{\hat\sigma^2}$ 에 델타 방법을 쓰면 $\operatorname{SE}(\hat\sigma) \approx \dfrac{1}{2\sigma}\operatorname{SE}(\hat\sigma^2) \approx \dfrac{\sigma}{\sqrt{2n}}$ 이다. $\square$
 
@@ -317,7 +317,7 @@ $$
 n_{\text{eff}} = \frac{n}{1 + (n-1)\rho} \;\longrightarrow\; \frac1\rho
 $$
 
-이다(5.4절 [평균의 표집분포](../applications/sample_mean.md) 연습문제 7). $\rho > 0$ 이면 $n$ 을 아무리 늘려도 분산이 $\rho\sigma^2$ 아래로 내려가지 않는다. 정리 2 의 조건이 깨진 것이고, $\bar X$ 는 불편이지만 **일치하지 않는다.**
+이다(5.3절 [평균의 표집분포](../applications/sample_mean.md) 연습문제 7). $\rho > 0$ 이면 $n$ 을 아무리 늘려도 분산이 $\rho\sigma^2$ 아래로 내려가지 않는다. 정리 2 의 조건이 깨진 것이고, $\bar X$ 는 불편이지만 **일치하지 않는다.**
 
 <div class="exbox" markdown>
 
@@ -555,7 +555,7 @@ $$
 </div>
 
 ??? success "풀이"
-    (a) 5.4절 [분산의 표집분포](../applications/sample_variance.md) 정리 3 에서 큰 $n$ 이면 $\operatorname{Var}(S^2) \approx \sigma^4(\beta_2 - 1)/n$ 이다. 델타 방법으로
+    (a) 5.3절 [분산의 표집분포](../applications/sample_variance.md) 정리 3 에서 큰 $n$ 이면 $\operatorname{Var}(S^2) \approx \sigma^4(\beta_2 - 1)/n$ 이다. 델타 방법으로
 
     $$
     \frac{\operatorname{SE}(\hat\sigma)}{\sigma} \approx \sqrt{\frac{\beta_2 - 1}{4n}}

@@ -290,7 +290,7 @@ $X_1, \ldots, X_n$ 이 i.i.d. 표본일 때 최대가능도추정량의 표준�
 
     **표본평균인 셋.** $\operatorname{Var}(\bar X) = \operatorname{Var}(X_1)/n$ 에 분산 $p(1-p)$, $\lambda$, $\sigma^2$ 을 넣는다.
 
-    **정규분포의 $\hat\sigma^2$.** $\hat\sigma^2 = \frac{n-1}{n}S^2$ 이고 $\operatorname{Var}(S^2) = 2\sigma^4/(n-1)$ 이다(5.4절 [분산의 표집분포](../../ch05/applications/sample_variance.md) 정리 2). 그러므로 $\operatorname{Var}(\hat\sigma^2) = 2(n-1)\sigma^4/n^2$ 이다.
+    **정규분포의 $\hat\sigma^2$.** $\hat\sigma^2 = \frac{n-1}{n}S^2$ 이고 $\operatorname{Var}(S^2) = 2\sigma^4/(n-1)$ 이다(5.3절 [분산의 표집분포](../../ch05/applications/sample_variance.md) 정리 2). 그러므로 $\operatorname{Var}(\hat\sigma^2) = 2(n-1)\sigma^4/n^2$ 이다.
 
     **역수인 둘.** $m = E[X_1]$ 이라 하면 $n$ 이 클 때 $\bar X$ 는 $m$ 가까이에 있으므로 곡선 $1/x$ 를 $m$ 에서의 접선으로 바꾸어도 된다(델타 방법, delta method).
 

@@ -681,7 +681,7 @@ $X_1 = 0$, $X_2 = 0$이 관측되었다($n_1 = n_2 = 30$). 아그레스티–카
 </div>
 
 ??? success "풀이"
-    **세 표준오차.** 델타 방법(5.3절 [표준오차](standard_error.md) 연습문제 4)을 쓰면
+    **세 표준오차.** 델타 방법(5.4절 [표준오차](standard_error.md) 연습문제 4)을 쓰면
 
     $$
     \operatorname{SE}(\hat p_1 - \hat p_2) = \sqrt{\frac{p_1q_1}{n_1}+\frac{p_2q_2}{n_2}}

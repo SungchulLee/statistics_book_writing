@@ -163,10 +163,7 @@ nav:
                 - t 분포 (σ를 모를 때): ch05/distributions/student_t.md
                 - 카이제곱분포 (표본분산): ch05/distributions/chi_square.md
                 - F 분포 (분산비): ch05/distributions/f_distribution.md
-            - 5.3 표준오차와 부트스트랩:
-                - 표준오차: ch05/applications/standard_error.md
-                - 부트스트랩 표준오차: ch05/applications/bootstrap_standard_error.md
-            - 5.4 여러 통계량의 표집분포:
+            - 5.3 여러 통계량의 표집분포:
                 - 평균의 표집분포: ch05/applications/sample_mean.md
                 - 비율의 표집분포: ch05/applications/sample_proportion.md
                 - 분산의 표집분포: ch05/applications/sample_variance.md
@@ -174,6 +171,9 @@ nav:
                 - 두 표본비율의 차 표집분포: ch05/applications/diff_proportions.md
                 - 대응표본 차의 평균 표집분포: ch05/applications/dbar_paired.md
                 - 두 표본분산의 비 표집분포: ch05/applications/var_ratio.md
+            - 5.4 표준오차와 부트스트랩:
+                - 표준오차: ch05/applications/standard_error.md
+                - 부트스트랩 표준오차: ch05/applications/bootstrap_standard_error.md
             - 5.5 추정량의 품질:
                 - 편향–분산 분해와 평균제곱오차: ch05/estimators/bias_variance.md
                 - 평균의 추정: ch05/mean/sample_mean.md
