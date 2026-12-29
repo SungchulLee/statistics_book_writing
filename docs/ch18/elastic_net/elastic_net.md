@@ -434,7 +434,7 @@ $\lambda_1, \lambda_2$ 매개화와 $\lambda, \alpha$ 매개화가 동등함을 
 </div>
 
 ??? success "풀이"
-    **(a)** 축소인자를 $c = 1/(1+\lambda_2)$로 쓰면 $\hat w_j = c\,b_j$이므로 분산은 $c^2\sigma^2$, 편향은 $(c-1)w_j$다. 5장의 편향–분산 분해로
+    **(a)** 축소인자를 $c = 1/(1+\lambda_2)$로 쓰면 $\hat w_j = c\,b_j$이므로 분산은 $c^2\sigma^2$, 편향은 $(c-1)w_j$다. 6장의 편향–분산 분해로
 
     $$
     \text{MSE}(\lambda_2) = \frac{\sigma^2}{(1+\lambda_2)^2} + \frac{\lambda_2^2 w_j^2}{(1+\lambda_2)^2} = \frac{\sigma^2 + \lambda_2^2 w_j^2}{(1+\lambda_2)^2}
@@ -1227,7 +1227,7 @@ $$
     \mathbb{E}\hat{\beta}_j^{\text{EN}} = \frac{\beta_j}{1+\lambda}, \qquad \text{편향} = \frac{\beta_j}{1+\lambda} - \beta_j = -\frac{\lambda\beta_j}{1+\lambda}, \qquad \operatorname{Var} = \frac{\tau^2}{(1+\lambda)^2}
     $$
 
-    이다. 5.5절 [편향–분산 분해](../../ch05/estimators/bias_variance.md) 정리 1 로 좌표별 MSE는 $\dfrac{\lambda^2\beta_j^2 + \tau^2}{(1+\lambda)^2}$이고, $B := \lVert\beta\rVert_2^2 = \sum_j \beta_j^2$라 쓰면
+    이다. 6.3절 [편향–분산 분해](../../ch06/quality/bias_variance.md) 정리 1 로 좌표별 MSE는 $\dfrac{\lambda^2\beta_j^2 + \tau^2}{(1+\lambda)^2}$이고, $B := \lVert\beta\rVert_2^2 = \sum_j \beta_j^2$라 쓰면
 
     $$
     M(\lambda) = \frac{\lambda^2 B + p\tau^2}{(1+\lambda)^2}, \qquad \tau^2 = \frac{\sigma^2}{n}

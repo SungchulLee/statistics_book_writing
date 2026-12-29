@@ -2,9 +2,9 @@ r"""6.3 추정량의 품질 다섯 쪽의 그림을 생성한다.
 
 다섯 쪽 모두 그림이 없던 곳이다. 쪽마다 그 쪽이 정의하는 개념 하나를 그렸다.
 
-  ch05/estimators/img/mse_decomposition.png      MSE = 분산 + 편향²
-  ch05/estimators/img/bias_variance_dartboard.png 다트판 네 칸
-  ch05/estimators/img/shrinkage_mse.png          축소추정량의 최적 λ
+  ch06/quality/img/mse_decomposition.png      MSE = 분산 + 편향²
+  ch06/quality/img/bias_variance_dartboard.png 다트판 네 칸
+  ch06/quality/img/shrinkage_mse.png          축소추정량의 최적 λ
   ch07/theory/img/consistency_asymptotics.png 일치성과 점근정규성
   ch07/theory/img/crlb_information.png       곡률·정보량·분산 하한
   ch07/theory/img/sufficiency_ladder.png     압축 사다리와 라오–블랙웰
@@ -32,7 +32,7 @@ GREEN, GREEN_F = "#33691E", "#C5E1A5"
 MUTED = "#90A4AE"
 RED = "#D32F2F"
 
-OUT = "docs/ch05/estimators/img/"
+OUT = "docs/ch06/quality/img/"
 # 7장(추정의 이론)으로 간 그림은 저장 위치가 다르다
 THEORY = "docs/ch07/theory/img/"
 

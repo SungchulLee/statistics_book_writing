@@ -4,7 +4,7 @@ r"""꼬리만 바꾼 한 실험 — 네 추정량의 95% 폭.
 낸 추정값의 95% 가 참값 0 에서 드는 폭. 평균의 선은 t(2) 앞에서 그림 밖으로 나간다. 쪽의 코드와 같은 시드·같은
 차례로 뽑으므로 값이 쪽의 표와 같다.
 
-만드는 파일: docs/ch05/non_normal/img/tail_thickness_race.png
+만드는 파일: docs/ch06/quality/img/tail_thickness_race.png
 """
 
 import matplotlib
@@ -16,7 +16,7 @@ import numpy as np
 plt.rcParams["font.family"] = "Apple SD Gothic Neo"
 plt.rcParams["axes.unicode_minus"] = False
 
-OUT = "docs/ch05/non_normal/img/"
+OUT = "docs/ch06/quality/img/"
 rng = np.random.default_rng(0)
 n, R = 100, 50_000
 pops = [("정규", None), ("t(10)", 10), ("t(5)", 5), ("t(3)", 3), ("t(2)", 2), ("코시", 1)]

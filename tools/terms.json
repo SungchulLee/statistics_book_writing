@@ -40,7 +40,7 @@
     "MSE": {
       "ko": "평균제곱오차",
       "en": "mean squared error",
-      "def": "ch05/estimators/bias_variance.md"
+      "def": "ch06/quality/bias_variance.md"
     },
     "RMSE": {
       "ko": "제곱근평균제곱오차",
@@ -235,7 +235,7 @@
     "ARE": {
       "ko": "점근상대효율",
       "en": "asymptotic relative efficiency",
-      "def": "ch05/non_normal/heavy_tails.md"
+      "def": "ch06/quality/heavy_tails.md"
     },
     "ICC": {
       "ko": "급내상관계수",

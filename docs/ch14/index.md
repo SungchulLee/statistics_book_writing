@@ -101,7 +101,7 @@ $t$ 검정, 분산분석(analysis of variance), 선형회귀(linear regression),
 - **4장**(분포) — 정규분포의 성질, 확률밀도함수, 누적분포함수(cumulative distribution function), 그리고 연속분포 가운데 정규분포가 갖는 중심적 위치.
 - **2장**(기술통계) — 분포 모양의 요약 측도로서 히스토그램, 상자그림, 왜도, 첨도.
 - **9장**(가설검정) — 귀무가설과 대립가설(alternative hypothesis)의 틀, $p$ 값, 유의수준, 제1종 오류(type I error)와 제2종 오류(type II error).
-- **5장**(추정량과 표집분포(sampling distribution)) — 정규성에 의존하는 여러 절차의 바탕이 되는 카이제곱분포(chi-squared distribution)와 $t$ 분포.
+- **5장**(표집분포(sampling distribution)) — 정규성에 의존하는 여러 절차의 바탕이 되는 카이제곱분포(chi-squared distribution)와 $t$ 분포.
 
 ---
 

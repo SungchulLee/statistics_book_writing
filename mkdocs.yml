@@ -152,7 +152,7 @@ nav:
 
 
     - II 추정:
-        - 5 추정량과 표집분포:
+        - 5 표집분포:
             - 장 개요: ch05/index.md
             - 5.1 기초:
                 - 확률변수로서의 통계량: ch05/foundations/statistics_as_rv.md
@@ -174,13 +174,8 @@ nav:
             - 5.4 표준오차와 부트스트랩:
                 - 표준오차: ch05/applications/standard_error.md
                 - 부트스트랩 표준오차: ch05/applications/bootstrap_standard_error.md
-            - 5.5 추정량의 품질:
-                - 편향–분산 분해와 평균제곱오차: ch05/estimators/bias_variance.md
-                - 평균의 추정: ch05/mean/sample_mean.md
-                - 분산의 추정: ch05/variance/bessels.md
-                - 정규가 아닐 때의 추정: ch05/non_normal/heavy_tails.md
 
-        - 6 추정량을 만드는 법:
+        - 6 추정량 만들기와 고르기:
             - 장 개요: ch06/index.md
             - 6.1 최대가능도추정:
                 - 가능도와 최대가능도추정: ch06/mle/likelihood.md
@@ -190,6 +185,11 @@ nav:
             - 6.2 적률법과 베이즈 추정:
                 - 적률법: ch06/estimation_methods/moments_foundations.md
                 - 베이즈 추정 ★: ch06/bayesian/bayesian_estimation.md
+            - 6.3 추정량의 품질:
+                - 편향–분산 분해와 평균제곱오차: ch06/quality/bias_variance.md
+                - 평균의 추정: ch06/quality/sample_mean.md
+                - 분산의 추정: ch06/quality/bessels.md
+                - 정규가 아닐 때의 추정: ch06/quality/heavy_tails.md
 
         - 7 추정의 이론 ★:
             - 장 개요: ch07/index.md

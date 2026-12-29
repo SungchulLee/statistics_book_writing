@@ -5,7 +5,7 @@ r"""기간을 열 해로 묶어 두고 적는 횟수만 바꾼다 — 평균은 
 같다. 오른쪽은 적는 횟수에 따른 두 추정량의 표준오차(식으로 계산한 값).
 난수와 시드는 쪽의 코드와 같고, 왼쪽 경로는 그 코드의 첫 열 해다.
 
-만드는 파일: docs/ch05/mean/img/recording_frequency.png
+만드는 파일: docs/ch06/quality/img/recording_frequency.png
 """
 
 import matplotlib
@@ -18,7 +18,7 @@ from scipy.special import gammaln
 plt.rcParams["font.family"] = "Apple SD Gothic Neo"
 plt.rcParams["axes.unicode_minus"] = False
 
-OUT = "docs/ch05/mean/img/"
+OUT = "docs/ch06/quality/img/"
 BLUE, RED, GRAY = "#4C78A8", "#C44E52", "#888888"
 mu, sigma, T, days = 0.06, 0.20, 10, 252
 

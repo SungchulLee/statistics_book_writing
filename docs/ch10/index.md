@@ -94,7 +94,7 @@
 
 이 장은 다음 내용 위에 세워진다.
 
-- **4장·5장** (분포, 추정량과 표집분포(sampling distribution)) — 분산분석 F 검정이 쓰는 F 분포는 4.2절 [F 분포](../ch04/continuous_distributions/f_distribution.md)에서 독립인 두 카이제곱의 비로 정의되고, 어떤 통계량이 그 분포를 낳는지(분산비와 분산분석)는 5.2절 [F 분포 (분산비)](../ch05/distributions/f_distribution.md)에서 나온다.
+- **4장·5장** (분포, 표집분포(sampling distribution)) — 분산분석 F 검정이 쓰는 F 분포는 4.2절 [F 분포](../ch04/continuous_distributions/f_distribution.md)에서 독립인 두 카이제곱의 비로 정의되고, 어떤 통계량이 그 분포를 낳는지(분산비와 분산분석)는 5.2절 [F 분포 (분산비)](../ch05/distributions/f_distribution.md)에서 나온다.
 - **선형대수** (직교사영·계수) — 10.1절 [F 검정 절차](anova_one_way/f_test.md) 정리 1 이 세 제곱합을 직교사영의 길이제곱으로 다루어 $F$ 의 분포를 증명한다.
 - **8장** (신뢰구간) — 평균에 대한 신뢰구간. 사후비교에서 쌍별 차이의 동시 신뢰구간을 만드는 데 쓰인다.
 - **9장** (가설검정) — 유의수준, p 값, 제1종 오류(type I error)·제2종 오류(type II error), 검정력을 포함한 일반적인 가설검정의 틀.

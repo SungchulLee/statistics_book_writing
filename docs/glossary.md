@@ -14,7 +14,7 @@ rate` 로는 나온다.
 | <span id="aic"></span>**AIC** | 아카이케 정보기준 | Akaike information criterion | [Akaike 정보기준](ch12/model_selection/aic.md) |
 | <span id="anova"></span>**ANOVA** | 분산분석 | analysis of variance | [모형과 가정](ch10/anova_one_way/one_way_model.md) |
 | <span id="ar"></span>**AR** | 자기회귀 | autoregressive | — |
-| <span id="are"></span>**ARE** | 점근상대효율 | asymptotic relative efficiency | [정규가 아닐 때의 추정](ch05/non_normal/heavy_tails.md) |
+| <span id="are"></span>**ARE** | 점근상대효율 | asymptotic relative efficiency | [정규가 아닐 때의 추정](ch06/quality/heavy_tails.md) |
 | <span id="ate"></span>**ATE** | 평균처치효과 | average treatment effect | [인과 추론의 기준](ch13/causation/causal_criteria.md) |
 | <span id="auc"></span>**AUC** | 곡선아래면적 | area under the curve | [ROC 곡선과 AUC](ch19/evaluation/roc_auc.md) |
 | <span id="bh"></span>**BH** | 벤자미니–호크버그 | Benjamini-Hochberg | [거짓발견율 (벤자미니–호크버그)](ch09/multiple_testing/fdr.md) |
@@ -60,7 +60,7 @@ rate` 로는 나온다.
 | <span id="mcmc"></span>**MCMC** | 마르코프 연쇄 몬테카를로 | Markov chain Monte Carlo | — |
 | <span id="mgf"></span>**MGF** | 적률생성함수 | moment generating function | [적률생성함수](ch03/rv/mgf.md) |
 | <span id="mle"></span>**MLE** | 최대가능도추정 | maximum likelihood estimation | [가능도와 최대가능도추정](ch06/mle/likelihood.md) |
-| <span id="mse"></span>**MSE** | 평균제곱오차 | mean squared error | [편향–분산 분해와 평균제곱오차](ch05/estimators/bias_variance.md) |
+| <span id="mse"></span>**MSE** | 평균제곱오차 | mean squared error | [편향–분산 분해와 평균제곱오차](ch06/quality/bias_variance.md) |
 | <span id="ols"></span>**OLS** | 보통최소제곱 | ordinary least squares | [최소제곱 추정](ch12/estimation_inference/least_squares.md) |
 | <span id="pca"></span>**PCA** | 주성분분석 | principal component analysis | [주성분회귀](ch18/pcr_pls/principal_components_regression.md) |
 | <span id="pcr"></span>**PCR** | 주성분회귀 | principal component regression | [주성분회귀](ch18/pcr_pls/principal_components_regression.md) |

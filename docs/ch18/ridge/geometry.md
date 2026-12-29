@@ -504,7 +504,7 @@ $t$가 커지면($\lambda$가 작아지면) 제약이 느슨해지고 가능영�
     \operatorname{tr}\operatorname{Var}\hat{\boldsymbol{\beta}}(\lambda) = \frac{p\sigma^2}{(1+\lambda)^2}
     $$
 
-    이고 5.5절 [편향–분산 분해](../../ch05/estimators/bias_variance.md) 정리 1 을 좌표마다 적용해 더하면
+    이고 6.3절 [편향–분산 분해](../../ch06/quality/bias_variance.md) 정리 1 을 좌표마다 적용해 더하면
 
     $$
     \text{MSE}(\lambda) = \frac{\lambda^2\lVert\boldsymbol{\beta}\rVert^2 + p\sigma^2}{(1+\lambda)^2}

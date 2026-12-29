@@ -1,10 +1,10 @@
-"""5.5절 「분산의 추정」 — 편차제곱합을 어떤 수로 나눌 것인가 (n = 8).
+"""6.3절 「분산의 추정」 — 편차제곱합을 어떤 수로 나눌 것인가 (n = 8).
 
 왼쪽: 추정값의 평균은 모집단이 무엇이든 sigma^2 (n-1)/d 이다. 1 을 지나는 자리는 d = 7 하나다.
 오른쪽: 평균제곱오차가 가장 작은 d 는 모집단의 첨도에 따라 옮겨 다닌다
         (균등 7.95, 정규 9, 지수 14.25). 모두 식으로 그린 곡선이다.
 
-만드는 파일: docs/ch05/variance/img/variance_divisor.png
+만드는 파일: docs/ch06/quality/img/variance_divisor.png
 실행: python3 scripts/make_ch05_variance_divisor.py   (저장소 최상위에서)
 """
 import matplotlib
@@ -16,7 +16,7 @@ import numpy as np
 plt.rcParams["font.family"] = "Apple SD Gothic Neo"
 plt.rcParams["axes.unicode_minus"] = False
 
-OUT = "docs/ch05/variance/img/"
+OUT = "docs/ch06/quality/img/"
 BLUE, RED, GRAY, GREEN = "#4C78A8", "#C44E52", "#888888", "#54A24B"
 n = 8
 d = np.linspace(5, 18, 600)

@@ -135,7 +135,7 @@ $$
 
 i.i.d. 표본이라면 분산이 유한하지 않아도 되고, 평균이 존재하기만 하면 일치한다(3.5절 [큰수의 법칙](../../ch03/limits/lln.md) 정리 2). 그러므로 일치성이 깨지는 길은 둘이다.
 
-- **평균이 없다.** 코시분포가 그렇다. 5.5절 [정규가 아닐 때의 추정](../non_normal/heavy_tails.md)이 다룬다.
+- **평균이 없다.** 코시분포가 그렇다. 6.3절 [정규가 아닐 때의 추정](heavy_tails.md)이 다룬다.
 - **관측값들이 같은 충격을 나누어 갖는다.** 그러면 $\operatorname{Var}(\bar X)$ 가 $0$ 으로 가지 않는다. 5절에서 본다.
 
 일치성은 **닿는다**는 약속일 뿐 **언제** 닿는지는 말하지 않는다. 그것은 $\sigma/\sqrt n$ 이 정하고, 주식의 답은 백스물한 해였다. 이제 이 햇수를 줄일 방법을 찾아보자.
@@ -188,7 +188,7 @@ $$
 
     반씩 섞으면 $\frac14(1+9) = 2.5$ 로, 정밀한 저울 하나만 쓰는 것($1$)보다도 나쁘다. 그렇다고 낡은 저울을 버리는 것이 최선도 아니다. 무게를 맞게 주면 낡은 저울도 분산을 $1$ 에서 $0.9$ 로 줄여 준다.
 
-정리 3 은 **선형**인 추정량끼리의 순위다. 정규모집단에서는 비선형까지 넣어도 $\bar X$ 를 이길 불편추정량이 없지만(7.1절 [효율성과 크라메르–라오 하한](../../ch07/theory/efficiency_crlb.md)), 꼬리가 두꺼우면 중앙값 같은 비선형 추정량이 앞선다. 그 순위는 5.5절 [정규가 아닐 때의 추정](../non_normal/heavy_tails.md)이 매긴다.
+정리 3 은 **선형**인 추정량끼리의 순위다. 정규모집단에서는 비선형까지 넣어도 $\bar X$ 를 이길 불편추정량이 없지만(7.1절 [효율성과 크라메르–라오 하한](../../ch07/theory/efficiency_crlb.md)), 꼬리가 두꺼우면 중앙값 같은 비선형 추정량이 앞선다. 그 순위는 6.3절 [정규가 아닐 때의 추정](heavy_tails.md)이 매긴다.
 
 ---
 
@@ -224,7 +224,7 @@ $$
 
     **평균.** $\hat\mu = k\cdot\dfrac{1}{kT}\sum_i r_i = \dfrac1T\sum_i r_i$ 이다. $\sum_i r_i$ 는 $T$ 해 동안의 총수익률이라 **어떻게 쪼개 적든 같은 수**이고, 그 분산은 $kT\cdot\sigma^2/k = \sigma^2T$ 다. 따라서 $\operatorname{Var}(\hat\mu) = \sigma^2T/T^2 = \sigma^2/T$ 다.
 
-    **분산.** $\hat\sigma^2 = kS^2$ 이고 $S^2$ 은 분산이 $\sigma^2/k$ 인 정규모집단의 표본분산이므로 $(n-1)\hat\sigma^2/\sigma^2 \sim \chi^2_{n-1}$ 이다(5.3절 [분산의 표집분포](../applications/sample_variance.md) 정리 2). $\chi^2_{n-1}$ 의 분산이 $2(n-1)$ 이므로 $\operatorname{Var}(\hat\sigma^2) = 2\sigma^4/(n-1)$ 이다.
+    **분산.** $\hat\sigma^2 = kS^2$ 이고 $S^2$ 은 분산이 $\sigma^2/k$ 인 정규모집단의 표본분산이므로 $(n-1)\hat\sigma^2/\sigma^2 \sim \chi^2_{n-1}$ 이다(5.3절 [분산의 표집분포](../../ch05/applications/sample_variance.md) 정리 2). $\chi^2_{n-1}$ 의 분산이 $2(n-1)$ 이므로 $\operatorname{Var}(\hat\sigma^2) = 2\sigma^4/(n-1)$ 이다.
 
     $\hat\sigma = \sqrt{\hat\sigma^2}$ 에 델타 방법을 쓰면 $\operatorname{SE}(\hat\sigma) \approx \dfrac{1}{2\sigma}\operatorname{SE}(\hat\sigma^2) \approx \dfrac{\sigma}{\sqrt{2n}}$ 이다. $\square$
 
@@ -317,7 +317,7 @@ $$
 n_{\text{eff}} = \frac{n}{1 + (n-1)\rho} \;\longrightarrow\; \frac1\rho
 $$
 
-이다(5.3절 [평균의 표집분포](../applications/sample_mean.md) 연습문제 7). $\rho > 0$ 이면 $n$ 을 아무리 늘려도 분산이 $\rho\sigma^2$ 아래로 내려가지 않는다. 정리 2 의 조건이 깨진 것이고, $\bar X$ 는 불편이지만 **일치하지 않는다.**
+이다(5.3절 [평균의 표집분포](../../ch05/applications/sample_mean.md) 연습문제 7). $\rho > 0$ 이면 $n$ 을 아무리 늘려도 분산이 $\rho\sigma^2$ 아래로 내려가지 않는다. 정리 2 의 조건이 깨진 것이고, $\bar X$ 는 불편이지만 **일치하지 않는다.**
 
 <div class="exbox" markdown>
 
@@ -555,7 +555,7 @@ $$
 </div>
 
 ??? success "풀이"
-    (a) 5.3절 [분산의 표집분포](../applications/sample_variance.md) 정리 3 에서 큰 $n$ 이면 $\operatorname{Var}(S^2) \approx \sigma^4(\beta_2 - 1)/n$ 이다. 델타 방법으로
+    (a) 5.3절 [분산의 표집분포](../../ch05/applications/sample_variance.md) 정리 3 에서 큰 $n$ 이면 $\operatorname{Var}(S^2) \approx \sigma^4(\beta_2 - 1)/n$ 이다. 델타 방법으로
 
     $$
     \frac{\operatorname{SE}(\hat\sigma)}{\sigma} \approx \sqrt{\frac{\beta_2 - 1}{4n}}
@@ -581,4 +581,4 @@ $$
 - $\operatorname{Var}(\bar X) \to 0$ 이면 일치한다. 관측값들이 같은 충격을 나누어 가지면 그렇지 않다.
 - 분산이 같으면 $\bar X$ 가 최량선형불편추정량이고, 다르면 역분산 가중이 그 자리를 잇는다.
 
-평균보다 훨씬 잘 재어진다는 그 분산을, 그렇다면 무엇으로 나누어 추정해야 하는가? 다음 쪽 **[분산의 추정](../variance/bessels.md)**이 그것을 묻는다.
+평균보다 훨씬 잘 재어진다는 그 분산을, 그렇다면 무엇으로 나누어 추정해야 하는가? 다음 쪽 **[분산의 추정](bessels.md)**이 그것을 묻는다.

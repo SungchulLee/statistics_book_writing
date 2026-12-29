@@ -226,7 +226,7 @@ $N(\mu,\sigma^2)$에서 $\sigma$(표준편차)의 **최소분산불편추정량*
 ??? success "풀이"
     **충분통계량.** $(\bar X, S^2)$이 완비충분통계량이다.
 
-    **후보.** $S$는 불편이 아니다. 5.5절 [분산의 추정](../../ch05/variance/bessels.md) 정리 3 에서 유도한 대로 $E[S]=c_4\sigma$이고
+    **후보.** $S$는 불편이 아니다. 6.3절 [분산의 추정](../../ch06/quality/bessels.md) 정리 3 에서 유도한 대로 $E[S]=c_4\sigma$이고
 
     $$
     c_4 = \sqrt{\frac{2}{n-1}}\cdot\frac{\Gamma(n/2)}{\Gamma\{(n-1)/2\}}
