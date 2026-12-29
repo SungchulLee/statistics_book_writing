@@ -156,7 +156,7 @@ nav:
             - 장 개요: ch05/index.md
             - 5.1 기초:
                 - 확률변수로서의 통계량: ch05/foundations/statistics_as_rv.md
-                - 반복추출 개념: ch05/foundations/repeated_sampling.md
+                - 모집단분포, 표본분포, 표집분포: ch05/foundations/repeated_sampling.md
                 - 금융위기와 중심극한정리의 실패: ch05/foundations/financial_crisis_clt.md
             - 5.2 네 가지 기본 표집분포:
                 - 정규분포 (표준화의 기준): ch05/distributions/normal.md
