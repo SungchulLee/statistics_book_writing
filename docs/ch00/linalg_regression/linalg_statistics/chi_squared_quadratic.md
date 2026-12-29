@@ -255,15 +255,15 @@ $$
 
 여기서 자유도가 $n - p$인 까닭을 한 줄로 요약하면 이렇다. **잔차는 $(\mathbf{I} - \mathbf{H})\mathbf{y}$이고 그 계수가 $n - p$이므로 $E[\text{SSE}] = (n-p)\sigma^2$이다**(연습문제 2). 나누는 수는 잔차의 개수 $n$이 아니라 잔차가 놓인 부분공간의 차원 $n-p$다.
 
-### 5.1절과 같은 구조다
+### 표본분산과 같은 구조다
 
-이 논리는 새로운 것이 아니다. [5.1절](../../../ch05/foundations/statistics_as_rv.md)에서 $E[S^2] = \sigma^2$을 보일 때 쓴 것과 **같은 계산**이며, 절편(intercept)만 있는 모형($\mathbf{X} = \mathbf{1}$, $p = 1$)이 바로 그 경우다. 이때 $\mathbf{H} = \tfrac{1}{n}\mathbf{J}$이고 $\mathbf{I} - \mathbf{H}$는 중심화행렬 $\mathbf{C}$이므로
+이 논리는 새로운 것이 아니다. 5.5절 [분산의 추정](../../../ch05/variance/bessels.md)에서 $E[S^2] = \sigma^2$을 보일 때 쓴 것과 **같은 계산**이며, 절편(intercept)만 있는 모형($\mathbf{X} = \mathbf{1}$, $p = 1$)이 바로 그 경우다. 이때 $\mathbf{H} = \tfrac{1}{n}\mathbf{J}$이고 $\mathbf{I} - \mathbf{H}$는 중심화행렬 $\mathbf{C}$이므로
 
 $$
 \text{SSE} = \mathbf{y}^\top\mathbf{C}\mathbf{y} = \sum_i (Y_i - \bar{Y})^2, \qquad n - p = n - 1
 $$
 
-이고 $s^2 = \text{SSE}/(n-1) = S^2$이다. 5.1절이 기댓값을 직접 계산해 얻은 $n-1$과 이 쪽이 대각합으로 얻은 $n-p$는 같은 사실의 두 판본이며, 회귀는 $\mathbf{1}$ 하나 대신 $\mathbf{X}$의 열 $p$개를 쓰느라 $1$ 대신 $p$를 잃는 것일 뿐이다. 자유도 $n-1$이 $\chi^2$의 자유도로 나타나는 것도 [4.2절 정규분포](../../../ch04/continuous_distributions/normal.md)의 연습문제 28에서 직교변환으로 이미 확인했다. 그쪽의 직교행렬 $\mathbf{Q}$가 여기서는 $\mathbf{C}$의 스펙트럼 분해에 해당한다.
+이고 $s^2 = \text{SSE}/(n-1) = S^2$이다. 그 쪽이 기댓값을 직접 계산해 얻은 $n-1$과 여기서 대각합으로 얻은 $n-p$는 같은 사실의 두 판본이며, 회귀는 $\mathbf{1}$ 하나 대신 $\mathbf{X}$의 열 $p$개를 쓰느라 $1$ 대신 $p$를 잃는 것일 뿐이다. 자유도 $n-1$이 $\chi^2$의 자유도로 나타나는 것도 [4.2절 정규분포](../../../ch04/continuous_distributions/normal.md)의 연습문제 28에서 직교변환으로 이미 확인했다. 그쪽의 직교행렬 $\mathbf{Q}$가 여기서는 $\mathbf{C}$의 스펙트럼 분해에 해당한다.
 
 ---
 

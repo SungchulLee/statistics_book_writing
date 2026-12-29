@@ -20,7 +20,7 @@ $\hat{\theta}$를 확률표본 $X_1, X_2, \ldots, X_n$에 기반한 모수 $\the
 
 $$\text{Bias}(\hat{\theta}) = E[\hat{\theta}] - \theta$$
 
-$\text{Bias}(\hat{\theta}) = 0$이면, 즉 $E[\hat{\theta}] = \theta$이면 추정량이 **불편**(unbiased)이라고 한다.
+$\text{Bias}(\hat{\theta}) = 0$이면, 즉 모든 $\theta$에 대해 $E[\hat{\theta}] = \theta$이면 추정량이 **불편**(unbiased)이라 하고, 그런 추정량을 **불편추정량**(unbiased estimator)이라 한다.
 
 가능한 모든 표본에 걸쳐 평균했을 때 참값에서 어느 쪽으로 얼마나 벗어나는지를 나타낸다. 양수면 과대추정, 음수면 과소추정이다.
 

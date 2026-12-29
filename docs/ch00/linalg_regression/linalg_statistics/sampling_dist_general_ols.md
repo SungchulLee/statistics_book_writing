@@ -176,7 +176,7 @@ $$
     E[\text{SSE}] = \sigma^2\operatorname{tr}(\mathbf{M}) = \sigma^2(n - p)
     $$
 
-    이고, 나누는 수는 잔차의 개수 $n$이 아니라 **잔차가 놓인 부분공간의 차원** $n-p$다. 잔차 $\mathbf{e} = \mathbf{M}\mathbf{y}$가 $\mathbf{X}$의 $p$개 열에 모두 직교하도록 묶여 있어 자유롭게 움직일 수 있는 방향이 $n-p$개뿐이기 때문이다. [5.1절](../../../ch05/foundations/statistics_as_rv.md)의 $E[S^2] = \sigma^2$이 $\mathbf{X} = \mathbf{1}$, $p = 1$인 경우이고, 그때 $n - p = n - 1$로 정확히 일치한다.
+    이고, 나누는 수는 잔차의 개수 $n$이 아니라 **잔차가 놓인 부분공간의 차원** $n-p$다. 잔차 $\mathbf{e} = \mathbf{M}\mathbf{y}$가 $\mathbf{X}$의 $p$개 열에 모두 직교하도록 묶여 있어 자유롭게 움직일 수 있는 방향이 $n-p$개뿐이기 때문이다. 5.5절 [분산의 추정](../../../ch05/variance/bessels.md)의 $E[S^2] = \sigma^2$이 $\mathbf{X} = \mathbf{1}$, $p = 1$인 경우이고, 그때 $n - p = n - 1$로 정확히 일치한다.
 
 ---
 
