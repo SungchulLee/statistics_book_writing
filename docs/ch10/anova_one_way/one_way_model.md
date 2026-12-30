@@ -216,7 +216,7 @@ $1918$ 년, 스물여덟의 **로널드 피셔**가 그 물음에 답한다. 답
 따지는 **$0.05$ 라는 수도 같은 책에서 왔다.** 근거를 적지 않고 절차만 건네면 절차만
 남는다. 그리고 이 책이 쓰는 $F$ 는 아직 피셔의 것이 아니다 — 그는 $z = \frac12 \log F$ 를
 썼고, 비 자체를 표로 만들어 $F$ 라 부른 것은 5.2절
-[F 분포 (분산비)](../../ch05/distributions/f_distribution.md)가 적는 대로 $1934$ 년
+[F 분포: 분산을 나누어 평균을 견준다](../../ch05/distributions/f_distribution.md)가 적는 대로 $1934$ 년
 스네데커다.
 
 _확인한 곳 — R. A. Fisher, "The Correlation between Relatives on the Supposition of

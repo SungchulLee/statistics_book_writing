@@ -75,6 +75,8 @@ $$
 
 정규성(normality)은 이 증명에 **두 번** 쓰였다. 분자의 $\chi^2$ 을 얻는 데 한 번, 분모의 $\chi^2$ 을 얻는 데 한 번이다.
 
+![정규모집단 둘에서 표본분산을 구하고, 각각 카이제곱이 되고, 그 비가 F가 되는 과정을 화살표로 이은 그림. 표본분산에서 카이제곱으로 넘어가는 자리에 붉은 세로선이 있고 위아래 두 곳에 정규성이라고 적혀 있다](./img/f_construction.png)
+
 두 모분산이 같으면 오른쪽 분포에 모르는 모수가 하나도 남지 않는다. 그래서 자료에서 계산한 비를 곧바로 $F_{d_1,d_2}$ 와 맞대어 볼 수 있다. 처음 물음에 답해 보자.
 
 <div class="exbox" markdown>
@@ -195,7 +197,17 @@ $$
 | 지수 | $9$ | 오른쪽으로 길다. 대기 시간의 가장 단순한 모형이다 |
 | 로그정규 | $113.9$ | 가끔 아주 큰 값이 나온다. 소득이나 보험금이 이런 모양이다 |
 
-잴 것은 둘이다. 하나는 $\log F$ 의 분산이 정규모집단에서의 값보다 몇 배인가다. 정규모집단에서의 값은 정확히 $\psi'(d_1/2) + \psi'(d_2/2)$ 이고($\psi'$ 은 트라이감마 함수, 5.2절 [F 분포](../distributions/f_distribution.md) 보기 1), 코드의 `polygamma(1, ·)` 이 그것이다. 다른 하나는 명목 $5\%$ 양측 검정의 실제 오류율이다.
+잴 것은 둘이다. 하나는 $\log F$ 의 분산이 정규모집단에서의 값보다 몇 배인가다. 정규모집단에서의 값은 정확히 $\psi'(d_1/2) + \psi'(d_2/2)$ 이고($\psi'$ 은 트라이감마 함수(trigamma function)다), 코드의 `polygamma(1, ·)` 이 그것이다. 다른 하나는 명목 $5\%$ 양측 검정의 실제 오류율이다.
+
+??? proof "정규모집단에서 $\operatorname{Var}(\log F)$ 의 정확한 값"
+
+    $d S^2/\sigma^2 \sim \chi^2_d$ 이므로 $\log S^2$ 은 $\log \chi^2_d$ 에 상수를 더한 것이고, 둘의 분산은 같다. 카이제곱의 적률은 $E[(\chi^2_d)^t] = 2^t\,\Gamma(d/2+t)/\Gamma(d/2)$ 이다. 로그를 씌우면 $\log\chi^2_d$ 의 누율생성함수(cumulant generating function)
+
+    $$
+    K(t) = t\log 2 + \log\Gamma\!\left(\tfrac d2 + t\right) - \log\Gamma\!\left(\tfrac d2\right)
+    $$
+
+    가 된다. 두 번 미분해 $t = 0$ 을 넣은 것이 분산이므로 $\operatorname{Var}(\log S^2) = \psi'(d/2)$ 이다. $\psi'$ 은 $\log\Gamma$ 를 두 번 미분한 함수다. 두 표본이 독립이므로 $\operatorname{Var}(\log F) = \psi'(d_1/2) + \psi'(d_2/2)$ 이다. $\square$
 
 ```python
 import numpy as np

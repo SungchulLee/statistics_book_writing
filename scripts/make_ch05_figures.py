@@ -1,7 +1,7 @@
 r"""5장에서 그림이 없던 세 쪽의 그림을 생성한다.
 
   ch05/distributions/img/normal_standardization.png   표준화가 단위를 지운다
-  ch05/distributions/img/f_construction.png           F 의 조립도와 두 겹의 정규성
+  ch05/applications/img/f_construction.png           F 의 조립도와 두 겹의 정규성
   ch05/applications/img/diff_props_two_worlds.png     구간의 세계와 귀무가설의 세계
 
 실행:  python3 scripts/make_ch05_figures.py   (저장소 최상위에서)
@@ -183,7 +183,7 @@ def f_construction():
     ax.set_title("$F$ 는 독립인 두 카이제곱의 비로 조립된다", fontsize=13.5,
                  pad=14)
     fig.tight_layout()
-    save(fig, DIST + "f_construction.png")
+    save(fig, APP + "f_construction.png")
 
 
 # ==================================================================
