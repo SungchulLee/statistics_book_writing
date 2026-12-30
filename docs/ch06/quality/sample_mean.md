@@ -317,7 +317,7 @@ $$
 n_{\text{eff}} = \frac{n}{1 + (n-1)\rho} \;\longrightarrow\; \frac1\rho
 $$
 
-이다(5.3절 [평균의 표집분포](../../ch05/applications/sample_mean.md) 연습문제 7). $\rho > 0$ 이면 $n$ 을 아무리 늘려도 분산이 $\rho\sigma^2$ 아래로 내려가지 않는다. 정리 2 의 조건이 깨진 것이고, $\bar X$ 는 불편이지만 **일치하지 않는다.**
+이다. 분산 $n$ 개와 공분산 $n(n-1)$ 개를 모두 더하면 $n\sigma^2 + n(n-1)\rho\sigma^2$ 이고, 이것을 $n^2$ 으로 나눈 것이 왼쪽 식이다. $\rho > 0$ 이면 $n$ 을 아무리 늘려도 분산이 $\rho\sigma^2$ 아래로 내려가지 않는다. 정리 2 의 조건이 깨진 것이고, $\bar X$ 는 불편이지만 **일치하지 않는다.**
 
 <div class="exbox" markdown>
 

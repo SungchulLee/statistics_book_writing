@@ -164,7 +164,7 @@ nav:
                 - "카이제곱분포: 분산에는 왜 ±가 없는가": ch05/distributions/chi_square.md
                 - "F 분포: 분산을 나누어 평균을 견준다": ch05/distributions/f_distribution.md
             - 5.3 여러 통계량의 표집분포:
-                - 평균의 표집분포: ch05/applications/sample_mean.md
+                - "평균의 표집분포: 서른 개면 충분한가": ch05/applications/sample_mean.md
                 - 비율의 표집분포: ch05/applications/sample_proportion.md
                 - 분산의 표집분포: ch05/applications/sample_variance.md
                 - 두 표본평균의 차 표집분포: ch05/applications/diff_means.md
