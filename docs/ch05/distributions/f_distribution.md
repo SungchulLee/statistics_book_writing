@@ -183,7 +183,7 @@ $$
 
 이다. **차를 잡아도 분산은 더해진다.** 위치의 오류는 차로 없앨 수 있지만 산포의 오류는 없앨 수 없다는 것이 확률론의 오래된 사실이며, 그것이 여기서 "두 겹"이라는 말의 정확한 뜻이다.
 
-각 항이 얼마인지는 앞 절의 결과를 델타법(delta method)으로 옮기면 나온다. 델타법은 $g(S^2)$을 $\sigma^2$ 둘레에서 일차식 $g(\sigma^2) + g'(\sigma^2)(S^2 - \sigma^2)$로 근사해 $\operatorname{Var}(g(S^2)) \approx \{g'(\sigma^2)\}^2\,\operatorname{Var}(S^2)$을 얻는 방법이다. $g(t) = \log t$에 대해 $g'(t) = 1/t$이므로 $\operatorname{Var}(\log S^2) \approx \operatorname{Var}(S^2)/\sigma^4$이고, 앞 절의 $\operatorname{Var}(S^2) \approx (\beta_2-1)\sigma^4/n$을 넣으면
+각 항이 얼마인지는 앞 절의 결과를 델타법(delta method)으로 옮기면 나온다. 델타법은 $g(S^2)$을 $\sigma^2$ 둘레에서 일차식 $g(\sigma^2) + g'(\sigma^2)(S^2 - \sigma^2)$로 근사해 $\operatorname{Var}(g(S^2)) \approx \{g'(\sigma^2)\}^2\,\operatorname{Var}(S^2)$을 얻는 방법이다. $g(t) = \log t$에 대해 $g'(t) = 1/t$이므로 $\operatorname{Var}(\log S^2) \approx \operatorname{Var}(S^2)/\sigma^4$이고, 5.3절 [분산의 표집분포](../applications/sample_variance.md) 정리 3의 $\operatorname{Var}(S^2) \approx (\beta_2-1)\sigma^4/n$을 넣으면
 
 $$
 \operatorname{Var}(\log S^2) \approx \frac{\beta_2-1}{n}
@@ -320,7 +320,7 @@ $$
 
 이다. 첨도 하나만 알면 그 모집단에서 $F$ 검정이 얼마나 망가지는지 미리 알 수 있다. 5.3절 [두 표본분산의 비](../applications/var_ratio.md)가 이 공식을 모의실험과 맞춰 보는데, 명목 5% 검정이 $n = 20$ 에서 지수 모집단이면 실제로는 26%, 로그정규면 48%가 되고 표본을 키우면 그 수치가 더 올라간다.
 
-앞 절의 $S^2$과 이 자리, 이 둘이 5장에서 **표본크기가 구원이 되기는커녕 해가 되는** 자리다. 자료를 더 모으면 결론이 더 믿을 만해진다는 통상의 기대가 여기서는 뒤집힌다. 앞 절의 표현을 빌리면, $\bar X$에서는 정리의 수렴이 문제이고 $S^2$에서는 정리의 전제가 문제인데, 분산비에서는 그 잘못된 전제를 두 번 쓰고 표본이 커질수록 그 전제를 더 확신하게 되는 것이다.
+앞 절의 $S^2$과 이 자리, 이 둘이 5장에서 **표본크기가 구원이 되기는커녕 해가 되는** 자리다. 자료를 더 모으면 결론이 더 믿을 만해진다는 통상의 기대가 여기서는 뒤집힌다. $\bar X$에서는 정리의 수렴이 문제이고 $S^2$에서는 정리의 전제가 문제인데, 분산비에서는 그 잘못된 전제를 두 번 쓰고 표본이 커질수록 그 전제를 더 확신하게 되는 것이다.
 
 ### 왜 t 검정은 괜찮은가
 
@@ -689,7 +689,7 @@ $$
     \operatorname{Var}(\log S^2) \approx \{g'(\sigma^2)\}^2\,\operatorname{Var}(S^2) = \frac{\operatorname{Var}(S^2)}{\sigma^4}
     $$
 
-    이고, 앞 절의 $\operatorname{Var}(S^2) \approx (\beta_2-1)\sigma^4/n$을 넣으면 $\operatorname{Var}(\log S^2) \approx (\beta_2-1)/n$이다. $\square$
+    이고, 5.3절 [분산의 표집분포](../applications/sample_variance.md) 정리 3의 $\operatorname{Var}(S^2) \approx (\beta_2-1)\sigma^4/n$을 넣으면 $\operatorname{Var}(\log S^2) \approx (\beta_2-1)/n$이다. $\square$
 
     $\sigma^4$이 약분되어 **척도가 사라지고 첨도만 남는다.** 그래서 $\log F$의 분포가 $\sigma$에는 전혀 의존하지 않고 오직 $\beta_2$에만 의존하며, 검정의 수준이 어긋나는 정도도 첨도만으로 결정된다.
 

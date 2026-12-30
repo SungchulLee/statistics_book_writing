@@ -14,7 +14,7 @@ $$
 
 이 **적합도 검정(goodness-of-fit test)**·**독립성 검정(test of independence)**·**동질성 검정(test of homogeneity)**의 검정통계량(test statistic)이고, $1900$ 년에 이것을 내놓은 사람의 이름을 따 **피어슨 통계량**이라 부른다.
 
-분포 자체는 4.2절 [카이제곱분포](../../ch04/continuous_distributions/chi_square.md)가 세워 두었다. 독립인 표준정규 $k$ 개를 제곱해 더하면 $\chi^2_k$ 이라는 것이고, 여기서 할 일은 **도수의 제곱합(sum of squares)을 그 꼴로 만드는 것**이다. 정규성(normality)에서 오는 길이 아니라 **다항분포의 극한**에서 오는 길이어서, 5.2절 [카이제곱분포 (표본분산)](../../ch05/distributions/chi_square.md)와 달리 성립 조건이 「정규성」이 아니라 「기대도수가 충분히 클 것」이 된다.
+분포 자체는 4.2절 [카이제곱분포](../../ch04/continuous_distributions/chi_square.md)가 세워 두었다. 독립인 표준정규 $k$ 개를 제곱해 더하면 $\chi^2_k$ 이라는 것이고, 여기서 할 일은 **도수의 제곱합(sum of squares)을 그 꼴로 만드는 것**이다. 정규성(normality)에서 오는 길이 아니라 **다항분포의 극한**에서 오는 길이어서, 5.2절 [카이제곱분포: 분산에는 왜 ±가 없는가](../../ch05/distributions/chi_square.md)와 달리 성립 조건이 「정규성」이 아니라 「기대도수가 충분히 클 것」이 된다.
 
 ---
 
