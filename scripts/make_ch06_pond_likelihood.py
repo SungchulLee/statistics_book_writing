@@ -39,7 +39,7 @@ b.plot(Ns, [prob(10, N) for N in Ns], "o", ms=2.4, color=BLUE)
 b.plot([200], [top], "o", ms=9, color=RED, zorder=5)
 b.annotate("$N = 200$", xy=(200, top), xytext=(212, top * 1.07), fontsize=12, color=RED, va="center")
 b.set_title("가능도: 본 자료를 $m = 10$ 으로 고정한다", fontsize=13, color=INK, pad=10)
-b.set_xlabel("연못의 물고기 수 $N$", fontsize=11.5)
+b.set_xlabel("연못의 오리 수 $N$", fontsize=11.5)
 
 for ax in (a, b):
     ax.axhline(top, color=RED, lw=0.9, ls=":")
