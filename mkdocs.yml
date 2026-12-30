@@ -160,7 +160,7 @@ nav:
                 - "독립이 아니면: 2008년 금융위기": ch05/foundations/financial_crisis_clt.md
             - 5.2 네 가지 기본 표집분포:
                 - "정규분포: 왜 어디서나 1.96인가": ch05/distributions/normal.md
-                - t 분포 (σ를 모를 때): ch05/distributions/student_t.md
+                - "t 분포: 1.96이 2.78이 되는 까닭": ch05/distributions/student_t.md
                 - 카이제곱분포 (표본분산): ch05/distributions/chi_square.md
                 - F 분포 (분산비): ch05/distributions/f_distribution.md
             - 5.3 여러 통계량의 표집분포:
